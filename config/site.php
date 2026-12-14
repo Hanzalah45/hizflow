@@ -114,6 +114,20 @@ return [
     'testimonials' => [],
 
     // status: available | built | planned
+    // Review profiles. A platform shows on the site only once its link is set. Rating and count are typed in from the real
+    // profile page (never estimated); leave them empty and only the link shows. Example: SITE_REVIEW_TRUSTPILOT_URL=https://...
+    'reviews' => array_values(array_filter(array_map(fn ($p) => $p + [
+        'url' => env('SITE_REVIEW_'.$p['key'].'_URL'),
+        'rating' => env('SITE_REVIEW_'.$p['key'].'_RATING'),
+        'count' => env('SITE_REVIEW_'.$p['key'].'_COUNT'),
+    ], [
+        ['key' => 'TRUSTPILOT', 'name' => 'Trustpilot'],
+        ['key' => 'G2', 'name' => 'G2'],
+        ['key' => 'CAPTERRA', 'name' => 'Capterra'],
+        ['key' => 'GOOGLE', 'name' => 'Google'],
+        ['key' => 'PRODUCTHUNT', 'name' => 'Product Hunt'],
+    ]), fn ($p) => filled($p['url']))),
+
     'integrations' => [
         ['name' => 'Signed webhooks', 'group' => 'Intake', 'status' => 'available', 'note' => 'HMAC-SHA256 signature and timestamp. Works with anything that can send a POST.'],
         ['name' => 'n8n', 'group' => 'Intake', 'status' => 'available', 'note' => 'Example workflows included. Run inside a real n8n (one version, on a desktop machine); not tried on n8n Cloud.'],

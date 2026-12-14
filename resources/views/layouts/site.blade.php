@@ -141,7 +141,7 @@
         </div>
         <div class="legal">
             <span>&copy; {{ date('Y') }} {{ config('site.company') }}</span>
-            <span>{{ __('Pre-launch. No customer logos, ratings or results are shown until they are real.') }}</span>
+            <span>@if(count(config('site.reviews', [])))@foreach(config('site.reviews') as $r)<a href="{{ $r['url'] }}" rel="noopener" target="_blank">{{ __('Review us on :site', ['site' => $r['name']]) }}</a>@if(! $loop->last) · @endif @endforeach @else{{ __('Pre-launch. No customer logos, ratings or results are shown until they are real.') }}@endif</span>
         </div>
     </div>
 </footer>

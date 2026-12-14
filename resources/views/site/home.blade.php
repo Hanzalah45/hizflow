@@ -407,6 +407,8 @@
 </section>
 
 {{-- Founder note: only after the owner approved the text --}}
+@include('site.partials.reviews')
+
 @php($founder = config('site.founder'))
 @if(($founder['approved'] ?? false) && ! empty($founder['note']))
 <section class="section on-tint" id="founder">
@@ -425,6 +427,25 @@
 @endif
 
 {{-- 10. Questions --}}
+<section class="section" id="blog">
+    <div class="wrap">
+        <div class="sec-intro pv-reveal blog-head">
+            <div><p class="label">{{ __('From the blog') }}</p><h2 class="h3">{{ __('Short guides on answering enquiries faster') }}</h2></div>
+            <a class="hz-link" href="{{ route('site.resources') }}">{{ __('All guides') }}</a>
+        </div>
+        <ul class="blog-grid pv-reveal">
+            @foreach(collect(config('site.resources'))->sortByDesc('published')->take(3) as $post)
+                <li><a href="{{ route('site.article', $post['slug']) }}">
+                    <span class="blog-meta">{{ __(':n min read', ['n' => $post['minutes']]) }}</span>
+                    <b>{{ __($post['title']) }}</b>
+                    <span>{{ __($post['summary']) }}</span>
+                    <span class="blog-go">{{ __('Read the guide') }} →</span>
+                </a></li>
+            @endforeach
+        </ul>
+    </div>
+</section>
+
 <section class="section{{ ($founder['approved'] ?? false) ? '' : ' on-tint' }}">
     <div class="wrap">
         <div class="sec-intro center pv-reveal">
