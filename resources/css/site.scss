@@ -887,3 +887,7 @@ html:not(.js) .cv-panel + .cv-panel { margin-top: clamp(2.5rem, 6vw, 4rem); }
 
 // Language switcher, right-to-left pages and fonts for Arabic, Urdu and Hindi.
 @import 'site-i18n';
+
+.founder { display: grid; gap: 2.5rem; align-items: start; }
+.founder img { width: 100%; max-width: 320px; height: auto; border-radius: 4px; display: block; }
+@media (min-width: 800px) { .founder { grid-template-columns: 320px 1fr; gap: 4rem; } }

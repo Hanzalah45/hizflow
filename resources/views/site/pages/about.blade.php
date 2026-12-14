@@ -37,4 +37,19 @@
         </div>
     </div>
 </section>
+
+<section class="section rule-top">
+    <div class="wrap">
+        <x-site.section-head no="03" title="{{ __('Who builds it') }}" />
+        <div class="founder">
+            <img src="{{ asset('images/founder/hanzalah-400.webp') }}" srcset="{{ asset('images/founder/hanzalah-400.webp') }} 400w, {{ asset('images/founder/hanzalah-800.webp') }} 800w" sizes="(min-width: 800px) 320px, 70vw" width="400" height="500" alt="Hanzalah Seikhai, founder of HizFlow" loading="lazy">
+            <div class="stack-lg">
+                <p class="statement">Hanzalah Seikhai, <em>founder</em></p>
+                <p>I am a software developer with about five years of experience, mostly in Laravel and PHP. I build and run HizFlow myself.</p>
+                <p>If you write to us, you reach the person who wrote the code.</p>
+                <p><a class="btn btn-ink" href="{{ route('site.contact') }}">{{ __('Talk to us') }}</a></p>
+            </div>
+        </div>
+    </div>
+</section>
 @endsection
