@@ -47,6 +47,6 @@ class SiteThemeTest extends TestCase
         $this->assertStringContainsString("html[data-theme=dark]", str_replace(['"', "'"], '', $text), 'dark chosen by the visitor');
         $this->assertStringContainsString('prefers-color-scheme:dark', str_replace(' ', '', $text), 'dark by the system setting');
         $this->assertStringContainsString("html:not([data-theme=light])", str_replace(['"', "'"], '', $text), 'a visitor who chose light is never switched');
-        $this->assertStringContainsString('.pv-panel', $text, 'the light theme is still there');
+        $this->assertStringContainsString('.hz-hero', $text, 'the light theme is still there');
     }
 }

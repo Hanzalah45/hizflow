@@ -25,46 +25,18 @@ html[lang='ar'] h1, html[lang='ur'] h1, html[lang='ar'] .display, html[lang='ur'
 @media (max-width: 991.98px) { .site-actions .lang-switch { align-self: flex-start; } .lang-list { position: static; margin-top: 0.4rem; box-shadow: none; } }
 
 // ---------------------------------------------------------------- right-to-left pages
+// v5 uses logical properties (inline-start/end) almost everywhere, so only a few physical rules need flipping.
 html[dir='rtl'] {
-  // header and menus
   .site-actions { margin-left: 0; margin-right: auto; }
   .nav-toggle { margin-left: 0; margin-right: auto; }
-  .m-sub { left: auto; right: 0; }
-  .site-menu .m-link .chev { margin-inline-start: 0.3rem; }
-  @media (max-width: 991.98px) {
-    .m-sub { border-left: 0; border-right: 2px solid var(--saffron); margin: 0.25rem 0.25rem 0.75rem 0; }
-  }
-  // the hero picture hangs out of the page on the "reading end" side
-  .hero-plate { margin-right: 0; margin-left: calc(-1 * var(--gutter)); }
-  @media (min-width: 1241px) { .hero-plate { margin-left: calc(-1 * (100vw - 1240px) / 2 - var(--gutter)); } }
-  @media (max-width: 991.98px) { .hero-plate { margin-left: 0; } }
-  // lists drawn with a coloured rule on the reading-start side
-  .legend li, .points li { padding-left: 0; padding-right: 1.1rem; border-left: 0; border-right: 3px solid var(--saffron); }
-  .notice { border-left: 0; border-right: 4px solid var(--saffron); }
-  .prose ul, .prose ol { padding-left: 0; padding-right: 1.2rem; }
-  .form-check-label { padding-left: 0; padding-right: 0.35rem; }
+  .m-sub { left: auto; right: -0.5rem; }
   .crumbs li + li::before { margin-right: 0; margin-left: 0.4rem; }
-  .facts > div + div { padding-left: 0; padding-right: 1.5rem; border-left: 0; border-right: 1px solid var(--rule); }
-  .cap-grid > div:not(:nth-child(3n+1)) { padding-left: 0; padding-right: 1.6rem; border-left: 0; border-right: 1px solid var(--rule); }
-  .ledger > div + div { padding-left: 0; padding-right: 1.6rem; border-left: 0; border-right: 1px solid var(--ink-line); }
-  @media (max-width: 767.98px) {
-    .ledger > div + div { border-right: 0; padding-right: 0; }
-    .facts > div:nth-child(odd) { padding-right: 0; border-right: 0; }
-  }
-  @media (max-width: 991.98px) { .cap-grid > div { padding-right: 0 !important; border-right: 0 !important; } }
-  // the timeline
-  .rail::before { left: 0; right: 0; }
-  .rail li { padding: 2.1rem 0 0 1.5rem; }
-  .rail li::before { left: auto; right: 0; }
-  @media (max-width: 767.98px) {
-    .rail::before { left: auto; right: 0.5rem; }
-    .rail li { padding: 0 2.2rem 2rem 0; }
-    .rail li::before { right: 0; }
-  }
-  // tables
-  .tbl caption, .tbl th, .tbl td { text-align: right; }
-  .tbl th, .tbl td { padding: 0.95rem 0 0.95rem 1rem; }
-  // arrows that point "forward"
-  .link-arrow::after { content: ' \2190'; }
+  .feature.flip .copy { order: 0; }
+  .link-arrow::after, .pv-link::after, .hz-link::after { content: '\2190'; }
+  .link-arrow:hover::after, .pv-link:hover::after, .hz-link:hover::after { transform: translateX(-3px); }
+  .hz-hero .shot .c1 { left: auto; right: -3.5rem; }
+  .hz-hero .shot .c2, .hz-hero .shot .c3 { right: auto; left: -3rem; }
+  .d-phone { right: auto; left: -1rem; }
+  .closing .rings { right: auto; left: -8rem; }
   .ms-2 { margin-left: 0 !important; margin-right: 0.5rem !important; }
 }

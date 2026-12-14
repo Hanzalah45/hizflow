@@ -43,39 +43,40 @@
 <body>
 <a class="skip-link" href="#main">{{ __('Skip to content') }}</a>
 
-<header class="site-header">
+<header class="site-header{{ request()->routeIs('site.home') ? '' : ' is-plain' }}">
     <div class="wrap bar">
         <a class="brandmark" href="{{ route('site.home') }}" aria-label="{{ config('app.name') }} home"><img class="logo-light" src="{{ asset('brand/hizflow-logo-clear.svg') }}" width="825" height="240" alt="{{ __('HizFlow') }}"><img class="logo-dark" src="{{ asset('brand/hizflow-logo-clear-reversed.svg') }}" width="825" height="240" alt="{{ __('HizFlow') }}"></a>
         <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="{{ __('Menu') }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         <nav class="site-nav" id="site-nav" aria-label="{{ __('Main') }}">
             <ul class="site-menu">
                 <li>
-                    <button class="m-link" type="button" data-dropdown aria-expanded="false" aria-controls="sub-product" @if(request()->routeIs('site.platform', 'site.integrations', 'site.security')) aria-current="page" @endif>Product <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                    <button class="m-link" type="button" data-dropdown aria-expanded="false" aria-controls="sub-product" @if(request()->routeIs('site.platform', 'site.integrations', 'site.security')) aria-current="page" @endif>{{ __('Product') }} <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
                     <ul class="m-sub" id="sub-product">
-                        <li><a href="{{ route('site.platform') }}"><strong>{{ __('Platform') }}</strong><span>{{ __('Every tool, from capture to reports') }}</span></a></li>
-                        <li><a href="{{ route('site.integrations') }}"><strong>{{ __('Integrations') }}</strong><span>{{ __('How enquiries and messages reach you') }}</span></a></li>
-                        <li><a href="{{ route('site.security') }}"><strong>{{ __('Security') }}</strong><span>{{ __('Roles, audit log and privacy') }}</span></a></li>
-                        <li><a href="{{ route('docs') }}"><strong>{{ __('API documentation') }}</strong><span>{{ __('Connect your own systems and try it live') }}</span></a></li>
+                        <li><a href="{{ route('site.platform') }}"><span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span><strong>{{ __('Platform') }}</strong><span>{{ __('Owners, deadlines, escalation and the CRM') }}</span></a></li>
+                        <li><a href="{{ route('site.integrations') }}"><span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H6a4 4 0 0 0 0 8h3M15 7h3a4 4 0 0 1 0 8h-3M8 11h8"/></svg></span><strong>{{ __('Integrations') }}</strong><span>{{ __('Forms, lead ads, WhatsApp, email, calendar') }}</span></a></li>
+                        <li><a href="{{ route('site.security') }}"><span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span><strong>{{ __('Security') }}</strong><span>{{ __('Roles, audit log and privacy') }}</span></a></li>
+                        <li><a href="{{ route('docs') }}"><span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/></svg></span><strong>{{ __('API documentation') }}</strong><span>{{ __('Connect your own systems and try it live') }}</span></a></li>
                     </ul>
                 </li>
-                <li><a class="m-link" href="{{ route('site.solutions') }}" @if(request()->routeIs('site.solutions')) aria-current="page" @endif>Solutions</a></li>
-                <li><a class="m-link" href="{{ route('site.pricing') }}" @if(request()->routeIs('site.pricing')) aria-current="page" @endif>Pricing</a></li>
-                <li><a class="m-link" href="{{ route('site.resources') }}" @if(request()->routeIs('site.resources', 'site.article')) aria-current="page" @endif>Resources</a></li>
+                <li><a class="m-link" href="{{ route('site.solutions') }}" @if(request()->routeIs('site.solutions')) aria-current="page" @endif>{{ __('Solutions') }}</a></li>
+                <li><a class="m-link" href="{{ route('site.pricing') }}" @if(request()->routeIs('site.pricing')) aria-current="page" @endif>{{ __('Pricing') }}</a></li>
+                <li><a class="m-link" href="{{ route('site.resources') }}" @if(request()->routeIs('site.resources', 'site.article')) aria-current="page" @endif>{{ __('Resources') }}</a></li>
+                <li><a class="m-link" href="{{ route('site.about') }}" @if(request()->routeIs('site.about')) aria-current="page" @endif>{{ __('About') }}</a></li>
             </ul>
             <div class="site-actions">
                 <x-language-switcher/>
                 <button class="theme-toggle" type="button" data-theme-toggle aria-label="{{ __('Switch to the dark theme') }}" title="{{ __('Switch theme') }}">
-                    <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-                    <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    <svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    <svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
                 </button>
                 @auth
-                    <a class="btn btn-ink" href="{{ route('dashboard') }}">{{ __('Open app') }}</a>
+                    <a class="btn btn-primary" href="{{ route('dashboard') }}">{{ __('Open app') }}</a>
                 @else
-                    <a class="btn btn-line" href="{{ route('login') }}">{{ __('Sign in') }}</a>
+                    <a class="signin" href="{{ route('login') }}">{{ __('Sign in') }}</a>
                     @if($signup)
-                        <a class="btn btn-saffron" href="{{ route('register') }}">{{ __('Start free trial') }}</a>
+                        <a class="btn btn-primary" href="{{ route('register') }}">{{ __('Start free trial') }}</a>
                     @else
-                        <a class="btn btn-saffron" href="{{ route('site.contact', ['interest' => 'demo']) }}">Book a demo</a>
+                        <a class="btn btn-primary" href="{{ route('site.contact', ['interest' => 'demo']) }}">{{ __('Book a demo') }}</a>
                     @endif
                 @endauth
             </div>
@@ -97,8 +98,8 @@
         <div class="row g-5">
             <div class="col-12 col-lg-4">
                 <a class="footer-logo" href="{{ route('site.home') }}" aria-label="{{ config('app.name') }} home"><img src="{{ asset('brand/hizflow-logo-clear-reversed.svg') }}" width="825" height="240" alt="{{ __('HizFlow') }}" loading="lazy"></a>
-                <p class="footer-desc">{{ __('Lead response software with a built-in CRM.') }}</p>
-                @if($signup)<a class="btn btn-saffron" href="{{ route('register') }}">{{ __('Start free trial') }}</a>@else<a class="btn btn-saffron" href="{{ route('site.contact', ['interest' => 'demo']) }}">Book a demo</a>@endif
+                <p class="footer-desc">{{ __('Lead response software with a built-in CRM. Every enquiry gets an owner and a deadline.') }}</p>
+                @if($signup)<a class="btn btn-saffron" href="{{ route('register') }}">{{ __('Start free trial') }}</a>@else<a class="btn btn-saffron" href="{{ route('site.contact', ['interest' => 'demo']) }}">{{ __('Book a demo') }}</a>@endif
             </div>
             <div class="col-6 col-md-3 col-lg-2">
                 <h2>{{ __('Product') }}</h2>
@@ -107,6 +108,7 @@
                     <li><a href="{{ route('site.solutions') }}">{{ __('Solutions') }}</a></li>
                     <li><a href="{{ route('site.integrations') }}">{{ __('Integrations') }}</a></li>
                     <li><a href="{{ route('site.pricing') }}">{{ __('Pricing') }}</a></li>
+                    <li><a href="{{ route('site.availability') }}">{{ __('Availability') }}</a></li>
                 </ul>
             </div>
             <div class="col-6 col-md-3 col-lg-2">
@@ -114,7 +116,6 @@
                 <ul>
                     <li><a href="{{ route('site.resources') }}">{{ __('Guides') }}</a></li>
                     <li><a href="{{ route('docs') }}">{{ __('API documentation') }}</a></li>
-                    <li><a href="{{ route('site.availability') }}">{{ __('Availability') }}</a></li>
                     <li><a href="{{ route('site.security') }}">{{ __('Security') }}</a></li>
                 </ul>
             </div>
@@ -140,6 +141,7 @@
         </div>
         <div class="legal">
             <span>&copy; {{ date('Y') }} {{ config('site.company') }}</span>
+            <span>{{ __('Pre-launch. No customer logos, ratings or results are shown until they are real.') }}</span>
         </div>
     </div>
 </footer>
