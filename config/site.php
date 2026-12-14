@@ -15,11 +15,11 @@ return [
     // Facts only the owner can supply. Empty ones show as "to be confirmed" on the legal pages. Set SITE_LEGAL_FINAL=true only after a lawyer has reviewed the texts
     // and every fact below is filled in: until then the pages carry a draft banner.
     'legal' => [
-        'entity' => env('SITE_LEGAL_ENTITY'),
-        'address' => env('SITE_LEGAL_ADDRESS'),
+        'entity' => env('SITE_LEGAL_ENTITY', 'Hanzalah Sohail'),
+        'address' => env('SITE_LEGAL_ADDRESS', 'Karachi, Pakistan'),
         'email' => env('SITE_LEGAL_EMAIL'),
-        'hosting' => env('SITE_HOSTING_PROVIDER'),
-        'hosting_country' => env('SITE_HOSTING_COUNTRY'),
+        'hosting' => env('SITE_HOSTING_PROVIDER', 'Render'),
+        'hosting_country' => env('SITE_HOSTING_COUNTRY', 'Germany (Frankfurt)'),
         'mail_provider' => env('SITE_MAIL_PROVIDER'),
         'law' => env('SITE_GOVERNING_LAW'),
         'price' => env('SITE_PILOT_PRICE'),
