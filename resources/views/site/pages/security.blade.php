@@ -19,6 +19,7 @@
             <li><span>{{ __('Signed intake') }}</span><p>{{ __('Webhooks need an HMAC-SHA256 signature and a timestamp within five minutes. Signatures are compared in constant time.') }}</p></li>
             <li><span>{{ __('Secrets at rest') }}</span><p>{{ __('Webhook secrets, CRM credentials and WhatsApp tokens are encrypted. Passwords are hashed. Invitation and reset links store only a hash.') }}</p></li>
             <li><span>{{ __('Sign-in protection') }}</span><p>{{ __('Rate limits on sign-in, signup, password reset and invitations. One identical message for an unknown address and a wrong password, and a reset form that never reveals whether an address has an account.') }}</p></li>
+            <li><span>{{ __('Two-factor sign-in') }}</span><p>{{ __('Optional. Turn it on under Account, Security with an authenticator app. Recovery codes are given for a lost phone.') }}</p></li>
             <li><span>{{ __('Verified email') }}</span><p>{{ __('Required before the app can be used. Invitations work only for the invited, verified address.') }}</p></li>
             <li><span>{{ __('Roles') }}</span><p>{{ __('Viewers read, members work enquiries, admins and owners manage settings and people. A workspace always keeps one owner.') }}</p></li>
             <li><span>{{ __('Plan limits') }}</span><p>{{ __('Members, sources, contacts, automations and monthly enquiries are limited by plan in the backend, so a limit holds whichever screen or API call tried to pass it.') }}</p></li>
@@ -36,7 +37,6 @@
         <ul class="ruled">
             <li><span>{{ __('Third-party audit') }}</span><p>{{ __('No external penetration test, and no SOC 2 or ISO 27001 certificate.') }}</p></li>
             <li><span>{{ __('Content-Security-Policy') }}</span><p>{{ __('Not set yet. Pages still use a few small inline scripts that a strict policy would block.') }}</p></li>
-            <li><span>{{ __('Two-factor sign-in') }}</span><p>{{ __('Not built.') }}</p></li>
             <li><span>{{ __('Data export and deletion') }}</span><p>{{ __('No self-service button. We do both by hand on request.') }}</p></li>
             <li><span>{{ __('Uptime') }}</span><p>{{ __('No commitment. The free hosted instance can sleep when idle.') }}</p></li>
             <li><span>{{ __('Backups and region') }}</span><p>{{ __('Depend on the hosting plan and have not been independently verified.') }}</p></li>
