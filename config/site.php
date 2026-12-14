@@ -21,9 +21,9 @@ return [
         'hosting' => env('SITE_HOSTING_PROVIDER', 'Render'),
         'hosting_country' => env('SITE_HOSTING_COUNTRY', 'Germany (Frankfurt)'),
         'mail_provider' => env('SITE_MAIL_PROVIDER'),
-        'law' => env('SITE_GOVERNING_LAW'),
-        'price' => env('SITE_PILOT_PRICE'),
-        'refund' => env('SITE_REFUND_RULE'),
+        'law' => env('SITE_GOVERNING_LAW', 'These terms are governed by the laws of Pakistan. The courts of Karachi, Pakistan have exclusive jurisdiction over disputes arising from or relating to these terms, subject to any mandatory rights or protections that cannot legally be excluded.'),
+        'price' => env('SITE_PILOT_PRICE', 'The founding pilot is offered at an individually agreed price'),
+        'refund' => env('SITE_REFUND_RULE', 'Pilot fees are not refundable once the pilot has begun, except where the law requires it. If we end the pilot without cause, or fail to provide the agreed service and do not fix a material failure within a reasonable time after you tell us in writing, you receive a pro-rata refund for the unused part of the prepaid pilot period.'),
         'final' => (bool) env('SITE_LEGAL_FINAL', false),
     ],
 
