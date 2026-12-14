@@ -24,3 +24,6 @@
 - LIVE on hizflow.tech (main 51d848c): new home order, animated sections, integrations hub, blog strip, review links (footer until real ratings), dark mode fixes, lead page meeting form.
 - Blog plan agreed: docs/content/blog-strategy.md. Next: Keyword Planner check (Google Ads account picker page, needs owner), then write post 1.
 - Videos still to re-record.
+
+## 14 Dec, 23:58 DNS fix
+- hizflow.tech apex A 216.24.57.1 was unreachable from owner's ISP (Pakistan). Replaced with Namecheap ALIAS @ -> hizflow-app.onrender.com (resolves 216.24.57.16/.18). www CNAME unchanged. Verified opening in owner's Chrome.
