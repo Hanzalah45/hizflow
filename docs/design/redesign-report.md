@@ -64,3 +64,12 @@ No customer logos, testimonials, ratings or results. The only statistic is the H
 - Owner is buying a new domain for the EU application. When known, set `SITE_APP_DOMAIN` (hero address bar) and `APP_URL`.
 - Branch `site-redesign-v5` is committed, not pushed. Push when approved.
 - ChatGPT hero review applied: SLA shown as "your rule", second window labelled, a "Calling" state before first contact. Its point to mark the score as sample is covered by the sample-data line on the page.
+
+## Hero demo v2 (14 Dec 2026)
+
+Four scenes, about 43 s, modelled on close.com's 45 s, 4-screen hero: 1 owner and deadline, 2 reply and follow-up (suggested draft that a person sends, opened in WhatsApp, reply logged, task in calendar), 3 pipeline (deal moves New to Proposal through the stage menu), 4 speed-to-lead report. Scene buttons, pause and play, "Sample data" label. ChatGPT approved the 4-scene plan; its accuracy points are applied.
+
+## Product gaps found while checking (for the owner)
+
+- The availability page lists two-factor sign-in as planned, but two-factor routes exist in the app. One of them is out of date.
+- The availability page says WhatsApp has no screen to connect a number, while the pricing table says "connect it yourself under Integrations". Check which is true.
