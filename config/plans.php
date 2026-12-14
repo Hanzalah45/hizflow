@@ -2,12 +2,14 @@
 
 /*
  * Plans and what each one allows. Limits are enforced by the backend (App\Services\Billing\Entitlements), not by hiding buttons.
- * A limit of null means unlimited. "purchasable" is false for every plan today: no payment provider is connected, so nothing can be
- * bought. The limits of the draft paid plans are placeholders for planning; they are not published or promised anywhere.
+ * A limit of null means unlimited. Prices are the published list prices in pounds (GBP), with the euro price shown on the website.
+ * A plan is bought online once a payment provider is connected (HIZFLOW_BILLING_PROVIDER=stripe and the price ids are set); until then
+ * the in-app upgrade sends a request and the plan is switched on by the HizFlow team.
  */
 return [
     // none (default: online purchase unavailable). A real provider is added by implementing App\Services\Billing\BillingProvider.
     'provider' => env('HIZFLOW_BILLING_PROVIDER', 'none'),
+    'currency' => ['code' => 'GBP', 'symbol' => '£', 'eur_symbol' => '€'],
 
     // Stripe (only used when the provider above is "stripe"). The operator's keys and price ids come from the server environment, never the repository.
     'stripe' => [
@@ -26,14 +28,14 @@ return [
             'limits' => ['members' => 5, 'leads_per_month' => 500, 'sources' => 3, 'contacts' => 2000, 'automations' => 3],
         ],
         'starter' => [
-            'name' => 'Starter', 'purchasable' => false, 'draft' => true,
-            'price' => ['month' => 49, 'year' => 490],   // DRAFT prices in US dollars, not published; the real amounts are the ones set on the Stripe prices
+            'name' => 'Starter', 'purchasable' => false, 'draft' => false,
+            'price' => ['month' => 39, 'year' => 390], 'price_eur' => ['month' => 45, 'year' => 450],   // must match the Stripe prices
             'features' => ['custom_roles' => false, 'whatsapp_alerts' => false],
             'limits' => ['members' => 5, 'leads_per_month' => 1000, 'sources' => 5, 'contacts' => 10000, 'automations' => 10],
         ],
         'growth' => [
-            'name' => 'Growth', 'purchasable' => false, 'draft' => true,
-            'price' => ['month' => 129, 'year' => 1290],
+            'name' => 'Growth', 'purchasable' => false, 'draft' => false,
+            'price' => ['month' => 99, 'year' => 990], 'price_eur' => ['month' => 115, 'year' => 1150],
             'features' => ['custom_roles' => true, 'whatsapp_alerts' => true],
             'limits' => ['members' => 25, 'leads_per_month' => 10000, 'sources' => 20, 'contacts' => 100000, 'automations' => 50],
         ],

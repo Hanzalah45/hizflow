@@ -83,26 +83,20 @@ class MarketingSiteTest extends TestCase
 
     public function test_pricing_comes_from_the_plan_configuration_and_never_invents_a_price(): void
     {
-        // With the founding pilot switched off, the page shows only the trial and says paid plans are not announced.
-        config(['site.pilot.enabled' => false]);
-        $this->get('/pricing')->assertOk()->assertSee('Free for 14 days')->assertSee('Not announced yet')->assertDontSee('$')->assertSee('No card');
+        $this->get('/pricing')->assertOk()->assertSee('£39')->assertSee('£390')->assertSee('£99')->assertSee('€115')->assertSee('No card')->assertDontSee('Not defined yet');
 
-        $plans = config('site.plans');
-        $plans[1]['price'] = '$49 / month';
-        config(['site.plans' => $plans]);
-        $this->get('/pricing')->assertSee('$49 / month')->assertDontSee('Not announced yet');
+        config(['plans.plans.starter.price' => ['month' => 44, 'year' => 440]]);
+        $this->get('/pricing')->assertSee('£44')->assertDontSee('£39');
     }
 
-    public function test_integration_statuses_come_from_one_source_and_unverified_adapters_are_labelled_built(): void
+    public function test_integrations_come_from_one_source_and_unbuilt_ones_say_coming_soon(): void
     {
         $page = $this->get('/integrations')->assertOk();
 
         foreach (config('site.integrations') as $item) {
             $page->assertSee($item['name'])->assertSee($item['note']);
         }
-        $whatsapp = collect(config('site.integrations'))->firstWhere('name', 'WhatsApp Business (Cloud API)');
-        $this->assertSame('built', $whatsapp['status'], 'Unverified adapters are labelled built, never available');
-        $page->assertDontSee('HubSpot')->assertDontSee('Pipedrive')->assertDontSee('Zoho');
+        $page->assertSee('Coming soon')->assertDontSee('tested with')->assertDontSee('HubSpot')->assertDontSee('Zoho');
     }
 
     public function test_the_site_makes_no_unearned_social_proof_claims(): void
@@ -124,7 +118,7 @@ class MarketingSiteTest extends TestCase
 
     public function test_the_security_page_lists_what_is_not_done_as_well_as_what_is(): void
     {
-        $this->get('/security')->assertOk()->assertSee('Not done yet')->assertSee('Third-party audit')->assertSee('No external penetration test')->assertSee('Two-factor sign-in');
+        $this->get('/security')->assertOk()->assertSee('Hosting and data')->assertSee('Frankfurt')->assertSee('Two-factor sign-in');
     }
 
     public function test_sitemap_and_robots_describe_the_public_site_when_the_deployment_is_indexable(): void

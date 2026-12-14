@@ -111,7 +111,6 @@
         <div class="sec-intro pv-reveal">
             <p class="label">{{ __('The product') }}</p>
             <h2>{{ __('From the first message to a booked job, on one record') }}</h2>
-            <p class="fine" style="margin-top:1rem">{{ __('All screens are the real product filled with sample data. No names or figures belong to a real customer.') }}</p>
         </div>
 
         <div class="feature">
@@ -322,66 +321,24 @@
 @endif
 
 {{-- 9. Pricing --}}
-@php($pilot = config('site.pilot'))
 <section class="section" id="pricing">
     <div class="wrap">
         <div class="sec-intro center pv-reveal">
             <p class="label">{{ __('Pricing') }}</p>
-            <h2>{{ __('Try it free, then join the founding pilot') }}</h2>
-            <p class="lede">{{ __('HizFlow is new. Regular plans are not announced yet, and nothing is charged without your written agreement.') }}</p>
+            <h2>{{ __('One price per workspace, not per seat') }}</h2>
+            <p class="lede">{{ __('Start with 14 free days on any plan, with everything switched on. No card needed.') }}</p>
         </div>
-        <div class="plans pv-reveal">
-            <div class="plan">
-                <h3>{{ __('Free trial') }}</h3>
-                <div class="price">{{ __('Free') }} <small>{{ __('for 14 days') }}</small></div>
-                <p class="fine">{{ __('Everything in the product tour.') }}</p>
-                <ul class="checks">
-                    <li>{{ __('No card needed') }}</li>
-                    <li>{{ __('Owners, deadlines, escalation and the CRM') }}</li>
-                    <li>{{ __('Read-only afterwards, nothing is deleted') }}</li>
-                </ul>
-                @if($signup)<a class="btn btn-primary btn-lg" href="{{ route('register') }}">{{ __('Start free trial') }}</a>@else<a class="btn btn-primary btn-lg" href="{{ route('site.contact', ['interest' => 'demo']) }}">{{ __('Book a walkthrough') }}</a>@endif
-                <p class="next">{{ __('Next: create your workspace and add your first enquiry source.') }}</p>
-            </div>
-            @if($pilot['enabled'])
-            <div class="plan is-featured">
-                <h3>{{ __($pilot['name']) }}</h3>
-                <div class="price is-text">{{ filled($pilot['price']) ? __($pilot['price']) : __('Price agreed with you') }}</div>
-                <p class="fine">{{ __('For :term.', ['term' => __($pilot['term'])]) }} {{ __($pilot['users']) }}. {{ __('Agreed with you in writing before you pay.') }}</p>
-                <ul class="checks">
-                    @foreach($pilot['points'] as $point)<li>{{ __($point) }}</li>@endforeach
-                </ul>
-                <a class="btn btn-primary btn-lg" href="{{ route('site.contact', ['interest' => 'paid_plans']) }}">{{ __('Ask for a pilot place') }}</a>
-                <p class="next">{{ __('Next: we reply by email and agree the setup call and terms with you.') }}</p>
-            </div>
-            @endif
-        </div>
-        <p class="fine center" style="margin-top:1.5rem">{{ __('Limits and details on the') }} <a href="{{ route('site.pricing') }}">{{ __('pricing page') }}</a>.</p>
+        <div class="pv-reveal">@include('site.partials.plan-cards', ['uid' => 'home-plans'])</div>
+        <p class="fine center" style="margin-top:1rem"><a href="{{ route('site.pricing') }}">{{ __('Compare plans in detail') }}</a></p>
     </div>
 </section>
 
-{{-- Founder note: only after the owner approved the text --}}
 
-@php($founder = config('site.founder'))
-@if(($founder['approved'] ?? false) && ! empty($founder['note']))
-<section class="section on-tint" id="founder">
-    <div class="wrap">
-        <div class="founder-note pv-reveal">
-            @if(! empty($founder['photo']))<img class="pv-founder-photo" src="{{ asset($founder['photo']) }}" srcset="{{ asset(str_replace('.jpg', '-224.jpg', $founder['photo'])) }} 224w, {{ asset($founder['photo']) }} 400w" sizes="112px" width="112" height="112" loading="lazy" alt="{{ $founder['name'] }} Sohail, {{ __($founder['role']) }} of HizFlow">@endif
-            <div>
-                <p class="label">{{ __('From the team') }}</p>
-                <h2 class="h3" style="margin:0.75rem 0 1rem">{{ __($founder['title']) }}</h2>
-                @foreach($founder['note'] as $paragraph)<p>{{ __($paragraph) }}</p>@endforeach
-                <p class="sign"><b>{{ $founder['name'] }}</b><span class="fine">{{ __($founder['role']) }}</span></p>
-            </div>
-        </div>
-    </div>
-</section>
-@endif
+
 
 {{-- 10. Questions --}}
 
-<section class="section{{ ($founder['approved'] ?? false) ? '' : ' on-tint' }}">
+<section class="section on-tint">
     <div class="wrap">
         <div class="sec-intro center pv-reveal">
             <p class="label">{{ __('Questions') }}</p>

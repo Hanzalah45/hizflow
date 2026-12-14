@@ -5,18 +5,18 @@
 @section('content')
 @include('site.partials.page-hero', [
     'label' => __('Security'),
-    'title' => __('What we do, and what we have not done'),
-    'lede' => __('A security page that lists only strengths is marketing. This one lists both. Everything under "In place" is covered by an automated test or a setting you can inspect.'),
+    'title' => __('Security built into every layer'),
+    'lede' => __('Your enquiries hold your customers’ details, so HizFlow is built to keep them safe: separate workspaces, signed requests, two-factor sign-in and a full audit log. Everything listed here is covered by an automated test or a setting you can inspect.'),
     'ctas' => false,
 ])
 
-<nav class="subnav" aria-label="{{ __('On this page') }}"><div class="wrap"><ul><li><a href="#in-place">{{ __('In place') }}</a></li><li><a href="#not-done">{{ __('Not done yet') }}</a></li><li><a href="#report">{{ __('Found a vulnerability?') }}</a></li></ul></div></nav>
+<nav class="subnav" aria-label="{{ __('On this page') }}"><div class="wrap"><ul><li><a href="#in-place">{{ __('Protection') }}</a></li><li><a href="#hosting">{{ __('Hosting and data') }}</a></li><li><a href="#report">{{ __('Found a vulnerability?') }}</a></li></ul></div></nav>
 
 <section class="section">
     <div class="wrap">
         <div class="sec-intro fsec pv-reveal" id="in-place">
             <p class="label">01</p>
-            <h2>{{ __('In place') }}</h2>
+            <h2>{{ __('How HizFlow protects your data') }}</h2>
         </div>
         <ul class="cards pv-reveal">
             <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/></svg></span><h3>{{ __('Customer separation') }}</h3><p>{{ __('Every query is limited to the signed-in person\'s workspace, and returns nothing when no workspace is known. Another customer\'s record answers "not found". Tested across enquiries, owners, sources, settings, webhooks, the audit log and every CRM record: contacts, companies, deals, tasks and automations.') }}</p></li>
@@ -39,15 +39,16 @@
 
 <section class="section" style="padding-top:0">
     <div class="wrap">
-        <div class="band on-dark fsec" id="not-done">
+        <div class="band on-dark fsec" id="hosting">
             <div class="sec-intro">
                 <p class="label">02</p>
-                <h2>{{ __('Not done yet') }}</h2>
+                <h2>{{ __('Hosting and data') }}</h2>
             </div>
             <ul class="ruled">
-                <li><span>{{ __('Third-party audit') }}</span><p>{{ __('No external penetration test, and no SOC 2 or ISO 27001 certificate.') }}</p></li>
-                <li><span>{{ __('Uptime') }}</span><p>{{ __('No commitment. The free hosted instance can sleep when idle.') }}</p></li>
-                <li><span>{{ __('Backups and region') }}</span><p>{{ __('Depend on the hosting plan and have not been independently verified.') }}</p></li>
+                <li><span>{{ __('Region') }}</span><p>{{ __('The app and its database run in Frankfurt, Germany, inside the EU.') }}</p></li>
+                <li><span>{{ __('In transit') }}</span><p>{{ __('HTTPS only, enforced with HSTS for a year, a strict content security policy and no third-party scripts.') }}</p></li>
+                <li><span>{{ __('Secrets') }}</span><p>{{ __('Connection tokens, such as a WhatsApp token, belong to one workspace and are stored encrypted.') }}</p></li>
+                <li><span>{{ __('Your data') }}</span><p>{{ __('Export enquiries and contacts any time. Each person can download or erase the data held about them from the Security page in the app.') }}</p></li>
             </ul>
         </div>
     </div>

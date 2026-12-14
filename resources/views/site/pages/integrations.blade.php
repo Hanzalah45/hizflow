@@ -4,11 +4,10 @@
 
 @section('content')
 @php($groups = collect(config('site.integrations'))->groupBy('group'))
-@php($counts = collect(config('site.integrations'))->countBy('status'))
 @include('site.partials.page-hero', [
     'label' => __('Integrations'),
-    'title' => __('Every connection, with its real status'),
-    'lede' => __('Three labels, used strictly.'),
+    'title' => __('Connect the tools you already use'),
+    'lede' => __('Enquiries come in from your forms, ads and WhatsApp. Alerts and records go out to email, Slack, your calendar and your phone.'),
     'image' => 'sources',
     'bar' => __('Lead sources'),
     'alt' => __('The HizFlow lead sources page: each source with its own address, secret and the time of its last enquiry'),
@@ -17,19 +16,15 @@
 
 <section class="section">
     <div class="wrap">
-        <ul class="cards pv-reveal" aria-label="{{ __('What the labels mean') }}">
-            <li><span class="mark mark-available" style="position:static;margin-bottom:0.875rem">{{ __('Available') }}</span><p>{{ __('Works today. Covered by automated tests and checked on the running product.') }}</p></li>
-            <li><span class="mark mark-built" style="position:static;margin-bottom:0.875rem">{{ __('Built') }}</span><p>{{ __('Written to the provider\'s documentation and tested with faked responses. Not yet run on a live account.') }}</p></li>
-            <li><span class="mark mark-planned" style="position:static;margin-bottom:0.875rem">{{ __('Planned') }}</span><p>{{ __('Does not exist yet.') }}</p></li>
-        </ul>
+
 
         @foreach($groups as $group => $items)
-            <div class="pv-reveal" style="margin-top:clamp(3rem,6vw,4.5rem)">
+            <div class="pv-reveal integ-group">
                 <div class="split-head"><h2 class="h3">{{ __($group) }}</h2></div>
                 <ul class="integ">
                     @foreach($items as $item)
                         <li>
-                            <div class="top"><b>{{ $item['name'] }}</b><span class="mark mark-{{ $item['status'] }}">{{ __(['available' => 'Available', 'built' => 'Built', 'planned' => 'Planned'][$item['status']]) }}</span></div>
+                            <div class="top"><b>{{ $item['name'] }}</b>@if($item['status'] === 'planned')<span class="mark mark-planned">{{ __('Coming soon') }}</span>@endif</div>
                             <p>{{ $item['note'] }}</p>
                         </li>
                     @endforeach

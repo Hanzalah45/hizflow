@@ -206,8 +206,8 @@ class BillingEntitlementsTest extends TestCase
         $this->actingAs($member)->get('/billing')->assertForbidden();
 
         $this->actingAs($this->owner)->get('/billing')->assertOk()
-            ->assertSee('Free trial')->assertSee('1 / 2,000')->assertSee('Online payment is not available yet')
-            ->assertSee('Starter')->assertSee('draft')->assertSee('Ask about this plan');
+            ->assertSee('Free trial')->assertSee('1 / 2,000')->assertSee('send the request')
+            ->assertSee('Starter')->assertDontSee('>draft<', false)->assertSee('Choose');
     }
 
     public function test_checkout_without_a_provider_says_so_and_never_redirects_to_a_payment_page(): void

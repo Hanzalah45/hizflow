@@ -30,7 +30,7 @@
                 @if ($canManage)
                     <form method="post" action="{{ route('billing.portal') }}" class="flex flex-wrap items-center gap-3">@csrf<button type="submit" class="{{ $btn }}">{{ __('Manage billing') }}</button><span class="text-[12.5px] text-ink-3">Card, invoices and cancelling are on {{ ucfirst($providerName) }}'s own page.</span></form>
                 @endif
-                <p class="text-[12.5px] text-ink-3">@if ($canCheckout)You can change plan below. Card details are typed on {{ ucfirst($providerName) }}'s page and never reach HizFlow.@else Online payment is not available yet. To move to a paid plan, <a href="{{ route('site.contact', ['interest' => 'paid_plans']) }}" class="text-accent hover:underline">contact us</a>; the plan is switched on for you once arranged. Nothing is ever charged without your explicit agreement.@endif</p>
+                <p class="text-[12.5px] text-ink-3">@if ($canCheckout)You can change plan below. Card details are typed on {{ ucfirst($providerName) }}'s page and never reach HizFlow.@else To move to a paid plan, choose it below and send the request. Our team switches the plan on and confirms by email, usually within one working day. You are not charged until you have confirmed the plan and price.@endif</p>
             </div>
         </section>
 
@@ -54,7 +54,7 @@
 
     <section class="shrink-0 border-t border-line px-5 py-6 md:px-8" aria-label="{{ __('Plans') }}">
         <h2 class="text-[13px] font-semibold text-ink">{{ __('Plans') }}</h2>
-        <p class="mt-1 text-[12.5px] text-ink-3">{{ $canCheckout ? 'A plan with the Choose button can be bought online.' : 'Starter and Growth cannot be bought online'.($interval === 'year' ? ' yearly' : '').' yet. Contact us to arrange a plan. Prices shown are drafts.' }}</p>
+        <p class="mt-1 text-[12.5px] text-ink-3">{{ $canCheckout ? 'A plan with the Choose button can be bought online.' : 'Prices are per workspace and exclude VAT. Choose a plan to send an upgrade request.' }}</p>
         <nav class="mt-4 inline-flex rounded-xl border border-line p-1 text-[13px] font-medium" aria-label="{{ __('Billing period') }}">
             @foreach (['month' => 'Monthly', 'year' => 'Yearly'] as $k => $label)
                 <a href="{{ route('billing.show', $k === 'year' ? ['billing' => 'year'] : []) }}" @if ($interval === $k) aria-current="true" @endif class="inline-flex h-9 items-center rounded-lg px-4 transition {{ $interval === $k ? 'bg-accent-soft text-ink' : 'text-ink-3 hover:text-ink' }}">{{ $label }}@if ($k === 'year')<span class="ms-2 text-[12px] font-normal text-ok">{{ __('2 months free') }}</span>@endif</a>
@@ -67,14 +67,14 @@
                 @foreach ($plans as $key => $p)
                     <tr class="border-b border-line last:border-0 {{ $workspace->plan === $key ? 'bg-accent-soft/40' : '' }}">
                         <td class="px-4 py-3"><span class="font-semibold">{{ $p['name'] }}</span> @if ($p['draft'])<span class="ms-1 rounded-md bg-surface-3 px-1.5 py-0.5 text-[12px] text-ink-2">{{ __('draft') }}</span>@endif @if ($workspace->plan === $key)<span class="ms-1 rounded-md bg-ok-soft px-1.5 py-0.5 text-[12px] font-medium text-ok">{{ __('Your plan') }}</span>@endif</td>
-                        <td class="clock px-4 py-3 text-end">@if (isset($p['price']))${{ number_format($p['price'][$interval]) }} <span class="text-ink-3">/ {{ $interval === 'year' ? 'year' : 'month' }}</span>@else<span class="text-ink-3">{{ __('Free') }}</span>@endif</td>
+                        <td class="clock px-4 py-3 text-end">@if (isset($p['price'])){{ config('plans.currency.symbol', '£') }}{{ number_format($p['price'][$interval]) }} <span class="text-ink-3">/ {{ $interval === 'year' ? 'year' : 'month' }}</span>@else<span class="text-ink-3">{{ __('Free') }}</span>@endif</td>
                         @foreach (array_keys($limitLabels) as $limitKey)<td class="clock px-4 py-3 text-end">{{ ($p['limits'][$limitKey] ?? null) === null ? 'No limit' : number_format($p['limits'][$limitKey]) }}</td>@endforeach
                         @foreach (array_keys($featureLabels) as $featureKey)<td class="px-4 py-3 text-end">@if ($p['features'][$featureKey] ?? false)<span class="text-ok" aria-label="{{ __('Included') }}">{{ __('Included') }}</span>@else<span class="text-ink-3" aria-label="{{ __('Not included') }}">{{ __('Not included') }}</span>@endif</td>@endforeach
                         <td class="whitespace-nowrap px-4 py-3 text-end">
                             @if ($key !== 'trial' && ($canBuy[$key] ?? false))
                                 <form method="post" action="{{ route('billing.checkout', $key) }}">@csrf<input type="hidden" name="billing" value="{{ $interval }}"><button type="submit" class="{{ $btn }}">{{ __('Choose') }}</button></form>
                             @elseif ($key !== 'trial')
-                                <a class="{{ $btn }}" href="{{ route('site.contact', ['interest' => 'paid_plans']) }}">Ask about this plan</a>
+                                <a class="{{ $btn }}" href="{{ route('site.contact', ['interest' => 'paid_plans', 'plan' => $key]) }}">{{ __('Choose') }}</a>
                             @endif
                         </td>
                     </tr>

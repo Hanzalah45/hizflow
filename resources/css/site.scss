@@ -1157,3 +1157,36 @@ h1 em, h2 em, .page-hero h1 em { color: inherit; }
 .rev-stats li { display: grid; justify-items: center; gap: 0.4rem; text-align: center; }
 .rev-num { font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
 .rev-stats .rev-stars { grid-column: auto; }
+
+// Plan cards with monthly/yearly and £/€ switches (resources/views/site/partials/plan-cards.blade.php). CSS :has, no JavaScript.
+.pc-switch { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-bottom: 2rem; }
+.seg { display: inline-flex; margin: 0; padding: 0.25rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label { display: inline-flex; align-items: center; gap: 0.4rem; height: 2.25rem; padding: 0 1rem; border-radius: 999px; font-size: 0.875rem; font-weight: 600; color: var(--muted); cursor: pointer; transition: background-color 0.2s var(--ease), color 0.2s var(--ease); }
+.seg label em { font-style: normal; font-weight: 600; font-size: 0.75rem; color: var(--primary); }
+.seg input:checked + label { background: var(--ink); color: var(--bg); }
+.seg input:checked + label em { color: inherit; opacity: 0.75; }
+.seg input:focus-visible + label { outline: 2px solid var(--primary); outline-offset: 2px; }
+.pc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1180px; align-items: stretch; }
+.pc .plan { gap: 0; }
+.pc-for { min-height: 2.6em; margin-top: 0.35rem; }
+.pc-price .v { display: none; }
+.pc-price .v small { margin-inline-start: 0.25rem; color: var(--muted); }
+.plan.is-featured .pc-price .v small { color: var(--on-dark); }
+.pc:not(:has(input[value='year']:checked)):not(:has(input[value='eur']:checked)) .v.gbp.m,
+.pc:has(input[value='year']:checked):not(:has(input[value='eur']:checked)) .v.gbp.y,
+.pc:not(:has(input[value='year']:checked)):has(input[value='eur']:checked) .v.eur.m,
+.pc:has(input[value='year']:checked):has(input[value='eur']:checked) .v.eur.y { display: inline; }
+.pc .plan .btn { margin-top: 1.25rem; }
+.pc-limits { list-style: none; margin: 1.5rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid var(--line); display: grid; gap: 0.45rem; font-size: 0.9375rem; color: var(--body); }
+.pc-limits b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.plan.is-featured .pc-limits { border-color: rgba(255, 255, 255, 0.14); color: #dbe6e0; }
+.plan.is-featured .pc-limits b { color: #fff; }
+.pc-lead { margin: 1.25rem 0 0; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+.plan.is-featured .pc-lead { color: #fff; }
+.pc .plan .checks { margin-top: 1rem; }
+.pc-custom { border-style: solid; background: var(--tint); }
+.pc-note { margin: 1.5rem auto 0; text-align: center; font-size: 0.9375rem; color: var(--muted); }
+@media (max-width: 991.98px) { .pc-grid { grid-template-columns: 1fr; max-width: 560px; } .pc-for { min-height: 0; } }
+.tbl tr.grp th { padding-top: 1.5rem; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--primary); font-weight: 600; background: transparent; }
+.integ-group + .integ-group { margin-top: clamp(3rem, 6vw, 4.5rem); }

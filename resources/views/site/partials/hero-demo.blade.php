@@ -148,6 +148,6 @@
         <button type="button" data-hd-go="3" aria-pressed="false"><i></i>{{ __('Pipeline') }}</button>
         <button type="button" data-hd-go="4" aria-pressed="false"><i></i>{{ __('Missed-lead report') }}</button>
         <button type="button" class="hd-pause" data-hd-pause aria-label="{{ __('Pause the demo') }}"><svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button>
-        <span class="hd-sample">{{ __('Sample data') }}</span>
+        <span class="hd-sample">{{ __('Example data') }}</span>
     </div>
 </div>

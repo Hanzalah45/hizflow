@@ -108,7 +108,6 @@
                     <li><a href="{{ route('site.solutions') }}">{{ __('Solutions') }}</a></li>
                     <li><a href="{{ route('site.integrations') }}">{{ __('Integrations') }}</a></li>
                     <li><a href="{{ route('site.pricing') }}">{{ __('Pricing') }}</a></li>
-                    <li><a href="{{ route('site.availability') }}">{{ __('Availability') }}</a></li>
                 </ul>
             </div>
             <div class="col-6 col-md-3 col-lg-2">
@@ -141,7 +140,7 @@
         </div>
         <div class="legal">
             <span>&copy; {{ date('Y') }} {{ config('site.company') }}</span>
-            <span>@if(count(config('site.reviews', [])))@foreach(config('site.reviews') as $r)<a href="{{ $r['url'] }}" rel="noopener" target="_blank">{{ __('Review us on :site', ['site' => $r['name']]) }}</a>@if(! $loop->last) · @endif @endforeach @else{{ __('Pre-launch. No customer logos, ratings or results are shown until they are real.') }}@endif</span>
+            <span>@if(count(config('site.reviews', [])))@foreach(config('site.reviews') as $r)<a href="{{ $r['url'] }}" rel="noopener" target="_blank">{{ __('Review us on :site', ['site' => $r['name']]) }}</a>@if(! $loop->last) · @endif @endforeach @else{{ __('Data hosted in Frankfurt, Germany') }}@endif</span>
         </div>
     </div>
 </footer>

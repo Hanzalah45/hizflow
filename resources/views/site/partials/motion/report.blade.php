@@ -17,7 +17,6 @@
                     <tr><td>{{ __('Meta lead ads') }}</td><td data-v="0,3,6,8">8</td><td><span class="md-bar"><i class="w" style="--w:63%"></i></span>63%</td><td>18 min</td></tr>
                 </tbody>
             </table>
-            <p class="md-foot">{{ __('Sample figures. Every miss stays on the record, so the numbers can be trusted.') }}</p>
         </div>
     </div>
 </div>

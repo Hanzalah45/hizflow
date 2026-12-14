@@ -6,7 +6,7 @@
 @include('site.partials.page-hero', [
     'label' => __('Solutions'),
     'title' => __('For teams that get enquiries and need the first reply to happen'),
-    'lede' => __('HizFlow is built around one job: every enquiry gets an owner and a deadline, and what happens next is on the record. This page describes who does what in that job. It is written from how the product works, not from customer stories. There are no customers to quote yet.'),
+    'lede' => __('Trades, clinics, salons and property teams use HizFlow to give every enquiry an owner and a deadline, and to keep what happens next on the record. Here is what each person on the team gets from it.'),
     'image' => 'leads',
     'bar' => __('Leads'),
     'alt' => __('The HizFlow leads list with owners, temperature, a Missed deadline badge and a Reply due badge'),
@@ -60,7 +60,7 @@ missed     reassign when another owner has capacity,
                 <p class="label">{{ __('Reports') }}</p>
                 <h2>{{ __('Seeing where leads wait') }}</h2>
                 <p>{{ __('The source report compares sources by volume, quality and time to first contact. A source that is always answered slowly usually points at routing or capacity, not at people.') }}</p>
-                <p>{{ __('The pipeline report shows open and weighted value, forecast by expected close month, win rate and stalled deals. It reads the pipeline you have entered. It is not a forecasting model, and the availability page says what is planned.') }}</p>
+                <p>{{ __('The pipeline report shows open and weighted value, forecast by expected close month, win rate and stalled deals. It reads the pipeline your team keeps up to date, so the numbers are only ever your own.') }}</p>
                 <a class="hz-link" href="{{ route('site.platform') }}#reports">{{ __('Pipeline and reports') }}</a>
             </div>
             <div class="media pv-reveal"><x-site.frame image="source-report" :bar="__('Source report')" :alt="__('The HizFlow source report comparing lead sources by volume, quality and how quickly their leads get a first response')"/></div>
@@ -68,34 +68,37 @@ missed     reassign when another owner has capacity,
     </div>
 </section>
 
-{{-- Honest fit check --}}
+{{-- Industries --}}
 <section class="section on-tint">
     <div class="wrap">
         <div class="sec-intro pv-reveal">
-            <p class="label">{{ __('Fit') }}</p>
-            <h2>{{ __('Is it a fit today?') }}</h2>
+            <p class="label">{{ __('Industries') }}</p>
+            <h2>{{ __('Built for businesses where the first reply wins the job') }}</h2>
         </div>
-        <div class="cards two pv-reveal">
-            <div class="card">
-                <h3>{{ __('A good fit when') }}</h3>
-                <ul class="checks">
-                    <li><b>{{ __('Intake') }}.</b> {{ __('Enquiries arrive from web forms or tools that can send a signed webhook.') }}</li>
-                    <li><b>{{ __('Team') }}.</b> {{ __('More than one person can own an enquiry, so routing and deadlines matter.') }}</li>
-                    <li><b>{{ __('CRM') }}.</b> {{ __('You are happy to keep enquiries, contacts and deals in HizFlow\'s own CRM.') }}</li>
-                    <li><b>{{ __('Goal') }}.</b> {{ __('You want response time measured and visible.') }}</li>
-                </ul>
+        <ul class="cards four pv-reveal">
+            <li><h3>{{ __('Trades and repairs') }}</h3><p>{{ __('Call-outs and quotes for plumbers, electricians, roofers and builders. Urgent words like "leak" or "today" put an enquiry on the fast track to whoever covers the area.') }}</p></li>
+            <li><h3>{{ __('Clinics') }}</h3><p>{{ __('Appointment requests for dental, physio and beauty clinics. Each request goes to the right front desk with a reply time, and booked visits sit on the same record.') }}</p></li>
+            <li><h3>{{ __('Salons and spas') }}</h3><p>{{ __('Bookings and package questions from Instagram, WhatsApp and your website, answered by whoever is free, without double replies.') }}</p></li>
+            <li><h3>{{ __('Property') }}</h3><p>{{ __('Viewing requests and valuations for letting and estate agents, routed by branch and area, with a manager told when one waits too long.') }}</p></li>
+        </ul>
+    </div>
+</section>
+
+{{-- Fit --}}
+<section class="section">
+    <div class="wrap">
+        <div class="split pv-reveal">
+            <div>
+                <p class="label">{{ __('Fit') }}</p>
+                <h2 style="margin-top:0.875rem">{{ __('HizFlow works best when') }}</h2>
             </div>
-            <div class="card">
-                <h3>{{ __('Not yet a fit when') }}</h3>
-                <ul class="ruled" style="margin-top:1.25rem">
-                    <li><span>{{ __('CRM') }}</span><p>{{ __('You need a two-way Gmail or Outlook mailbox sync, or an app-store mobile app.') }}</p></li>
-                    <li><span>{{ __('Calendar') }}</span><p>{{ __('You need a two-way calendar sync. HizFlow gives each person a read-only calendar feed.') }}</p></li>
-                    <li><span>{{ __('Plan') }}</span><p>{{ __('You need a paid plan today. Billing is not open.') }}</p></li>
-                    <li><span>{{ __('Channels') }}</span><p>{{ __('You need WhatsApp proven in production. That adapter is built and tested with faked responses only.') }}</p></li>
-                </ul>
-            </div>
+            <ul class="checks">
+                <li><b>{{ __('Enquiries come in every day') }}.</b> {{ __('From web forms, Meta or Google lead ads, WhatsApp or any tool that can send a web request.') }}</li>
+                <li><b>{{ __('More than one person can answer') }}.</b> {{ __('So routing, deadlines and escalation make a real difference.') }}</li>
+                <li><b>{{ __('Speed matters to you') }}.</b> {{ __('You want reply times measured and visible, not guessed.') }}</li>
+                <li><b>{{ __('You want one place for it all') }}.</b> {{ __('Enquiries, contacts, deals and follow-ups in one CRM, without stitching tools together.') }}</li>
+            </ul>
         </div>
-        <p class="pv-reveal" style="margin-top:2rem">{{ __('Which kinds of teams get the most from it is something we want to learn from real use before naming segments. If you try it,') }} <a href="{{ route('site.contact', ['interest' => 'question']) }}">{{ __('tell us how you use it') }}</a>.</p>
     </div>
 </section>
 

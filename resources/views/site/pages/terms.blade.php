@@ -19,9 +19,9 @@
 </header>
 <div class="wrap">
     <div class="legal-wrap">
-        <nav aria-label="{{ __('On this page') }}"><ul class="legal-nav"><li class="h">{{ __('On this page') }}</li><li><a href="#part-1">{!! __('1. What :product does, and what it does not', ['product' => $product]) !!}</a></li><li><a href="#part-2">{{ __('2. Accounts and people in your workspace') }}</a></li><li><a href="#part-3">{{ __('3. Trial, pilot and payment') }}</a></li><li><a href="#part-4">{{ __('4. Your data, and who is responsible for what') }}</a></li><li><a href="#part-5">{{ __('5. Acceptable use') }}</a></li><li><a href="#part-6">{{ __('6. Messages sent through the service') }}</a></li><li><a href="#part-7">{{ __('7. Outside tools you connect') }}</a></li><li><a href="#part-8">{{ __('8. Availability, support and changes') }}</a></li><li><a href="#part-9">{{ __('9. Confidentiality and feedback') }}</a></li><li><a href="#part-10">{{ __('10. Our rights in the service') }}</a></li><li><a href="#part-11">{{ __('11. Ending') }}</a></li><li><a href="#part-12">{{ __('12. Warranty and liability') }}</a></li><li><a href="#part-13">{{ __('13. Changes to these terms') }}</a></li><li><a href="#part-14">{{ __('14. Law and disputes') }}</a></li><li><a href="#part-15">{{ __('15. Contact') }}</a></li></ul></nav>
+        <nav aria-label="{{ __('On this page') }}"><ul class="legal-nav"><li class="h">{{ __('On this page') }}</li><li><a href="#part-1">{!! __('1. What :product does, and what it does not', ['product' => $product]) !!}</a></li><li><a href="#part-2">{{ __('2. Accounts and people in your workspace') }}</a></li><li><a href="#part-3">{{ __('3. Trial, plans and payment') }}</a></li><li><a href="#part-4">{{ __('4. Your data, and who is responsible for what') }}</a></li><li><a href="#part-5">{{ __('5. Acceptable use') }}</a></li><li><a href="#part-6">{{ __('6. Messages sent through the service') }}</a></li><li><a href="#part-7">{{ __('7. Outside tools you connect') }}</a></li><li><a href="#part-8">{{ __('8. Availability, support and changes') }}</a></li><li><a href="#part-9">{{ __('9. Confidentiality and feedback') }}</a></li><li><a href="#part-10">{{ __('10. Our rights in the service') }}</a></li><li><a href="#part-11">{{ __('11. Ending') }}</a></li><li><a href="#part-12">{{ __('12. Warranty and liability') }}</a></li><li><a href="#part-13">{{ __('13. Changes to these terms') }}</a></li><li><a href="#part-14">{{ __('14. Law and disputes') }}</a></li><li><a href="#part-15">{{ __('15. Contact') }}</a></li></ul></nav>
         <section class="legal-text"><div class="wrap prose">
-        <p>{!! __('These terms are an agreement between the business that uses :product ("you") and :entity ("we", "us"), registered at :address. They apply to the free trial and to the paid pilot. By creating a workspace, or by accepting these terms when you are invited to one, you agree to them. If you accept for a company, you confirm you may bind it.', ['product' => $product, 'entity' => $L('entity'), 'address' => $L('address')]) !!}</p>
+        <p>{!! __('These terms are an agreement between the business that uses :product ("you") and :entity ("we", "us"), registered at :address. They apply to the free trial and to every paid plan. By creating a workspace, or by accepting these terms when you are invited to one, you agree to them. If you accept for a company, you confirm you may bind it.', ['product' => $product, 'entity' => $L('entity'), 'address' => $L('address')]) !!}</p>
         <p>{!! __(':product is for businesses. It is not for personal or household use.', ['product' => $product]) !!}</p>
 
         <h2 id="part-1">{!! __('1. What :product does, and what it does not', ['product' => $product]) !!}</h2>
@@ -29,7 +29,6 @@
             <li>{{ __('It receives the enquiries your forms and channels send in, shows who has to answer them, times the answer, reminds people, and reports where enquiries went unanswered.') }}</li>
             <li>{{ __('It records what a person did. "Contacted" is set only when a person answers. An automatic message never counts as an answer, and a message is shown as "sent" only when the sending service accepted it. A message that was only recorded, or that failed, is shown that way.') }}</li>
             <li>{{ __('It does') }} <strong>{{ __('not') }}</strong> {{ __('guarantee that enquiries are answered, that customers reply, or that you win business. Reply targets are set by you. We do not promise any sales or response result.') }}</li>
-            <li>{{ __('Features marked "built" on our website have been tested against documented behaviour but may not yet have been run on a live account of every outside service. Use them knowing that.') }}</li>
         </ul>
 
         <h2 id="part-2">{{ __('2. Accounts and people in your workspace') }}</h2>
@@ -39,10 +38,11 @@
             <li>{{ __('Give us true information when you sign up and keep it current.') }}</li>
         </ul>
 
-        <h2 id="part-3">{{ __('3. Trial, pilot and payment') }}</h2>
+        <h2 id="part-3">{{ __('3. Trial, plans and payment') }}</h2>
         <ul>
             <li><strong>{{ __('Trial:') }}</strong> {{ __('free for 14 days, no card needed. When it ends the workspace becomes read-only; we do not delete it automatically. You can still read and export what is there.') }}</li>
-            <li><strong>{{ __('Pilot and paid plans:') }}</strong> {!! __(':price. The price, what it includes and how it is billed are shown to you in writing before you pay anything, and we never take a payment without your explicit consent. Prices exclude taxes where taxes apply.', ['price' => $L('price')]) !!}</li>
+            <li><strong>{{ __('Plans:') }}</strong> {!! __(':price', ['price' => $L('price')]) !!} {{ __('Plans are billed monthly or yearly in advance and renew automatically for the same period until cancelled. The plan, the price and how you pay are confirmed to you before anything is charged, and we never take a payment without your consent. Prices exclude VAT and other taxes, which are added where the law requires.') }}</li>
+            <li><strong>{{ __('Failed payments:') }}</strong> {{ __('if a payment fails, your plan stays on until the end of the period already paid for. If it is still unpaid then, the workspace becomes read-only until payment is made.') }}</li>
             <li><strong>{{ __('Cancelling and refunds:') }}</strong> {!! __('you can cancel at any time by writing to :email. :refund', ['email' => $L('email'), 'refund' => $L('refund')]) !!}</li>
             <li>{{ __('We may change prices for future periods with at least 30 days\' written notice, and you may cancel before the change applies.') }}</li>
         </ul>
@@ -77,7 +77,7 @@
 
         <h2 id="part-8">{{ __('8. Availability, support and changes') }}</h2>
         <ul>
-            <li>{{ __('During the trial and pilot the service is provided without an uptime guarantee. We aim to keep it running, take nightly encrypted backups, and tell you promptly about problems that affect you.') }}</li>
+            <li>{{ __('The service is provided without an uptime guarantee unless we agree one with you in writing. We aim to keep it running and tell you promptly about problems that affect you.') }}</li>
             <li>{{ __('We may improve or change features. If we remove a feature you rely on, we give reasonable notice and a way to take your data with you.') }}</li>
             <li>{{ __('We may suspend the service briefly for maintenance or to protect it.') }}</li>
         </ul>

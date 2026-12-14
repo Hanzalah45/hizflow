@@ -19,7 +19,7 @@ class LegalFacts
         'hosting_country' => 'the country where the data is stored',
         'mail_provider' => 'the company that sends the emails',
         'law' => 'the governing law and courts',
-        'price' => 'the pilot price and billing terms',
+        'price' => 'the plans, prices and billing terms',
         'refund' => 'the refund rule',
     ];
 

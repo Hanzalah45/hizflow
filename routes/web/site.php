@@ -24,6 +24,8 @@ Route::middleware(CanonicalUrl::class)->group(function () {
 
     // The old address of the Platform page keeps working.
     Route::permanentRedirect('/features', '/platform');
+    // The old feature-status page now lives on the Integrations page.
+    Route::permanentRedirect('/availability', '/integrations');
 
     // The data processing terms as a file a customer can keep or sign.
     Route::get('/dpa/download', [PageController::class, 'downloadDpa'])->name('site.dpa.download');

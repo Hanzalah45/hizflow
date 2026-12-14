@@ -256,7 +256,7 @@ class StripeBillingTest extends TestCase
     {
         config(['plans.provider' => 'none']);
         $admin = User::factory()->admin()->create();
-        $this->actingAs($admin)->get('/billing')->assertOk()->assertSee('Online payment is not available yet')->assertDontSee('Manage billing');
+        $this->actingAs($admin)->get('/billing')->assertOk()->assertSee('send the request')->assertDontSee('Manage billing');
         $this->actingAs($admin)->post('/billing/checkout/starter')->assertSessionHas('error');
         $this->actingAs($admin)->post('/billing/portal')->assertSessionHas('error');
     }

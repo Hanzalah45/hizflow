@@ -28,25 +28,18 @@ class HomePageTest extends TestCase
         }
     }
 
-    public function test_pricing_shows_the_trial_and_the_founding_pilot(): void
+    public function test_pricing_shows_the_published_plans_from_the_plan_configuration(): void
     {
-        $this->get('/')->assertOk()->assertSee('Try it free')->assertSee('Founding pilot')->assertSee('USD 49 a month per workspace');
-
-        config(['site.pilot.enabled' => false]);
-        $this->get('/')->assertOk()->assertDontSee('Founding pilot');
+        $this->get('/')->assertOk()->assertSee('Starter')->assertSee('Growth')->assertSee('£39')->assertSee('£99')->assertSee('€45')
+            ->assertSee('14-day free trial')->assertDontSee('Founding pilot')->assertDontSee('founding pilot');
     }
 
-    public function test_the_founder_note_appears_only_after_the_owner_approves_it(): void
+    public function test_the_home_page_has_no_pre_launch_wording(): void
     {
-        config(['site.founder.approved' => false]);
-        $this->get('/')->assertOk()->assertDontSee('From the team')->assertDontSee('Why we are starting with a small pilot');
-
-        config(['site.founder.approved' => true,'site.founder.photo' => null]);
-        $html =$this->get('/')->assertOk()->assertSee('From the team')->assertSee('Why we are starting with a small pilot')->assertSee('Founder')->getContent();
-        $this->assertStringNotContainsString('pv-founder-photo', $html);                   // no photo until a real one is set
-
-        config(['site.founder.photo' => 'images/founder/hanzalah.jpg']);
-        $this->get('/')->assertOk()->assertSee('pv-founder-photo', false)->assertSee('images/founder/hanzalah.jpg', false);
+        $html = strtolower($this->get('/')->assertOk()->getContent());
+        foreach (['pre-launch', 'founding pilot', 'not announced', 'no customers', 'sample data', 'from the team'] as $phrase) {
+            $this->assertStringNotContainsString($phrase, $html, "Home page must not say: {$phrase}");
+        }
     }
 
     public function test_customer_logos_and_quotes_appear_only_when_a_real_approved_entry_exists(): void

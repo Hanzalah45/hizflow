@@ -124,8 +124,8 @@ class UserJourneyTest extends TestCase
         $this->get('/settings/roles')->assertOk()->assertSee('Front desk');
 
         // 15. She looks at the plan, with monthly and yearly prices, and what each plan includes.
-        $this->get('/billing')->assertOk()->assertSee('Free trial')->assertSee('$49')->assertSee('Custom roles');
-        $this->get('/billing?billing=year')->assertOk()->assertSee('$490')->assertSee('2 months free');
+        $this->get('/billing')->assertOk()->assertSee('Free trial')->assertSee('£39')->assertSee('Custom roles');
+        $this->get('/billing?billing=year')->assertOk()->assertSee('£390')->assertSee('2 months free');
 
         // 16. She can take her leads out as a file, and reach every settings page without an error.
         $this->get('/leads/export')->assertOk()->assertHeader('content-type', 'text/csv; charset=UTF-8');

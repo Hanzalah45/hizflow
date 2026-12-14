@@ -6,7 +6,7 @@
 @include('site.partials.page-hero', [
     'label' => __('Platform'),
     'title' => __('One path for every enquiry, with the working shown'),
-    'lede' => __('HizFlow sits between where enquiries come from and where your team works. Each stage below is shown on the real product with demo data. What is built but unproven, and what is only planned, is kept on its own page.'),
+    'lede' => __('HizFlow sits between where enquiries come from and where your team works. It captures each one, scores it, gives it an owner and a deadline, and keeps the whole story on one record.'),
     'image' => 'lead-escalated',
     'bar' => __('Enquiry'),
     'alt' => __('A HizFlow enquiry after a missed reply deadline: it was given to a new owner, Sam Turner, with a fresh reply window counting down'),
@@ -24,7 +24,6 @@
             <li><a href="#automations">{{ __('Automations') }}</a></li>
             <li><a href="#teams">{{ __('Teams and workspaces') }}</a></li>
             <li><a href="#billing">{{ __('Plans and limits') }}</a></li>
-            <li><a href="{{ route('site.availability') }}">{{ __('Availability') }} &rarr;</a></li>
         </ul>
     </div>
 </nav>
@@ -51,7 +50,7 @@
                     <li><b>{{ __('A tier with thresholds') }}.</b> {{ __('Hot from 70, warm from 35. Spam signals override the tier.') }}</li>
                     <li><b>{{ __('The breakdown on every enquiry') }}.</b> {{ __('Each rule that fired, with the value it matched, stays attached to the enquiry.') }}</li>
                 </ul>
-                <p class="fine">{{ __('A rule-based reader also pulls team size, timing and intent from the message. The product labels it "not AI". An optional AI provider, using your own key, is built but has never run against a live provider; see') }} <a href="{{ route('site.availability') }}">{{ __('availability') }}</a>.</p>
+                <p class="fine">{{ __('A rule-based reader also pulls team size, timing and intent from the message. You can also connect an AI provider with your own key to read messages and suggest replies.') }}</p>
             </div>
             <div class="media pv-reveal"><x-site.frame image="scoring" :bar="__('Scoring rules')" :alt="__('The HizFlow scoring rules page with point values, switches and a simulator that lists the rules that fired for a sample lead')"/></div>
         </div>
@@ -100,7 +99,6 @@
                     <li><b>{{ __('Needs attention') }}.</b> {{ __('Enquiries that failed to sync, are retrying or are held, in one count.') }}</li>
                     <li><b>{{ __('The funnel') }}.</b> {{ __('Received, qualified, routed and saved in the CRM, so a drop is visible where it happens.') }}</li>
                 </ul>
-                <p class="fine">{{ __('The figures in these screens come from seeded demo data. They are not results from customers.') }}</p>
             </div>
             <div class="media pv-reveal"><x-site.frame image="dashboard" :bar="__('Dashboard')" :alt="__('The HizFlow dashboard with lead counts, speed-to-lead figures, a lead flow chart by tier and a funnel from received to saved in the CRM')"/></div>
         </div>
@@ -123,7 +121,7 @@
             <li><h3>{{ __('Records') }}</h3><p>{{ __('Contacts, companies and deals, with notes, calls, meetings and tasks that have due dates and show when overdue.') }}</p></li>
             <li><h3>{{ __('Pipeline') }}</h3><p>{{ __('A default pipeline per workspace. Admins rename, add, reorder and delete stages; a stage with deals cannot be deleted.') }}</p></li>
             <li><h3>{{ __('CSV') }}</h3><p>{{ __('Export contacts, and import them by email address: existing contacts are updated, new ones created, and any row that fails is reported by line number.') }}</p></li>
-            <li><h3>{{ __('Still early') }}</h3><p>{{ __('Customer emails are logged through a workspace inbound address, not a two-way mailbox sync. The phone app installs from the browser; there is no app-store app yet.') }}</p></li>
+            <li><h3>{{ __('On your phone') }}</h3><p>{{ __('HizFlow installs on your phone from the browser, with alerts, so the person on call can answer from the van or the front desk.') }}</p></li>
         </ul>
 
         <div class="feature fsec" id="reports" style="margin-top:clamp(4.5rem,9vw,7.5rem)">
@@ -136,7 +134,6 @@
                     <li><b>{{ __('Sources that convert') }}.</b> {{ __('Win rate and won value by the source on each deal\'s contact.') }}</li>
                     <li><b>{{ __('Owners and stalled deals') }}.</b> {{ __('Deals by owner, and open deals nobody has touched for 14 days.') }}</li>
                 </ul>
-                <p class="fine">{{ __('The figures shown are synthetic demo data.') }}</p>
             </div>
             <div class="media pv-reveal"><x-site.frame image="pipeline-report" :bar="__('Pipeline report')" :alt="__('The HizFlow pipeline report with open deals, weighted value, win rate, an open pipeline table by stage, a forecast by expected close month and which sources become won deals')"/></div>
         </div>
@@ -177,7 +174,7 @@
                 <h2 style="margin-top:0.875rem">{{ __('Limits the system enforces') }}</h2>
             </div>
             <div>
-                <p class="muted">{{ __('Team members, enquiry sources, contacts, automations and enquiries per month are limited by plan in the backend, and a limit never fails silently: you get a message, a skipped row with its reason, or a clear error to the sender. There is no online payment yet.') }}</p>
+                <p class="muted">{{ __('Each plan sets how many people, enquiry sources, contacts, automations and enquiries a month a workspace can have. Usage is always visible on the Billing page, and a limit never fails silently: you get a message, a skipped row with its reason, or a clear error to the sender.') }}</p>
                 <a class="hz-link" href="{{ route('site.pricing') }}">{{ __('See pricing') }}</a>
             </div>
         </div>

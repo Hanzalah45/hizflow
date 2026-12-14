@@ -61,9 +61,9 @@ class PlansAnnualAndFeaturesTest extends TestCase
     {
         $admin = $this->admin();
 
-        $this->actingAs($admin)->get('/billing')->assertOk()->assertSee('$49')->assertSee('$129')->assertSee('/ month', false)->assertDontSee('$490')->assertSee('Monthly')->assertSee('Yearly');
-        $this->actingAs($admin)->get('/billing?billing=year')->assertOk()->assertSee('$490')->assertSee('$1,290')->assertSee('/ year', false)->assertSee('2 months free')->assertDontSee('$129 ');
-        $this->actingAs($admin)->get('/billing?billing=weekly')->assertOk()->assertSee('$49')->assertDontSee('$490');
+        $this->actingAs($admin)->get('/billing')->assertOk()->assertSee('£39')->assertSee('£99')->assertSee('/ month', false)->assertDontSee('£390')->assertSee('Monthly')->assertSee('Yearly');
+        $this->actingAs($admin)->get('/billing?billing=year')->assertOk()->assertSee('£390')->assertSee('£990')->assertSee('/ year', false)->assertSee('2 months free')->assertDontSee('£99 ');
+        $this->actingAs($admin)->get('/billing?billing=weekly')->assertOk()->assertSee('£39')->assertDontSee('£390');
     }
 
     public function test_the_page_lists_which_plan_includes_what(): void
@@ -109,7 +109,7 @@ class PlansAnnualAndFeaturesTest extends TestCase
         $this->actingAs($this->admin())->post('/billing/checkout/growth', ['billing' => 'year'])->assertSessionHas('error');
         Http::assertNothingSent();
         $page = $this->actingAs($this->admin())->get('/billing?billing=year')->assertOk();
-        $page->assertSee('Ask about this plan');   // growth has no yearly price; starter keeps its Choose button
+        $page->assertSee('plan=growth', false);   // growth has no yearly price, so it sends an upgrade request; starter keeps its Choose button
         $page->assertSee('Choose');
     }
 

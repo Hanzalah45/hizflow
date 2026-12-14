@@ -4,103 +4,76 @@
 
 @section('content')
 @php
-    $signup = config('hizflow.signup_enabled') && ! config('hizflow.public_demo');
-    [$trial, $paid] = config('site.plans');
+    $cfg = config('plans.plans');
+    $sym = config('plans.currency.symbol', '£');
+    $n = fn ($v) => $v === null ? __('No limit') : number_format($v);
 @endphp
 <section class="page-hero center">
     <div class="wrap">
         <p class="label">{{ __('Pricing') }}</p>
-        @if(config('site.pilot.enabled'))
-        <h1>{{ __('Free to try, then a founding pilot') }}</h1>
-        <p class="lede">{{ __('Start with 14 free days. If it fits, the first customers can join a founding pilot with setup help. Regular paid plans are not announced yet, and nothing is charged without your written agreement.') }}</p>
-        @else
-        <h1>{{ __('Free to try. Paid plans are not open yet') }}</h1>
-        <p class="lede">{{ __('We would rather say that than print prices for something you cannot buy. When paid plans exist, their prices appear here first, and nothing is charged without your explicit consent.') }}</p>
-        @endif
+        <h1>{{ __('Simple pricing for teams that answer fast') }}</h1>
+        <p class="lede">{{ __('One price per workspace, not per seat. Start with 14 free days on any plan, with everything switched on. No card needed.') }}</p>
     </div>
 </section>
 
-<section class="section" style="padding-top:clamp(2.5rem,5vw,4rem)">
+<section class="section" style="padding-top:clamp(2rem,4vw,3rem)">
     <div class="wrap">
-        <div class="plans">
-            <div class="plan">
-                <h3>{{ __($trial['name']) }}</h3>
-                <div class="price">{{ __($trial['price']) }}</div>
-                <p class="fine">{{ __($trial['note']) }}</p>
-                <ul class="checks">
-                    <li>{{ __('No card needed') }}</li>
-                    <li>{{ __('Enquiry capture, scoring, routing and the response clock') }}</li>
-                    <li>{{ __('Built-in CRM, pipeline, tasks and reports') }}</li>
-                    <li>{{ __('Read-only afterwards, nothing is deleted') }}</li>
-                </ul>
-                @if($signup)
-                    <a class="btn btn-primary btn-lg" href="{{ route('register') }}">{{ __($trial['cta']) }}</a>
-                @else
-                    <a class="btn btn-primary btn-lg" href="{{ route('site.contact', ['interest' => 'demo']) }}">{{ __('Book a demo') }}</a>
-                @endif
-                <p class="next">{{ __('Next: create your workspace and add your first enquiry source.') }}</p>
-            </div>
-            @if(config('site.pilot.enabled'))
-            @php($pilot = config('site.pilot'))
-            <div class="plan is-featured">
-                <h3>{{ __($pilot['name']) }}</h3>
-                <div class="price is-text">{{ filled($pilot['price']) ? __($pilot['price']) : __('Price agreed with you') }}</div>
-                <p class="fine">{{ __('For :term.', ['term' => __($pilot['term'])]) }} {{ __($pilot['users']) }} {{ __('on the workspace.') }} {{ __('Agreed with you in writing before you pay.') }}</p>
-                <ul class="checks">
-                    @foreach($pilot['points'] as $point)<li>{{ __($point) }}</li>@endforeach
-                </ul>
-                <a class="btn btn-primary btn-lg" href="{{ route('site.contact', ['interest' => 'paid_plans']) }}">{{ __('Ask for a pilot place') }}</a>
-                <p class="next">{{ __('Next: we reply by email and agree the setup call and terms with you.') }}</p>
-            </div>
-            @else
-            <div class="plan-col is-future">
-                <h3>{{ __($paid['name']) }}</h3>
-                <div class="price">{{ __($paid['price'] ?? 'Not announced yet') }}</div>
-                <p class="fine">{{ __($paid['note']) }}</p>
-                <div class="mt-3"><a class="btn btn-line btn-lg" href="{{ route('site.contact', ['interest' => 'paid_plans']) }}">{{ __($paid['cta']) }}</a></div>
-            </div>
-            @endif
-        </div>
+        @include('site.partials.plan-cards', ['uid' => 'pricing'])
     </div>
 </section>
 
 <section class="section on-tint">
     <div class="wrap">
-        <x-site.section-head no="01" title="{{ __('What each option includes today') }}" />
+        <div class="sec-intro center"><p class="label">{{ __('Compare plans') }}</p><h2>{{ __('What each plan includes') }}</h2></div>
         <div class="table-wrap">
             <table class="tbl">
-                <caption class="visually-hidden">{{ __('Comparison of the free trial and paid plans') }}</caption>
-                <thead><tr><th scope="col">{{ __('Capability') }}</th><th scope="col">{{ __('Free trial') }}</th><th scope="col">{{ __('Paid plans') }}</th></tr></thead>
+                <caption class="visually-hidden">{{ __('Comparison of the Starter and Growth plans') }}</caption>
+                <thead><tr><th scope="col"></th><th scope="col">{{ __('Starter') }}</th><th scope="col">{{ __('Growth') }}</th></tr></thead>
                 <tbody>
-                    <tr><th scope="row">{{ __('Length') }}</th><td>{{ __('14 days from workspace creation') }}</td><td class="no">{{ __('Not defined yet') }}</td></tr>
-                    <tr><th scope="row">{{ __('Card required') }}</th><td>{{ __('No') }}</td><td class="no">{{ __('Not defined yet') }}</td></tr>
-                    <tr><th scope="row">{{ __('After the period ends') }}</th><td>{{ __('Workspace becomes read-only; nothing is deleted') }}</td><td class="no">{{ __('Not defined yet') }}</td></tr>
-                    <tr><th scope="row">{{ __('Secure enquiry capture, scoring, routing, response clock') }}</th><td class="yes">{{ __('Included') }}</td><td class="no">{{ __('Not defined yet') }}</td></tr>
-                    <tr><th scope="row">{{ __('Roles, invitations, audit log') }}</th><td class="yes">{{ __('Included') }}</td><td class="no">{{ __('Not defined yet') }}</td></tr>
-                    <tr><th scope="row">{{ __('Workspaces per person') }}</th><td>{{ __('Up to 5') }}</td><td class="no">{{ __('Not defined yet') }}</td></tr>
-                    <tr><th scope="row">{{ __('Built-in CRM, pipeline, tasks, CSV, pipeline report') }}</th><td class="yes">{{ __('Included') }}</td><td class="no">{{ __('Not defined yet') }}</td></tr>
-                    <tr><th scope="row">{{ __('Rule-based automations') }}</th><td>{{ __('Up to :n', ['n' => config('plans.plans.trial.limits.automations')]) }}</td><td class="no">{{ __('Not defined yet') }}</td></tr>
-                    <tr><th scope="row">{{ __('Team members, including pending invitations') }}</th><td>{{ __('Up to :n', ['n' => config('plans.plans.trial.limits.members')]) }}</td><td class="no">{{ __('Not defined yet') }}</td></tr>
-                    <tr><th scope="row">{{ __('Enquiries received per month') }}</th><td>{{ __('Up to :n', ['n' => number_format(config('plans.plans.trial.limits.leads_per_month'))]) }}</td><td class="no">{{ __('Not defined yet') }}</td></tr>
-                    <tr><th scope="row">{{ __('Enquiry sources (places your enquiries arrive from)') }}</th><td>{{ __('Up to :n', ['n' => config('plans.plans.trial.limits.sources')]) }}</td><td class="no">{{ __('Not defined yet') }}</td></tr>
-                    <tr><th scope="row">{{ __('Contacts in the CRM') }}</th><td>{{ __('Up to :n', ['n' => number_format(config('plans.plans.trial.limits.contacts'))]) }}</td><td class="no">{{ __('Not defined yet') }}</td></tr>
-                    <tr><th scope="row">{{ __('Connecting your own WhatsApp number') }}</th><td>{{ __('Connect it yourself under Integrations') }}</td><td class="no">{{ __('Not defined yet') }}</td></tr>
-                    <tr><th scope="row">{{ __('Support') }}</th><td>{{ __('By email through the contact form, best effort') }}</td><td class="no">{{ __('Not defined yet') }}</td></tr>
+                    <tr class="grp"><th colspan="3">{{ __('Limits') }}</th></tr>
+                    <tr><th scope="row">{{ __('Price per month') }}</th><td>{{ $sym }}{{ $cfg['starter']['price']['month'] }}</td><td>{{ $sym }}{{ $cfg['growth']['price']['month'] }}</td></tr>
+                    <tr><th scope="row">{{ __('Price per year') }}</th><td>{{ $sym }}{{ number_format($cfg['starter']['price']['year']) }}</td><td>{{ $sym }}{{ number_format($cfg['growth']['price']['year']) }}</td></tr>
+                    <tr><th scope="row">{{ __('People, including pending invitations') }}</th><td>{{ $n($cfg['starter']['limits']['members']) }}</td><td>{{ $n($cfg['growth']['limits']['members']) }}</td></tr>
+                    <tr><th scope="row">{{ __('Enquiries received per month') }}</th><td>{{ $n($cfg['starter']['limits']['leads_per_month']) }}</td><td>{{ $n($cfg['growth']['limits']['leads_per_month']) }}</td></tr>
+                    <tr><th scope="row">{{ __('Enquiry sources') }}</th><td>{{ $n($cfg['starter']['limits']['sources']) }}</td><td>{{ $n($cfg['growth']['limits']['sources']) }}</td></tr>
+                    <tr><th scope="row">{{ __('Contacts in the CRM') }}</th><td>{{ $n($cfg['starter']['limits']['contacts']) }}</td><td>{{ $n($cfg['growth']['limits']['contacts']) }}</td></tr>
+                    <tr><th scope="row">{{ __('Automations') }}</th><td>{{ $n($cfg['starter']['limits']['automations']) }}</td><td>{{ $n($cfg['growth']['limits']['automations']) }}</td></tr>
+                    <tr class="grp"><th colspan="3">{{ __('Response') }}</th></tr>
+                    <tr><th scope="row">{{ __('Scoring with rules you can read and change') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
+                    <tr><th scope="row">{{ __('Routing by area, type of work and daily capacity') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
+                    <tr><th scope="row">{{ __('Reply deadlines, escalation and manager alerts') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
+                    <tr><th scope="row">{{ __('Duplicate linking and spam holding') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
+                    <tr><th scope="row">{{ __('WhatsApp alerts to your team') }}</th><td class="no">{{ __('Not included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
+                    <tr class="grp"><th colspan="3">{{ __('CRM and reports') }}</th></tr>
+                    <tr><th scope="row">{{ __('Contacts, companies, deals, pipeline and tasks') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
+                    <tr><th scope="row">{{ __('Calls, email and WhatsApp on the enquiry record') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
+                    <tr><th scope="row">{{ __('Response, source and pipeline reports') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
+                    <tr><th scope="row">{{ __('CSV import and export') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
+                    <tr class="grp"><th colspan="3">{{ __('Team and security') }}</th></tr>
+                    <tr><th scope="row">{{ __('Owner, Admin, Manager, Member and Viewer roles') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
+                    <tr><th scope="row">{{ __('Custom roles') }}</th><td class="no">{{ __('Not included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
+                    <tr><th scope="row">{{ __('Two-factor sign-in and a full audit log') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
+                    <tr><th scope="row">{{ __('Data hosted in Frankfurt, Germany') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
+                    <tr><th scope="row">{{ __('Support') }}</th><td>{{ __('Email') }}</td><td>{{ __('Email, with a setup call') }}</td></tr>
                 </tbody>
             </table>
         </div>
-        <p class="fine mt-3">{{ __('These limits are the ones the product enforces today, read from the same configuration the app uses. A row says "Included" only when the product does it today.') }}</p>
+        <p class="fine mt-3">{{ __('Prices are per workspace and exclude VAT. The limits shown are the ones the product applies.') }}</p>
     </div>
 </section>
 
 <section class="section">
     <div class="wrap">
-        <div class="sec-intro center"><p class="label">{{ __('Questions') }}</p><h2>{{ __('Questions people ask') }}</h2></div>
+        <div class="sec-intro center"><p class="label">{{ __('Questions') }}</p><h2>{{ __('Pricing questions') }}</h2></div>
         <div class="faq">
-            <details><summary>{{ __('Do I need a card for the trial?') }}</summary><p>{{ __('No. We do not ask for one and have no way to charge you.') }}</p></details>
-            <details><summary>{{ __('What happens after 14 days?') }}</summary><p>{{ __('The workspace becomes read-only. You can still see your enquiries and manage your account. Nothing is deleted.') }}</p></details>
-            <details><summary>{{ __('Can I get my data out?') }}</summary><p>{{ __('Enquiries and contacts export as CSV files from inside the app (managers and above can do it), and every person can download the data held about them from the Security page. For deals and activity history, email us through the contact form and we will send it.') }}</p></details>
-            <details><summary>{{ __('Is there a contract?') }}</summary><p>{{ __('Nothing to sign for the trial. For the pilot you see the price and the cancellation terms before you pay. Our') }} <a href="{{ route('site.terms') }}">{{ __('draft terms') }}</a> {{ __('cover the trial.') }}</p></details>
+            <details><summary>{{ __('Do I need a card for the trial?') }}</summary><p>{{ __('No. Create a workspace and use everything for 14 days. You only choose a plan if you want to keep going.') }}</p></details>
+            <details><summary>{{ __('What happens when the trial ends?') }}</summary><p>{{ __('If you have not chosen a plan, the workspace becomes read-only. You can still sign in, see your enquiries and export your data. Nothing is deleted straight away.') }}</p></details>
+            <details><summary>{{ __('How do I upgrade or change plan?') }}</summary><p>{{ __('Open Billing inside the app and choose a plan. We confirm the plan, the price and how you pay by email before anything is charged. Moving between Starter and Growth works the same way.') }}</p></details>
+            <details><summary>{{ __('What if we reach a monthly limit?') }}</summary><p>{{ __('You can see your usage on the Billing page at any time. Enquiries above the monthly limit are not accepted until the next month or a move to a bigger plan, and the form or tool that sent them gets a clear message, so nothing disappears silently.') }}</p></details>
+            <details><summary>{{ __('Can I cancel?') }}</summary><p>{{ __('Yes. Monthly plans can be cancelled at any time and end at the close of the month you have paid for. Yearly plans end at the close of the paid year. You keep access to export your data.') }}</p></details>
+            <details><summary>{{ __('Do prices include VAT?') }}</summary><p>{{ __('No. Prices are shown without VAT. VAT is added where the law requires it, based on where your business is.') }}</p></details>
+            <details><summary>{{ __('Are WhatsApp and email messages included?') }}</summary><p>{{ __('Emails HizFlow sends for you are included. If you connect your own WhatsApp Business number, Meta charges you for messages under your own account.') }}</p></details>
+            <details><summary>{{ __('Can I get my data out?') }}</summary><p>{{ __('Yes. Enquiries and contacts export as CSV files from inside the app, and every person can download the data held about them from the Security page.') }}</p></details>
         </div>
     </div>
 </section>

@@ -68,7 +68,7 @@
                         </div>
                         <div class="mb-3">
                             <label class="form-label" for="message">{{ __('How can we help?') }} <span class="muted">{{ __('(at least 10 characters)') }}</span> <span class="text-error" aria-hidden="true">*</span><span class="visually-hidden"> {{ __('(required)') }}</span></label>
-                            <textarea class="form-control @error('message') is-invalid @enderror" id="message" name="message" rows="5" required maxlength="2000" @error('message') aria-invalid="true" aria-describedby="message-err" @enderror>{{ old('message') }}</textarea>
+                            <textarea class="form-control @error('message') is-invalid @enderror" id="message" name="message" rows="5" required maxlength="2000" @error('message') aria-invalid="true" aria-describedby="message-err" @enderror>{{ old('message', in_array(request('plan'), ['starter', 'growth'], true) ? __('I would like to move my workspace to the :plan plan.', ['plan' => config('plans.plans.'.request('plan').'.name')]) : '') }}</textarea>
                             @error('message')<div class="invalid-feedback" id="message-err">{{ $message }}</div>@enderror
                         </div>
                         <div class="form-check mb-4">
@@ -92,7 +92,7 @@
                     </div>
                     <div class="card">
                         <h2 class="h4" style="margin-bottom:0.5rem">{{ __('A walkthrough') }}</h2>
-                        <p>{{ __('15 minutes on a video call, using your kind of enquiry. We show the real product with sample data.') }}</p>
+                        <p>{{ __('15 minutes on a video call, using your kind of enquiry. We show the real product, set up for your kind of business.') }}</p>
                     </div>
                     <div class="card">
                         <h2 class="h4" style="margin-bottom:0.5rem">{{ __('Security questions') }}</h2>

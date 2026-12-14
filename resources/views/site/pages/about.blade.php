@@ -6,41 +6,39 @@
 <section class="page-hero">
     <div class="wrap">
         <p class="label">{{ __('About') }}</p>
-        <h1>{{ __('Small software, honest about itself') }}</h1>
-        <p class="lede">HizFlow is built by {{ config('site.company') }}. It does one job well: get each new enquiry to the right person quickly, and make the speed visible.</p>
+        <h1>{{ __('We build software that answers the customer first') }}</h1>
+        <p class="lede">{{ __('HizFlow helps service businesses reply to every new enquiry quickly, with a named owner and a clear deadline, so good work is not lost to slow replies.') }}</p>
     </div>
 </section>
 
 <section class="section">
     <div class="wrap">
-        <div class="sec-intro">
-            <p class="label">{{ __('What we believe') }}</p>
-            <h2>{{ __('Five rules the product and this site follow') }}</h2>
+        <div class="split">
+            <div>
+                <p class="label">{{ __('Why HizFlow exists') }}</p>
+                <h2 style="margin-top:0.875rem">{{ __('Most enquiries are lost in the gap between "someone will reply" and a reply') }}</h2>
+            </div>
+            <div class="stack-lg">
+                <p class="lede">{{ __('Plumbers, clinics, salons and letting agents get enquiries from forms, ads and WhatsApp all day. When nobody owns an enquiry, everybody assumes somebody else answered it. By then the customer has booked someone else.') }}</p>
+                <p>{{ __('HizFlow gives every enquiry one owner and a time to reply the moment it arrives. If the time runs out, it moves to the next person and a manager hears about it. Every step is kept on the record, so a team can see how fast it really answers and fix what slows it down.') }}</p>
+            </div>
         </div>
-        <ul class="values">
-            <li><b>{{ __('Explain every decision') }}</b><p>{{ __('A score, a route or a held enquiry always comes with its reason, so a person can disagree with it.') }}</p></li>
-            <li><b>{{ __('Label what is simulated') }}</b><p>{{ __('If something has only been tested with fake responses, the product and this site say so.') }}</p></li>
-            <li><b>{{ __('No invented proof') }}</b><p>{{ __('There are no logos, testimonials, ratings or statistics here, because we have none we could stand behind.') }}</p></li>
-            <li><b>{{ __('Keep customers apart') }}</b><p>{{ __('Isolation is a tested rule of the data layer, not a sentence in a policy.') }}</p></li>
-            <li><b>{{ __('Ask before charging') }}</b><p>{{ __('Nothing is billed without explicit consent.') }}</p></li>
-        </ul>
     </div>
 </section>
 
-<section class="section" style="padding-top:0">
+<section class="section on-tint">
     <div class="wrap">
-        <div class="band on-dark">
-            <div class="split">
-                <div>
-                    <p class="label">{{ __('Where it stands') }}</p>
-                    <p class="statement" style="margin-top:1rem">{{ __('Early, working, and not yet proven by paying customers.') }}</p>
-                </div>
-                <div class="stack-lg">
-                    <p>{{ __('HizFlow has a free trial, a public demo and an automated test suite. It does not yet have a roster of customers, a third-party security audit or a live-verified WhatsApp connection, and we would rather you heard that from us.') }}</p>
-                    <p>{{ __('HizFlow now includes a built-in CRM in an early form. Where it goes next (better forecasting, a visual workflow builder, email sync) is a plan, listed as such on the') }} <a href="{{ route('site.availability') }}" style="color:#9fe0bf">{{ __('availability page') }}</a>{{ __(', not a feature.') }}</p>
-                </div>
-            </div>
+        <div class="sec-intro">
+            <p class="label">{{ __('How we work') }}</p>
+            <h2>{{ __('Five principles behind the product') }}</h2>
         </div>
+        <ul class="values">
+            <li><b>{{ __('Explain every decision') }}</b><p>{{ __('A score, a route or a held enquiry always comes with its reason, so a person can disagree with it and change the rule.') }}</p></li>
+            <li><b>{{ __('People reply, not robots') }}</b><p>{{ __('HizFlow can suggest wording, but a person always sends the reply, and only a real human contact stops the clock.') }}</p></li>
+            <li><b>{{ __('Your data stays yours') }}</b><p>{{ __('Hosted in Frankfurt, Germany, kept apart from every other customer, and exportable whenever you want it.') }}</p></li>
+            <li><b>{{ __('Simple to start') }}</b><p>{{ __('Connect a form, set your reply times and invite the team in an afternoon. No consultants needed.') }}</p></li>
+            <li><b>{{ __('Clear prices') }}</b><p>{{ __('One published price per workspace. Nothing is charged before you choose a plan and confirm it.') }}</p></li>
+        </ul>
     </div>
 </section>
 
@@ -51,11 +49,12 @@
             <div>
                 <p class="label">{{ __('Who builds it') }}</p>
                 <h2 style="margin:0.875rem 0 1.25rem">Hanzalah Sohail, {{ __('founder') }}</h2>
-                <p class="lede">I am a software developer with about five years of experience, mostly in Laravel and PHP. I build and run HizFlow myself.</p>
-                <p>If you write to us, you reach the person who wrote the code.</p>
+                <p class="lede">{{ __('I am a software developer with about five years of experience. I design, build and run HizFlow.') }}</p>
+                <p>{{ __('HizFlow exists so small businesses stop losing good jobs simply because nobody replied in time. If you write to us, you reach the people who build the product, and we read every message.') }}</p>
                 <div class="cta-row" style="margin-top:1.75rem"><a class="btn btn-primary" href="{{ route('site.contact') }}">{{ __('Talk to us') }}</a></div>
             </div>
         </div>
     </div>
 </section>
+@include('site.partials.closing')
 @endsection
