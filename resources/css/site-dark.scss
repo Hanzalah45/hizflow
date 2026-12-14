@@ -26,6 +26,7 @@
   --shadow-pop: 0 18px 40px -12px rgba(0, 0, 0, 0.7);
 
   body { background: var(--bg); }
+  .d-av.b { background: #1a2640; color: #a9bbe6; }
   .btn-primary, .btn-ink, .btn-saffron { color: #04110b; }
   .btn-primary:hover, .btn-ink:hover, .btn-saffron:hover { color: #04110b; }
   .site-header.is-scrolled, .site-header.is-plain { background: rgba(8, 20, 15, 0.92); }

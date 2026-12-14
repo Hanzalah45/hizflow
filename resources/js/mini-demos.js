@@ -7,16 +7,21 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const STEP_MS = 1500;
 const HOLD_MS = 3500;
+// [data-at="n"] shows from step n on; [data-on="a,b"] is highlighted at those steps; [data-v="x,y,z"] shows the value for the step.
 
 views.forEach((el) => {
     const steps = Number(el.dataset.steps || 4);
     const counters = el.querySelectorAll('[data-v]');
+    const appear = el.querySelectorAll('[data-at]');
+    const focus = el.querySelectorAll('[data-on]');
     let timer = 0;
     let running = false;
 
     const show = (m) => {
         el.dataset.m = String(m);
         counters.forEach((c) => { const v = c.dataset.v.split(','); c.textContent = v[Math.min(m, v.length - 1)]; });
+        appear.forEach((a) => a.classList.toggle('is-off', m < Number(a.dataset.at)));
+        focus.forEach((f) => f.classList.toggle('is-on', f.dataset.on.split(',').includes(String(m))));
     };
 
     const run = (m) => {

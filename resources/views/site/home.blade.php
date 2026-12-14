@@ -66,12 +66,12 @@
                 <p class="lede" style="margin-top:1.125rem">{{ __('Messages land in a shared inbox, a spreadsheet or someone’s phone. Everyone assumes someone else has it. By the time anyone looks, the customer has booked somebody else.') }}</p>
             </div>
             <div class="media pv-reveal">
-                <div class="inbox" aria-label="{{ __('An example shared inbox where nobody has replied') }}">
+                <div class="inbox" data-mini data-steps="4" data-m="3" aria-label="{{ __('An example shared inbox where nobody has replied') }}">
                     <div class="inbox-head"><span>{{ __('Shared inbox · example') }}</span><span class="pill late">{{ __('4 with no reply') }}</span></div>
-                    <div class="mail"><span class="d-av">T</span><div><b>{{ __('Tom Becker') }}</b><span class="msg">{{ __('Water leaking under the sink, can someone come today?') }}</span></div><div class="age">{{ __('2 h 15 min') }}<small>{{ __('no reply') }}</small></div></div>
-                    <div class="mail"><span class="d-av b">R</span><div><b>{{ __('Rachel Lewis') }}</b><span class="msg">{{ __('Boiler service quote for a 3-bed semi, are you free next week?') }}</span></div><div class="age">{{ __('1 h 5 min') }}<small>{{ __('no reply') }}</small></div></div>
-                    <div class="mail"><span class="d-av">M</span><div><b>{{ __('Mark Doyle') }}</b><span class="msg">{{ __('Need an electrician to fit two outdoor lights, how much?') }}</span></div><div class="age">{{ __('22 min') }}<small>{{ __('no reply') }}</small></div></div>
-                    <div class="mail"><span class="d-av b">J</span><div><b>{{ __('Jack Reed') }}</b><span class="msg">{{ __('Roof tile came off in the wind, can you take a look tomorrow?') }}</span></div><div class="age">{{ __('11 min') }}<small>{{ __('no reply') }}</small></div></div>
+                    <div class="mail"><span class="d-av">T</span><div><b>{{ __('Tom Becker') }}</b><span class="msg">{{ __('Water leaking under the sink, can someone come today?') }}</span></div><div class="age"><span data-v="2 h 12 min,2 h 13 min,2 h 14 min,2 h 15 min">{{ __('2 h 15 min') }}</span><small>{{ __('no reply') }}</small></div></div>
+                    <div class="mail"><span class="d-av b">R</span><div><b>{{ __('Rachel Lewis') }}</b><span class="msg">{{ __('Boiler service quote for a 3-bed semi, are you free next week?') }}</span></div><div class="age"><span data-v="1 h 2 min,1 h 3 min,1 h 4 min,1 h 5 min">{{ __('1 h 5 min') }}</span><small>{{ __('no reply') }}</small></div></div>
+                    <div class="mail"><span class="d-av">M</span><div><b>{{ __('Mark Doyle') }}</b><span class="msg">{{ __('Need an electrician to fit two outdoor lights, how much?') }}</span></div><div class="age"><span data-v="19 min,20 min,21 min,22 min">{{ __('22 min') }}</span><small>{{ __('no reply') }}</small></div></div>
+                    <div class="mail"><span class="d-av b">J</span><div><b>{{ __('Jack Reed') }}</b><span class="msg">{{ __('Roof tile came off in the wind, can you take a look tomorrow?') }}</span></div><div class="age"><span data-v="8 min,9 min,10 min,11 min">{{ __('11 min') }}</span><small>{{ __('no reply') }}</small></div></div>
                 </div>
             </div>
         </div>
@@ -93,10 +93,10 @@
             <h2>{{ __('Three rules that stop enquiries going cold') }}</h2>
             <p class="lede">{{ __('You set them once. HizFlow applies them to every enquiry, day and night, and writes down why.') }}</p>
         </div>
-        <ol class="steps pv-reveal">
-            <li><span class="n">01</span><h3>{{ __('An owner, the moment it arrives') }}</h3><p>{{ __('Each enquiry is scored on rules you can read, then given to one person by area, type of work and who has room today.') }}</p><div class="eg"><span class="d-av">J</span>{{ __('“Because Jo covers this postcode and is on call”') }}</div></li>
-            <li><span class="n">02</span><h3>{{ __('A deadline to reply') }}</h3><p>{{ __('Hot, warm and cold enquiries each get their own reply time. Working hours are optional, so the clock is fair.') }}</p><div class="eg"><span class="pill warn">{{ __('Reply due in 6 min') }}</span></div></li>
-            <li class="late"><span class="n">03</span><h3>{{ __('Escalation when it is missed') }}</h3><p>{{ __('A miss moves the enquiry to the next person, alerts the managers you chose and stays on the record for reports.') }}</p><div class="eg"><span class="pill late">{{ __('Missed, moved to Ryan') }}</span></div></li>
+        <ol class="steps pv-reveal" data-mini data-steps="3" data-m="2">
+            <li data-on="0"><span class="n">01</span><h3>{{ __('An owner, the moment it arrives') }}</h3><p>{{ __('Each enquiry is scored on rules you can read, then given to one person by area, type of work and who has room today.') }}</p><div class="eg"><span class="d-av">J</span>{{ __('“Because Jo covers this postcode and is on call”') }}</div></li>
+            <li data-on="1"><span class="n">02</span><h3>{{ __('A deadline to reply') }}</h3><p>{{ __('Hot, warm and cold enquiries each get their own reply time. Working hours are optional, so the clock is fair.') }}</p><div class="eg"><span class="pill warn">{{ __('Reply due in 6 min') }}</span></div></li>
+            <li class="late is-on" data-on="2"><span class="n">03</span><h3>{{ __('Escalation when it is missed') }}</h3><p>{{ __('A miss moves the enquiry to the next person, alerts the managers you chose and stays on the record for reports.') }}</p><div class="eg"><span class="pill late">{{ __('Missed, moved to Ryan') }}</span></div></li>
         </ol>
     </div>
 </section>
@@ -152,7 +152,7 @@
                 </ul>
                 <a class="hz-link" href="{{ route('site.platform') }}#crm">{{ __('See the built-in CRM') }}</a>
             </div>
-            <div class="media pv-reveal"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>{{ __('Enquiry') }}</span></div><x-site.shot image="lead-replied" sizes="(min-width: 992px) 720px, 100vw" alt="{{ __('A HizFlow enquiry from Mia Jackson that was answered: call, email and WhatsApp buttons, her message, a note box and an activity line saying Emma Anderson made first contact by WhatsApp') }}" /></div></div>
+            <div class="media pv-reveal">@include('site.partials.motion.activity')</div>
         </div>
 
         <div class="feature flip">
@@ -304,8 +304,28 @@
                 </ul>
                 <a class="hz-link" href="{{ route('site.platform') }}#visibility">{{ __('Reports') }}</a>
             </div>
-            <div class="media pv-reveal"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>{{ __('Source report') }}</span></div><x-site.shot image="source-report" sizes="(min-width: 992px) 720px, 100vw" alt="{{ __('The HizFlow source report: per source, leads received, qualified, hot, buying intent, fast track, saved in CRM, spam share, average score, deals won and win rate') }}" /></div></div>
+            <div class="media pv-reveal">@include('site.partials.motion.report')</div>
         </div>
+    </div>
+</section>
+
+<section class="section" id="connect">
+    <div class="wrap">
+        <div class="sec-intro center pv-reveal">
+            <p class="label">{{ __('Integrations') }}</p>
+            <h2>{{ __('Keep your forms and tools. HizFlow sits in the middle.') }}</h2>
+            <p class="lede">{{ __('Enquiries come in from what you already use. Alerts and records go out to where your team already looks.') }}</p>
+        </div>
+        <div class="hub pv-reveal" role="img" aria-label="{{ __('Diagram: website forms, Meta lead ads, Google lead ads, WhatsApp, n8n and signed web requests flow into HizFlow, which sends email alerts, Slack alerts, a calendar feed and CSV exports.') }}">
+            <ul class="hub-side in" aria-hidden="true">
+                <li>{{ __('Website forms') }}</li><li>{{ __('Meta lead ads') }}</li><li>{{ __('Google lead ads') }}</li><li>WhatsApp</li><li>n8n</li><li>{{ __('Signed web requests') }}</li>
+            </ul>
+            <div class="hub-core" aria-hidden="true"><span class="hub-logo">h<i>.</i></span><b>HizFlow</b><small>{{ __('Owner, deadline, record') }}</small></div>
+            <ul class="hub-side out" aria-hidden="true">
+                <li>{{ __('Email alerts') }}</li><li>{{ __('Slack alerts') }}</li><li>{{ __('Calendar feed') }}</li><li>{{ __('CSV export') }}</li>
+            </ul>
+        </div>
+        <p class="hub-foot pv-reveal"><a class="hz-link" href="{{ route('site.integrations') }}">{{ __('See every integration and its status') }}</a></p>
     </div>
 </section>
 
@@ -319,12 +339,12 @@
                     <p class="lede">{{ __('Give each person the right role. Keep consent on the record. Export or erase a person’s data when asked.') }}</p>
                     <a class="hz-link" href="{{ route('site.security') }}">{{ __('Security and privacy') }}</a>
                 </div>
-                <div class="controls" aria-label="{{ __('Example roles and audit log') }}">
-                    <div class="roles"><span class="is-on">{{ __('Owner') }}</span><span>{{ __('Admin') }}</span><span>{{ __('Manager') }}</span><span>{{ __('Member') }}</span><span>{{ __('Viewer') }}</span></div>
+                <div class="controls" data-mini data-steps="4" data-m="3" aria-label="{{ __('Example roles and audit log') }}">
+                    <div class="roles"><span>{{ __('Owner') }}</span><span>{{ __('Admin') }}</span><span class="is-on" data-on="1,2,3">{{ __('Manager') }}</span><span data-on="0">{{ __('Member') }}</span><span>{{ __('Viewer') }}</span></div>
                     <ul class="audit">
-                        <li><time>10:11</time>{{ __('Olivia changed Ryan’s role to Manager') }}</li>
-                        <li><time>10:14</time>{{ __('Ryan exported 12 contacts') }}</li>
-                        <li><time>10:20</time>{{ __('Consent withdrawn, reminders stopped') }}</li>
+                        <li data-at="1"><time>10:11</time>{{ __('Olivia changed Ryan’s role to Manager') }}</li>
+                        <li data-at="2"><time>10:14</time>{{ __('Ryan exported 12 contacts') }}</li>
+                        <li data-at="3"><time>10:20</time>{{ __('Consent withdrawn, reminders stopped') }}</li>
                     </ul>
                 </div>
             </div>
