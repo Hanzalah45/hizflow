@@ -93,9 +93,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .site-header { position: sticky; top: 0; z-index: 60; background: var(--paper); border-bottom: 1px solid var(--rule); }
 .site-header .bar { display: flex; align-items: center; gap: 2.2rem; min-height: 4.4rem; }
 .brandmark { display: inline-flex; align-items: center; flex-shrink: 0; }
-.brandmark img, .footer-logo img { display: block; height: 2.35rem; width: auto; max-width: none; }   /* never squeezed by the header or the img rule above */
+.brandmark img, .footer-logo img { display: block; height: 1.7rem; width: auto; max-width: none; }   /* never squeezed by the header or the img rule above */
 .footer-logo { display: inline-block; margin-bottom: 1.25rem; }
-.footer-logo img { height: 2.7rem; }
+.footer-logo img { height: 2rem; }
 .site-nav { display: flex; flex: 1; align-items: center; }
 .site-menu { display: flex; align-items: center; gap: 0.2rem; flex: 1; margin: 0; padding: 0; list-style: none; }
 .site-menu > li { position: relative; }

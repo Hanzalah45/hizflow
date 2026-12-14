@@ -42,8 +42,7 @@
     <aside class="nav-aside hidden md:flex w-[220px] min-h-0 shrink-0 flex-col px-3 py-4" aria-label="{{ __('Main') }}">
         <div class="flex shrink-0 items-start justify-between pb-5">
         <a href="{{ route('today') }}" class="flex items-center gap-2 px-2">
-            <x-brand-mark class="size-7"/>
-            <span class="text-[15px] font-semibold tracking-tight">{{ __('HizFlow') }}</span>
+            <img src="{{ asset('brand/hizflow-logo-clear.svg') }}" alt="{{ __('HizFlow') }}" class="h-6 w-auto max-w-none shrink-0 dark:hidden"><img src="{{ asset('brand/hizflow-logo-clear-reversed.svg') }}" alt="" class="hidden h-6 w-auto max-w-none shrink-0 dark:block">
         </a>
         <button type="button" @click="toggleNav" class="grid size-8 place-items-center rounded-lg text-ink-3 transition hover:bg-surface-3 hover:text-ink" aria-label="{{ __('Hide the menu') }}" title="{{ __('Hide the menu') }}">
             <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="rtl:hidden" d="M15 6l-6 6 6 6"/><path class="hidden rtl:inline" d="M9 6l6 6-6 6"/></svg>

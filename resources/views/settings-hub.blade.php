@@ -20,43 +20,47 @@
         'route' => 'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM8 17h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5',
     ];
     $groups = [
-        ['Connect your tools', [
-            ['plug', 'Integrations', 'Phone, WhatsApp, email and Slack.', route('integrations.index'), true],
-            ['plug', 'Calls', 'Calls from your phone system, call scorecards and call rules.', route('calls.index'), true],
+        ['Get leads in', [
             ['globe', 'Lead sources', 'Where your leads come from, and their addresses.', route('sources.index'), true],
-            ['down', 'Deliveries', 'Every request that reached HizFlow, including ones it turned away.', route('deliveries.index'), true],
-            ['send', 'Outbox', 'Messages and alerts HizFlow sent or tried to send.', route('outbox.index'), true],
+            ['plug', 'Integrations', 'Phone, WhatsApp, email and Slack.', route('integrations.index'), true],
+            ['board', 'Booking page', 'A link where customers pick a free time, with confirmation and reminders.', route('booking.settings'), $manage],
+            ['sliders', 'Your other tools', 'Send a copy of every new lead to your own HubSpot, Pipedrive or Google Sheet.', route('connectors.index'), $manage],
+            ['plug', 'Calls', 'Calls from your phone system, call scorecards and call rules.', route('calls.index'), true],
         ]],
         ['How leads are handled', [
             ['clock', 'Response time', 'How fast a first reply is expected, and what happens when it is missed.', route('engage.settings'), true],
             ['route', 'Assignment', 'Who gets the next lead, and why. Try a country and see.', route('assignment.show'), true],
+            ['user', 'Lead owners', 'The people leads are given to, and for which countries.', route('owners.index'), true],
             ['bell', 'Alerts', 'Who is told when a lead arrives or nobody answers, and where.', route('alerts.edit'), true],
             ['sliders', 'Scoring rules', 'How a lead becomes hot, warm or cold.', route('scoring.index'), true],
-            ['send', 'Saved replies', 'Wording your team uses again and again, ready to put in a message.', route('saved-replies.index'), true],
-            ['plug', 'API tokens', 'Keys for your own tools to use the HizFlow API, and its reference.', route('api-tokens.index'), $manage],
-            ['sliders', 'Your other tools', 'Send a copy of every new lead to your own HubSpot, Pipedrive or Google Sheet.', route('connectors.index'), $manage],
-            ['board', 'Booking page', 'A link where customers pick a free time, with confirmation and reminders.', route('booking.settings'), $manage],
-            ['send', 'Reviews', 'Your Google review link and the wording for asking happy customers.', route('reviews.settings'), $manage],
-            ['board', 'Tags', 'Labels your team puts on leads, like VIP or Quote sent. Rename or delete them.', route('tags.index'), auth()->user()->canAct()],
             ['lock', 'Do not contact', 'People who asked to be left alone. Nothing is sent to them, and new enquiries from them are held.', route('contact-blocks.index'), auth()->user()->canAct()],
-            ['sliders', 'Your own fields', 'Details you want on every lead, like service needed or postcode.', route('custom-fields.index'), $manage],
-            ['user', 'Lead owners', 'The people leads are given to, and for which countries.', route('owners.index'), true],
+        ]],
+        ['Your data and wording', [
             ['board', 'Pipeline stages', 'The steps a deal moves through.', route('pipeline.edit'), $manage],
+            ['sliders', 'Your own fields', 'Details you want on every lead, like service needed or postcode.', route('custom-fields.index'), $manage],
+            ['board', 'Tags', 'Labels your team puts on leads, like VIP or Quote sent. Rename or delete them.', route('tags.index'), auth()->user()->canAct()],
+            ['send', 'Saved replies', 'Wording your team uses again and again, ready to put in a message.', route('saved-replies.index'), true],
+            ['send', 'Reviews', 'Your Google review link and the wording for asking happy customers.', route('reviews.settings'), $manage],
+            ['board', 'Trash', 'Contacts, companies and deals you deleted, kept for 30 days so you can bring them back.', route('trash.index'), auth()->user()->canAct()],
         ]],
         ['Your team and plan', [
             ['people', 'People and roles', 'Who can do what in this workspace.', route('members.index'), $manage],
             ['people', 'Custom roles', 'Make your own roles, like Sales rep or Reports only.', route('roles.index'), $manage],
             ['people', 'Teams', 'Group people and decide what each team sees.', route('teams.index'), $manage],
-            ['board', 'Trash', 'Contacts, companies and deals you deleted, kept for 30 days so you can bring them back.', route('trash.index'), auth()->user()->canAct()],
-            ['lock', 'Privacy requests', 'Find, download or erase everything held about one person who asked.', route('privacy.index'), $manage],
             ['building', 'Workspace', 'Name, country, time zone and who sees which leads.', route('workspace.edit'), $manage],
             ['card', 'Plan and usage', 'Your plan, limits and usage.', route('billing.show'), $manage],
+            ['lock', 'Privacy requests', 'Find, download or erase everything held about one person who asked.', route('privacy.index'), $manage],
         ]],
         ['Your account', [
             ['lock', 'Security', 'Two-step sign-in, and a copy of your own data.', route('security.show'), true],
             ['bell', 'My calendar', 'Show your meetings in Google, Outlook or Apple Calendar, kept up to date.', route('calendar.settings'), true],
             ['bell', 'Phone app', 'Put HizFlow on your home screen so it opens like an app.', route('phone-app'), true],
             ['bell', 'My alerts', 'Quiet hours, and which courtesy emails you want. Deadline alerts are never switched off.', route('my-alerts.edit'), true],
+        ]],
+        ['Developers and logs', [
+            ['plug', 'API tokens', 'Keys for your own tools to use the HizFlow API, and its reference.', route('api-tokens.index'), $manage],
+            ['down', 'Deliveries', 'Every request that reached HizFlow, including ones it turned away.', route('deliveries.index'), true],
+            ['send', 'Outbox', 'Messages and alerts HizFlow sent or tried to send.', route('outbox.index'), true],
         ]],
     ];
     $more = [
