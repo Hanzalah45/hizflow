@@ -12,7 +12,7 @@ Date: 14 Dec 2026. Branch: `site-redesign-v5`.
 
 | Check | Result |
 |---|---|
-| `php artisan test` (full suite) | 1,512 of 1,513 pass. The one failure, `GdprControlsTest::test_the_retention_period_has_a_floor_of_thirty_days`, also fails on the untouched code (checked with `git stash`), so it is not caused by this work. |
+| `php artisan test` (full suite) | 1,513 / 1,513 pass. The retention test used to fail on any machine whose `.env` came from `.env.example` (it has `HIZFLOW_LEAD_RETENTION_DAYS=` empty, and `env()` reads `$_SERVER` first). The 30-day floor in `config/hizflow.php` was always correct; the test now sets `$_SERVER` too. |
 | Site, home, theme and pricing tests | 74 / 74 pass |
 | 12 pages x 3 widths (390, 820, 1440 px) in Chrome | all HTTP 200, no horizontal overflow, one `h1` each, no image without `alt`, no console errors |
 | Mobile menu and Product dropdown | open in Chrome at 390 and 1440 px; keyboard and click-outside code in `site.js` unchanged |
@@ -20,7 +20,13 @@ Date: 14 Dec 2026. Branch: `site-redesign-v5`.
 | Scroll reveal | every `.pv-reveal` block gets `.in` on normal scrolling; content is fully visible with reduced motion |
 | `npm run build` | passes |
 
+HBR figures re-checked against published quotes of the article: 2,241 audited firms, 23 % never replied, 42 h average among firms that replied within 30 days; the "nearly 7×" comes from a separate set of 1.25 million leads at 42 companies. The home page copy now says exactly that.
+
 Contrast (computed): primary `#0E6B4A` with white text 6.6:1; muted `#55665E` on white 5.9:1, on tint 5.3:1; signal ink `#B03A15` on `#FDEDE6` 5.2:1.
+
+## Reviews
+
+ChatGPT and Gemini approved the design system twice (once in each browser). Final ChatGPT review in the owner's chat: design approved, release conditional on the GDPR test, the HBR check and clear sample-data labelling. All three done. A "Demo data" tag was tried on the hero frame but removed because an existing owner rule (HomePageTest) forbids that label on the home page; a plain sentence under the product heading says the screens use sample data instead.
 
 ## Content rules kept
 
@@ -38,6 +44,7 @@ No customer logos, testimonials, ratings or results. The only statistic is the H
 - `resources/views/site/partials/closing.blade.php` (dark band call to action)
 - `tests/Feature/HomePageTest.php` (section markers follow the new story order)
 - `tests/Feature/SiteThemeTest.php` (checks for `.hz-hero` instead of the removed `.pv-panel`)
+- `tests/Feature/GdprControlsTest.php` (retention floor test no longer depends on the local `.env`)
 - `docs/design/*` (this report, the comparison, the design system, after screenshots)
 
 ## Open items

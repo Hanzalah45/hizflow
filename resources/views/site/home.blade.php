@@ -84,9 +84,9 @@
 
         {{-- What published research says (one real study, with its limits) --}}
         <div class="evidence pv-reveal" aria-label="{{ __('What research says about reply speed') }}">
-            <figure><p class="fig">{{ __('Nearly 7×') }}</p><figcaption>{{ __('as likely to have a real conversation with a decision maker when a company replies to an online enquiry within an hour, compared with one that waits an hour longer.') }}</figcaption></figure>
-            <figure><p class="fig">23%</p><figcaption>{{ __('of the 2,241 US companies audited never replied to a test enquiry. Those that did reply took 42 hours on average.') }}</figcaption></figure>
-            <p class="cite">{{ __('Source: James Oldroyd, Kristina McElheran and David Elkington,') }} <a href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads" rel="noopener">{{ __('“The Short Life of Online Sales Leads”') }}</a>{{ __(', Harvard Business Review, March 2011. It studied online sales enquiries at US companies, not home-service firms, and measured conversations, not sales.') }}</p>
+            <figure><p class="fig">{{ __('Nearly 7×') }}</p><figcaption>{{ __('as likely to qualify a lead (a real conversation with a decision maker) when a firm tried to reply within an hour, compared with trying even an hour later. From 1.25 million leads at 42 US companies.') }}</figcaption></figure>
+            <figure><p class="fig">23%</p><figcaption>{{ __('of 2,241 US companies audited never replied to a test enquiry. Among those that replied within 30 days, the average wait was 42 hours.') }}</figcaption></figure>
+            <p class="cite">{{ __('Source: James Oldroyd, Kristina McElheran and David Elkington,') }} <a href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads" rel="noopener">{{ __('“The Short Life of Online Sales Leads”') }}</a>{{ __(', Harvard Business Review, March 2011. Both figures come from US online sales leads, not home-service firms, and measure conversations and replies, not sales.') }}</p>
         </div>
     </div>
 </section>
@@ -113,6 +113,7 @@
         <div class="sec-intro pv-reveal">
             <p class="label">{{ __('The product') }}</p>
             <h2>{{ __('From the first message to a booked job, on one record') }}</h2>
+            <p class="fine" style="margin-top:1rem">{{ __('All screens are the real product filled with sample data. No names or figures belong to a real customer.') }}</p>
         </div>
 
         <div class="feature">

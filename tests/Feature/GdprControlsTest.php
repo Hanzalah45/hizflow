@@ -89,9 +89,13 @@ class GdprControlsTest extends TestCase
     {
         putenv('HIZFLOW_LEAD_RETENTION_DAYS=3');
         $_ENV['HIZFLOW_LEAD_RETENTION_DAYS'] = '3';
+        // env() reads $_SERVER first, and a local .env copied from .env.example puts an empty value there.
+        $before = $_SERVER['HIZFLOW_LEAD_RETENTION_DAYS'] ?? null;
+        $_SERVER['HIZFLOW_LEAD_RETENTION_DAYS'] = '3';
         $cfg = require base_path('config/hizflow.php');
         putenv('HIZFLOW_LEAD_RETENTION_DAYS');
         unset($_ENV['HIZFLOW_LEAD_RETENTION_DAYS']);
+        if ($before === null) { unset($_SERVER['HIZFLOW_LEAD_RETENTION_DAYS']); } else { $_SERVER['HIZFLOW_LEAD_RETENTION_DAYS'] = $before; }
 
         $this->assertSame(30, $cfg['retention']['lead_days']);
     }

@@ -227,6 +227,7 @@ main > .crumbs { background: var(--tint); max-width: none; padding-inline: max(v
 .frame-bar, .pv-win-bar { display: flex; align-items: center; gap: 0.4rem; height: 2.5rem; padding: 0 1rem; border-bottom: 1px solid var(--line); background: var(--tint-2); font-size: 0.8125rem; color: var(--muted); }
 .frame-bar i, .pv-win-bar i { width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--line-strong); }
 .frame-bar span, .pv-win-bar span { margin-inline-start: 0.6rem; font-weight: 500; }
+.frame-bar .demo-tag { margin-inline-start: auto; font-style: normal; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); padding: 0.15rem 0.5rem; border: 1px solid var(--line-strong); border-radius: 999px; }
 .frame img, .pv-win img { display: block; width: 100%; height: auto; }
 .frame-tint { background: var(--tint); border-radius: var(--r-xl); padding: clamp(1rem, 3vw, 2.5rem); }
 
