@@ -84,6 +84,29 @@
         @if ($hasSample)
             <p class="mx-5 mb-3 rounded-xl bg-accent-soft px-4 py-2 text-[13px] text-ink-2 md:mx-8" role="note"><b class="font-medium text-ink">{{ __('You are looking at practice leads.') }}</b> {{ __('They let you explore HizFlow and never reach your real customers. Alerts for them go to made-up people.') }} <a href="{{ route('workspace.edit') }}#sample-data" class="font-medium text-accent underline">{{ __('Remove them when you are ready') }}</a>.</p>
         @endif
+        @if ($setup)
+            <section class="mx-5 mb-4 rounded-2xl border border-line bg-surface px-5 py-4 md:mx-8" aria-label="{{ __('Get set up') }}">
+                <h2 class="text-[14px] font-semibold">{{ __('Get set up') }} <span class="font-normal text-ink-3">· {{ collect($setup['steps'])->where('done', true)->count() }} {{ __('of') }} {{ count($setup['steps']) }}</span></h2>
+                <ol class="mt-3 grid gap-3 md:grid-cols-3" role="list">
+                    @foreach ($setup['steps'] as $step)
+                        <li class="flex items-start gap-3 rounded-xl bg-surface-2 px-4 py-3">
+                            <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full {{ $step['done'] ? 'bg-accent text-white' : 'border border-line-strong text-transparent' }}" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-[13.5px] font-medium {{ $step['done'] ? 'text-ink-3 line-through' : '' }}">{{ __($step['title']) }}</p>
+                                @unless ($step['done'])
+                                    <p class="mt-0.5 text-[12.5px] text-ink-3">{{ __($step['text']) }}</p>
+                                    @if (! empty($step['test']) && $setup['source'])
+                                        <form method="post" action="{{ route('sources.test', $setup['source']) }}" class="mt-2">@csrf<button type="submit" class="text-[13px] font-medium text-accent underline">{{ __($step['cta']) }}</button></form>
+                                    @elseif (empty($step['test']))
+                                        <a href="{{ $step['href'] }}" class="mt-2 inline-block text-[13px] font-medium text-accent underline">{{ __($step['cta']) }}</a>
+                                    @endif
+                                @endunless
+                            </div>
+                        </li>
+                    @endforeach
+                </ol>
+            </section>
+        @endif
         @if ($sourceProblems->isNotEmpty())
             <div class="mx-5 mb-3 grid gap-0.5 rounded-xl bg-late-soft px-4 py-2 text-[13px] text-late md:mx-8" role="alert">
                 @foreach ($sourceProblems as $p)

@@ -87,8 +87,22 @@ class TodayController extends Controller
             'alertProblems' => $user->can('manage') ? app(\App\Services\Engage\AlertHealth::class)->problems() : [],
             // A workspace that still holds the practice leads says so where the person lands, with the way out.
             'sourceProblems' => $user->can('manage') ? app(\App\Services\Leads\SourceHealth::class)->problems() : collect(),
+            'setup' => $user->can('manage') ? $this->setup() : null,
             'hasSample' => $user->can('manage') && app(\App\Services\Onboarding\SampleData::class)->exists(),
         ]);
+    }
+
+    /** First-run steps for people who can set things up. Null once all three are done, so it disappears by itself. @return array{steps:list<array<string,mixed>>,source:?LeadSource}|null */
+    private function setup(): ?array
+    {
+        $source = LeadSource::where('active', true)->orderBy('id')->first();
+        $steps = [
+            ['done' => $source !== null, 'title' => 'Connect a lead source', 'text' => 'Tell HizFlow where your enquiries come from.', 'href' => route('sources.index'), 'cta' => 'Connect'],
+            ['done' => Owner::query()->exists(), 'title' => 'Add a lead owner', 'text' => 'Someone has to be told when a lead arrives.', 'href' => route('owners.create'), 'cta' => 'Add owner'],
+            ['done' => Lead::query()->exists(), 'title' => 'Send a test lead', 'text' => 'See the reply timer start, with nothing real at stake.', 'href' => route('sources.index'), 'cta' => 'Send test lead', 'test' => $source !== null],
+        ];
+
+        return collect($steps)->every(fn ($step) => $step['done']) ? null : ['steps' => $steps, 'source' => $source];
     }
 
     /** The latest three events of each lead on the page, in one query, however long those leads' histories are. @return array<int,list<object>> */

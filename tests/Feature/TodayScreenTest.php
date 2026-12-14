@@ -123,4 +123,18 @@ class TodayScreenTest extends TestCase
         $this->assertStringContainsString('border-accent bg-accent-soft text-accent', $html, 'the chosen filter is highlighted');
         $this->assertStringNotContainsString('<select name="when"', $html);
     }
+
+    public function test_a_new_workspace_sees_the_setup_steps_and_they_go_once_everything_is_done(): void
+    {
+        $html = $this->actingAs($this->member($this->workspace))->get('/today')->assertOk()->getContent();
+        $this->assertStringContainsString('Get set up', $html);
+        $this->assertStringContainsString('Connect a lead source', $html);
+
+        $this->seedScoring();
+        $this->owner('Sam Turner');
+        $source = $this->source();
+        $this->webhook($source, $this->goodLead(['name' => 'Test Tina', 'email' => 'tina@testco.example', 'phone' => '+44 20 7946 0404']))->assertCreated();
+
+        $this->actingAs($this->member($this->workspace))->get('/today')->assertOk()->assertDontSee('Get set up');
+    }
 }
