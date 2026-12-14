@@ -1,4 +1,6 @@
-import '@fontsource-variable/geist';
+import '@fontsource-variable/hanken-grotesk';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
 // The CSP build: the page policy forbids unsafe-eval, so every expression below is a plain property or method.
 import Alpine from '@alpinejs/csp';
 // Sentences built in the browser are looked up in window.hzT (written by the page in the person's language); anything missing stays English.

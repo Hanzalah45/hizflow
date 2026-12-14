@@ -7,7 +7,7 @@
     <title>@yield('title') · {{ config('app.name') }}</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
-    <meta name="theme-color" content="#0E1726">
+    <meta name="theme-color" content="#134e3a">
     <link rel="apple-touch-icon" href="{{ asset('pwa/apple-touch-icon.png') }}">
     <script nonce="{{ $cspNonce ?? '' }}">
         try { var t = localStorage.getItem('rw-theme'); if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch (e) {}

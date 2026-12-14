@@ -14,9 +14,9 @@
     --ink: #1d1c1a;
     --ink-2: #5d5a53;
     --ink-3: #6f6b62;
-    --accent: #4b3fd8;
+    --accent: #134e3a;
     --accent-ink: #ffffff;
-    --accent-soft: #eeecfd;
+    --accent-soft: #e4efe9;
     --ok: #17734a;
     --ok-soft: #e6f4ed;
     --warn: #8a5a12;
@@ -25,7 +25,7 @@
     --late-ink: #ffffff;   /* text on a solid late (red) button: white on the dark red, dark on the light red of dark mode */
     --late-soft: #fbe9e7;
     /* Chart series, in a fixed order. Checked for colour-blind separation and contrast on the panel, light and dark. */
-    --chart-1: #4b3fd8;
+    --chart-1: #134e3a;
     --chart-2: #d97706;
     --chart-3: #0d9488;
     --shadow-pop: 0 1px 2px rgb(29 28 26 / .06), 0 8px 24px -8px rgb(29 28 26 / .12);
@@ -42,9 +42,9 @@
     --ink: #f2f0ec;
     --ink-2: #b0ada5;
     --ink-3: #918e87;
-    --accent: #9a90ff;
-    --accent-ink: #14122e;
-    --accent-soft: #232042;
+    --accent: #5fd0ac;
+    --accent-ink: #0b1f18;
+    --accent-soft: #14302a;
     --ok: #4cc38a;
     --ok-soft: #14291f;
     --warn: #e0a64a;
@@ -52,16 +52,16 @@
     --late: #ff7b72;
     --late-ink: #2b0f0d;
     --late-soft: #321a19;
-    --chart-1: #8578f0;
+    --chart-1: #5fd0ac;
     --chart-2: #c2740a;
     --chart-3: #12a594;
     --shadow-pop: 0 1px 2px rgb(0 0 0 / .4), 0 12px 32px -8px rgb(0 0 0 / .6);
 }
 
 @theme inline {
-    --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-    --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", monospace;
-    --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+    --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+    --font-serif: "Newsreader Variable", ui-serif, Georgia, serif;
     --color-canvas: var(--canvas);
     --color-surface: var(--surface);
     --color-surface-2: var(--surface-2);
@@ -117,7 +117,7 @@ body { background:
 @media (prefers-reduced-motion: reduce) { .rise, .live-dot { animation: none; } }
 
 @layer components {
-    /* Numbers that change (clocks, counts, phone numbers) use the same Geist as everything else, with equal-width digits so nothing jumps.
+    /* Numbers that change (clocks, counts, phone numbers) use the same Hanken Grotesk as everything else, with equal-width digits so nothing jumps.
        No separate monospace face: it spaced the digits and colons apart and read like a terminal. */
     .ltr-iso { direction: ltr; unicode-bidi: isolate; }
     .clock { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-feature-settings: "tnum", "cv11"; letter-spacing: -0.02em; direction: ltr; unicode-bidi: isolate; }

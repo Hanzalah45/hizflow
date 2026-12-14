@@ -1,9 +1,9 @@
 // HizFlow public website: "the decision record".
 // Direction: an editorial, documentary look for a product whose promise is accountable decisions. Warm paper and ink, one saffron
-// accent taken from the logo, a high-contrast display serif for statements, Geist for reading, Geist Mono for facts and labels.
+// accent taken from the logo, Newsreader for headlines, Hanken Grotesk for reading, IBM Plex Mono for times and labels.
 // Structure comes from hairline rules, numbered sections and annotated product plates, not from rounded cards or gradients.
 
-$font-family-sans-serif: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$font-family-sans-serif: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 $font-family-monospace: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 $font-size-base: 1.125rem;
 $line-height-base: 1.62;
@@ -39,8 +39,8 @@ $form-label-font-size: 0.875rem;
 @import 'bootstrap/scss/buttons';
 @import 'bootstrap/scss/helpers';
 @import 'bootstrap/scss/utilities/api';
-@import '@fontsource-variable/bricolage-grotesque/index.css';
-@import '@fontsource-variable/instrument-sans/index.css';
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/hanken-grotesk/index.css';
 @import '@fontsource/ibm-plex-mono/latin-400.css';
 @import '@fontsource/ibm-plex-mono/latin-500.css';
 
@@ -58,7 +58,7 @@ $form-label-font-size: 0.875rem;
   --saffron-ink: #b8451a;  // terracotta text
   --ok: #17694a;
   --clay: #a63b27;
-  --display: 'Bricolage Grotesque Variable', 'Instrument Sans Variable', system-ui, sans-serif;
+  --display: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
   --mono: var(--bs-font-monospace);
   --gutter: clamp(1.5rem, 4vw, 3rem);
 }
@@ -93,9 +93,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .site-header { position: sticky; top: 0; z-index: 60; background: var(--paper); border-bottom: 1px solid var(--rule); }
 .site-header .bar { display: flex; align-items: center; gap: 2.2rem; min-height: 4.4rem; }
 .brandmark { display: inline-flex; align-items: center; flex-shrink: 0; }
-.brandmark img, .footer-logo img { display: block; height: 2rem; width: auto; max-width: none; }   /* never squeezed by the header or the img rule above */
+.brandmark img, .footer-logo img { display: block; height: 2.35rem; width: auto; max-width: none; }   /* never squeezed by the header or the img rule above */
 .footer-logo { display: inline-block; margin-bottom: 1.25rem; }
-.footer-logo img { height: 2.4rem; }
+.footer-logo img { height: 2.7rem; }
 .site-nav { display: flex; flex: 1; align-items: center; }
 .site-menu { display: flex; align-items: center; gap: 0.2rem; flex: 1; margin: 0; padding: 0; list-style: none; }
 .site-menu > li { position: relative; }
@@ -380,15 +380,15 @@ $grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' wid
 
 body { background: var(--paper); }
 .display, h1, h2.display, .statement, .sec-head h2, .tour-row h3, .feature-article h2, .closing h2, .site-footer .big, .plan-col .price, .serif-row .t { font-family: var(--display); }
-h1, .display, h2.display { font-weight: 650; letter-spacing: -0.035em; line-height: 1.03; }
+h1, .display, h2.display { font-weight: 560; letter-spacing: -0.025em; line-height: 1.06; }
 h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
-h2 { font-weight: 650; letter-spacing: -0.03em; }
+h2 { font-weight: 560; letter-spacing: -0.02em; }
 em, .it { font-style: normal; font-family: inherit; font-weight: inherit; color: var(--saffron-ink); }
 .on-ink em, .site-footer em { color: #ef9a73; }
 .label { color: var(--saffron-ink); font-size: 0.8125rem; letter-spacing: 0.1em; }
 .on-ink .label { color: #ef9a73; }
 .sec-head { border-top: 0; padding-top: 0; }
-.sec-head h2, .statement, .tour-row h3, .feature-article h2 { font-weight: 650; letter-spacing: -0.03em; }
+.sec-head h2, .statement, .tour-row h3, .feature-article h2 { font-weight: 560; letter-spacing: -0.02em; }
 .statement { font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
 .page-hero { background: var(--paper); }
 .page-hero h1 { max-width: 20ch; }
@@ -596,12 +596,12 @@ em, .it { font-style: normal; font-family: inherit; font-weight: inherit; color:
 
 // ================================================================ brand pass (17 Nov): typeface, green, calmer surfaces
 // Decided after measuring 33 CRM home pages (about four in five use a brand typeface, not Inter) and asking ChatGPT, Gemini and Grok.
-// Headline: Bricolage Grotesque. Text and interface: Instrument Sans. Times, scores and rules: IBM Plex Mono.
+// Headline: Newsreader. Text and interface: Hanken Grotesk. Times, scores and rules: IBM Plex Mono.
 // Brand green for actions and dark panels; terracotta only for clocks, misses and urgency. No gradients, no blur.
 h1, h2, h3, .display, .pv-h2 { font-family: var(--display); font-optical-sizing: auto; }
-h1, .display, h2.display, .pv-hero h1 { font-weight: 700; letter-spacing: -0.028em; line-height: 1.02; }
-h2, .pv-h2 { font-weight: 650; letter-spacing: -0.024em; }
-.pv-h2 span, .pv-hero h1 span { font-weight: 500; }
+h1, .display, h2.display, .pv-hero h1 { font-weight: 520; letter-spacing: -0.022em; line-height: 1.05; }
+h2, .pv-h2 { font-weight: 540; letter-spacing: -0.018em; }
+.pv-h2 span, .pv-hero h1 span { font-weight: 440; }
 body { font-feature-settings: 'ss01' 0; letter-spacing: 0; }
 .site-header { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .btn-ink, .btn-ink:hover, .btn-saffron, .btn-saffron:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
