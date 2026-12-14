@@ -13,7 +13,7 @@
     <div class="wrap">
         <div class="inner">
             <p class="label">{{ __('Legal') }}</p>
-            <h1>{{ __('Data processing terms (draft)') }}</h1>
+            <h1>{{ \App\Site\LegalFacts::final() ? __('Data processing terms') : __('Data processing terms (draft)') }}</h1>
         </div>
     </div>
 </header>
