@@ -40,6 +40,7 @@
                     <li><span>{{ __('Pipeline report') }}</span><p>{{ __('Open and weighted value, forecast by expected close month, win rate, sources that convert, owners and stalled deals.') }}</p></li>
                     <li><span>{{ __('Automations') }}</span><p>{{ __('Rule-based, inside the CRM only, recorded and loop-safe.') }}</p></li>
                     <li><span>{{ __('Teams and access') }}</span><p>{{ __('Five roles, invitations, an audit log, teams, a choice of what members can see, tightenable export and review permissions, and separate workspaces for each customer.') }}</p></li>
+                    <li><span>{{ __('Your data') }}</span><p>{{ __('Custom fields in Settings, a read-only calendar feed, two-factor sign-in, and a privacy page in Settings where a person\'s data is downloaded or erased.') }}</p></li>
                     <li><span>{{ __('Plans and limits') }}</span><p>{{ __('A 14-day free trial with no card, backend-enforced limits, and read-only mode after expiry.') }}</p></li>
                     <li><span>{{ __('Signup') }}</span><p>{{ __('Email verification, password reset and onboarding with optional labelled sample data. The emails go through the configured mailer; sending through a real mail provider has not been verified.') }}</p></li>
                 </ul>
@@ -78,9 +79,8 @@
                 <tbody>
                     <tr><th scope="row">{{ __('Forecasting models') }}</th><td>{{ __('Forecasts that learn from your history. Today there is a weighted view and a forecast by expected close date, based on your own probabilities.') }}</td><td><span class="mark mark-planned">{{ __('Planned') }}</span></td></tr>
                     <tr><th scope="row">{{ __('Visual workflow builder') }}</th><td>{{ __('A drag-and-drop way to chain actions. Today automations are written as rules in a form.') }}</td><td><span class="mark mark-planned">{{ __('Planned') }}</span></td></tr>
-                    <tr><th scope="row">{{ __('CRM depth') }}</th><td>{{ __('Gmail and Outlook mailbox sync, calendar sync, custom fields and a mobile app.') }}</td><td><span class="mark mark-planned">{{ __('Planned') }}</span></td></tr>
-                    <tr><th scope="row">{{ __('AI assistance beyond reading messages') }}</th><td>{{ __('Suggested next steps and summaries, with the reasoning shown.') }}</td><td><span class="mark mark-planned">{{ __('Planned') }}</span></td></tr>
-                    <tr><th scope="row">{{ __('Self-service data export and deletion') }}</th><td>{{ __('Today we do both by hand when asked.') }}</td><td><span class="mark mark-planned">{{ __('Planned') }}</span></td></tr>
+                    <tr><th scope="row">{{ __('CRM depth') }}</th><td>{{ __('Gmail and Outlook mailbox sync, two-way calendar sync and a mobile app. Today custom fields are set in Settings, and the calendar can be subscribed to as a read-only feed.') }}</td><td><span class="mark mark-planned">{{ __('Planned') }}</span></td></tr>
+                    <tr><th scope="row">{{ __('AI assistance beyond reading messages') }}</th><td>{{ __('Suggested next steps, with the reasoning shown. Today a call summary can be drafted from a transcript, and a person checks it.') }}</td><td><span class="mark mark-planned">{{ __('Planned') }}</span></td></tr>
                     <tr><th scope="row">{{ __('A third-party security audit') }}</th><td>{{ __('Two-factor sign-in is already in the app. An outside audit is not done yet. See the') }} <a href="{{ route('site.security') }}">{{ __('Security page') }}</a> {{ __('for what is and is not in place.') }}</td><td><span class="mark mark-planned">{{ __('Planned') }}</span></td></tr>
                     <tr><th scope="row">{{ __('Spreadsheet export') }}</th><td>{{ __('Export to Excel files. Today export is CSV, which Excel opens.') }}</td><td><span class="mark mark-planned">{{ __('Planned') }}</span></td></tr>
                 </tbody>
