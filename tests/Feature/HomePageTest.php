@@ -12,7 +12,7 @@ class HomePageTest extends TestCase
         $html = $this->get('/')->assertOk()->getContent();
 
         $positions = [];
-        foreach (['Every enquiry gets an owner', 'Enquiries arrive from', 'A missed enquiry is a missed job', 'An owner, the moment it arrives', 'A deadline to reply', 'Every call, email and WhatsApp', 'From enquiry to won', 'Watch one enquiry', 'Different work', 'See whether your team', 'What people ask', 'See your own enquiries on the clock'] as $marker) {
+        foreach (['Every enquiry gets an owner', 'Enquiries arrive from', 'A missed enquiry is a missed job', 'An owner, the moment it arrives', 'A deadline to reply', 'Every call, email and WhatsApp', 'From enquiry to won', 'See whether your team', 'Different work', 'Keep your forms and tools', 'What people ask', 'From the blog', 'See your own enquiries on the clock'] as $marker) {
             $pos = strpos($html, $marker);
             $this->assertNotFalse($pos, "Home page is missing: {$marker}");
             $positions[] = $pos;
@@ -21,7 +21,8 @@ class HomePageTest extends TestCase
         sort($sorted);
         $this->assertSame($sorted, $positions, 'The sections must stay in story order.');
         $this->assertSame(1, preg_match_all('/<h1[\s>]/', $html));
-        $this->assertStringContainsString('data-demo data-step="5"', $html);          // the finished state is in the HTML
+        $this->assertStringContainsString('data-hero-demo', $html);                    // the hero demo is in the HTML
+        $this->assertStringContainsString('data-mini data-steps="4" data-m="3"', $html); // mini demos render their finished state
         foreach (['p-clinic', 'p-home', 'p-salon', 'p-property'] as $id) {
             $this->assertStringContainsString('id="'.$id.'"', $html);
         }

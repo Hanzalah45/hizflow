@@ -169,57 +169,24 @@
             </div>
             <div class="media pv-reveal">@include('site.partials.motion.pipeline')</div>
         </div>
-    </div>
-</section>
 
-{{-- 5. The response clock, live --}}
-<section class="section clockband" style="padding-top:0">
-    <div class="wrap">
-        <div class="band on-dark">
-            <div class="grid2">
-                <div class="pv-reveal">
-                    <p class="label">{{ __('The response clock') }}</p>
-                    <h2 style="margin-top:0.875rem">{{ __('Watch one enquiry go from arrival to reply') }}</h2>
-                    <p class="lede" style="margin-top:1.125rem">{{ __('This is the path every enquiry follows. If the owner had not replied in time, the next step would have happened on its own.') }}</p>
-                    <ol class="clock-path">
-                        <li><span class="tt">0:00</span><span><b>{{ __('Olivia gets it') }}</b><span class="d">{{ __('The enquiry, the reason, and a 5-minute clock') }}</span></span></li>
-                        <li class="late"><span class="tt">5:00</span><span><b>{{ __('If time runs out') }}</b><span class="d">{{ __('The miss is recorded and the managers you chose are alerted') }}</span></span></li>
-                        <li><span class="tt">5:00</span><span><b>{{ __('Ryan gets it') }}</b><span class="d">{{ __('A fresh deadline starts, and the first miss stays on the record') }}</span></span></li>
-                    </ol>
-                </div>
-                <div class="demo" data-demo data-step="5" role="img" aria-label="{{ __('An animated example: a new enquiry arrives, is scored, given to Olivia with a five-minute deadline, and is answered on time.') }}">
-                    <div class="pv-win">
-                        <div class="pv-win-bar"><i></i><i></i><i></i><span>{{ __('HizFlow · Enquiries') }}</span></div>
-                        <div class="app-body">
-                            <div class="d-feed">
-                                <div class="d-lead">
-                                    <div class="d-src">{{ __('Website form · 10:02') }}</div>
-                                    <span class="d-name">{{ __('Sarah Johnson') }}</span>
-                                    <span class="d-msg">{{ __('“Hi, my boiler stopped working this morning. Can someone come out today?”') }}</span>
-                                    <div class="d-chips"><em class="hot">{{ __('Hot · 82') }}</em><em>{{ __('Wants it today') }}</em><em>{{ __('Phone number given') }}</em></div>
-                                    <div class="d-owner"><span class="d-av" data-av>O</span><span><b data-owner>{{ __('Olivia, on call') }}</b></span></div>
-                                </div>
-                                <ul class="d-log">
-                                    <li>{{ __('10:02 · Received and scored') }}</li>
-                                    <li>{{ __('10:03 · Given to Olivia, 5 min to reply') }}</li>
-                                    <li class="is-ok">{{ __('10:05 · Olivia replied in 2 min 48 s') }}</li>
-                                </ul>
-                            </div>
-                            <div class="d-side">
-                                <div class="d-ring">
-                                    <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="d-track" cx="60" cy="60" r="52" fill="none" stroke-width="7"/><circle class="d-arc" data-arc cx="60" cy="60" r="52" fill="none" stroke-width="7" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg>
-                                    <div class="d-time" data-time>02:48<small>{{ __('to reply') }}</small></div>
-                                </div>
-                                <div class="d-state" data-state>{{ __('Answered on time') }}</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="d-phone"><b>{{ __('New enquiry for you') }}</b><span class="d-av">O</span><span>{{ __('Sarah Johnson · boiler repair · reply within 5 minutes') }}</span></div>
-                </div>
+        <div class="feature">
+            <div class="copy pv-reveal">
+                <p class="label">{{ __('Missed-lead reports') }}</p>
+                <h3>{{ __('See whether your team actually follows up') }}</h3>
+                <p class="lede">{{ __('How fast enquiries get a first reply, what is overdue right now, and which source gets answered quickest.') }}</p>
+                <ul class="checks">
+                    <li>{{ __('Median time to first contact and share within the deadline') }}</li>
+                    <li>{{ __('Source report: which channel brings work worth chasing') }}</li>
+                    <li>{{ __('Every miss kept, so the numbers can be trusted') }}</li>
+                </ul>
+                <a class="hz-link" href="{{ route('site.platform') }}#visibility">{{ __('Reports') }}</a>
             </div>
+            <div class="media pv-reveal">@include('site.partials.motion.report')</div>
         </div>
     </div>
 </section>
+
 
 {{-- 6. The journey videos: one real screen recording per job. A job whose file is missing is left out. --}}
 @php($journeys = collect(config('journeys'))->filter(fn ($j) => file_exists(public_path('videos/journey-'.$j['id'].'.mp4')))->values())
@@ -289,25 +256,6 @@
     </div>
 </section>
 
-{{-- 8. Owner's view + team and privacy --}}
-<section class="section on-tint">
-    <div class="wrap">
-        <div class="feature">
-            <div class="copy pv-reveal">
-                <p class="label">{{ __('Missed-lead reports') }}</p>
-                <h3>{{ __('See whether your team actually follows up') }}</h3>
-                <p class="lede">{{ __('How fast enquiries get a first reply, what is overdue right now, and which source gets answered quickest.') }}</p>
-                <ul class="checks">
-                    <li>{{ __('Median time to first contact and share within the deadline') }}</li>
-                    <li>{{ __('Source report: which channel brings work worth chasing') }}</li>
-                    <li>{{ __('Every miss kept, so the numbers can be trusted') }}</li>
-                </ul>
-                <a class="hz-link" href="{{ route('site.platform') }}#visibility">{{ __('Reports') }}</a>
-            </div>
-            <div class="media pv-reveal">@include('site.partials.motion.report')</div>
-        </div>
-    </div>
-</section>
 
 <section class="section" id="connect">
     <div class="wrap">
@@ -328,6 +276,8 @@
         <p class="hub-foot pv-reveal"><a class="hz-link" href="{{ route('site.integrations') }}">{{ __('See every integration and its status') }}</a></p>
     </div>
 </section>
+
+@include('site.partials.reviews')
 
 <section class="section" style="padding-bottom:0">
     <div class="wrap">
@@ -407,7 +357,6 @@
 </section>
 
 {{-- Founder note: only after the owner approved the text --}}
-@include('site.partials.reviews')
 
 @php($founder = config('site.founder'))
 @if(($founder['approved'] ?? false) && ! empty($founder['note']))
@@ -427,6 +376,24 @@
 @endif
 
 {{-- 10. Questions --}}
+
+<section class="section{{ ($founder['approved'] ?? false) ? '' : ' on-tint' }}">
+    <div class="wrap">
+        <div class="sec-intro center pv-reveal">
+            <p class="label">{{ __('Questions') }}</p>
+            <h2>{{ __('What people ask before they start') }}</h2>
+        </div>
+        <div class="faq">
+            <details><summary>{{ __('Does it replace my CRM?') }}</summary><p>{{ __('It can. Every enquiry becomes a contact and a deal in the built-in CRM, with notes, calls, meetings, tasks and a pipeline report. If you already use another CRM, enquiries can still be sent to it.') }}</p></details>
+            <details><summary>{{ __('What happens when nobody answers in time?') }}</summary><p>{{ __('The enquiry moves to the next best owner who has room, a fresh deadline starts, and the miss stays on the record. The people you chose are alerted by email, and by Slack or WhatsApp where you have connected them.') }}</p></details>
+            <details><summary>{{ __('Where can enquiries come from?') }}</summary><p>{{ __('Your website forms and any tool that can send a signed web request, Meta and Google lead ads, and WhatsApp. Duplicates are linked and spam is flagged.') }}</p></details>
+            <details><summary>{{ __('Who decides how long a reply may take?') }}</summary><p>{{ __('You do. Set a deadline for hot, warm and cold enquiries, choose working hours, and decide who is alerted when one is missed.') }}</p></details>
+            <details><summary>{{ __('Does it write replies for me?') }}</summary><p>{{ __('It suggests wording and keeps saved replies. A person always sends the reply, and only a human contact stops the clock.') }}</p></details>
+            <details><summary>{{ __('How does the free trial work?') }}</summary><p>{{ __('Fourteen days, no card needed. See the') }} <a href="{{ route('site.pricing') }}">{{ __('pricing page') }}</a> {{ __('for the details.') }}</p></details>
+        </div>
+    </div>
+</section>
+
 <section class="section" id="blog">
     <div class="wrap">
         <div class="sec-intro pv-reveal blog-head">
@@ -443,23 +410,6 @@
                 </a></li>
             @endforeach
         </ul>
-    </div>
-</section>
-
-<section class="section{{ ($founder['approved'] ?? false) ? '' : ' on-tint' }}">
-    <div class="wrap">
-        <div class="sec-intro center pv-reveal">
-            <p class="label">{{ __('Questions') }}</p>
-            <h2>{{ __('What people ask before they start') }}</h2>
-        </div>
-        <div class="faq">
-            <details><summary>{{ __('Does it replace my CRM?') }}</summary><p>{{ __('It can. Every enquiry becomes a contact and a deal in the built-in CRM, with notes, calls, meetings, tasks and a pipeline report. If you already use another CRM, enquiries can still be sent to it.') }}</p></details>
-            <details><summary>{{ __('What happens when nobody answers in time?') }}</summary><p>{{ __('The enquiry moves to the next best owner who has room, a fresh deadline starts, and the miss stays on the record. The people you chose are alerted by email, and by Slack or WhatsApp where you have connected them.') }}</p></details>
-            <details><summary>{{ __('Where can enquiries come from?') }}</summary><p>{{ __('Your website forms and any tool that can send a signed web request, Meta and Google lead ads, and WhatsApp. Duplicates are linked and spam is flagged.') }}</p></details>
-            <details><summary>{{ __('Who decides how long a reply may take?') }}</summary><p>{{ __('You do. Set a deadline for hot, warm and cold enquiries, choose working hours, and decide who is alerted when one is missed.') }}</p></details>
-            <details><summary>{{ __('Does it write replies for me?') }}</summary><p>{{ __('It suggests wording and keeps saved replies. A person always sends the reply, and only a human contact stops the clock.') }}</p></details>
-            <details><summary>{{ __('How does the free trial work?') }}</summary><p>{{ __('Fourteen days, no card needed. See the') }} <a href="{{ route('site.pricing') }}">{{ __('pricing page') }}</a> {{ __('for the details.') }}</p></details>
-        </div>
     </div>
 </section>
 
