@@ -122,7 +122,7 @@
                 </ul>
                 <a class="hz-link" href="{{ route('site.platform') }}#intake">{{ __('How enquiries come in') }}</a>
             </div>
-            <div class="media pv-reveal"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>{{ __('Leads') }}</span></div><x-site.shot image="leads" sizes="(min-width: 992px) 720px, 100vw" alt="{{ __('The HizFlow leads list with owners, temperature, a Missed deadline badge on two leads and a Reply due in 6 min badge on another') }}" /></div></div>
+            <div class="media pv-reveal">@include('site.partials.motion.leads')</div>
         </div>
 
         <div class="feature flip">
@@ -137,7 +137,7 @@
                 </ul>
                 <a class="hz-link" href="{{ route('site.platform') }}#routing">{{ __('How the response clock works') }}</a>
             </div>
-            <div class="media pv-reveal"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>{{ __('Response time') }}</span></div><x-site.shot image="sla" sizes="(min-width: 992px) 720px, 100vw" alt="{{ __('The HizFlow response time settings: minutes for hot, warm and cold leads, fast track and second window, manager email, and an explanation of how escalation works') }}" /></div></div>
+            <div class="media pv-reveal">@include('site.partials.motion.sla')</div>
         </div>
 
         <div class="feature">
@@ -167,7 +167,7 @@
                 </ul>
                 <a class="hz-link" href="{{ route('site.platform') }}#reports">{{ __('Pipeline and reports') }}</a>
             </div>
-            <div class="media pv-reveal"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>{{ __('Pipeline') }}</span></div><x-site.shot image="deals" sizes="(min-width: 992px) 720px, 100vw" alt="{{ __('The HizFlow pipeline board with New, Qualified, Proposal, Negotiation and Won columns, each with deal count and value, and deal cards with owners') }}" /></div></div>
+            <div class="media pv-reveal">@include('site.partials.motion.pipeline')</div>
         </div>
     </div>
 </section>
