@@ -378,7 +378,7 @@
 @if(($founder['approved'] ?? false) && ! empty($founder['note']))
 <section class="pv-panel pv-sand pv-reveal" id="founder">
     <div class="pv-founder">
-        @if(! empty($founder['photo']))<img class="pv-founder-photo" src="{{ asset($founder['photo']) }}" srcset="{{ asset(str_replace('.jpg', '-224.jpg', $founder['photo'])) }} 224w, {{ asset($founder['photo']) }} 400w" sizes="112px" width="112" height="112" loading="lazy" alt="{{ $founder['name'] }}, {{ __($founder['role']) }}">@endif
+        @if(! empty($founder['photo']))<img class="pv-founder-photo" src="{{ asset($founder['photo']) }}" srcset="{{ asset(str_replace('.jpg', '-224.jpg', $founder['photo'])) }} 224w, {{ asset($founder['photo']) }} 400w" sizes="112px" width="112" height="112" loading="lazy" alt="{{ $founder['name'] }} Sohail, {{ __($founder['role']) }} of HizFlow">@endif
         <div>
             <p class="pv-kicker">{{ __('From the team') }}</p>
             <h2 class="pv-h2" style="max-width:24ch">{{ __($founder['title']) }}</h2>

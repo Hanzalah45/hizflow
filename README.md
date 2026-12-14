@@ -6,7 +6,7 @@ Leads from forms and ads need to be trusted, de-duplicated, given to the right o
 
 HizFlow receives leads from forms, ad platforms and automation tools through **signed webhooks**, cleans and de-duplicates them, **scores** them with explainable rules, **routes** each one to the right owner, and **saves it to a CRM** with retries when the CRM is down. Every step is logged and visible in an operations dashboard.
 
-A CoreHives portfolio project. All people, companies and leads in the demo data are invented. The CRM is a bundled mock and notifications are only recorded: **nothing leaves the application.**
+A solo project by Hanzalah Sohail. All people, companies and leads in the demo data are invented. The CRM is a bundled mock and notifications are only recorded: **nothing leaves the application.**
 
 ## Run it locally (Laragon / Windows)
 
@@ -97,7 +97,7 @@ All rights reserved. The code is available to view for evaluation; see [LICENSE]
 
 ## About the author
 
-Built by Hanzalah Sohail, Stripe certified Professional Payments Developer and Co-Founder and CTO of CoreHives. I fix and build Stripe, PayPal and custom payment gateway integrations in Laravel, Node.js, Next.js, Python and WordPress.
+Built by Hanzalah Sohail, Stripe certified Professional Payments Developer and software developer. I fix and build Stripe, PayPal and custom payment gateway integrations in Laravel, Node.js, Next.js, Python and WordPress.
 
 - Hire a Stripe developer: https://hanzalah-seikhai.vercel.app/stripe-developer/
 - Portfolio: https://hanzalah-seikhai.vercel.app

@@ -5,7 +5,7 @@
  * statuses are "available", "built" (written and tested against faked responses, not yet run on a live account) or "planned".
  */
 return [
-    'company' => env('SITE_COMPANY', 'CoreHives'),
+    'company' => env('SITE_COMPANY', 'HizFlow'),
 
     // Where contact and demo requests are emailed. Requests are always stored; leave empty to only store them.
     'contact_email' => env('SITE_CONTACT_EMAIL'),
@@ -91,11 +91,11 @@ return [
     'founder' => [
         'approved' => (bool) env('SITE_FOUNDER_APPROVED', true),   // approved by the owner on 17 Nov 2026; set SITE_FOUNDER_APPROVED=false to hide it
         'name' => 'Hanzalah',
-        'role' => 'CTO and co-founder, CoreHives',
+        'role' => 'Founder',
         'photo' => env('SITE_FOUNDER_PHOTO', 'images/founder/hanzalah.jpg'),
         'title' => 'Why we are starting with a small pilot',
         'note' => [
-            'HizFlow is built by CoreHives. Before a wider launch we are opening a small founding pilot, so we can set each workspace up with you and learn from how your team uses it.',
+            'HizFlow is built by one person, Hanzalah Sohail, in Karachi. Before a wider launch we are opening a small founding pilot, so we can set each workspace up with you and learn from how your team uses it.',
             'You will see the price and the cancellation terms before you pay. If something does not fit your kind of enquiry, tell us. That is what the pilot is for.',
         ],
     ],

@@ -554,7 +554,6 @@
  "CSV": "CSV",
  "CSV file": "ملف CSV",
  "CSV or Excel file (up to 2 MB, 5,000 rows)": "ملف CSV أو Excel (حتى 2 MB، و5,000 صف)",
- "CTO and co-founder, CoreHives": "المدير التقني والشريك المؤسس، CoreHives",
  "Calculated": "محسوب",
  "Calendar": "التقويم",
  "Calendar address switched off. Calendars that used it will stop updating.": "أُوقف عنوان التقويم. ستتوقف التقاويم التي استخدمته عن التحديث.",
@@ -1157,7 +1156,6 @@
  "HizFlow has a free trial, a public demo and an automated test suite. It does not yet have a roster of customers, a third-party security audit or a live-verified WhatsApp connection, and we would rather you heard that from us.": "لدى HizFlow تجربة مجانية وعرض تجريبي عام ومجموعة اختبارات آلية. وليس لديه بعد قائمة عملاء ولا تدقيق أمني من جهة خارجية ولا اتصال WhatsApp تم التحقق منه على حساب حقيقي، ونفضل أن تسمع ذلك منا.",
  "HizFlow has not tried to save this lead to the CRM yet.": "لم يحاول HizFlow حفظ هذا العميل المحتمل في CRM بعد.",
  "HizFlow is built around one job: every enquiry gets an owner and a deadline, and what happens next is on the record. This page describes who does what in that job. It is written from how the product works, not from customer stories. There are no customers to quote yet.": "بُني HizFlow حول مهمة واحدة: كل استفسار يحصل على مسؤول وموعد نهائي، وما يحدث بعد ذلك مسجل. تصف هذه الصفحة من يفعل ماذا في هذه المهمة. كُتبت انطلاقا من طريقة عمل المنتج، لا من قصص العملاء. لا يوجد عملاء بعد لنقتبس منهم.",
- "HizFlow is built by CoreHives. Before a wider launch we are opening a small founding pilot, so we can set each workspace up with you and learn from how your team uses it.": "HizFlow من تطوير CoreHives. قبل إطلاق أوسع نفتح تجربة تأسيسية صغيرة، لنتمكن من إعداد كل مساحة عمل معك والتعلم من كيفية استخدام فريقك لها.",
  "HizFlow is running as an app on this device.": "يعمل HizFlow كتطبيق على هذا الجهاز.",
  "HizFlow now includes a built-in CRM in an early form. Where it goes next (better forecasting, a visual workflow builder, email sync) is a plan, listed as such on the": "يتضمن HizFlow الآن CRM مدمجًا في صورة مبكرة. وما سيأتي بعد ذلك (توقعات أفضل، ومنشئ سير عمل مرئي، ومزامنة البريد) خطة، وهو مدرج على هذا النحو في",
  "HizFlow portal tour video": "فيديو جولة بوابة HizFlow",
@@ -3555,5 +3553,7 @@
  "Meta did not accept the saved details (answer :status). Check the Phone number ID and the access token.": "لم يقبل Meta التفاصيل المحفوظة (الرد :status). تحقق من معرّف رقم الهاتف ورمز الوصول.",
  "Meta could not be reached. Try again in a moment.": "تعذر الوصول إلى Meta. حاول مرة أخرى بعد قليل.",
  "Step-by-step guide to connecting your tools": "دليل خطوة بخطوة لربط أدواتك",
- "Check with Meta": "التحقق لدى Meta"
+ "Check with Meta": "التحقق لدى Meta",
+ "Founder": "المؤسس",
+ "HizFlow is built by one person, Hanzalah Sohail, in Karachi. Before a wider launch we are opening a small founding pilot, so we can set each workspace up with you and learn from how your team uses it.": "يبني HizFlow شخص واحد، Hanzalah Sohail، في كراتشي. قبل إطلاق أوسع نفتح تجربة تأسيسية صغيرة لنُعدّ كل مساحة عمل معك ونتعلم من طريقة استخدام فريقك لها."
 }

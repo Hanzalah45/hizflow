@@ -554,7 +554,6 @@
  "CSV": "CSV",
  "CSV file": "CSV फ़ाइल",
  "CSV or Excel file (up to 2 MB, 5,000 rows)": "CSV या Excel फ़ाइल (2 MB तक, 5,000 पंक्तियाँ)",
- "CTO and co-founder, CoreHives": "CTO और सह-संस्थापक, CoreHives",
  "Calculated": "गणना की गई",
  "Calendar": "कैलेंडर",
  "Calendar address switched off. Calendars that used it will stop updating.": "कैलेंडर पता बंद कर दिया गया। जिन कैलेंडर में यह इस्तेमाल हुआ था, वे अपडेट होना बंद कर देंगे।",
@@ -1157,7 +1156,6 @@
  "HizFlow has a free trial, a public demo and an automated test suite. It does not yet have a roster of customers, a third-party security audit or a live-verified WhatsApp connection, and we would rather you heard that from us.": "HizFlow का मुफ़्त ट्रायल, सार्वजनिक डेमो और एक ऑटोमेटेड टेस्ट सूट है। उसके पास अभी ग्राहकों की सूची, किसी तीसरे पक्ष का सिक्योरिटी ऑडिट या लाइव सत्यापित WhatsApp कनेक्शन नहीं है, और हम चाहेंगे कि आप यह हमसे ही सुनें।",
  "HizFlow has not tried to save this lead to the CRM yet.": "HizFlow ने अभी इस लीड को CRM में सेव करने की कोशिश नहीं की है।",
  "HizFlow is built around one job: every enquiry gets an owner and a deadline, and what happens next is on the record. This page describes who does what in that job. It is written from how the product works, not from customer stories. There are no customers to quote yet.": "HizFlow एक ही काम के इर्द-गिर्द बना है: हर पूछताछ को एक ज़िम्मेदार व्यक्ति और एक समय-सीमा मिले, और आगे जो होता है वह रिकॉर्ड में रहे। यह पेज बताता है कि उस काम में कौन क्या करता है। इसे प्रोडक्ट के काम करने के तरीके से लिखा गया है, ग्राहकों की कहानियों से नहीं। अभी उद्धृत करने के लिए कोई ग्राहक नहीं हैं।",
- "HizFlow is built by CoreHives. Before a wider launch we are opening a small founding pilot, so we can set each workspace up with you and learn from how your team uses it.": "HizFlow को CoreHives ने बनाया है। बड़े लॉन्च से पहले हम एक छोटा संस्थापक पायलट खोल रहे हैं, ताकि हर वर्कस्पेस आपके साथ मिलकर सेट अप कर सकें और आपकी टीम के इस्तेमाल से सीख सकें।",
  "HizFlow is running as an app on this device.": "HizFlow इस डिवाइस पर ऐप के रूप में चल रहा है।",
  "HizFlow now includes a built-in CRM in an early form. Where it goes next (better forecasting, a visual workflow builder, email sync) is a plan, listed as such on the": "HizFlow में अब शुरुआती रूप में एक बिल्ट-इन CRM शामिल है। आगे क्या होगा (बेहतर पूर्वानुमान, विज़ुअल वर्कफ़्लो बिल्डर, ईमेल सिंक) वह योजना है, और इस पर वैसा ही लिखा गया है:",
  "HizFlow portal tour video": "HizFlow पोर्टल टूर वीडियो",
@@ -3555,5 +3553,7 @@
  "Meta did not accept the saved details (answer :status). Check the Phone number ID and the access token.": "Meta ने सेव किए गए विवरण स्वीकार नहीं किए (जवाब :status)। फ़ोन नंबर ID और एक्सेस टोकन जाँचें।",
  "Meta could not be reached. Try again in a moment.": "Meta तक पहुँचा नहीं जा सका। थोड़ी देर में फिर कोशिश करें।",
  "Step-by-step guide to connecting your tools": "अपने टूल कनेक्ट करने की चरण-दर-चरण गाइड",
- "Check with Meta": "Meta से जाँचें"
+ "Check with Meta": "Meta से जाँचें",
+ "Founder": "संस्थापक",
+ "HizFlow is built by one person, Hanzalah Sohail, in Karachi. Before a wider launch we are opening a small founding pilot, so we can set each workspace up with you and learn from how your team uses it.": "HizFlow को कराची में एक ही व्यक्ति, Hanzalah Sohail, ने बनाया है। व्यापक लॉन्च से पहले हम एक छोटा संस्थापक पायलट खोल रहे हैं, ताकि हर वर्कस्पेस आपके साथ सेट कर सकें और आपकी टीम के उपयोग से सीख सकें।"
 }
