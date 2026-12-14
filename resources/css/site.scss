@@ -1147,3 +1147,4 @@ h1 em, h2 em, .page-hero h1 em { color: inherit; }
 .blog-meta { font-family: var(--mono); font-size: 0.75rem; color: var(--primary); }
 .blog-go { margin-top: auto; padding-top: 0.5rem; color: var(--primary); font-weight: 600; font-size: 0.9375rem; }
 @media (max-width: 991.98px) { .blog-grid { grid-template-columns: 1fr; } }
+.rev-soon { display: grid; gap: 0.15rem; min-width: 200px; padding: 1rem 1.25rem; border: 1px dashed var(--line-strong); border-radius: var(--r-lg); color: var(--ink); }

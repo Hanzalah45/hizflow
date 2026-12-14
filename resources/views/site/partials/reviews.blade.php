@@ -1,12 +1,18 @@
-{{-- Review profiles (config site.reviews). A platform shows once its link is set. Stars show only when the rating and count are copied from the real profile. --}}
+{{-- Review profiles (config site.reviews). With links set, each platform is a card; stars only when the real rating and count are
+     copied from the profile. With no links yet, the section says plainly that reviews are not in yet. No logos, no stars, no numbers. --}}
 @php($reviews = collect(config('site.reviews', [])))
-@if($reviews->isNotEmpty())
 <section class="section reviews-band" id="reviews" aria-label="{{ __('Reviews') }}">
     <div class="wrap">
         <div class="sec-intro center pv-reveal">
             <p class="label">{{ __('Reviews') }}</p>
-            <h2 class="h3">{{ __('Read reviews of HizFlow, or leave your own') }}</h2>
+            @if($reviews->isNotEmpty())
+                <h2 class="h3">{{ __('Read reviews of HizFlow, or leave your own') }}</h2>
+            @else
+                <h2 class="h3">{{ __('Reviews from the first pilot users are on the way') }}</h2>
+                <p class="lede">{{ __('HizFlow is new, so there are no public reviews yet. We will not show any until real users have written them.') }}</p>
+            @endif
         </div>
+        @if($reviews->isNotEmpty())
         <ul class="rev-list pv-reveal">
             @foreach($reviews as $r)
                 <li>
@@ -23,6 +29,13 @@
                 </li>
             @endforeach
         </ul>
+        @else
+        <ul class="rev-list pv-reveal">
+            @foreach(['Trustpilot', 'G2', 'Capterra', 'Google'] as $name)
+                <li><div class="rev-soon"><span class="rev-name">{{ $name }}</span><span class="rev-score">{{ __('No reviews yet') }}</span></div></li>
+            @endforeach
+        </ul>
+        <p class="hub-foot pv-reveal"><a class="hz-link" href="{{ route('site.contact', ['interest' => 'paid_plans']) }}">{{ __('Join the pilot and be one of the first to review') }}</a></p>
+        @endif
     </div>
 </section>
-@endif

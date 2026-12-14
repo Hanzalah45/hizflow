@@ -6,10 +6,10 @@ use Tests\TestCase;
 
 class ReviewProfilesTest extends TestCase
 {
-    public function test_no_review_section_until_a_link_is_set(): void
+    public function test_without_links_the_section_says_there_are_no_reviews_yet(): void
     {
         config(['site.reviews' => []]);
-        $this->get('/')->assertOk()->assertDontSee('id="reviews"', false)->assertSee('From the blog');
+        $this->get('/')->assertOk()->assertSee('id="reviews"', false)->assertSee('No reviews yet')->assertDontSee('out of 5')->assertDontSee('rev-stars', false)->assertSee('From the blog');
     }
 
     public function test_a_link_shows_the_card_without_a_made_up_rating(): void
