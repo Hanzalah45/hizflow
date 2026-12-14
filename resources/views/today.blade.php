@@ -51,8 +51,7 @@
     <div class="flex min-w-0 flex-1 flex-col">
         <header class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 pt-6 pb-5 md:px-8">
             <div class="min-w-0">
-                <p class="text-[13px] text-ink-3">{{ $greeting }}, {{ $firstName }}</p>
-                <h1 class="mt-0.5 text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">
+                <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">
                     @if ($queue->isEmpty() && $filtering)
                         {{ __('No lead matches these filters.') }}
                     @elseif ($queue->isEmpty())
@@ -85,26 +84,23 @@
             <p class="mx-5 mb-3 rounded-xl bg-accent-soft px-4 py-2 text-[13px] text-ink-2 md:mx-8" role="note"><b class="font-medium text-ink">{{ __('You are looking at practice leads.') }}</b> {{ __('They let you explore HizFlow and never reach your real customers. Alerts for them go to made-up people.') }} <a href="{{ route('workspace.edit') }}#sample-data" class="font-medium text-accent underline">{{ __('Remove them when you are ready') }}</a>.</p>
         @endif
         @if ($setup)
-            <section class="mx-5 mb-4 rounded-2xl border border-line bg-surface px-5 py-4 md:mx-8" aria-label="{{ __('Get set up') }}">
-                <h2 class="text-[14px] font-semibold">{{ __('Get set up') }} <span class="font-normal text-ink-3">· {{ collect($setup['steps'])->where('done', true)->count() }} {{ __('of') }} {{ count($setup['steps']) }}</span></h2>
-                <ol class="mt-3 grid gap-3 md:grid-cols-3" role="list">
+            <section class="mx-5 mb-3 border-y border-line py-3 md:mx-8" aria-label="{{ __('Get set up') }}">
+                <div class="flex flex-wrap items-center gap-x-8 gap-y-2 text-[13.5px]">
+                    <h2 class="font-medium">{{ __('Get set up') }} <span class="font-normal text-ink-3">{{ collect($setup['steps'])->where('done', true)->count() }}/{{ count($setup['steps']) }}</span></h2>
                     @foreach ($setup['steps'] as $step)
-                        <li class="flex items-start gap-3 rounded-xl bg-surface-2 px-4 py-3">
-                            <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full {{ $step['done'] ? 'bg-accent text-white' : 'border border-line-strong text-transparent' }}" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
-                            <div class="min-w-0 flex-1">
-                                <p class="text-[13.5px] font-medium {{ $step['done'] ? 'text-ink-3 line-through' : '' }}">{{ __($step['title']) }}</p>
-                                @unless ($step['done'])
-                                    <p class="mt-0.5 text-[12.5px] text-ink-3">{{ __($step['text']) }}</p>
-                                    @if (! empty($step['test']) && $setup['source'])
-                                        <form method="post" action="{{ route('sources.test', $setup['source']) }}" class="mt-2">@csrf<button type="submit" class="text-[13px] font-medium text-accent underline">{{ __($step['cta']) }}</button></form>
-                                    @elseif (empty($step['test']))
-                                        <a href="{{ $step['href'] }}" class="mt-2 inline-block text-[13px] font-medium text-accent underline">{{ __($step['cta']) }}</a>
-                                    @endif
-                                @endunless
-                            </div>
-                        </li>
+                        <div class="flex items-center gap-2 {{ $step['done'] ? 'text-ink-3' : '' }}">
+                            <span class="size-1.5 rounded-sm {{ $step['done'] ? 'bg-ok' : 'bg-line-strong' }}" aria-hidden="true"></span>
+                            <span class="{{ $step['done'] ? 'line-through' : '' }}">{{ __($step['title']) }}</span>
+                            @unless ($step['done'])
+                                @if (! empty($step['test']) && $setup['source'])
+                                    <form method="post" action="{{ route('sources.test', $setup['source']) }}">@csrf<button type="submit" class="font-medium text-accent underline">{{ __($step['cta']) }}</button></form>
+                                @elseif (empty($step['test']))
+                                    <a href="{{ $step['href'] }}" class="font-medium text-accent underline">{{ __($step['cta']) }}</a>
+                                @endif
+                            @endunless
+                        </div>
                     @endforeach
-                </ol>
+                </div>
             </section>
         @endif
         @if ($sourceProblems->isNotEmpty())
@@ -150,11 +146,10 @@
 
         <div data-today-list class="min-h-0 flex-1 overflow-y-auto pb-6">
             @if ($queue->isEmpty())
-                <div class="mx-auto grid max-w-sm place-items-center gap-3 px-6 py-24 text-center">
-                    <span class="grid size-12 place-items-center rounded-2xl {{ $filtering ? 'bg-surface-3 text-ink-3' : 'bg-ok-soft text-ok' }}"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $filtering ? 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-3.5-3.5' : 'm5 12 5 5 9-10' }}"/></svg></span>
+                <div class="max-w-md px-5 py-10 md:px-8">
                     <p class="text-[15px] font-medium">{{ $filtering ? 'Nothing matches.' : 'Nothing is waiting.' }}</p>
-                    <p class="text-[13px] text-ink-3">{{ $filtering ? 'Try fewer filters, or clear them to see everyone who is waiting.' : 'New leads appear here within about 20 seconds, with the reply timer already running.' }}</p>
-                    @unless ($filtering)<a href="{{ route('leads.create') }}" class="mt-1 inline-flex h-10 items-center rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:opacity-90">{{ __('Add a lead') }}</a>@endunless
+                    <p class="mt-1 text-[13px] text-ink-3">{{ $filtering ? 'Try fewer filters, or clear them to see everyone who is waiting.' : 'New leads appear here within about 20 seconds, with the reply timer already running.' }}</p>
+                    @unless ($filtering)<a href="{{ route('leads.create') }}" class="mt-4 inline-flex h-9 items-center rounded-lg bg-accent px-3.5 text-[13.5px] font-medium text-accent-ink transition hover:opacity-90">{{ __('Add a lead') }}</a>@endunless
                 </div>
             @else
             <div class="hidden items-center gap-3 border-b border-line px-5 py-2 text-[12px] font-medium uppercase tracking-wide text-ink-3 sm:flex md:gap-4 md:px-8" aria-hidden="true">

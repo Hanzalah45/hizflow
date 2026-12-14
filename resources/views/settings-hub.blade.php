@@ -89,9 +89,6 @@
                     @foreach ($visible as [$icon, $name, $desc, $href])
                         <li>
                             <a href="{{ $href }}" class="group flex items-center gap-4 rounded-xl px-3 py-3 transition-colors hover:bg-surface-2">
-                                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-surface-3 text-ink-2 transition group-hover:bg-accent-soft group-hover:text-accent">
-                                    <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $ic[$icon] }}"/></svg>
-                                </span>
                                 <span class="min-w-0 flex-1">
                                     <span class="block text-[14.5px] font-medium">{{ $name }}</span>
                                     <span class="block text-[13px] text-ink-3">{{ $desc }}</span>

@@ -28,7 +28,7 @@
     --chart-1: #134e3a;
     --chart-2: #d97706;
     --chart-3: #0d9488;
-    --shadow-pop: 0 1px 2px rgb(29 28 26 / .06), 0 8px 24px -8px rgb(29 28 26 / .12);
+    --shadow-pop: 0 1px 2px rgb(29 28 26 / .05);
 }
 
 .dark {
@@ -85,17 +85,16 @@
     --color-chart-2: var(--chart-2);
     --color-chart-3: var(--chart-3);
     --shadow-pop: var(--shadow-pop);
+    --radius-2xl: 12px;
+    --radius-xl: 8px;
+    --radius-lg: 6px;
+    --radius-md: 5px;
 }
 
 [x-cloak] { display: none !important; }
 
-/* Atmosphere: the frame around the working panel carries a faint brand glow, like the best product shells (Attio, Front, Superhuman). */
-body { background:
-    radial-gradient(900px 520px at 12% -8%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 70%),
-    radial-gradient(700px 480px at 100% 0%, color-mix(in oklab, var(--accent) 9%, transparent), transparent 70%),
-    var(--canvas); background-attachment: fixed; }
-/* A faint corner light inside the working sheet, the way the best product shells carry a little atmosphere. */
-.sheet-glow { background: radial-gradient(620px 300px at 100% 0%, color-mix(in oklab, var(--accent) 9%, transparent), transparent 70%), var(--surface); }
+body { background: var(--canvas); }
+.sheet-glow { background: var(--surface); }
 .glass { background: color-mix(in oklab, var(--surface) 82%, transparent); backdrop-filter: blur(14px) saturate(1.2); }
 
 @layer base {
@@ -149,3 +148,6 @@ html[lang='ar'] body, html[lang='ur'] body { font-family: 'Segoe UI', 'Noto Sans
 html[lang='ur'] body { font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', 'Jameel Noori Nastaleeq', 'Segoe UI', Tahoma, system-ui, sans-serif; line-height: 1.8; }
 html[lang='hi'] body { font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', 'Kohinoor Devanagari', 'Segoe UI', system-ui, sans-serif; }
 html[lang='ar'] *, html[lang='ur'] * { letter-spacing: 0 !important; }
+
+/* Status tags are small squares, not pills; avatars and dots keep their round shape (they carry no horizontal padding). */
+.rounded-full[class*="px-"] { border-radius: 5px; }

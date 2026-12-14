@@ -143,7 +143,7 @@ class UserJourneyTest extends TestCase
         $this->get('/today')->assertRedirect(route('login'));
         $this->post('/login', ['email' => 'emma@clinic.example', 'password' => 'wrong-password'])->assertSessionHasErrors();
         $this->post('/login', ['email' => 'emma@clinic.example', 'password' => self::PASSWORD])->assertRedirect();
-        $this->get('/today')->assertOk()->assertSee('Good');
+        $this->get('/today')->assertOk()->assertSee('Add lead');
     }
 
     private function inWorkspace(Workspace $workspace, callable $callback): mixed

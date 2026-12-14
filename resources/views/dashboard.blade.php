@@ -7,7 +7,7 @@
     $age = \App\Services\SchedulerHealth::ageSeconds();
     $series = collect($series)->values();
     $max = max(4, $series->max('total'));
-    $tierFill = ['hot' => 'bg-late', 'warm' => 'bg-warn', 'cold' => 'bg-ink-3', 'spam' => 'bg-line-strong'];
+    $tierFill = ['hot' => 'bg-late', 'warm' => 'bg-[#d9992b]', 'cold' => 'bg-[#8a9bb0]', 'spam' => 'bg-line-strong'];
 @endphp
 
 @section('content')
