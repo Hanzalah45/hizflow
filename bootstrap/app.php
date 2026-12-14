@@ -27,6 +27,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->appendToGroup('web', \App\Http\Middleware\SweepDueRetries::class);
         $middleware->appendToGroup('web', \App\Http\Middleware\SetLocale::class);   // the page's language: own choice, cookie, browser, English
         $middleware->prependToGroup('web', \App\Http\Middleware\CleanQueryInput::class);
+        $middleware->prependToGroup('web', \App\Http\Middleware\PrimaryHost::class);   // old domains (SITE_REDIRECT_HOSTS) move to the APP_URL host; web pages only, never the API
         $middleware->appendToGroup('api', \App\Http\Middleware\SweepDueRetries::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

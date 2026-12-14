@@ -74,6 +74,9 @@ return [
     // The domain shown in the address bar of the animated hero demo. Change with SITE_APP_DOMAIN when the final domain is bought.
     'app_domain' => env('SITE_APP_DOMAIN', 'hizflow.com'),
 
+    // Old domains whose web pages redirect to the APP_URL host, comma separated (for example "hizflow.com,www.hizflow.com").
+    'redirect_hosts' => array_values(array_filter(array_map(fn ($h) => strtolower(trim($h)), explode(',', (string) env('SITE_REDIRECT_HOSTS', ''))))),
+
     'pilot' => [
         'enabled' => (bool) env('SITE_PILOT_ENABLED', true),
         'name' => 'Founding pilot',
