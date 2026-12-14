@@ -40,7 +40,9 @@
     @if ($meetingsTotal > $meetings->count())<p class="mt-2 text-[12.5px] text-ink-3">Showing the latest {{ $meetings->count() }} of {{ number_format($meetingsTotal) }}. All of them are on the <a href="{{ route('meetings.index') }}" class="text-accent hover:underline">{{ __('Meetings') }}</a> page.</p>@endif
 
     @if ($canAct && ! in_array($lead->status, ['spam', 'duplicate', 'held'], true))
-        <form method="post" action="{{ route('leads.meetings.store', $lead) }}" class="mt-4 grid gap-3 sm:grid-cols-[1.4fr_1fr]" novalidate x-data="busyForm" @submit="start" data-busy="Planning…">
+        <details class="group mt-4" @if ($errors->any() && ! $errors->getBag('move')->any()) open @endif>
+        <summary class="inline-flex h-9 cursor-pointer list-none items-center gap-1.5 rounded-lg border border-line px-3 text-[13px] font-medium text-ink hover:bg-surface-2 [&::-webkit-details-marker]:hidden"><span aria-hidden="true" class="transition-transform group-open:rotate-45">+</span> {{ __('Plan a meeting') }}</summary>
+        <form method="post" action="{{ route('leads.meetings.store', $lead) }}" class="mt-3 grid gap-3 sm:grid-cols-[1.4fr_1fr]" novalidate x-data="busyForm" @submit="start" data-busy="Planning…">
             @csrf
             <div class="sm:col-span-2"><label class="mb-1 block text-[12.5px] font-medium text-ink-2" for="mt-title">{{ __('Title') }} <span class="text-late" aria-hidden="true">*</span><span class="sr-only">{{ __('(required)') }}</span></label><input class="{{ $in }} @error('title') border-err @enderror" id="mt-title" name="title" maxlength="150" value="{{ old('title', 'Call with '.$lead->fullName()) }}" required>@error('title')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror</div>
             <div><label class="mb-1 block text-[12.5px] font-medium text-ink-2" for="mt-start">{{ __('Start') }} <span class="text-late" aria-hidden="true">*</span><span class="sr-only">{{ __('(required)') }}</span></label><input class="{{ $in }} @error('starts_at') border-err @enderror" id="mt-start" type="datetime-local" name="starts_at" value="{{ ($errors->getBag('move')->any() ? $time->input(now()->addDay()->setTime(10, 0)) : old('starts_at', $time->input(now()->addDay()->setTime(10, 0)))) }}" required>@error('starts_at')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror</div>
@@ -49,5 +51,6 @@
             <label class="flex items-center gap-2 text-[13px] sm:col-span-2"><input type="checkbox" name="overlap" value="1" class="size-4 accent-[var(--accent)]"> {{ __('Book it anyway if it overlaps another meeting of the owner') }}</label>
             <div class="sm:col-span-2"><button type="submit" class="{{ $btn }}">{{ __('Plan meeting') }}</button><p class="mt-1.5 text-[12.5px] text-ink-3">{{ __('Nobody is invited. Download the .ics file to add it to a calendar.') }}</p></div>
         </form>
+        </details>
     @endif
 </section>
