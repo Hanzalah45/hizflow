@@ -276,7 +276,7 @@
                 <li>{{ __('Email alerts') }}</li><li>{{ __('Slack alerts') }}</li><li>{{ __('Calendar feed') }}</li><li>{{ __('CSV export') }}</li>
             </ul>
         </div>
-        <p class="hub-foot pv-reveal"><a class="hz-link" href="{{ route('site.integrations') }}">{{ __('See every integration and its status') }}</a></p>
+        <p class="hub-foot pv-reveal"><a class="hz-link" href="{{ route('site.integrations') }}">{{ __('See all integrations') }}</a></p>
     </div>
 </section>
 

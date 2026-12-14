@@ -27,6 +27,7 @@
 
   body { background: var(--bg); }
   .d-av.b { background: #1a2640; color: #a9bbe6; }
+  .plan.is-featured { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
   .btn-primary, .btn-ink, .btn-saffron { color: #04110b; }
   .btn-primary:hover, .btn-ink:hover, .btn-saffron:hover { color: #04110b; }
   .site-header.is-scrolled, .site-header.is-plain { background: rgba(8, 20, 15, 0.92); }

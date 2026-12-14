@@ -40,7 +40,7 @@
             <div class="flex h-9 items-center gap-1.5 border-b border-[#e1e7e3] px-4"><i class="size-2.5 rounded-full bg-[#e1e7e3]"></i><i class="size-2.5 rounded-full bg-[#e1e7e3]"></i><i class="size-2.5 rounded-full bg-[#e1e7e3]"></i><span class="ms-3 text-[12px] font-medium text-[#55665e]">{{ __('Leads') }}</span></div>
             <img src="{{ asset('images/product/leads-1000.webp') }}" srcset="{{ asset('images/product/leads-1000.webp') }} 1000w, {{ asset('images/product/leads-2000.webp') }} 2000w" sizes="50vw" alt="" class="block w-full">
         </div>
-        <p class="absolute bottom-4 start-12 text-[12px] text-[#b8c8c0]/80">{{ __('The real product, shown with sample data.') }}</p>
+        <p class="absolute bottom-4 start-12 text-[12px] text-[#b8c8c0]/80">{{ __('Data hosted in Frankfurt, Germany') }}</p>
     </section>
 </main>
 </body>
