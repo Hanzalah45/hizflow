@@ -107,7 +107,7 @@ body { background:
 /* Avatars: one hue per person, picked from their name, same lightness so none shouts. */
 .av { background: oklch(0.945 0.028 var(--h)); color: oklch(0.45 0.09 var(--h)); }
 .dark .av { background: oklch(0.29 0.04 var(--h)); color: oklch(0.8 0.08 var(--h)); }
-.av-0 { --h: 25; } .av-1 { --h: 85; } .av-2 { --h: 150; } .av-3 { --h: 200; } .av-4 { --h: 265; } .av-5 { --h: 330; }
+.av-0 { --h: 35; } .av-1 { --h: 85; } .av-2 { --h: 150; } .av-3 { --h: 195; } .av-4 { --h: 235; } .av-5 { --h: 120; }
 
 /* Motion: rows settle in one after another; the live dot breathes. All of it stops for people who ask for less motion. */
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
