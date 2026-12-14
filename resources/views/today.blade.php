@@ -154,7 +154,7 @@
                     <span class="grid size-12 place-items-center rounded-2xl {{ $filtering ? 'bg-surface-3 text-ink-3' : 'bg-ok-soft text-ok' }}"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $filtering ? 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-3.5-3.5' : 'm5 12 5 5 9-10' }}"/></svg></span>
                     <p class="text-[15px] font-medium">{{ $filtering ? 'Nothing matches.' : 'Nothing is waiting.' }}</p>
                     <p class="text-[13px] text-ink-3">{{ $filtering ? 'Try fewer filters, or clear them to see everyone who is waiting.' : 'New leads appear here within about 20 seconds, with the reply timer already running.' }}</p>
-                    @unless ($filtering)<a href="{{ route('leads.create') }}" class="mt-1 inline-flex h-10 items-center rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:opacity-90">{{ __('Add a lead by hand') }}</a>@endunless
+                    @unless ($filtering)<a href="{{ route('leads.create') }}" class="mt-1 inline-flex h-10 items-center rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:opacity-90">{{ __('Add a lead') }}</a>@endunless
                 </div>
             @else
             <div class="hidden items-center gap-3 border-b border-line px-5 py-2 text-[12px] font-medium uppercase tracking-wide text-ink-3 sm:flex md:gap-4 md:px-8" aria-hidden="true">

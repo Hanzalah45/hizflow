@@ -201,7 +201,7 @@ class AccountLifecycleTest extends TestCase
         $this->actingAs($user)->post('/onboarding', $this->workspaceInput() + ['sample_data' => '1']);
 
         $this->get('/sources')->assertOk()->assertSee('How do I get my leads in?')->assertSee('Note to send to your web developer')
-            ->assertSee('Add a lead by hand')->assertSee('Import it as a CSV file')->assertSee('/api/v1/webhooks/sample-', false);
+            ->assertSee('Add a lead')->assertSee('Import it as a CSV file')->assertSee('/api/v1/webhooks/sample-', false);
     }
 
     public function test_an_invitation_link_stays_on_screen_until_it_is_closed_when_no_email_can_be_sent(): void
