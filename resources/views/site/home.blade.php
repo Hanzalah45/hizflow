@@ -25,13 +25,7 @@
         </div>
 
         <div class="shot">
-            <div class="frame">
-                <div class="frame-bar"><i></i><i></i><i></i><span>{{ __('HizFlow · Enquiry') }}</span></div>
-                <x-site.shot image="lead-escalated" :eager="true" sizes="(min-width: 1200px) 1120px, 100vw" alt="{{ __('A HizFlow enquiry from Henry Moore of Gulfline Freight: the reply is overdue by 1 minute 2 seconds, Sam Turner owns it, and buttons to call, email or WhatsApp sit under the deadline') }}" />
-            </div>
-            <div class="callout c1" aria-hidden="true"><span class="avatar">ST</span><span><small>{{ __('Owner') }}</small><b>{{ __('Sam Turner') }}</b></span></div>
-            <div class="callout c2 is-late" aria-hidden="true"><span class="dot"></span><span><small>{{ __('Deadline missed') }}</small><b>{{ __('Overdue by 1m 02s') }}</b></span></div>
-            <div class="callout c3" aria-hidden="true"><span class="dot"></span><span><small>{{ __('Lead score') }}</small><b>{{ __('Hot · 75') }}</b></span></div>
+            @include('site.partials.hero-demo')
         </div>
     </div>
 </section>

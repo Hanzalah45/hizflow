@@ -1,3 +1,4 @@
+import './hero-demo.js';
 // Home page motion. Everything on the page is readable without this file: the server renders each demo in its finished state, and this
 // script only replays it. Text only (no HTML strings), no inline scripts. Reduced motion shows the finished state and nothing moves.
 

@@ -28,6 +28,10 @@ Contrast (computed): primary `#0E6B4A` with white text 6.6:1; muted `#55665E` on
 
 ChatGPT and Gemini approved the design system twice (once in each browser). Final ChatGPT review in the owner's chat: design approved, release conditional on the GDPR test, the HBR check and clear sample-data labelling. All three done. A "Demo data" tag was tried on the hero frame but removed because an existing owner rule (HomePageTest) forbids that label on the home page; a plain sentence under the product heading says the screens use sample data instead.
 
+## Hero product demo (added after review)
+
+Like close.com, the hero is now the app drawn in HTML and played by `resources/js/hero-demo.js`, not a video: a new enquiry lands, is scored hot (fast track), gets an owner and a 5-minute clock, turns amber in the last minute, misses, shows the escalation and manager alert, moves to the next owner with the 15-minute second window, and the cursor presses Call now, which stops the clock as first contact. It loops every 17.5 s, pauses off screen and in hidden tabs, and with reduced motion or no JavaScript it shows the finished state. Markup: `resources/views/site/partials/hero-demo.blade.php`. Sample names only.
+
 ## Content rules kept
 
 No customer logos, testimonials, ratings or results. The only statistic is the HBR 2011 study, with its source and limits. Every product picture is a real screenshot from `public/images/product/`. The pilot card shows the configured price, or "Price agreed with you" when none is set.
@@ -42,6 +46,7 @@ No customer logos, testimonials, ratings or results. The only statistic is the H
 - `resources/views/site/pages/pricing.blade.php` (hero, plan cards, FAQ)
 - `resources/views/site/pages/about.blade.php` (values grid, dark status band, founder)
 - `resources/views/site/partials/closing.blade.php` (dark band call to action)
+- `resources/views/site/partials/hero-demo.blade.php`, `resources/js/hero-demo.js`, `resources/js/home.js` (animated hero)
 - `tests/Feature/HomePageTest.php` (section markers follow the new story order)
 - `tests/Feature/SiteThemeTest.php` (checks for `.hz-hero` instead of the removed `.pv-panel`)
 - `tests/Feature/GdprControlsTest.php` (retention floor test no longer depends on the local `.env`)
