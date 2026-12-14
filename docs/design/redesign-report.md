@@ -58,3 +58,9 @@ No customer logos, testimonials, ratings or results. The only statistic is the H
 - The portal-tour section with jump points was removed from the home page (the six journey videos cover the same ground); the hero "Watch the 2-minute tour" button still opens that video.
 - Gemini suggested letting visitors switch the clock demo between sample enquiries. Not built yet.
 - Reference mirrors and all screenshots live outside the repo (they are other companies' material) in the `reference-sites` archive.
+
+## Next steps (progress note, 14 Dec 2026)
+
+- Owner is buying a new domain for the EU application. When known, set `SITE_APP_DOMAIN` (hero address bar) and `APP_URL`.
+- Branch `site-redesign-v5` is committed, not pushed. Push when approved.
+- ChatGPT hero review applied: SLA shown as "your rule", second window labelled, a "Calling" state before first contact. Its point to mark the score as sample is covered by the sample-data line on the page.
