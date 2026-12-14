@@ -541,6 +541,13 @@ main > .crumbs { background: var(--tint); max-width: none; padding-inline: max(v
 .hd-clock { padding: 0.75rem 0.85rem; border-radius: 10px; background: #f6f8f7; }
 .hd-cl-label { display: block; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; color: var(--hd-g); }
 .hd-time { display: block; font-family: var(--mono); font-size: 30px; line-height: 1.15; font-weight: 600; color: #0c1a14; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.hd-rule { display: block; font-size: 11px; color: #55665e; margin-top: 0.1rem; }
+.hd-rule span { display: none; }
+.hd:is([data-s='3'], [data-s='4']) .r1, .hd[data-s='5'] .r2, .hd[data-s='6'] .r3 { display: inline; }
+.hd-call .c-busy { display: none; }
+.hd-call.is-busy { background: #127a4f; }
+.hd-call.is-busy .c-idle { display: none; }
+.hd-call.is-busy .c-busy { display: inline; }
 .hd-track { height: 5px; border-radius: 99px; background: #e1e7e3; overflow: hidden; margin-top: 0.4rem; }
 .hd-track i { display: block; height: 100%; width: 100%; background: var(--hd-g); border-radius: 99px; transform-origin: left; }
 .hd-actions { display: flex; align-items: center; gap: 0.9rem; }

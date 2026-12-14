@@ -41,14 +41,14 @@ if (root && !reduce) {
     };
     const parkCursor = () => { const w = win.getBoundingClientRect(); cursor.style.transform = 'translate(' + (w.width * 0.62) + 'px,' + (w.height * 0.95) + 'px)'; };
 
-    const finish = () => { stop(); running = false; stage(6); root.classList.remove('is-live'); time.textContent = '01:12'; bar.style.transform = 'scaleX(1)'; };
+    const finish = () => { stop(); call.classList.remove('is-press', 'is-busy'); running = false; stage(6); root.classList.remove('is-live'); time.textContent = '01:12'; bar.style.transform = 'scaleX(1)'; };
 
     const play = () => {
         stop();
         running = true;
         root.classList.add('is-live');
         delete root.dataset.due;
-        call.classList.remove('is-press');
+        call.classList.remove('is-press', 'is-busy');
         time.textContent = '05:00';
         bar.style.transform = 'scaleX(1)';
         parkCursor();
@@ -72,15 +72,16 @@ if (root && !reduce) {
             clock(900, 828, 900, 2600, null, null);
             at(500, () => moveCursor(call));
         });
-        at(12000, () => call.classList.add('is-press'));
-        at(12250, () => {                              // Ryan calls: first human contact stops the clock
+        at(11600, () => call.classList.add('is-press'));
+        at(11850, () => { call.classList.remove('is-press'); call.classList.add('is-busy'); });
+        at(13100, () => {                              // Ryan calls: first human contact stops the clock
             cancelAnimationFrame(raf);
-            call.classList.remove('is-press');
+            call.classList.remove('is-busy');
             stage(6);
             time.textContent = '01:12';
             bar.style.transform = 'scaleX(1)';
         });
-        at(13200, parkCursor);
+        at(13900, parkCursor);
         at(17500, play);
     };
 

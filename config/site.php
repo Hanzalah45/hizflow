@@ -71,6 +71,9 @@ return [
     ],
 
     // The founding pilot offered to the first customers (the owner's decision of 9 Nov 2026). The price line can be changed with SITE_PILOT_PRICE.
+    // The domain shown in the address bar of the animated hero demo. Change with SITE_APP_DOMAIN when the final domain is bought.
+    'app_domain' => env('SITE_APP_DOMAIN', 'hizflow.com'),
+
     'pilot' => [
         'enabled' => (bool) env('SITE_PILOT_ENABLED', true),
         'name' => 'Founding pilot',

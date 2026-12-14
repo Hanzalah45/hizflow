@@ -4,7 +4,7 @@
      reassignment with the second window, manager alert, first human contact. --}}
 <div class="hd" data-hero-demo data-s="6" role="img" aria-label="{{ __('An animated example of HizFlow: a new enquiry from Tom Becker about a leaking sink arrives, is scored hot, is given to Jo Harris with a five-minute reply deadline, misses it, moves to Ryan Patel with the manager alerted, and Ryan calls Tom back.') }}">
     <div class="hd-win" aria-hidden="true">
-        <div class="hd-bar"><i></i><i></i><i></i><span>app.hizflow.com/leads</span></div>
+        <div class="hd-bar"><i></i><i></i><i></i><span>{{ config('site.app_domain') }}/leads</span></div>
         <div class="hd-app">
             <nav class="hd-side">
                 <b class="hd-logo">h<span>.</span></b>
@@ -43,10 +43,11 @@
                 <div class="hd-clock">
                     <small class="hd-cl-label"><span class="l-run">Reply due in</span><span class="l-late">Reply is overdue</span><span class="l-ok">First contact made in</span></small>
                     <b class="hd-time" data-hd-time>01:12</b>
+                    <small class="hd-rule"><span class="r1">Your rule for hot leads: 5 min</span><span class="r2">Second window after a miss: 15 min</span><span class="r3">The clock stops at the first human contact</span></small>
                     <div class="hd-track"><i data-hd-bar></i></div>
                 </div>
 
-                <div class="hd-actions"><span class="hd-call" data-hd-call><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call now</span><span class="hd-link">Email</span><span class="hd-link">WhatsApp</span></div>
+                <div class="hd-actions"><span class="hd-call" data-hd-call><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="c-idle">Call now</span><span class="c-busy">Calling Tom…</span></span><span class="hd-link">Email</span><span class="hd-link">WhatsApp</span></div>
 
                 <ol class="hd-log">
                     <li class="g1"><time>10:02</time>Received and scored hot</li>
