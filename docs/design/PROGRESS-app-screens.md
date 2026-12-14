@@ -19,3 +19,8 @@
 - Home: activity + report rows now animated (partials motion/activity, motion/report); inbox ages tick; 3 rule cards step; team roles/log animate; new integrations hub section.
 - Dark mode fixed: video tab, role pill, pilot button, toast text, avatars.
 - Still missing vs Close/Pipedrive (by choice, pre-launch): customer logos, testimonials, G2 badges, AI section, blog strip.
+
+## 14 Dec, 23:00
+- LIVE on hizflow.tech (main 51d848c): new home order, animated sections, integrations hub, blog strip, review links (footer until real ratings), dark mode fixes, lead page meeting form.
+- Blog plan agreed: docs/content/blog-strategy.md. Next: Keyword Planner check (Google Ads account picker page, needs owner), then write post 1.
+- Videos still to re-record.
