@@ -37,12 +37,6 @@
                         <p class="label">{{ __('Intake') }} <span class="mark mark-available ms-2">{{ __('Available') }}</span></p>
                         <h2 class="display mt-2">{{ __('Only your own forms can create enquiries') }}</h2>
                         <p class="lede mt-3">{{ __('Each source has its own endpoint and secret. A request must carry a signature over its body and a fresh timestamp, so a leaked address cannot be used to plant or replay enquiries.') }}</p>
-                        <pre class="spec mt-4"><span class="c">{{ __('# every request') }}</span>
-POST  /api/v1/webhooks/<span class="k">{source}</span>
-X-HizFlow-Signature: t=<span class="k">&lt;unix seconds&gt;</span>,v1=<span class="k">&lt;hex&gt;</span>
-
-v1 = HMAC-SHA256( <span class="k">{{ __('secret') }}</span>, "&lt;t&gt;.&lt;raw body&gt;" )
-<span class="c">{{ __('# rejected when the timestamp is more than 300 s from server time') }}</span></pre>
                         <p class="mt-4">{{ __('Repeats are recognised by an external id and answered "already received". The same person arriving twice is linked, not doubled, and throwaway domains and spam phrases are held for review.') }}</p>
                     </section>
 
