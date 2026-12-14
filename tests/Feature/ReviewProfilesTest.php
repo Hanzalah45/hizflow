@@ -12,10 +12,10 @@ class ReviewProfilesTest extends TestCase
         $this->get('/')->assertOk()->assertDontSee('id="reviews"', false)->assertSee('From the blog');
     }
 
-    public function test_a_link_alone_shows_only_in_the_footer(): void
+    public function test_a_link_shows_the_card_without_a_made_up_rating(): void
     {
         config(['site.reviews' => [['key' => 'TRUSTPILOT', 'name' => 'Trustpilot', 'url' => 'https://www.trustpilot.com/review/hizflow.tech', 'rating' => null, 'count' => null]]]);
-        $this->get('/')->assertOk()->assertDontSee('id="reviews"', false)->assertDontSee('out of 5')->assertSee('Review us on Trustpilot');
+        $this->get('/')->assertOk()->assertSee('id="reviews"', false)->assertSee('Leave a review')->assertDontSee('out of 5')->assertSee('Review us on Trustpilot');
     }
 
     public function test_rating_shows_only_when_copied_in(): void
