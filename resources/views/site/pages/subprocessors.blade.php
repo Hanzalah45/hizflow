@@ -10,9 +10,18 @@
 
 @section('content')
 @include('site.partials.draft-banner')
-<section class="section-tight">
-    <div class="wrap prose">
-        <h1 class="fs-1">{{ __('Sub-processors') }}</h1>
+<header class="article-head">
+    <div class="wrap">
+        <div class="inner">
+            <p class="label">{{ __('Legal') }}</p>
+            <h1>{{ __('Sub-processors') }}</h1>
+        </div>
+    </div>
+</header>
+<div class="wrap">
+    <div class="legal-wrap" style="grid-template-columns:minmax(0,1fr)">
+        
+        <section class="legal-text"><div class="wrap prose">
         <p>{!! __('These are the companies that handle businesses\' data on behalf of :product. They are bound to terms no weaker than our', ['product' => $product]) !!} <a href="{{ route('site.dpa') }}">{{ __('data processing terms') }}</a>{{ __('. We tell customers by email at least 30 days before adding or replacing one.') }}</p>
 
         <div class="table-wrap">
@@ -42,6 +51,8 @@
 
         <p>{{ __('Services a customer connects themselves (WhatsApp, Zoom, Slack, a CRM, a calendar, their own AI key) are the customer\'s own providers, not ours, and are not listed here.') }}</p>
         <p>{{ __('List last updated') }}: {{ config('site.legal_updated') }}. <a href="{{ route('site.dpa.download') }}">{{ __('Download the data processing terms') }}</a>.</p>
+    
+        </div></section>
     </div>
-</section>
+</div>
 @endsection

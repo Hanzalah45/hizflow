@@ -9,18 +9,27 @@
 
 @section('content')
 @include('site.partials.draft-banner')
-<section class="section-tight">
-    <div class="wrap prose">
-        <h1 class="fs-1">{{ __('Privacy policy (draft)') }}</h1>
+<header class="article-head">
+    <div class="wrap">
+        <div class="inner">
+            <p class="label">{{ __('Legal') }}</p>
+            <h1>{{ __('Privacy policy (draft)') }}</h1>
+        </div>
+    </div>
+</header>
+<div class="wrap">
+    <div class="legal-wrap">
+        <nav aria-label="{{ __('On this page') }}"><ul class="legal-nav"><li class="h">{{ __('On this page') }}</li><li><a href="#part-1">{{ __('1. Two roles, and why they matter') }}</a></li><li><a href="#part-2">{{ __('2. What we handle') }}</a></li><li><a href="#part-3">{{ __('3. Our legal bases (UK and EU)') }}</a></li><li><a href="#part-4">{{ __('4. Who else sees the data (our service providers)') }}</a></li><li><a href="#part-5">{{ __('5. Where the data is stored, and transfers') }}</a></li><li><a href="#part-6">{{ __('6. How long we keep it') }}</a></li><li><a href="#part-7">{{ __('7. How we protect it') }}</a></li><li><a href="#part-8">{{ __('8. Your rights, and how to use them') }}</a></li><li><a href="#part-9">{{ __('9. Automated decisions') }}</a></li><li><a href="#part-10">{{ __('10. Changes') }}</a></li></ul></nav>
+        <section class="legal-text"><div class="wrap prose">
         <p>{!! __('This policy explains what personal data :product handles, why, who sees it, how long it is kept and how to use your rights. It is run by :entity, :address. Privacy questions and requests: :email.', ['product' => $product, 'entity' => $L('entity'), 'address' => $L('address'), 'email' => $L('email')]) !!}</p>
 
-        <h2>{{ __('1. Two roles, and why they matter') }}</h2>
+        <h2 id="part-1">{{ __('1. Two roles, and why they matter') }}</h2>
         <ul>
             <li><strong>{{ __('Our customers\' own customers.') }}</strong> {!! __(':product is a tool that a business uses to answer the people who contact it. For those people\'s data (names, contact details, messages, bookings), the', ['product' => $product]) !!} <strong>{{ __('business') }}</strong> {!! __('decides the purpose and we process it for them. If you contacted a business that uses :product, that business is who to ask first about your data; see section 8. Our', ['product' => $product]) !!} <a href="{{ route('site.dpa') }}">{{ __('data processing terms') }}</a> {{ __('set out what we promise to businesses.') }}</li>
             <li><strong>{{ __('Our own users and visitors.') }}</strong> {!! __('For the people who sign up for :product, use our website or write to us, we decide how the data is used, and this policy is our notice to you.', ['product' => $product]) !!}</li>
         </ul>
 
-        <h2>{{ __('2. What we handle') }}</h2>
+        <h2 id="part-2">{{ __('2. What we handle') }}</h2>
         <table class="tbl">
             <thead><tr><th scope="col">{{ __('Whose data') }}</th><th scope="col">{{ __('What') }}</th><th scope="col">{{ __('Why') }}</th></tr></thead>
             <tbody>
@@ -33,10 +42,10 @@
         </table>
         <p>{!! __('We do not knowingly handle data of children. :product is for businesses and is not offered to anyone under 18.', ['product' => $product]) !!}</p>
 
-        <h2>{{ __('3. Our legal bases (UK and EU)') }}</h2>
+        <h2 id="part-3">{{ __('3. Our legal bases (UK and EU)') }}</h2>
         <p>{{ __('For our own users: performing our contract with you (running the account), our legitimate interest in keeping the service secure and preventing abuse, our legal obligations (for example tax records), and your consent where we ask for it (for example the contact form). For the data of a business\'s own customers: the business\'s own basis, such as its legitimate interest in replying to an enquiry, a contract, or the person\'s consent. We do not decide that for the business.') }}</p>
 
-        <h2>{{ __('4. Who else sees the data (our service providers)') }}</h2>
+        <h2 id="part-4">{{ __('4. Who else sees the data (our service providers)') }}</h2>
         <p>{{ __('We do not sell personal data and do not use it for advertising. We share it only with the providers that run the service for us, under contracts that limit them to doing so, and with the outside tools a business chooses to connect.') }}</p>
         <table class="tbl">
             <thead><tr><th scope="col">{{ __('Who') }}</th><th scope="col">{{ __('For what') }}</th><th scope="col">{{ __('When') }}</th></tr></thead>
@@ -51,10 +60,10 @@
         </table>
         <p>{{ __('We may also disclose data when the law requires it, or to protect people from serious harm; where allowed we tell the business first.') }}</p>
 
-        <h2>{{ __('5. Where the data is stored, and transfers') }}</h2>
+        <h2 id="part-5">{{ __('5. Where the data is stored, and transfers') }}</h2>
         <p>{!! __('Data is stored in :hosting_country. If a provider or a business\'s connected tool processes data outside the UK, the EEA or your own country, we rely on the safeguards the law provides for that, such as approved standard contractual clauses, and we choose providers that offer them.', ['hosting_country' => $L('hosting_country')]) !!}</p>
 
-        <h2>{{ __('6. How long we keep it') }}</h2>
+        <h2 id="part-6">{{ __('6. How long we keep it') }}</h2>
         <ul>
             <li><strong>{{ __('While the workspace exists:') }}</strong> {{ __('enquiries and their history, contacts, meetings, messages and the audit log, so the business keeps its record.') }}</li>
             <li><strong>{{ __('When something is deleted:') }}</strong> {{ __('a contact, company or deal that a person deletes is held in a trash for 30 days so a mistake can be undone, then removed.') }}</li>
@@ -64,10 +73,10 @@
             <li><strong>{{ __('Website messages:') }}</strong> {{ __('until we have answered them, then removed on request.') }}</li>
         </ul>
 
-        <h2>{{ __('7. How we protect it') }}</h2>
+        <h2 id="part-7">{{ __('7. How we protect it') }}</h2>
         <p>{{ __('Each business\'s data is kept apart from every other business\'s, and inside a business people see only what their role allows. Connections use HTTPS. Passwords are hashed. Keys and tokens for outside tools are stored encrypted and never shown again. Sign-in has optional two-factor protection. Changes are recorded in an audit log. Backups are encrypted and taken nightly. Public booking and calendar links are secret and revocable. If we confirm a breach that affects personal data, we tell the affected business without undue delay, and within 72 hours of confirming it. No system is perfectly secure.') }}</p>
 
-        <h2>{{ __('8. Your rights, and how to use them') }}</h2>
+        <h2 id="part-8">{{ __('8. Your rights, and how to use them') }}</h2>
         <ul>
             <li><strong>{!! __('If you contacted a business that uses :product:', ['product' => $product]) !!}</strong> {{ __('ask that business to see, correct, export or delete what it holds about you, or to stop contacting you. It has tools to do this in minutes. If you write to us, we pass your request to the business and tell you we did, unless the law says otherwise.') }}</li>
             <li><strong>{!! __('If you use or visited :product yourself:', ['product' => $product]) !!}</strong> {!! __('you may ask us for access, correction, a copy, deletion, restriction or to object to our use of your data, and to withdraw consent. Write to :email. We reply within 30 days (one month in the UK and EU).', ['email' => $L('email')]) !!}</li>
@@ -75,11 +84,13 @@
             <li><strong>{{ __('California and other US states:') }}</strong> {{ __('we do not sell personal information and do not share it for cross-context advertising. For businesses\' customer data we act as a service provider.') }}</li>
         </ul>
 
-        <h2>{{ __('9. Automated decisions') }}</h2>
+        <h2 id="part-9">{{ __('9. Automated decisions') }}</h2>
         <p>{{ __('Scoring and routing of enquiries follow rules that the business can see and change. They help order a list; a person makes every decision about whether and how to answer someone. We do not make decisions that have legal or similarly significant effects on anyone.') }}</p>
 
-        <h2>{{ __('10. Changes') }}</h2>
+        <h2 id="part-10">{{ __('10. Changes') }}</h2>
         <p>{{ __('If we change this policy in a way that matters, we update the date above and tell workspace owners by email. Earlier versions are available on request.') }}</p>
+    
+        </div></section>
     </div>
-</section>
+</div>
 @endsection

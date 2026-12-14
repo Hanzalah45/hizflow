@@ -72,3 +72,43 @@ $$('form[data-loading]').forEach((form) => form.addEventListener('submit', () =>
 
 // Errors: move focus to the summary so keyboard and screen-reader users land on them
 document.querySelector('[data-error-summary]')?.focus();
+
+// Inner pages: the sticky jump bar marks the section in view. Plain links still work without this.
+(() => {
+    const links = [...document.querySelectorAll('.subnav a[href^="#"]')];
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            links.forEach((a) => a.removeAttribute('aria-current'));
+            const a = byId.get(e.target.id);
+            if (a) { a.setAttribute('aria-current', 'true'); const bar = a.closest('ul'); if (bar) bar.scrollLeft = a.offsetLeft - bar.clientWidth / 2 + a.offsetWidth / 2; }
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    byId.forEach((a, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+})();
+
+// Success modal (contact form): focus moves into it; the close button, Escape or a click on the backdrop closes it.
+(() => {
+    const modal = document.querySelector('[data-modal]');
+    if (!modal) return;
+    const back = document.activeElement;
+    const close = () => { modal.hidden = true; document.body.style.overflow = ''; (back && back.focus) ? back.focus() : null; };
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('[data-modal-close]')?.focus();
+    modal.querySelector('[data-modal-close]')?.addEventListener('click', close);
+    modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) close(); });
+})();
+
+// Scroll reveal for inner pages (the home page has its own in home.js): a 12 px rise and fade, once. Without the observer or with
+// reduced motion everything is simply shown.
+(() => {
+    const items = [...document.querySelectorAll('.pv-reveal:not(.in)')];
+    if (!items.length) return;
+    const show = (el) => el.classList.add('in');
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { items.forEach(show); return; }
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    items.forEach((el) => io.observe(el));
+})();

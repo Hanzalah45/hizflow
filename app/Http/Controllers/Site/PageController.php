@@ -33,7 +33,7 @@ class PageController extends Controller
         $name = e(config('app.name'));
         $file = '<!doctype html><html lang="'.e(app()->getLocale()).'"><head><meta charset="utf-8"><title>'.$name.' - '.e(__('Data processing terms')).'</title>'
             .'<style>body{font:15px/1.55 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#111}h1{font-size:1.6rem}h2{font-size:1.1rem;margin-top:1.6rem}mark{background:#fff3b0}</style></head><body>'
-            .$draft.$body.'<p><small>'.e(__('Version of')).' '.e(config('site.legal_updated')).'</small></p></body></html>';
+            .$draft.'<h1>'.$name.' - '.e(__('Data processing terms')).'</h1>'.$body.'<p><small>'.e(__('Version of')).' '.e(config('site.legal_updated')).'</small></p></body></html>';
 
         return response($file, 200, ['Content-Type' => 'text/html; charset=UTF-8', 'Content-Disposition' => 'attachment; filename="'.Str::slug(config('app.name')).'-data-processing-terms.html"', 'X-Robots-Tag' => 'noindex']);
     }

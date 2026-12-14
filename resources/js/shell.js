@@ -539,7 +539,7 @@ Alpine.data('focusClock', () => ({
     destroy() { clearInterval(this.timer); },
     get late() { return this.now > this.due; },
     get label() { return clockText(this.due, this.now, true); },
-    get caption() { return this.late ? 'REPLY IS OVERDUE BY' : 'TIME LEFT TO REPLY'; },
+    get caption() { return this.late ? t('Reply is overdue by') : t('Time left to reply'); },
     get captionClass() { return 'text-[12px] font-medium ' + (this.late ? 'text-late' : 'text-ink-3'); },
     get clockClass() { return 'tick text-[32px] md:text-[36px] font-medium leading-none ' + (this.late ? 'text-late' : 'text-ink'); },
     get barClass() { return 'tick text-[18px] font-medium leading-6 ' + (this.late ? 'text-late' : 'text-ink'); },

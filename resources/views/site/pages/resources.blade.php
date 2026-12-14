@@ -4,42 +4,42 @@
 
 @section('content')
 @php($lead = $articles[0])
-<section class="page-hero">
-    <div class="wrap">
-        <p class="label">{{ __('Resources') }}</p>
-        <h1>{{ __('Guides written to be') }} <em>{{ __('useful on their own') }}</em></h1>
-        <p class="lede">{{ __('No gated downloads and no email wall. A few short pieces on the problems HizFlow is built around.') }}</p>
-    </div>
-</section>
+@php($rest = array_slice($articles, 1))
+@include('site.partials.page-hero', [
+    'label' => __('Resources'),
+    'title' => __('Guides written to be useful on their own'),
+    'lede' => __('No gated downloads and no email wall. A few short pieces on the problems HizFlow is built around.'),
+    'ctas' => false,
+])
 
 <section class="section">
     <div class="wrap">
-        <div class="feature-article">
+        <a class="feature-article pv-reveal" href="{{ route('site.article', $lead['slug']) }}" style="text-decoration:none">
             <div>
                 <p class="label">{{ __('Start here · :minutes min read', ['minutes' => $lead['minutes']]) }}</p>
-                <h2 class="mt-3"><a href="{{ route('site.article', $lead['slug']) }}">{{ __($lead['title']) }}</a></h2>
+                <h2 style="margin-top:0.875rem;color:var(--ink)">{{ __($lead['title']) }}</h2>
             </div>
             <div>
                 <p class="lede">{{ __($lead['summary']) }}</p>
-                <a class="link-arrow" href="{{ route('site.article', $lead['slug']) }}">{{ __('Read the guide') }}</a>
+                <span class="hz-link">{{ __('Read the guide') }}</span>
             </div>
-        </div>
-    </div>
-</section>
+        </a>
 
-<section class="section rule-top">
-    <div class="wrap">
-        <x-site.section-head no="01" title="{{ __('All guides') }}" />
-        <ul class="index-list">
-            @foreach($articles as $i => $a)
-                <li>
-                    <span class="mono muted">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
-                    <div><a href="{{ route('site.article', $a['slug']) }}">{{ __($a['title']) }}</a><p>{{ __($a['summary']) }}</p></div>
-                    <span class="fine">{{ __(':minutes min', ['minutes' => $a['minutes']]) }}</span>
-                </li>
+        <div class="split-head pv-reveal" style="margin-top:clamp(3.5rem,7vw,5rem)">
+            <div><p class="label">{{ __('Library') }}</p><h2 class="h3" style="margin-top:0.75rem">{{ __('All guides') }}</h2></div>
+        </div>
+        <div class="article-grid pv-reveal">
+            @foreach($articles as $a)
+                <a class="article-card" href="{{ route('site.article', $a['slug']) }}">
+                    <span class="meta">{{ __(':minutes min read', ['minutes' => $a['minutes']]) }}</span>
+                    <h3>{{ __($a['title']) }}</h3>
+                    <p>{{ __($a['summary']) }}</p>
+                    <span class="hz-link">{{ __('Read the guide') }}</span>
+                </a>
             @endforeach
-        </ul>
-        <p class="fine mt-4">{{ __('This is the whole library today. We add a guide when we have something worth saying, not to fill a page.') }}</p>
+        </div>
+        <p class="fine" style="margin-top:2rem">{{ __('This is the whole library today. We add a guide when we have something worth saying, not to fill a page.') }}</p>
     </div>
 </section>
+@include('site.partials.closing')
 @endsection

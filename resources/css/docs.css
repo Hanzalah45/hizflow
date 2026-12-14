@@ -1,8 +1,8 @@
 /* The API documentation pages (resources/views/docs). Plain CSS: these pages share nothing with the app's screens. */
 :root {
-    --bg: #fff; --soft: #f6f8f7; --ink: #12201b; --ink-2: #46534e; --ink-3: #6b7772; --line: #e5eae8;
-    --accent: #14705a; --accent-soft: #e7f2ee; --code-bg: #0f1d18; --code-ink: #e3efe9;
-    --get: #14705a; --post: #1f5fbf; --put: #94610c; --delete: #b3362b;
+    --bg: #fff; --soft: #f6f8f7; --ink: #0c1a14; --ink-2: #24332c; --ink-3: #55665e; --line: #e1e7e3;
+    --accent: #0e6b4a; --accent-soft: #e1f1e9; --code-bg: #061a12; --code-ink: #e3efe9;
+    --get: #0e6b4a; --post: #1f5fbf; --put: #94610c; --delete: #b3362b;
     color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -21,7 +21,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 8.5rem; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 'Geist Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: var(--accent); text-underline-offset: 3px; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -84,7 +84,7 @@ button { cursor: pointer; }
 .d-prose h3 { margin: 1.8rem 0 .5rem; font-size: 1.08rem; color: var(--ink); }
 .d-prose strong { color: var(--ink); }
 .d-prose li { margin: .25rem 0; }
-.d-prose :not(pre) > code, .d-fields code, .d-errors code, .d-endpoint code { background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: .05rem .35rem; font: .85em ui-monospace, 'Cascadia Code', Consolas, monospace; color: var(--ink); overflow-wrap: anywhere; }
+.d-prose :not(pre) > code, .d-fields code, .d-errors code, .d-endpoint code { background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: .05rem .35rem; font: .85em 'Geist Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace; color: var(--ink); overflow-wrap: anywhere; }
 .d-prose blockquote { margin: 1.2rem 0; padding: .8rem 1.1rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; color: var(--ink); }
 .d-prose blockquote p { margin: 0; }
 .d-table { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--line); border-radius: 12px; }
@@ -92,7 +92,7 @@ button { cursor: pointer; }
 .d-table th, .d-table td { text-align: left; vertical-align: top; padding: .55rem .8rem; border-top: 1px solid var(--line); }
 .d-table th { border-top: 0; background: var(--soft); color: var(--ink); font-weight: 600; }
 
-pre { margin: 0; padding: .9rem 1.1rem; overflow-x: auto; background: var(--code-bg); color: var(--code-ink); font: .84rem/1.6 ui-monospace, 'Cascadia Code', Consolas, monospace; tab-size: 2; }
+pre { margin: 0; padding: .9rem 1.1rem; overflow-x: auto; background: var(--code-bg); color: var(--code-ink); font: .84rem/1.6 'Geist Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace; tab-size: 2; }
 .d-prose > pre, .d-code { position: relative; margin: 1rem 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
 .d-code pre { max-height: 26rem; }
 .d-code:not([data-tabs]) { background: var(--code-bg); padding-right: 4.2rem; }
@@ -106,7 +106,7 @@ pre { margin: 0; padding: .9rem 1.1rem; overflow-x: auto; background: var(--code
 .d-op h2 { margin: 0 0 .6rem; font-size: 1.35rem; letter-spacing: -.01em; }
 .d-op h3 { margin: 1.4rem 0 .4rem; font-size: .95rem; }
 .d-endpoint { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin: 0; }
-.d-method { font: 700 .75rem ui-monospace, Consolas, monospace; padding: .2rem .5rem; border-radius: 6px; border: 1px solid currentColor; }
+.d-method { font: 700 .75rem 'Geist Mono Variable', ui-monospace, Consolas, monospace; padding: .2rem .5rem; border-radius: 6px; border: 1px solid currentColor; }
 .m-get { color: var(--get); } .m-post { color: var(--post); } .m-put, .m-patch { color: var(--put); } .m-delete { color: var(--delete); }
 .d-note { margin: .6rem 0 0; color: var(--ink-2); }
 .d-badges { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 0; }
@@ -119,7 +119,7 @@ pre { margin: 0; padding: .9rem 1.1rem; overflow-x: auto; background: var(--code
 .d-type { font-size: .8rem; color: var(--ink-3); }
 .d-req { font-size: .75rem; font-weight: 600; color: var(--delete); }
 .d-enum { display: inline-flex; flex-wrap: wrap; gap: .3rem; }
-.d-status { color: var(--get); font-family: ui-monospace, Consolas, monospace; }
+.d-status { color: var(--get); font-family: 'Geist Mono Variable', ui-monospace, Consolas, monospace; }
 .d-fine { margin: -.4rem 0 0; font-size: .8rem; color: var(--ink-3); }
 .d-errors { margin-top: 1rem; font-size: .9rem; color: var(--ink-2); }
 .d-errors summary { cursor: pointer; }

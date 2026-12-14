@@ -1,4 +1,6 @@
 // The API documentation pages: theme, menu, copy buttons, language tabs, "on this page" and search. No framework.
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 

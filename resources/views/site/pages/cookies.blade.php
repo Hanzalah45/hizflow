@@ -3,9 +3,18 @@
 @section('description', $meta['description'])
 
 @section('content')
-<section class="section-tight">
-    <div class="wrap prose">
-        <h1>{{ __('Cookie preferences') }}</h1>
+<header class="article-head">
+    <div class="wrap">
+        <div class="inner">
+            <p class="label">{{ __('Legal') }}</p>
+            <h1>{{ __('Cookie preferences') }}</h1>
+        </div>
+    </div>
+</header>
+<div class="wrap">
+    <div class="legal-wrap" style="grid-template-columns:minmax(0,1fr)">
+        
+        <section class="legal-text"><div class="wrap prose">
         <p>{{ __('HizFlow sets only the cookies it needs to work. There are no advertising, analytics or tracking cookies, so there is no cookie banner asking you to accept them and no choice to make.') }}</p>
         <table class="tbl mt-4">
             <thead><tr><th scope="col">{{ __('Cookie') }}</th><th scope="col">{{ __('Purpose') }}</th><th scope="col">{{ __('Lifetime') }}</th></tr></thead>
@@ -16,6 +25,8 @@
             </tbody>
         </table>
         <p class="mt-4">{{ __('If we ever add analytics or marketing tools, this page will change and a consent choice will appear first.') }}</p>
+    
+        </div></section>
     </div>
-</section>
+</div>
 @endsection
