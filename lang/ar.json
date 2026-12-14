@@ -3618,5 +3618,14 @@
  "Where enquiries can come from": "من أين يمكن أن تأتي الاستفسارات",
  "You need a two-way Gmail or Outlook mailbox sync, or an app-store mobile app.": "تحتاج إلى مزامنة ثنائية لصندوق Gmail أو Outlook، أو تطبيق هاتف في المتاجر.",
  "You need a two-way calendar sync. HizFlow gives each person a read-only calendar feed.": "تحتاج إلى مزامنة ثنائية للتقويم. يعطي HizFlow كل شخص تقويمًا للقراءة فقط.",
- "Your credentials are yours alone.": "بيانات اعتمادك لك وحدك."
+ "Your credentials are yours alone.": "بيانات اعتمادك لك وحدك.",
+ "Export (Excel)": "تصدير (Excel)",
+ "Give this enquiry an owner, so someone is responsible for the reply.": "عيّن مسؤولًا لهذا الاستفسار ليتولى أحدهم الرد.",
+ "Reply now. The reply was due :when.": "ردّ الآن. كان الرد مستحقًا :when.",
+ "Reply now. The reply deadline has passed.": "ردّ الآن. انتهت مهلة الرد.",
+ "Reply :when, before the deadline.": "ردّ :when، قبل انتهاء المهلة.",
+ "Send the first reply.": "أرسل الرد الأول.",
+ "Follow-up overdue: :kind was due :when.": "متابعة متأخرة: كان :kind مستحقًا :when.",
+ "Next: :kind :when.": "التالي: :kind :when.",
+ "Nothing is scheduled. Add a follow-up so this enquiry does not go quiet.": "لا شيء مجدول. أضف متابعة حتى لا يخمد هذا الاستفسار."
 }

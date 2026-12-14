@@ -3618,5 +3618,14 @@
  "Where enquiries can come from": "D'où peuvent venir les demandes",
  "You need a two-way Gmail or Outlook mailbox sync, or an app-store mobile app.": "Vous avez besoin d'une synchronisation bidirectionnelle avec Gmail ou Outlook, ou d'une application mobile dans les stores.",
  "You need a two-way calendar sync. HizFlow gives each person a read-only calendar feed.": "Vous avez besoin d'une synchronisation bidirectionnelle du calendrier. HizFlow donne à chaque personne un flux de calendrier en lecture seule.",
- "Your credentials are yours alone.": "Vos identifiants n'appartiennent qu'à vous."
+ "Your credentials are yours alone.": "Vos identifiants n'appartiennent qu'à vous.",
+ "Export (Excel)": "Exporter (Excel)",
+ "Give this enquiry an owner, so someone is responsible for the reply.": "Attribuez un responsable à cette demande, pour que quelqu'un se charge de la réponse.",
+ "Reply now. The reply was due :when.": "Répondez maintenant. La réponse était attendue :when.",
+ "Reply now. The reply deadline has passed.": "Répondez maintenant. Le délai de réponse est dépassé.",
+ "Reply :when, before the deadline.": "Répondez :when, avant l'échéance.",
+ "Send the first reply.": "Envoyer la première réponse.",
+ "Follow-up overdue: :kind was due :when.": "Relance en retard : :kind était prévu :when.",
+ "Next: :kind :when.": "Ensuite : :kind :when.",
+ "Nothing is scheduled. Add a follow-up so this enquiry does not go quiet.": "Rien de prévu. Ajoutez une relance pour que cette demande ne retombe pas dans l'oubli."
 }

@@ -3618,5 +3618,14 @@
  "Where enquiries can come from": "Where enquiries can come from",
  "You need a two-way Gmail or Outlook mailbox sync, or an app-store mobile app.": "You need a two-way Gmail or Outlook mailbox sync, or an app-store mobile app.",
  "You need a two-way calendar sync. HizFlow gives each person a read-only calendar feed.": "You need a two-way calendar sync. HizFlow gives each person a read-only calendar feed.",
- "Your credentials are yours alone.": "Your credentials are yours alone."
+ "Your credentials are yours alone.": "Your credentials are yours alone.",
+ "Export (Excel)": "Export (Excel)",
+ "Give this enquiry an owner, so someone is responsible for the reply.": "Give this enquiry an owner, so someone is responsible for the reply.",
+ "Reply now. The reply was due :when.": "Reply now. The reply was due :when.",
+ "Reply now. The reply deadline has passed.": "Reply now. The reply deadline has passed.",
+ "Reply :when, before the deadline.": "Reply :when, before the deadline.",
+ "Send the first reply.": "Send the first reply.",
+ "Follow-up overdue: :kind was due :when.": "Follow-up overdue: :kind was due :when.",
+ "Next: :kind :when.": "Next: :kind :when.",
+ "Nothing is scheduled. Add a follow-up so this enquiry does not go quiet.": "Nothing is scheduled. Add a follow-up so this enquiry does not go quiet."
 }

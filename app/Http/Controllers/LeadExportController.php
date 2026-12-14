@@ -36,25 +36,42 @@ class LeadExportController extends Controller
 
         $workspace = app(\App\Support\CurrentWorkspace::class)->require();   // the download is written after the request, so it carries its workspace with it
 
-        return response()->streamDownload(function () use ($query, $workspace) {
-            app(\App\Support\CurrentWorkspace::class)->runAs($workspace, function () use ($query) {
-            $out = fopen('php://output', 'w');
-            // The workspace's own fields follow the standard columns, one column each.
-            $custom = \App\Models\CustomField::orderBy('position')->orderBy('id')->get();
-            fputcsv($out, CsvSafe::row(array_merge(self::COLUMNS, $custom->map(fn ($f) => 'custom: '.$f->name)->all())));
-            $query->orderBy('id')->chunk(500, function ($leads) use ($out, $custom) {
-                foreach ($leads as $lead) {
-                    /** @var Lead $lead */
-                    fputcsv($out, CsvSafe::row([
-                        $lead->uuid, $lead->fullName(), $lead->email, $lead->phone, $lead->company, $lead->job_title, $lead->country, $lead->source?->name, $lead->status,
-                        $lead->tier, $lead->score, $lead->temperature, $lead->owner?->name, $lead->received_at?->toIso8601String(), $lead->first_response_at?->toIso8601String(),
-                        $lead->sla_status, $lead->crm_contact_id, $lead->crm_deal_id,
-                        ...$custom->map(fn ($f) => $f->show(($lead->custom ?? [])[(string) $f->id] ?? null))->all(),
-                    ]));
+        $asExcel = $request->query('format') === 'xlsx';
+
+        return response()->streamDownload(function () use ($query, $workspace, $asExcel) {
+            app(\App\Support\CurrentWorkspace::class)->runAs($workspace, function () use ($query, $asExcel) {
+                // The workspace's own fields follow the standard columns, one column each.
+                $custom = \App\Models\CustomField::orderBy('position')->orderBy('id')->get();
+                $head = CsvSafe::row(array_merge(self::COLUMNS, $custom->map(fn ($f) => 'custom: '.$f->name)->all()));
+                $write = null;
+                $finish = null;
+                if ($asExcel) {
+                    $book = new \App\Support\XlsxWriter();
+                    $write = fn (array $cells) => $book->addRow($cells);
+                    $finish = function () use ($book) {
+                        $file = tempnam(sys_get_temp_dir(), 'hzo');
+                        $book->save($file);
+                        readfile($file);
+                        @unlink($file);
+                    };
+                } else {
+                    $out = fopen('php://output', 'w');
+                    $write = fn (array $cells) => fputcsv($out, $cells);
+                    $finish = fn () => fclose($out);
                 }
+                $write($head);
+                $query->orderBy('id')->chunk(500, function ($leads) use ($write, $custom) {
+                    foreach ($leads as $lead) {
+                        /** @var Lead $lead */
+                        $write(CsvSafe::row([
+                            $lead->uuid, $lead->fullName(), $lead->email, $lead->phone, $lead->company, $lead->job_title, $lead->country, $lead->source?->name, $lead->status,
+                            $lead->tier, $lead->score, $lead->temperature, $lead->owner?->name, $lead->received_at?->toIso8601String(), $lead->first_response_at?->toIso8601String(), $lead->sla_status, $lead->crm_contact_id, $lead->crm_deal_id,
+                            ...$custom->map(fn ($f) => $f->show(($lead->custom ?? [])[(string) $f->id] ?? null))->all(),
+                        ]));
+                    }
+                });
+                $finish();
             });
-            fclose($out);
-            });
-        }, 'leads-'.now()->format('Ymd-His').'.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
+        }, 'leads-'.now()->format('Ymd-His').($asExcel ? '.xlsx' : '.csv'), ['Content-Type' => $asExcel ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : 'text/csv; charset=UTF-8']);
     }
 }

@@ -362,6 +362,29 @@ class LeadImportExportTest extends TestCase
         $this->actingAs($manager)->get('/leads/export')->assertOk()->assertHeader('Content-Type', 'text/csv; charset=UTF-8');
     }
 
+    public function test_export_can_be_an_excel_file_with_the_same_rows_and_the_same_limits(): void
+    {
+        $this->actingAs(User::factory()->agent()->create())->get('/leads/export?format=xlsx')->assertForbidden();
+
+        $manager = User::factory()->manager()->create();
+        $res = $this->actingAs($manager)->get('/leads/export?format=xlsx');
+        $res->assertOk()->assertHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        $file = tempnam(sys_get_temp_dir(), 'xt');
+        file_put_contents($file, $res->streamedContent());
+        $zip = new \ZipArchive();
+        $this->assertTrue($zip->open($file) === true, 'the download is a real zip package');
+        $sheet = (string) $zip->getFromName('xl/worksheets/sheet1.xml');
+        $this->assertStringContainsString('lead_id', $sheet);
+        $this->assertStringContainsString('response_status', $sheet);
+        $this->assertNotFalse(simplexml_load_string($sheet), 'the sheet is well-formed XML');
+        // The importer reads our own file back: what we write, we can read.
+        $csv = tempnam(sys_get_temp_dir(), 'xc');
+        (new \App\Services\Leads\Import\XlsxToCsv())->convert($file, $csv);
+        $this->assertStringContainsString('lead_id', (string) file_get_contents($csv));
+        @unlink($file);
+        @unlink($csv);
+    }
+
     public function test_export_follows_the_filters_leaves_out_the_message_and_is_audited(): void
     {
         $this->runImport(['Emma Anderson,emma@bright.example,,Bright,AE,Private note about pricing,hot,', 'Leah Park,leah@park.example,,Park,DE,Hello,cold,', '=EVIL(),evil@x.example,,,,,,']);

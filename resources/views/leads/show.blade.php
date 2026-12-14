@@ -35,6 +35,7 @@
             @endcan
         </div>
     </header>
+    @include('leads.partials.next-action')
 
     <div class="shrink-0 space-y-3 px-5 pb-4 empty:hidden md:px-8">
         @if ($lead->handover_at)

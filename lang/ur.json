@@ -3618,5 +3618,14 @@
  "Where enquiries can come from": "انکوائریاں کہاں سے آ سکتی ہیں",
  "You need a two-way Gmail or Outlook mailbox sync, or an app-store mobile app.": "آپ کو Gmail یا Outlook میل باکس کی دو طرفہ سنک، یا ایپ اسٹور والی موبائل ایپ چاہیے۔",
  "You need a two-way calendar sync. HizFlow gives each person a read-only calendar feed.": "آپ کو دو طرفہ کیلنڈر سنک چاہیے۔ HizFlow ہر شخص کو صرف پڑھنے والا کیلنڈر فیڈ دیتا ہے۔",
- "Your credentials are yours alone.": "آپ کی اسناد صرف آپ کی ہیں۔"
+ "Your credentials are yours alone.": "آپ کی اسناد صرف آپ کی ہیں۔",
+ "Export (Excel)": "ایکسپورٹ (ایکسل)",
+ "Give this enquiry an owner, so someone is responsible for the reply.": "اس انکوائری کا مالک مقرر کریں، تاکہ جواب کی ذمہ داری کسی کی ہو۔",
+ "Reply now. The reply was due :when.": "ابھی جواب دیں۔ جواب :when تک دینا تھا۔",
+ "Reply now. The reply deadline has passed.": "ابھی جواب دیں۔ جواب کی مدت گزر چکی ہے۔",
+ "Reply :when, before the deadline.": "جواب :when دیں، مدت ختم ہونے سے پہلے۔",
+ "Send the first reply.": "پہلا جواب بھیجیں۔",
+ "Follow-up overdue: :kind was due :when.": "فالو اپ تاخیر کا شکار: :kind :when تھا۔",
+ "Next: :kind :when.": "اگلا: :kind :when۔",
+ "Nothing is scheduled. Add a follow-up so this enquiry does not go quiet.": "کچھ طے نہیں ہے۔ فالو اپ شامل کریں تاکہ یہ انکوائری ٹھنڈی نہ پڑے۔"
 }
