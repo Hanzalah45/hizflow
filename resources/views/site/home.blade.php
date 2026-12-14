@@ -21,7 +21,11 @@
                 <a class="btn {{ $signup ? 'btn-line' : 'btn-primary' }} btn-lg" href="{{ route('site.contact', ['interest' => 'demo']) }}">{{ __('Book a walkthrough') }}</a>
                 @if($hasTour)<button type="button" class="play-link" data-video-open><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13"/><path d="M11.5 9.5l7 4.5-7 4.5z"/></svg>{{ __('Watch the 2-minute tour') }}</button>@endif
             </div>
-            <p class="micro">{{ __('14 days free, no card needed') }}@if(config('hizflow.public_demo')) · <a href="{{ route('login') }}">{{ __('Open the live demo') }}</a>@endif</p>
+            <ul class="hero-checks">
+                <li>{{ __('14 days free, no card needed') }}</li>
+                <li>{{ __('Export your data any time') }}</li>
+                @if(config('hizflow.public_demo'))<li><a href="{{ route('login') }}">{{ __('Open the live demo') }}</a></li>@endif
+            </ul>
         </div>
 
         <div class="shot">

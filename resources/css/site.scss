@@ -1147,4 +1147,13 @@ h1 em, h2 em, .page-hero h1 em { color: inherit; }
 .blog-meta { font-family: var(--mono); font-size: 0.75rem; color: var(--primary); }
 .blog-go { margin-top: auto; padding-top: 0.5rem; color: var(--primary); font-weight: 600; font-size: 0.9375rem; }
 @media (max-width: 991.98px) { .blog-grid { grid-template-columns: 1fr; } }
-.rev-soon { display: grid; gap: 0.15rem; min-width: 200px; padding: 1rem 1.25rem; border: 1px dashed var(--line-strong); border-radius: var(--r-lg); color: var(--ink); }
+
+// Hero reassurance row (like Pipedrive's check list, kept to one line)
+.hero-checks { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; margin: 1.25rem 0 0; padding: 0; font-size: 0.9375rem; color: var(--body); }
+.hero-checks li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.hero-checks li::before { content: ''; flex: none; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--primary-soft) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a5a3d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M6 12.5l4 4 8-9'/></svg>") center / 0.65rem no-repeat; }
+.hero-checks a { color: var(--primary); font-weight: 500; }
+.rev-stats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem 4rem; }
+.rev-stats li { display: grid; justify-items: center; gap: 0.4rem; text-align: center; }
+.rev-num { font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
+.rev-stats .rev-stars { grid-column: auto; }
