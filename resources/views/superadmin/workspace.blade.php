@@ -4,7 +4,7 @@
 @section('content')
 <p class="text-[13px]"><a href="{{ route('superadmin.workspaces') }}" class="underline">← Companies</a></p>
 <div class="mt-2 flex flex-wrap items-center gap-3">
-    <h1 class="text-[24px] font-semibold tracking-tight">{{ $workspace->name }}</h1>
+    <h1 class="text-[22px] leading-7 font-semibold tracking-[-0.015em]">{{ $workspace->name }}</h1>
     <span class="rounded-full border border-line px-2.5 py-0.5 text-[12.5px]">{{ config("plans.plans.{$workspace->plan}.name") ?? $workspace->plan }}</span>
     @if($workspace->status === 'suspended')<span class="rounded-full bg-late-soft px-2.5 py-0.5 text-[12.5px] text-late">Suspended</span>@else<span class="rounded-full bg-ok-soft px-2.5 py-0.5 text-[12.5px] text-ok">Active</span>@endif
     @if($workspace->isReadOnly())<span class="rounded-full bg-warn-soft px-2.5 py-0.5 text-[12.5px] text-warn">Read-only</span>@endif
@@ -18,7 +18,7 @@
         <h2 class="text-[16px] font-semibold">People <span class="text-ink-3">{{ $members->where('status', 'active')->count() }}</span></h2>
         <div class="mt-3 overflow-x-auto rounded-2xl border border-line bg-surface">
             <table class="w-full min-w-[520px] text-start text-[13.5px]">
-                <thead class="border-b border-line text-[12px] uppercase tracking-wide text-ink-3"><tr><th class="px-4 py-2.5 font-medium">Name</th><th class="px-4 py-2.5 font-medium">Email</th><th class="px-4 py-2.5 font-medium">Role</th><th class="px-4 py-2.5 font-medium">Two-factor</th></tr></thead>
+                <thead class="border-b border-line text-[12px] text-ink-3"><tr><th class="px-4 py-2.5 font-medium">Name</th><th class="px-4 py-2.5 font-medium">Email</th><th class="px-4 py-2.5 font-medium">Role</th><th class="px-4 py-2.5 font-medium">Two-factor</th></tr></thead>
                 <tbody>
                 @foreach ($members as $m)
                     <tr class="border-t border-line @if($m->status !== 'active') text-ink-3 @endif">

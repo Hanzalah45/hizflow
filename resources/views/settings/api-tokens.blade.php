@@ -4,7 +4,7 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('API tokens') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('API tokens') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Let your own tools read or change your workspace through the HizFlow API. A token acts as you and can never do more than your role.') }}
             <a href="{{ route('docs') }}" class="text-accent underline" target="_blank" rel="noopener">{{ __('Open the API reference') }}</a></p>
     </header>
@@ -22,7 +22,7 @@
             <x-ui.f-input name="name" id="token-name" label="{{ __('Name') }}" required maxlength="80" hint="{{ __('What will use it, for example Zapier or our website.') }}"/>
             <x-ui.f-select name="access" label="{{ __('Access') }}"><option value="read">{{ __('Read only') }}</option><option value="write">{{ __('Read and change') }}</option></x-ui.f-select>
             <x-ui.f-select name="days" label="{{ __('Lasts') }}"><option value="90">{{ __('90 days') }}</option><option value="30">{{ __('30 days') }}</option><option value="365">{{ __('1 year') }}</option><option value="0">{{ __('Until revoked') }}</option></x-ui.f-select>
-            <button type="submit" class="h-11 rounded-xl bg-accent px-5 text-[14.5px] font-medium text-accent-ink">{{ __('Make token') }}</button>
+            <button type="submit" class="h-10 rounded-xl bg-accent px-5 text-[14px] font-medium text-accent-ink">{{ __('Make token') }}</button>
         </form>
 
         <h2 class="mt-8 text-[15px] font-semibold">{{ __('Your tokens') }}</h2>

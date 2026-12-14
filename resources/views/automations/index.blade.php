@@ -4,7 +4,7 @@
 @php
     $admin = auth()->user()->isAdmin();
     $btn = 'inline-flex h-9 items-center rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3';
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
     $tone = ['ok' => 'bg-ok-soft text-ok', 'failed' => 'bg-late-soft text-late', 'skipped' => 'bg-warn-soft text-warn'];
 @endphp
 
@@ -12,11 +12,11 @@
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="flex shrink-0 flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 pt-6 pb-4 md:px-8">
         <div class="min-w-0">
-            <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Automations') }}</h1>
+            <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Automations') }}</h1>
             <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('When something happens and the conditions hold, do something inside your CRM. Each time one acts, it is listed below.') }}</p>
         </div>
         @if ($admin)
-            <a href="{{ route('automations.create') }}" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New automation</a>
+            <a href="{{ route('automations.create') }}" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New automation</a>
         @endif
     </header>
     @unless ($admin)<p class="mx-5 mb-3 rounded-xl bg-surface-3 px-4 py-2.5 text-[13px] text-ink-2 md:mx-8" role="note">{{ __('Read-only. Only admins can change automations.') }}</p>@endunless
@@ -28,7 +28,7 @@
             @forelse ($automations as $a)
                 <li class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line px-5 py-3.5 md:px-8 {{ $a->enabled ? '' : 'opacity-70' }}">
                     <span class="min-w-0 flex-1 basis-64">
-                        <span class="flex items-center gap-2"><span class="truncate text-[14.5px] font-semibold">{{ $a->name }}</span><span class="shrink-0 rounded-full px-2 py-0.5 text-[12px] font-medium {{ $a->enabled ? 'bg-ok-soft text-ok' : 'bg-surface-3 text-ink-2' }}">{{ $a->enabled ? 'On' : 'Off' }}</span></span>
+                        <span class="flex items-center gap-2"><span class="truncate text-[14px] font-semibold">{{ $a->name }}</span><span class="shrink-0 rounded-full px-2 py-0.5 text-[12px] font-medium {{ $a->enabled ? 'bg-ok-soft text-ok' : 'bg-surface-3 text-ink-2' }}">{{ $a->enabled ? 'On' : 'Off' }}</span></span>
                         <span class="mt-0.5 block text-[13px] text-ink-3">{{ $a->summary() }}</span>
                     </span>
                     @if ($admin)

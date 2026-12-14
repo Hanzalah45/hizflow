@@ -2,7 +2,7 @@
 @section('title', __('Import or export leads'))
 
 @php
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
     $field = 'h-10 w-full rounded-lg border border-line bg-surface px-3 text-[14px] outline-none transition focus:border-accent';
     $label = 'mb-1 block text-[12.5px] font-medium text-ink-2';
     $main = 'h-10 rounded-xl bg-accent px-5 text-[13.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]';
@@ -12,7 +12,7 @@
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
         <a href="{{ route('leads.index') }}" class="-my-3 inline-block py-3 text-[13px] text-ink-3 transition hover:text-ink"><svg viewBox="0 0 24 24" class="me-1 inline size-3.5 -translate-y-px rtl:-scale-x-100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>All leads</a>
-        <h1 class="mt-3 text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Import or export leads') }}</h1>
+        <h1 class="mt-3 text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Import or export leads') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Bring leads in from a file, with a preview before anything is saved. Owners, admins and managers can also download leads.') }}</p>
         <p class="mt-2 max-w-2xl text-[14px] text-ink-2">{{ __('Only want to know how fast your team replies?') }} <a href="{{ route('leads.audit') }}" class="font-medium text-accent underline">{{ __('Check reply speed from a file') }}</a>{{ __(', without importing anything.') }}</p>
     </header>
@@ -24,8 +24,8 @@
                 <form method="post" action="{{ route('leads.import.store') }}" enctype="multipart/form-data" novalidate class="mt-4 grid max-w-xl gap-3" x-data="busyForm" @submit="start" data-busy="Uploading…">@csrf
                     <div>
                         <label class="mb-1.5 block text-[13px] font-medium text-ink-2" for="file">{{ __('CSV or Excel file (up to 2 MB, 5,000 rows)') }} <span class="text-late" aria-hidden="true">*</span><span class="sr-only">{{ __('(required)') }}</span></label>
-                        <input id="file" type="file" name="file" accept=".csv,.xlsx,text/csv" required aria-required="true" class="block w-full rounded-xl border @error('file') border-late @else border-line @enderror bg-surface text-[14px] file:me-3 file:h-11 file:border-0 file:bg-surface-3 file:px-4 file:text-[13.5px] file:font-medium file:text-ink-2">
-                        @error('file')<p class="mt-1.5 text-[12.5px] text-late">{{ $message }}</p>@enderror
+                        <input id="file" type="file" name="file" accept=".csv,.xlsx,text/csv" required aria-required="true" class="block w-full rounded-xl border @error('file') border-err @else border-line @enderror bg-surface text-[14px] file:me-3 file:h-10 file:border-0 file:bg-surface-3 file:px-4 file:text-[13.5px] file:font-medium file:text-ink-2">
+                        @error('file')<p class="mt-1.5 text-[12.5px] text-err">{{ $message }}</p>@enderror
                         <p class="mt-1.5 text-[12.5px] text-ink-3">Up to {{ number_format($maxRows) }} rows and 2 MB. The first row is the header. From Excel or Sheets, save the sheet as CSV. Nothing is saved until you have seen a preview and confirmed.</p>
                     </div>
                     <div><button type="submit" class="{{ $main }}">{{ __('Upload and continue') }}</button></div>

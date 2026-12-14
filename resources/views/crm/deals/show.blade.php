@@ -18,7 +18,7 @@
 
     <header class="flex flex-wrap items-start justify-between gap-x-8 gap-y-4 border-t border-line px-5 pt-7 pb-6 md:px-8">
         <div class="min-w-0">
-            <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em] md:text-[32px] md:leading-[38px]">{{ $deal->name }}</h1>
+            <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em] md:leading-[38px]">{{ $deal->name }}</h1>
             <div class="mt-3 flex flex-wrap items-center gap-2 text-[13px]">
                 <span class="rounded-full px-2.5 py-1 font-medium {{ $statusClass }}">{{ ucfirst($deal->status) }}</span>
                 <span class="rounded-full border border-line px-2.5 py-1 text-ink-2">{{ $deal->stage->name }} · {{ $deal->stage->probability }}%</span>
@@ -43,7 +43,7 @@
             @if ($canAct)
             <form method="post" action="{{ route('deals.move', $deal) }}" novalidate class="mb-8 grid gap-2.5">
                 @csrf
-                <h2 class="text-[11.5px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('Move to stage') }}</h2>
+                <h2 class="text-[13px] font-semibold text-ink">{{ __('Move to stage') }}</h2>
                 <label for="stage_id" class="sr-only">{{ __('Stage') }}</label>
                 <select id="stage_id" name="stage_id" class="{{ $field }}">@foreach ($deal->pipeline->stages as $s)<option value="{{ $s->id }}" @selected($s->id === $deal->stage_id)>{{ $s->name }}</option>@endforeach</select>
                 <label for="lost_reason" class="sr-only">{{ __('Reason, if lost') }}</label>
@@ -52,7 +52,7 @@
             </form>
             @endif
 
-            <h2 class="text-[11.5px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('About') }}</h2>
+            <h2 class="text-[13px] font-semibold text-ink">{{ __('About') }}</h2>
             <dl class="mt-4 grid gap-4 text-[13.5px]">
                 <div><dt class="text-[12px] text-ink-3">{{ __('Expected close') }}</dt><dd>{{ $deal->expected_close_on?->format('j M Y') ?? 'Not set' }}</dd></div>
                 <div><dt class="text-[12px] text-ink-3">{{ __('Contact') }}</dt><dd>@if ($deal->contact)<a href="{{ route('contacts.show', $deal->contact) }}" class="text-accent hover:underline">{{ $deal->contact->fullName() }}</a>@else<span class="text-ink-3">{{ __('Not on file') }}</span>@endif</dd></div>
@@ -70,7 +70,7 @@
             </dl>
 
             @if ($changes->isNotEmpty())
-            <h2 class="mt-8 text-[11.5px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('Amount history') }}</h2>
+            <h2 class="mt-8 text-[13px] font-semibold text-ink">{{ __('Amount history') }}</h2>
             <ul class="mt-3 grid gap-3 text-[13px] text-ink-2">
                 @foreach ($changes as $c)
                     <li>{{ app(\App\Support\WorkspaceTime::class)->show($c->created_at, 'j M Y, H:i') }}: {{ $c->user?->name ?? 'System' }} changed the amount from

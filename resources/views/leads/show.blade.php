@@ -4,7 +4,7 @@
 @php
     $canRetry = $lead->canRetry();
     $canAct = auth()->user()->canAct();
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
     $btn = 'inline-flex h-9 items-center rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3';
     $in = 'h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-[13.5px] outline-none transition placeholder:text-ink-3 focus:border-accent';
     $initials = strtoupper(mb_substr($lead->first_name ?: ($lead->email ?? '?'), 0, 1)).strtoupper(mb_substr($lead->last_name ?? '', 0, 1));
@@ -21,13 +21,13 @@
             <div class="mt-3 flex items-center gap-4">
                 <span class="av av-{{ crc32($lead->fullName()) % 6 }} grid size-14 shrink-0 place-items-center rounded-full text-[18px] font-semibold" aria-hidden="true">{{ $initials }}</span>
                 <div class="min-w-0">
-                    <h1 class="break-words text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ $lead->fullName() }}</h1>
+                    <h1 class="break-words text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ $lead->fullName() }}</h1>
                     <div class="mt-1.5 flex flex-wrap items-center gap-2"><x-ui.tier :tier="$lead->tier"/><x-ui.status :status="$lead->status"/><span class="text-[13.5px] text-ink-3">{{ collect([$lead->job_title, $lead->company])->filter()->implode(' at ') ?: 'No company given' }}</span></div>
                 </div>
             </div>
         </div>
         <div class="flex flex-wrap items-start gap-2">
-            <a href="{{ route('leads.focus', $lead->uuid) }}" class="inline-flex h-10 items-center rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:opacity-90">Reply to this lead</a>
+            <a href="{{ route('leads.focus', $lead->uuid) }}" class="inline-flex h-10 items-center rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover">Reply to this lead</a>
             @if ($canRetry)<form method="post" action="{{ route('leads.retry', $lead) }}" x-data="busyForm" x-on:submit="start" data-busy="Retrying…">@csrf<button type="submit" class="{{ $btn }} h-10">{{ __('Retry CRM sync') }}</button></form>@endif
             @can('act')
             <form method="post" action="{{ route('leads.rescore', $lead) }}">@csrf<button type="submit" class="{{ $btn }} h-10" title="{{ __('Scores this lead again with today\'s rules') }}">{{ __('Re-score') }}</button></form>
@@ -83,7 +83,7 @@
                         <div><h2 class="{{ $h }}">{{ __('Qualification') }}</h2><p class="mt-1 text-[12.5px] text-ink-3">{{ $lead->ai_provider }}@unless ($ai['is_ai'] ?? false) · simple keyword check, not AI @endunless</p></div>
                         @can('act')<form method="post" action="{{ route('leads.requalify', $lead) }}" x-data="busyForm" x-on:submit="start" data-busy="Reading…">@csrf<button type="submit" class="{{ $btn }}">{{ __('Read again') }}</button></form>@endcan
                     </div>
-                    <p class="mt-3 max-w-3xl text-[14.5px] font-medium">{{ $ai['summary'] }}</p>
+                    <p class="mt-3 max-w-3xl text-[14px] font-medium">{{ $ai['summary'] }}</p>
                     <dl class="mt-4 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-3">
                         @foreach ([['Intent', \App\Services\Ai\LeadQualifier::INTENT_LABELS[$ai['intent']] ?? ucfirst($ai['intent'])], ['Urgency', ucfirst($ai['urgency'])], ['Budget', ['explicit' => 'Stated', 'implied' => 'Implied', 'none' => 'None'][$ai['budget_signal']] ?? 'Unknown'], ['Timeline', $ai['timeline'] ?? 'Unknown'], ['Team size', $ai['team_size'] ?? 'Unknown'], ['Confidence', (int) round(($ai['confidence'] ?? 0) * 100).'%']] as [$k, $v])
                             <div class="rounded-xl border border-line px-3 py-2"><dt class="text-[12px] text-ink-3">{{ $k }}</dt><dd class="text-[14px] font-medium">{{ $v }}</dd></div>

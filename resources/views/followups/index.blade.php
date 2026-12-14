@@ -4,7 +4,7 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col">
     <header class="px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Follow-ups') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Follow-ups') }}</h1>
         <p class="mt-1 text-[14px] text-ink-2">{{ __('What people promised to do next, and what slipped. Only leads you may read are listed.') }}</p>
     </header>
 
@@ -20,7 +20,7 @@
             <ul role="list">
                 @forelse ($rows as $lead)
                     <li><a href="{{ route('leads.focus', $lead->uuid) }}" class="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line px-5 py-3.5 transition-colors hover:bg-surface-2 md:px-8">
-                        <span class="min-w-0 flex-1 basis-56"><span class="block truncate text-[14.5px] font-semibold">{{ $lead->fullName() }}</span><span class="block truncate text-[13px] text-ink-3">{{ $lead->company ?: 'No company' }}</span></span>
+                        <span class="min-w-0 flex-1 basis-56"><span class="block truncate text-[14px] font-semibold">{{ $lead->fullName() }}</span><span class="block truncate text-[13px] text-ink-3">{{ $lead->company ?: 'No company' }}</span></span>
                         <span class="hidden w-36 shrink-0 truncate text-[13px] text-ink-2 md:block">{{ $lead->owner?->name ?? 'Unassigned' }}</span>
                         <span class="w-44 shrink-0 text-[13px] text-ink-3">Contacted {{ $time->show($lead->first_response_at) }}</span>
                         <span class="shrink-0 text-[13px] font-medium text-accent">{{ __('Plan the next step') }}</span>
@@ -34,7 +34,7 @@
                 @forelse ($rows as $f)
                     <li class="flex flex-wrap items-center border-b border-line hover:bg-surface-2"><a href="{{ route('leads.focus', $f->lead->uuid) }}" class="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3.5 transition-colors md:px-8">
                         <span class="min-w-0 flex-1 basis-56">
-                            <span class="block truncate text-[14.5px] font-semibold">{{ $f->lead->fullName() }}</span>
+                            <span class="block truncate text-[14px] font-semibold">{{ $f->lead->fullName() }}</span>
                             <span class="block truncate text-[13px] text-ink-3">{{ \App\Models\FollowUp::KINDS[$f->kind] }}@if ($f->reschedules) · moved {{ $f->reschedules }} {{ $f->reschedules === 1 ? 'time' : 'times' }}@endif @if ($tab === 'done' ? $f->outcome : $f->note) · {{ $tab === 'done' ? $f->outcome : $f->note }}@endif</span>
                         </span>
                         <span class="hidden w-36 shrink-0 truncate text-[13px] text-ink-2 md:block">{{ $f->owner?->name ?? 'Unassigned' }}</span>

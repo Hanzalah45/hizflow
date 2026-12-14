@@ -2,7 +2,7 @@
 @section('title', __('Dashboard'))
 
 @php
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
     $own = $owner->id === $mineId;
 @endphp
 
@@ -10,7 +10,7 @@
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="flex shrink-0 flex-wrap items-end justify-between gap-4 px-5 pt-6 pb-4 md:px-8">
         <div class="min-w-0">
-            <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ $own ? __('My work') : $owner->name }}</h1>
+            <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ $own ? __('My work') : $owner->name }}</h1>
             <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ $own ? __('Who is waiting for you, what is due, and how fast you have been.') : __('Who is waiting for this person, what is due, and how fast they have been.') }}</p>
         </div>
         <a href="{{ $own ? route('today') : route('dashboard', ['view' => 'overview']) }}" class="inline-flex h-9 items-center rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3">{{ $own ? __('Today') : __('Overview') }}</a>
@@ -22,7 +22,7 @@
         <x-ui.stat :label="__('Waiting for a first reply')">{{ number_format($stats['waiting']) }}</x-ui.stat>
         <x-ui.stat :label="__('Overdue now')" :alert="$stats['overdue'] > 0">{{ number_format($stats['overdue']) }}</x-ui.stat>
         <x-ui.stat :label="__('Within deadline')" :note="__('Last 14 days')">{{ $speed['met_pct'] === null ? '—' : $speed['met_pct'].'%' }}</x-ui.stat>
-        <x-ui.stat :label="__('Median first contact')" :note="__('Last 14 days')">{{ \App\Services\Engage\SlaMetrics::human($speed['median_seconds']) }}</x-ui.stat>
+        <x-ui.stat :label="__('Median first contact')" time :note="__('Last 14 days')">{{ \App\Services\Engage\SlaMetrics::human($speed['median_seconds']) }}</x-ui.stat>
         <x-ui.stat :label="__('Leads given, 14 days')">{{ number_format($stats['given']) }}</x-ui.stat>
         <x-ui.stat :label="__('Late follow-ups')" :alert="$stats['late_follow_ups'] > 0">{{ number_format($stats['late_follow_ups']) }}</x-ui.stat>
         <x-ui.stat :label="__('Open deals')">{{ number_format($stats['open_deals']) }}</x-ui.stat>
@@ -52,7 +52,7 @@
                     <li class="border-t border-line"><a href="{{ route('leads.show', $lead) }}" class="flex items-center justify-between gap-3 px-5 py-3 transition hover:bg-surface-2 md:px-8">
                         <span class="min-w-0 truncate text-[14px] font-medium">{{ $lead->fullName() }}</span>
                         @php($late = $lead->sla_status === 'breached' || $lead->first_response_due_at?->isPast())
-                        <span class="clock shrink-0 text-[12.5px] {{ $late ? 'font-semibold text-late' : 'text-ink-3' }}">{{ $lead->first_response_due_at?->diffForHumans() ?? ($late ? __('Overdue') : '—') }}</span>
+                        <span class="tick shrink-0 text-[12.5px] {{ $late ? 'font-semibold text-late' : 'text-ink-3' }}">{{ $lead->first_response_due_at?->diffForHumans() ?? ($late ? __('Overdue') : '—') }}</span>
                     </a></li>
                 @empty
                     <li class="border-t border-line px-6 py-10 text-center text-[13.5px] text-ink-3">{{ __('Nobody is waiting.') }}</li>
@@ -65,7 +65,7 @@
                 @forelse ($follow_ups as $f)
                     <li class="border-t border-line"><a href="{{ route('leads.show', $f->lead) }}" class="flex items-center justify-between gap-3 px-5 py-3 transition hover:bg-surface-2 md:px-8 xl:px-6">
                         <span class="min-w-0"><span class="block truncate text-[14px] font-medium">{{ $f->lead->fullName() }}</span><span class="block truncate text-[12.5px] text-ink-3">{{ __(\App\Models\FollowUp::KINDS[$f->kind] ?? $f->kind) }}</span></span>
-                        <span class="clock shrink-0 text-[12.5px] {{ $f->due_at->isPast() ? 'font-semibold text-late' : 'text-ink-3' }}">{{ $f->due_at->diffForHumans() }}</span>
+                        <span class="tick shrink-0 text-[12.5px] {{ $f->due_at->isPast() ? 'font-semibold text-late' : 'text-ink-3' }}">{{ $f->due_at->diffForHumans() }}</span>
                     </a></li>
                 @empty
                     <li class="border-t border-line px-6 py-10 text-center text-[13.5px] text-ink-3">{{ __('Nothing is planned.') }}</li>

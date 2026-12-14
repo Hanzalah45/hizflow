@@ -2,28 +2,28 @@
 @section('title', __('Do not contact'))
 
 @php
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
 @endphp
 
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Do not contact') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Do not contact') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Email addresses and phone numbers of people who asked to be left alone. Nothing can be sent to them from HizFlow, and a new enquiry from the same address or number is kept but held: it is not routed and nobody is alerted. You can also put someone here from their lead page.') }}</p>
     </header>
 
     <section class="border-t border-line px-5 py-5 md:px-8" aria-label="{{ __('Add to the list') }}">
         <form method="post" action="{{ route('contact-blocks.store') }}" novalidate class="grid max-w-xl gap-3">@csrf
             <div>
-                <label for="value" class="mb-1.5 block text-[13px] font-medium text-ink-2">{{ __('Email address or phone number') }}<span class="text-late" aria-hidden="true"> *</span><span class="sr-only"> {{ __('(required)') }}</span></label>
-                <input id="value" name="value" value="{{ is_string(old('value')) ? old('value') : '' }}" required maxlength="254" autocomplete="off" placeholder="name@example.com or +44 7700 900123" class="h-11 w-full rounded-xl border {{ $errors->has('value') ? 'border-late' : 'border-line' }} bg-surface px-3.5 text-[14.5px] outline-none placeholder:text-ink-3 focus:border-accent">
-                @error('value')<p class="mt-1.5 text-[12.5px] text-late">{{ $message }}</p>@enderror
+                <label for="value" class="mb-1.5 block text-[13px] font-medium text-ink-2">{{ __('Email address or phone number') }}<span class="text-err" aria-hidden="true"> *</span><span class="sr-only"> {{ __('(required)') }}</span></label>
+                <input id="value" name="value" value="{{ is_string(old('value')) ? old('value') : '' }}" required maxlength="254" autocomplete="off" placeholder="name@example.com or +44 7700 900123" class="h-10 w-full rounded-xl border {{ $errors->has('value') ? 'border-err' : 'border-line' }} bg-surface px-3.5 text-[14px] outline-none placeholder:text-ink-3 focus:border-accent">
+                @error('value')<p class="mt-1.5 text-[12.5px] text-err">{{ $message }}</p>@enderror
             </div>
             <div>
                 <label for="reason" class="mb-1.5 block text-[13px] font-medium text-ink-2">{{ __('Reason (optional)') }}</label>
-                <input id="reason" name="reason" value="{{ is_string(old('reason')) ? old('reason') : '' }}" maxlength="200" placeholder="{{ __('Asked by phone on 3 Dec') }}" class="h-11 w-full rounded-xl border border-line bg-surface px-3.5 text-[14.5px] outline-none placeholder:text-ink-3 focus:border-accent">
+                <input id="reason" name="reason" value="{{ is_string(old('reason')) ? old('reason') : '' }}" maxlength="200" placeholder="{{ __('Asked by phone on 3 Dec') }}" class="h-10 w-full rounded-xl border border-line bg-surface px-3.5 text-[14px] outline-none placeholder:text-ink-3 focus:border-accent">
             </div>
-            <div><button type="submit" class="h-11 rounded-xl bg-accent px-5 text-[14.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]">{{ __('Add to the list') }}</button></div>
+            <div><button type="submit" class="h-10 rounded-xl bg-accent px-5 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Add to the list') }}</button></div>
         </form>
     </section>
 

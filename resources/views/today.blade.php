@@ -51,7 +51,7 @@
     <div class="flex min-w-0 flex-1 flex-col">
         <header class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 pt-6 pb-5 md:px-8">
             <div class="min-w-0">
-                <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">
+                <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">
                     @if ($queue->isEmpty() && $filtering)
                         {{ __('No lead matches these filters.') }}
                     @elseif ($queue->isEmpty())
@@ -68,7 +68,7 @@
                     <input type="search" name="q" maxlength="100" placeholder="{{ __('Search leads') }}" aria-label="{{ __('Search leads') }}" class="h-10 w-56 rounded-xl border border-line bg-surface-2 ps-9 pe-3 text-[13.5px] outline-none transition placeholder:text-ink-3 focus:w-72 focus:border-accent focus:bg-surface">
                 </form>
                 <div class="text-end leading-tight" x-data="workspaceClock" data-zone="{{ $zone }}">
-                    <div class="clock text-[15px] font-medium" x-text="text"></div>
+                    <div class="tick text-[15px] font-medium" x-text="text"></div>
                     <div class="text-[12px] text-ink-3">Workspace time · {{ $zoneLabel }}</div>
                 </div>
                 {{-- A phone's bottom bar keeps the working places, so the dashboard is linked from here. --}}
@@ -149,10 +149,10 @@
                 <div class="max-w-md px-5 py-10 md:px-8">
                     <p class="text-[15px] font-medium">{{ $filtering ? 'Nothing matches.' : 'Nothing is waiting.' }}</p>
                     <p class="mt-1 text-[13px] text-ink-3">{{ $filtering ? 'Try fewer filters, or clear them to see everyone who is waiting.' : 'New leads appear here within about 20 seconds, with the reply timer already running.' }}</p>
-                    @unless ($filtering)<a href="{{ route('leads.create') }}" class="mt-4 inline-flex h-9 items-center rounded-lg bg-accent px-3.5 text-[13.5px] font-medium text-accent-ink transition hover:opacity-90">{{ __('Add a lead') }}</a>@endunless
+                    @unless ($filtering)<a href="{{ route('leads.create') }}" class="mt-4 inline-flex h-9 items-center rounded-lg bg-accent px-3.5 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover">{{ __('Add a lead') }}</a>@endunless
                 </div>
             @else
-            <div class="hidden items-center gap-3 border-b border-line px-5 py-2 text-[12px] font-medium uppercase tracking-wide text-ink-3 sm:flex md:gap-4 md:px-8" aria-hidden="true">
+            <div class="hidden items-center gap-3 border-b border-line px-5 py-2 text-[12px] font-medium text-ink-3 sm:flex md:gap-4 md:px-8" aria-hidden="true">
                 <span class="w-[104px] shrink-0">{{ __('Reply timer') }}</span>
                 <span class="size-9 shrink-0"></span>
                 <span class="min-w-0 flex-1">{{ __('Lead and message') }}</span>
@@ -198,7 +198,7 @@
                         @else
                         <div class="hidden w-[130px] shrink-0 text-[12.5px] text-ink-3 sm:block">—</div>
                         @endif
-                        <a href="{{ $r['href'] }}" aria-label="{{ $r['action'] }} {{ $r['name'] }}" title="{{ $r['action'] === 'Call' ? 'Opens your phone or calling app' : 'Opens your email app' }}" @click.stop class="inline-flex h-11 w-[100px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-line-strong bg-surface px-4 text-[13.5px] font-medium transition group-hover:border-accent group-hover:bg-accent-soft group-hover:text-accent focus-visible:border-accent focus-visible:bg-accent-soft focus-visible:text-accent active:scale-[.97]"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $icons[$r['action'] === 'Call' ? 'phone' : 'mail'] }}"/></svg>{{ $r['action'] }}</a>
+                        <a href="{{ $r['href'] }}" aria-label="{{ $r['action'] }} {{ $r['name'] }}" title="{{ $r['action'] === 'Call' ? 'Opens your phone or calling app' : 'Opens your email app' }}" @click.stop class="inline-flex h-10 w-[100px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-line-strong bg-surface px-4 text-[13.5px] font-medium transition group-hover:border-accent group-hover:bg-accent-soft group-hover:text-accent focus-visible:border-accent focus-visible:bg-accent-soft focus-visible:text-accent active:scale-[.97]"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $icons[$r['action'] === 'Call' ? 'phone' : 'mail'] }}"/></svg>{{ $r['action'] }}</a>
                     </div>
                 </li>
                 @endforeach
@@ -210,7 +210,7 @@
     </div>
 
     @unless ($queue->isEmpty())
-    <aside class="glass m-3 ms-0 hidden w-[320px] shrink-0 flex-col rounded-2xl border border-line shadow-pop xl:flex" aria-label="{{ __('Selected lead') }}">
+    <aside class="hidden w-[340px] shrink-0 flex-col border-s border-line bg-surface xl:flex" aria-label="{{ __('Selected lead') }}">
         <template x-if="has">
             <div class="flex h-full flex-col">
                 <div class="px-6 pt-7">
@@ -224,11 +224,11 @@
                     <div class="mt-1.5 text-[12px] text-ink-3" x-text="curDue"></div>
                 </div>
                 <div class="px-6 pt-4">
-                    <a :href="cur.href" class="inline-flex h-11 w-full items-center justify-center rounded-xl bg-accent text-[14px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]" x-text="curAction"></a>
+                    <a :href="cur.href" class="inline-flex h-10 w-full items-center justify-center rounded-xl bg-accent text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]" x-text="curAction"></a>
                     <a :href="cur.url" class="mt-2 block text-center text-[12.5px] text-ink-3 underline-offset-2 hover:text-ink hover:underline">{{ __('Already replied? Open the lead to record it') }}</a>
                 </div>
                 <div class="px-6 pt-5">
-                    <div class="text-[12px] font-medium uppercase tracking-wide text-ink-3">{{ __('They wrote') }}</div>
+                    <div class="text-[12px] font-medium text-ink-3">{{ __('They wrote') }}</div>
                     <p class="mt-1.5 text-[13.5px] leading-relaxed text-ink-2" x-text="cur.full"></p>
                 </div>
                 <dl class="mt-5 grid gap-3 px-6 text-[13px]">
@@ -238,7 +238,7 @@
                     <div class="flex justify-between gap-4"><dt class="text-ink-3">{{ __('Email') }}</dt><dd class="min-w-0 truncate" x-text="cur.email"></dd></div>
                 </dl>
                 <div class="mt-6 min-h-0 flex-1 overflow-y-auto px-6" x-show="curHasEvents" x-cloak>
-                    <div class="text-[12px] font-medium uppercase tracking-wide text-ink-3">{{ __('Activity') }}</div>
+                    <div class="text-[12px] font-medium text-ink-3">{{ __('Activity') }}</div>
                     <ol class="mt-3 grid gap-3 border-s border-line ps-4">
                         <template x-for="e in cur.events" :key="e.id">
                             <li class="relative text-[12.5px] leading-snug text-ink-2">

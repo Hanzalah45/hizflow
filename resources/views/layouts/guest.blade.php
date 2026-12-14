@@ -7,33 +7,40 @@
     <title>@yield('title') · {{ config('app.name') }}</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
-    <meta name="theme-color" content="#134e3a">
+    <meta name="theme-color" content="#0e6b4a">
     <link rel="apple-touch-icon" href="{{ asset('pwa/apple-touch-icon.png') }}">
     <script nonce="{{ $cspNonce ?? '' }}">
         try { var t = localStorage.getItem('rw-theme'); if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch (e) {}
     </script>
     @vite(['resources/css/shell.css', 'resources/js/shell.js'])
 </head>
-<body class="min-h-dvh bg-canvas text-ink">
-<main class="mx-auto grid min-h-dvh w-full max-w-[1100px] items-center px-5 py-10 md:grid-cols-[1fr_400px] md:gap-16 md:px-10">
-    <section class="hidden md:block" aria-hidden="true">
-        <a href="{{ url('/') }}" class="flex items-center gap-2.5">
-            <img src="{{ asset('brand/hizflow-logo-clear.svg') }}" alt="{{ __('HizFlow') }}" class="h-8 w-auto max-w-none shrink-0 dark:hidden"><img src="{{ asset('brand/hizflow-logo-clear-reversed.svg') }}" alt="" class="hidden h-8 w-auto max-w-none shrink-0 dark:block">
-        </a>
-        <p class="mt-12 max-w-md text-[40px] font-semibold leading-[46px] tracking-[-0.03em]">{{ __('Answer every lead fast, and never lose one.') }}</p>
-        <p class="mt-5 max-w-md text-[16px] leading-relaxed text-ink-2">{{ __('HizFlow shows who is waiting, how long they have waited, and who owns them, with every decision explained.') }}</p>
-    </section>
-
-    <section class="mx-auto w-full max-w-[400px]">
-        <a href="{{ url('/') }}" class="mb-8 flex items-center gap-2.5 md:hidden">
+<body class="min-h-dvh bg-surface text-ink">
+{{-- Sign-in and sign-up: the form on white on the left, the real product on the dark brand green on the right (wide screens only). --}}
+<main class="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+    <section class="flex min-h-dvh flex-col bg-surface px-5 py-8 sm:px-10">
+        <a href="{{ url('/') }}" class="flex w-fit items-center">
             <img src="{{ asset('brand/hizflow-logo-clear.svg') }}" alt="{{ __('HizFlow') }}" class="h-7 w-auto max-w-none shrink-0 dark:hidden"><img src="{{ asset('brand/hizflow-logo-clear-reversed.svg') }}" alt="" class="hidden h-7 w-auto max-w-none shrink-0 dark:block">
         </a>
-        <div class="rounded-2xl border border-line bg-surface p-7 shadow-pop">
+        <div class="mx-auto my-auto w-full max-w-[400px] py-10">
             @if (session('status'))<p class="mb-5 rounded-xl bg-ok-soft px-4 py-3 text-[13.5px] text-ok" role="status">{{ session('status') }}</p>@endif
-            @if (session('error'))<p class="mb-5 rounded-xl bg-late-soft px-4 py-3 text-[13.5px] text-late" role="alert">{{ session('error') }}</p>@endif
+            @if (session('error'))<p class="mb-5 rounded-xl bg-err-soft px-4 py-3 text-[13.5px] text-err" role="alert">{{ session('error') }}</p>@endif
             @yield('content')
         </div>
-        <p class="mt-5 text-center text-[12.5px] text-ink-3">{{ __('Your data stays inside your workspace.') }}</p>
+        <p class="text-[12.5px] text-ink-3">{{ __('Your data stays inside your workspace.') }}</p>
+    </section>
+
+    <section class="relative hidden overflow-hidden bg-[#061a12] px-12 pt-16 text-[#b8c8c0] lg:flex lg:flex-col" aria-hidden="true">
+        <p class="max-w-md text-[34px] font-semibold leading-[40px] tracking-[-0.025em] text-white">{{ __('Answer every lead fast, and never lose one.') }}</p>
+        <ul class="mt-6 grid max-w-md gap-2.5 text-[15px] leading-6">
+            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-1 size-4 shrink-0 text-[#4cc79a]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>{{ __('One named owner for each new enquiry, chosen by your rules') }}</li>
+            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-1 size-4 shrink-0 text-[#4cc79a]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>{{ __('A reply deadline, and escalation when it is missed') }}</li>
+            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-1 size-4 shrink-0 text-[#4cc79a]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>{{ __('Contacts, companies, deals and tasks on the same record') }}</li>
+        </ul>
+        <div class="mt-12 -me-24 overflow-hidden rounded-t-[16px] border border-white/10 bg-white shadow-[0_24px_60px_-20px_rgba(0,0,0,.6)]">
+            <div class="flex h-9 items-center gap-1.5 border-b border-[#e1e7e3] px-4"><i class="size-2.5 rounded-full bg-[#e1e7e3]"></i><i class="size-2.5 rounded-full bg-[#e1e7e3]"></i><i class="size-2.5 rounded-full bg-[#e1e7e3]"></i><span class="ms-3 text-[12px] font-medium text-[#55665e]">{{ __('Leads') }}</span></div>
+            <img src="{{ asset('images/product/leads-1000.webp') }}" srcset="{{ asset('images/product/leads-1000.webp') }} 1000w, {{ asset('images/product/leads-2000.webp') }} 2000w" sizes="50vw" alt="" class="block w-full">
+        </div>
+        <p class="absolute bottom-4 start-12 text-[12px] text-[#b8c8c0]/80">{{ __('The real product, shown with sample data.') }}</p>
     </section>
 </main>
 </body>

@@ -2,7 +2,7 @@
 @section('title', __('Source report'))
 
 @php
-    $th = 'px-3 py-2.5 text-end text-[12px] font-medium uppercase tracking-wide text-ink-3';
+    $th = 'px-3 py-2.5 text-end text-[12px] font-medium text-ink-3';
     $td = 'clock px-3 py-3 text-end';
     $pill = fn (string $good) => 'rounded-full px-2 py-0.5 text-[12px] font-medium '.$good;
     $periods = [7 => 'Last 7 days', 14 => 'Last 14 days', 30 => 'Last 30 days', 90 => 'Last 90 days'];
@@ -12,7 +12,7 @@
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="flex shrink-0 flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 pt-6 pb-4 md:px-8">
         <div class="min-w-0">
-            <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Source report') }}</h1>
+            <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Source report') }}</h1>
             <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Which source brings leads worth chasing, and how fast each one gets answered.') }}</p>
         </div>
         <x-ui.period :options="$periods" :value="$days"/>
@@ -21,7 +21,7 @@
     <div class="shrink-0 overflow-x-auto border-t border-line">
         <table class="w-full min-w-[1180px] text-[13.5px]">
             <thead><tr class="border-b border-line bg-surface-2">
-                <th class="px-3 py-2.5 ps-5 text-start text-[12px] font-medium uppercase tracking-wide text-ink-3 md:ps-8">{{ __('Source') }}</th>
+                <th class="px-3 py-2.5 ps-5 text-start text-[12px] font-medium text-ink-3 md:ps-8">{{ __('Source') }}</th>
                 <th class="{{ $th }}" title="{{ __('Leads that arrived in this period') }}">{{ __('Received') }}</th>
                 <th class="{{ $th }}" title="{{ __('Excludes spam, duplicates and leads without consent') }}">{{ __('Qualified') }}</th>
                 <th class="{{ $th }}">{{ __('Hot') }}</th>

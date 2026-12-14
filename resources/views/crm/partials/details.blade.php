@@ -6,7 +6,7 @@
 @endphp
 @if ($fields->isNotEmpty())
 <section class="mb-8" aria-label="{{ __('Details') }}">
-    <h2 class="text-[11.5px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('Details') }}</h2>
+    <h2 class="text-[13px] font-semibold text-ink">{{ __('Details') }}</h2>
     @if ($canDetail)
         <form method="post" action="{{ $action }}" novalidate class="mt-2 grid gap-3">@csrf
             @foreach ($fields as $f)

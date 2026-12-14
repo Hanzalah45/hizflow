@@ -2,14 +2,14 @@
 @section('title', 'Admins')
 
 @section('content')
-<h1 class="text-[24px] font-semibold tracking-tight">Owners and admins <span class="text-ink-3">{{ $page->total() }}</span></h1>
+<h1 class="text-[22px] leading-7 font-semibold tracking-[-0.015em]">Owners and admins <span class="text-ink-3">{{ $page->total() }}</span></h1>
 <form method="get" class="mt-4 flex gap-2">
     <input type="search" name="q" value="{{ $q }}" placeholder="Name, email or company" aria-label="Search" class="w-72 rounded-xl border border-line bg-surface px-3 py-2 text-[14px]">
     <button type="submit" class="rounded-xl bg-ink px-4 py-2 text-[14px] font-medium text-canvas">Search</button>
 </form>
 <div class="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface">
     <table class="w-full min-w-[760px] text-start text-[13.5px]">
-        <thead class="border-b border-line text-[12px] uppercase tracking-wide text-ink-3"><tr><th class="px-4 py-3 font-medium">Person</th><th class="px-4 py-3 font-medium">Company</th><th class="px-4 py-3 font-medium">Role</th><th class="px-4 py-3 font-medium">Two-factor</th><th class="px-4 py-3 font-medium">Last sign-in</th></tr></thead>
+        <thead class="border-b border-line text-[12px] text-ink-3"><tr><th class="px-4 py-3 font-medium">Person</th><th class="px-4 py-3 font-medium">Company</th><th class="px-4 py-3 font-medium">Role</th><th class="px-4 py-3 font-medium">Two-factor</th><th class="px-4 py-3 font-medium">Last sign-in</th></tr></thead>
         <tbody>
         @forelse ($page->items() as $a)
             <tr class="border-t border-line">

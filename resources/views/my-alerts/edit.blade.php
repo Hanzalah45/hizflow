@@ -2,8 +2,8 @@
 @section('title', __('My alerts'))
 
 @php
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
-    $in = 'h-11 w-full rounded-xl border bg-surface px-3.5 text-[14.5px] outline-none transition focus:border-accent';
+    $h = 'text-[13px] font-semibold text-ink';
+    $in = 'h-10 w-full rounded-xl border bg-surface px-3.5 text-[14px] outline-none transition focus:border-accent';
     // After a failed save the boxes show what was just ticked (an unticked box sends nothing, so "no old value" means unticked).
     $on = fn (string $k) => session()->hasOldInput() ? (bool) old($k) : (bool) $prefs->{$k};
     $switches = [
@@ -16,7 +16,7 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('My alerts') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('My alerts') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Your own settings in this workspace. They only change the emails sent to you, not what your colleagues get.') }}</p>
     </header>
 
@@ -27,13 +27,13 @@
             <div class="mt-3 grid grid-cols-2 gap-3">
                 <div>
                     <label for="quiet_from" class="mb-1.5 block text-[13px] font-medium text-ink-2">{{ __('From') }}</label>
-                    <input id="quiet_from" type="time" name="quiet_from" value="{{ old('quiet_from', $prefs->quiet_from) }}" class="{{ $in }} {{ $errors->has('quiet_from') ? 'border-late' : 'border-line' }}" @error('quiet_from') aria-invalid="true" aria-describedby="qf-err" @enderror>
-                    @error('quiet_from')<p id="qf-err" class="mt-1.5 text-[12.5px] text-late">{{ $message }}</p>@enderror
+                    <input id="quiet_from" type="time" name="quiet_from" value="{{ old('quiet_from', $prefs->quiet_from) }}" class="{{ $in }} {{ $errors->has('quiet_from') ? 'border-err' : 'border-line' }}" @error('quiet_from') aria-invalid="true" aria-describedby="qf-err" @enderror>
+                    @error('quiet_from')<p id="qf-err" class="mt-1.5 text-[12.5px] text-err">{{ $message }}</p>@enderror
                 </div>
                 <div>
                     <label for="quiet_to" class="mb-1.5 block text-[13px] font-medium text-ink-2">{{ __('Until') }}</label>
-                    <input id="quiet_to" type="time" name="quiet_to" value="{{ old('quiet_to', $prefs->quiet_to) }}" class="{{ $in }} {{ $errors->has('quiet_to') ? 'border-late' : 'border-line' }}" @error('quiet_to') aria-invalid="true" aria-describedby="qt-err" @enderror>
-                    @error('quiet_to')<p id="qt-err" class="mt-1.5 text-[12.5px] text-late">{{ $message }}</p>@enderror
+                    <input id="quiet_to" type="time" name="quiet_to" value="{{ old('quiet_to', $prefs->quiet_to) }}" class="{{ $in }} {{ $errors->has('quiet_to') ? 'border-err' : 'border-line' }}" @error('quiet_to') aria-invalid="true" aria-describedby="qt-err" @enderror>
+                    @error('quiet_to')<p id="qt-err" class="mt-1.5 text-[12.5px] text-err">{{ $message }}</p>@enderror
                 </div>
             </div>
             <p class="mt-2 text-[12.5px] text-ink-3">Example: from 22:00 until 07:00 holds emails overnight. Leave both empty for no quiet hours.
@@ -44,7 +44,7 @@
             <legend class="{{ $h }}">{{ __('Send me an email when') }}</legend>
             <div class="mt-2 grid gap-1">
                 @foreach ($switches as $key => [$label, $hint])
-                    <label class="flex min-h-11 cursor-pointer items-start gap-3 py-2 md:min-h-0">
+                    <label class="flex min-h-10 cursor-pointer items-start gap-3 py-2 md:min-h-0">
                         <input type="checkbox" name="{{ $key }}" value="1" @checked($on($key)) class="mt-0.5 size-4 shrink-0 accent-[var(--accent)]">
                         <span><span class="block text-[14px] font-medium">{{ $label }}</span><span class="block text-[12.5px] text-ink-3">{{ $hint }}</span></span>
                     </label>
@@ -55,7 +55,7 @@
         <p class="mt-6 rounded-xl bg-surface-2 px-4 py-3 text-[13px] text-ink-2" role="note"><b class="font-medium text-ink">{{ __('Never held back or switched off:') }}</b> {{ __('a missed first reply, "still unanswered", the Monday report and the alerts to the manager address. They are what stops a customer from being missed.') }}</p>
 
         <div class="mt-6 flex items-center gap-3">
-            <button type="submit" class="h-11 rounded-xl bg-accent px-5 text-[14.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]">{{ __('Save my alerts') }}</button>
+            <button type="submit" class="h-10 rounded-xl bg-accent px-5 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Save my alerts') }}</button>
             <a href="{{ route('settings.hub') }}" class="text-[13.5px] text-ink-3 hover:text-ink">{{ __('Cancel') }}</a>
         </div>
     </form>

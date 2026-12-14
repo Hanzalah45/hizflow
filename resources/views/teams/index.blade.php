@@ -2,7 +2,7 @@
 @section('title', __('Teams'))
 
 @php
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
     $btn = 'inline-flex h-9 items-center rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3';
     $field = 'h-10 min-w-0 flex-1 rounded-lg border border-line bg-surface px-3 text-[14px] outline-none transition placeholder:text-ink-3 focus:border-accent';
 @endphp
@@ -10,7 +10,7 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Teams') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Teams') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Group lead owners. When access is set to the team, a member sees the leads of everyone in their team.') }}</p>
     </header>
     @if ($scope !== 'team')<p class="mx-5 mb-3 rounded-xl bg-warn-soft px-4 py-2.5 text-[13px] text-warn md:mx-8" role="note">Teams do not limit what people see right now: members see {{ $scope === 'own' ? 'only their own leads' : 'every lead' }}. Choose "Their own and their team's leads" in <a href="{{ route('workspace.edit') }}" class="font-medium underline">{{ __('Workspace settings') }}</a>.</p>@endif
@@ -33,11 +33,11 @@
                 @endforelse
             </ul>
             <div class="border-t border-line px-5 py-5 md:px-8">
-                @error('name')<p class="mb-2 text-[13px] text-late" role="alert">{{ $message }}</p>@enderror
+                @error('name')<p class="mb-2 text-[13px] text-err" role="alert">{{ $message }}</p>@enderror
                 <form method="post" action="{{ route('teams.store') }}" novalidate class="flex max-w-lg items-center gap-2">@csrf
                     <label class="sr-only" for="new-team">{{ __('New team name (required)') }}</label>
                     <input id="new-team" class="{{ $field }}" name="name" maxlength="80" placeholder="{{ __('New team name') }}" required aria-required="true">
-                    <button type="submit" class="h-10 shrink-0 rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]">{{ __('Add team') }}</button>
+                    <button type="submit" class="h-10 shrink-0 rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Add team') }}</button>
                 </form>
                 <p class="mt-1.5 text-[12.5px] text-ink-3">{{ __('Up to 80 characters.') }}</p>
             </div>

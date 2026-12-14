@@ -18,7 +18,7 @@
         <div class="flex min-w-0 gap-5">
             <span class="av av-{{ crc32($contact->fullName()) % 6 }} hidden size-[64px] shrink-0 place-items-center rounded-full text-[20px] font-semibold sm:grid">{{ $contact->initials() }}</span>
             <div class="min-w-0">
-                <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em] md:text-[32px] md:leading-[38px]">{{ $contact->fullName() }}</h1>
+                <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em] md:leading-[38px]">{{ $contact->fullName() }}</h1>
                 <p class="mt-1 text-[14px] text-ink-3">{{ trim(($contact->job_title ?? '').($contact->company ? ' at '.$contact->company->name : '')) ?: 'No role or company on file' }}</p>
             </div>
         </div>
@@ -37,7 +37,7 @@
         <aside class="w-full shrink-0 border-t border-line px-5 py-6 lg:w-[340px] lg:border-s lg:border-t-0 lg:px-6" aria-label="{{ __('About this contact') }}">
             @include('crm.partials.tags', ['record' => $contact, 'routeBase' => 'contacts'])
             @include('crm.partials.details', ['record' => $contact, 'routeBase' => 'contacts', 'action' => route('contacts.details', $contact)])
-            <h2 class="text-[11.5px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('About') }}</h2>
+            <h2 class="text-[13px] font-semibold text-ink">{{ __('About') }}</h2>
             <dl class="mt-4 grid gap-4 text-[13.5px]">
                 @foreach ([['Email', $contact->email], ['Phone', $contact->phone], ['Country', $contact->country ? (\App\Support\Countries::all()[$contact->country] ?? $contact->country) : null], ['Owner', $contact->owner?->name], ['Source', $contact->source ?? 'manual']] as [$label, $value])
                     <div><dt class="text-[12px] text-ink-3">{{ $label }}</dt><dd class="truncate {{ $value ? '' : 'text-ink-3' }}">{{ $value ?: 'Not on file' }}</dd></div>
@@ -46,7 +46,7 @@
                 @if (isset($contact->properties['lead_tier']))<div><dt class="text-[12px] text-ink-3">{{ __('Lead score') }}</dt><dd>{{ $contact->properties['lead_score'] ?? '' }} ({{ $contact->properties['lead_tier'] }})</dd></div>@endif
             </dl>
 
-            <h2 class="mt-8 text-[11.5px] font-medium uppercase tracking-[.08em] text-ink-3">Deals · {{ $contact->deals->count() }}</h2>
+            <h2 class="mt-8 text-[13px] font-semibold text-ink">Deals · {{ $contact->deals->count() }}</h2>
             @forelse ($contact->deals as $d)
                 <a href="{{ route('deals.show', $d) }}" class="mt-3 flex items-center justify-between gap-3 rounded-xl border border-line px-3.5 py-3 transition hover:bg-surface-2">
                     <span class="min-w-0"><span class="block truncate text-[14px] font-medium">{{ $d->name }}</span><span class="block text-[12.5px] text-ink-3">{{ $d->stage->name }}</span></span>

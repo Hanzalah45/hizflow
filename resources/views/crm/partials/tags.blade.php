@@ -3,14 +3,14 @@
 @php($noun = \Illuminate\Support\Str::singular($routeBase))
 @php($tagInput = 'tag-name-'.$routeBase)
 <section class="mb-8" aria-label="{{ __('Tags') }}">
-    <h2 class="text-[11.5px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('Tags') }}</h2>
+    <h2 class="text-[13px] font-semibold text-ink">{{ __('Tags') }}</h2>
     <ul class="mt-2 flex flex-wrap gap-1.5" role="list">
         @forelse ($record->tags as $t)
             <li class="inline-flex items-center rounded-full bg-surface-3 ps-3 text-[13px] {{ $canTag ? 'pe-0.5' : 'pe-3' }}">
                 <span class="py-1">{{ $t->name }}</span>
                 @if ($canTag)
                     <form method="post" action="{{ route($routeBase.'.tags.destroy', [$record, $t->id]) }}">@csrf @method('DELETE')
-                        <button type="submit" class="grid size-8 place-items-center rounded-full text-ink-3 transition hover:bg-surface hover:text-late" aria-label="Remove the tag {{ $t->name }}"><svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+                        <button type="submit" class="grid size-8 place-items-center rounded-full text-ink-3 transition hover:bg-surface hover:text-err" aria-label="Remove the tag {{ $t->name }}"><svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
                     </form>
                 @endif
             </li>

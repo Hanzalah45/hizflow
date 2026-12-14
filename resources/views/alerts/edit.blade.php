@@ -3,7 +3,7 @@
 
 @php
     $admin = auth()->user()->isAdmin();
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
     $box = 'flex cursor-pointer items-start gap-2.5 py-3 text-[14px] md:py-1';   // tall enough to tap on a phone
     $row = 'flex cursor-pointer items-start gap-2.5 rounded-lg px-2 py-3 text-[14px] hover:bg-surface-2 md:py-1.5';
     $ring = 'focus-visible:ring-2 focus-visible:ring-accent/30';
@@ -16,7 +16,7 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col md:overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Alerts') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Alerts') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Choose who is told, and where, when a lead arrives and when nobody answers it.') }}</p>
     </header>
     @unless ($admin)<p class="mx-5 mb-3 rounded-xl bg-surface-3 px-4 py-2.5 text-[13px] text-ink-2 md:mx-8" role="note">{{ __('Read-only. Only admins can change the alerts.') }}</p>@endunless
@@ -73,17 +73,17 @@
                             @if ($members->isEmpty() && $handlers->isEmpty())
                                 <p class="text-[12.5px] text-ink-3">{{ __('Nobody else is in this workspace yet. Invite people under People and roles, or add lead owners on the Lead owners page.') }}</p>
                             @else
-                                <button type="button" @click="toggle" :aria-expanded="open" aria-haspopup="true" aria-labelledby="people-{{ $key }}" class="flex h-11 w-full items-center justify-between gap-2 rounded-xl border border-line bg-surface px-3 text-start text-[14.5px] outline-none transition focus:border-accent {{ $ring }} disabled:cursor-not-allowed disabled:opacity-60">
+                                <button type="button" @click="toggle" :aria-expanded="open" aria-haspopup="true" aria-labelledby="people-{{ $key }}" class="flex h-10 w-full items-center justify-between gap-2 rounded-xl border border-line bg-surface px-3 text-start text-[14px] outline-none transition focus:border-accent {{ $ring }} disabled:cursor-not-allowed disabled:opacity-60">
                                     <span class="min-w-0 truncate" x-text="label">{{ $pickedLabel }}</span>
                                     <svg viewBox="0 0 24 24" class="size-4 shrink-0 text-ink-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                                 </button>
                                 <div x-show="open" x-cloak role="group" aria-label="{{ __('Choose people to email') }}" class="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-xl border border-line-strong bg-surface p-2 shadow-lg">
                                     <div class="grid gap-1">
-                                        @if ($members->isNotEmpty())<p class="px-2 pt-1 text-[11.5px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('Team members who sign in') }}</p>@endif
+                                        @if ($members->isNotEmpty())<p class="px-2 pt-1 text-[11.5px] font-medium text-ink-3">{{ __('Team members who sign in') }}</p>@endif
                                         @foreach ($members as $m)
                                             <label class="{{ $row }}"><input type="checkbox" name="{{ $key }}[users][]" value="{{ $m->id }}" data-name="{{ $m->name }}" class="{{ $chk }}" @checked(in_array($m->id, $pickedUsers, true))><span class="min-w-0 break-words">{{ $m->name }}<span class="block text-[12.5px] text-ink-3">Signs in as {{ $m->role }}</span></span></label>
                                         @endforeach
-                                        @if ($handlers->isNotEmpty())<p class="px-2 pt-2 text-[11.5px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('People who get leads (no sign-in)') }}</p>@endif
+                                        @if ($handlers->isNotEmpty())<p class="px-2 pt-2 text-[11.5px] font-medium text-ink-3">{{ __('People who get leads (no sign-in)') }}</p>@endif
                                         @foreach ($handlers as $handler)
                                             <label class="{{ $row }}"><input type="checkbox" name="{{ $key }}[owners][]" value="{{ $handler->id }}" data-name="{{ $handler->name }}" class="{{ $chk }}" @checked(in_array($handler->id, $pickedOwners, true))><span class="min-w-0 break-words">{{ $handler->name }}<span class="block break-all text-[12.5px] text-ink-3">Gets leads, no sign-in · {{ $handler->email }}</span></span></label>
                                         @endforeach
@@ -94,7 +94,7 @@
 
                         <div class="mt-4 max-w-sm">
                             <label for="{{ $key }}-slack" class="mb-1.5 block text-[13px] font-medium text-ink-2">{{ __('Slack') }}</label>
-                            <select id="{{ $key }}-slack" name="{{ $key }}[slack]" @if ($errors->has("{$key}.slack")) aria-invalid="true" @endif class="h-11 w-full rounded-xl border bg-surface px-3 text-[14.5px] outline-none transition focus:border-accent {{ $ring }} disabled:cursor-not-allowed disabled:opacity-60 {{ $errors->has("{$key}.slack") ? 'border-late' : 'border-line' }}">
+                            <select id="{{ $key }}-slack" name="{{ $key }}[slack]" @if ($errors->has("{$key}.slack")) aria-invalid="true" @endif class="h-10 w-full rounded-xl border bg-surface px-3 text-[14px] outline-none transition focus:border-accent {{ $ring }} disabled:cursor-not-allowed disabled:opacity-60 {{ $errors->has("{$key}.slack") ? 'border-err' : 'border-line' }}">
                                 @foreach (\App\Services\Engage\AlertPlan::slackChoices($key) as $choice)
                                     <option value="{{ $choice }}" @selected($old ? old("{$key}.slack") === $choice : $p['slack'] === $choice)>{{ $slackLabels[$key === 'arrived' ? 'arrived' : 'other'][$choice] }}</option>
                                 @endforeach
@@ -117,7 +117,7 @@
 
                 @if ($admin)
                     <div class="sticky bottom-14 z-10 flex flex-col gap-2 border-t border-line bg-surface/95 px-5 py-3 backdrop-blur sm:flex-row sm:items-center sm:gap-4 md:bottom-0 md:px-8">
-                        <button type="submit" class="h-11 w-full whitespace-nowrap rounded-xl bg-accent px-6 text-[14.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98] sm:w-auto">{{ __('Save alerts') }}</button>
+                        <button type="submit" class="h-10 w-full whitespace-nowrap rounded-xl bg-accent px-6 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98] sm:w-auto">{{ __('Save alerts') }}</button>
                         <p x-show="dirty" x-cloak class="text-[13px] font-medium text-warn" role="status">{{ __('You have unsaved changes.') }}</p>
                         <p x-show="!dirty" class="hidden text-[12.5px] text-ink-3 sm:block">{{ __('Every alert is also listed in the') }} <a href="{{ route('outbox.index') }}" class="underline">{{ __('Outbox') }}</a>.</p>
                     </div>

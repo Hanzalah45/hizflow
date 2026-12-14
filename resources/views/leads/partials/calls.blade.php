@@ -8,7 +8,7 @@
 @endphp
 @if ($calls->isNotEmpty() || \App\Services\Calls\ZoomConnection::isConnected())
 <section class="border-t border-line px-5 py-6 lg:px-6" id="calls" aria-label="{{ __('Calls') }}">
-    <h2 class="text-[12px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('Calls') }} <span class="normal-case tracking-normal">· from the phone system, times in {{ $time->zone() }}</span></h2>
+    <h2 class="text-[13px] font-semibold text-ink">{{ __('Calls') }} <span class="normal-case tracking-normal">· from the phone system, times in {{ $time->zone() }}</span></h2>
     @if ($callsTotal > $calls->count())<p class="mt-1 text-[12.5px] text-ink-3">Showing the latest {{ $calls->count() }} of {{ number_format($callsTotal) }}. All calls are on the <a href="{{ route('calls.focus') }}" class="text-accent hover:underline">{{ __('Calls') }}</a> page.</p>@endif
     <ul role="list" class="mt-3">
         @forelse ($calls as $i => $c)

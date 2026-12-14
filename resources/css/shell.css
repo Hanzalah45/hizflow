@@ -4,64 +4,79 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-    --canvas: #f4f2ee;        /* the frame around the page */
-    --surface: #ffffff;       /* the working panel */
-    --surface-2: #faf9f6;     /* quiet fills, hover */
-    --surface-3: #f1efea;     /* pressed, chips */
-    --line: #ece9e2;
-    --line-strong: #d9d5cb;
-    --edge: #8f8b82;          /* the outline of a form control: 3:1 against the panel */
-    --ink: #1d1c1a;
-    --ink-2: #5d5a53;
-    --ink-3: #6f6b62;
-    --accent: #134e3a;
+    /* HizFlow app tokens, v5 "clear desk" (docs/design/app-design-system.md). Same palette as the website: cool green-grey neutrals,
+       one brand green, amber for due soon, orange only for overdue or escalated, and a separate red for form errors and deletes. */
+    --canvas: #f3f6f4;        /* sidebar and page background */
+    --surface: #ffffff;       /* the working sheet */
+    --surface-2: #f6f8f7;     /* quiet fills, hover rows */
+    --surface-3: #eef3f0;     /* pressed, chips, hover in the sidebar */
+    --line: #e1e7e3;
+    --line-strong: #c8d2cc;
+    --edge: #8a968f;          /* outline of a form control: 3:1 against white */
+    --ink: #0c1a14;
+    --ink-2: #55665e;
+    --ink-3: #607068;
+    --accent: #0e6b4a;
+    --accent-hover: #0a5a3d;
     --accent-ink: #ffffff;
-    --accent-soft: #e4efe9;
-    --ok: #17734a;
-    --ok-soft: #e6f4ed;
-    --warn: #8a5a12;
-    --warn-soft: #fbf1dc;
-    --late: #b02f27;
-    --late-ink: #ffffff;   /* text on a solid late (red) button: white on the dark red, dark on the light red of dark mode */
-    --late-soft: #fbe9e7;
-    /* Chart series, in a fixed order. Checked for colour-blind separation and contrast on the panel, light and dark. */
-    --chart-1: #134e3a;
-    --chart-2: #d97706;
-    --chart-3: #0d9488;
-    --shadow-pop: 0 1px 2px rgb(29 28 26 / .05);
+    --accent-soft: #e1f1e9;
+    --ok: #127a4f;
+    --ok-soft: #e3f3eb;
+    --warn: #9a5b00;
+    --warn-soft: #fff4de;
+    --late: #b03a15;          /* overdue, missed, escalated: the orange of the logo dot, darkened for text */
+    --late-ink: #ffffff;
+    --late-soft: #fdede6;
+    --late-solid: #d9541f;
+    --err: #b42318;           /* form errors and destructive actions only */
+    --err-soft: #fef3f2;
+    --disabled: #f3f6f4;
+    --disabled-ink: #8a968f;
+    --focus: rgb(14 107 74 / .45);
+    --chart-1: #0e6b4a;
+    --chart-2: #c27a0e;
+    --chart-3: #2f8fa3;
+    --shadow-pop: 0 1px 2px rgb(12 26 20 / .06), 0 18px 40px -12px rgb(12 26 20 / .22);
 }
 
 .dark {
-    --canvas: #0e0e10;
-    --surface: #161618;
-    --surface-2: #1b1b1e;
-    --surface-3: #232327;
-    --line: #26262a;
-    --line-strong: #34343a;
-    --edge: #6c6c74;
-    --ink: #f2f0ec;
-    --ink-2: #b0ada5;
-    --ink-3: #918e87;
-    --accent: #5fd0ac;
-    --accent-ink: #0b1f18;
-    --accent-soft: #14302a;
+    --canvas: #0b1511;
+    --surface: #111e19;
+    --surface-2: #142420;
+    --surface-3: #172721;
+    --line: #1c2b25;
+    --line-strong: #2a3c34;
+    --edge: #5f7369;
+    --ink: #eef3f0;
+    --ink-2: #b2c2ba;
+    --ink-3: #93a49b;
+    --accent: #4cc79a;
+    --accent-hover: #6bd5ad;
+    --accent-ink: #06170f;
+    --accent-soft: #143428;
     --ok: #4cc38a;
-    --ok-soft: #14291f;
-    --warn: #e0a64a;
-    --warn-soft: #2e2412;
-    --late: #ff7b72;
-    --late-ink: #2b0f0d;
-    --late-soft: #321a19;
-    --chart-1: #5fd0ac;
-    --chart-2: #c2740a;
-    --chart-3: #12a594;
-    --shadow-pop: 0 1px 2px rgb(0 0 0 / .4), 0 12px 32px -8px rgb(0 0 0 / .6);
+    --ok-soft: #13291f;
+    --warn: #e7ac52;
+    --warn-soft: #2d2312;
+    --late: #ff8a5c;
+    --late-ink: #2a0f05;
+    --late-soft: #33190f;
+    --late-solid: #ff8a5c;
+    --err: #ff7a70;
+    --err-soft: #331614;
+    --disabled: #142420;
+    --disabled-ink: #6c7f75;
+    --focus: rgb(76 199 154 / .55);
+    --chart-1: #4cc79a;
+    --chart-2: #d49a3a;
+    --chart-3: #5bb8cc;
+    --shadow-pop: 0 1px 2px rgb(0 0 0 / .4), 0 18px 40px -12px rgb(0 0 0 / .6);
 }
 
 @theme inline {
-    --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
-    --font-serif: "Newsreader Variable", ui-serif, Georgia, serif;
+    --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "Geist Mono Variable", ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --font-serif: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
     --color-canvas: var(--canvas);
     --color-surface: var(--surface);
     --color-surface-2: var(--surface-2);
@@ -72,6 +87,7 @@
     --color-ink-2: var(--ink-2);
     --color-ink-3: var(--ink-3);
     --color-accent: var(--accent);
+    --color-accent-hover: var(--accent-hover);
     --color-accent-ink: var(--accent-ink);
     --color-accent-soft: var(--accent-soft);
     --color-ok: var(--ok);
@@ -81,14 +97,19 @@
     --color-late: var(--late);
     --color-late-ink: var(--late-ink);
     --color-late-soft: var(--late-soft);
+    --color-late-solid: var(--late-solid);
+    --color-err: var(--err);
+    --color-err-soft: var(--err-soft);
     --color-chart-1: var(--chart-1);
     --color-chart-2: var(--chart-2);
     --color-chart-3: var(--chart-3);
     --shadow-pop: var(--shadow-pop);
-    --radius-2xl: 12px;
+    /* Radii: cards 10, buttons and inputs 8, small controls 6, tags 5. Popovers use 12 (rounded-popover). */
+    --radius-2xl: 10px;
     --radius-xl: 8px;
     --radius-lg: 6px;
     --radius-md: 5px;
+    --radius-popover: 12px;
 }
 
 [x-cloak] { display: none !important; }
@@ -98,15 +119,16 @@ body { background: var(--canvas); }
 .glass { background: color-mix(in oklab, var(--surface) 82%, transparent); backdrop-filter: blur(14px) saturate(1.2); }
 
 @layer base {
-    html { background: var(--canvas); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; font-feature-settings: "cv11", "ss01"; }
-    body { font-size: 14px; line-height: 1.45; letter-spacing: -0.006em; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    html { background: var(--canvas); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body { font-size: 14px; line-height: 1.45; letter-spacing: -0.005em; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+    button:disabled, input:disabled, select:disabled, textarea:disabled { background-color: var(--disabled); color: var(--disabled-ink); border-color: var(--line); cursor: not-allowed; opacity: 1; }
+    ::selection { background: var(--accent-soft); color: var(--ink); }
 }
 
-/* Avatars: one hue per person, picked from their name, same lightness so none shouts. */
-.av { background: oklch(0.945 0.028 var(--h)); color: oklch(0.45 0.09 var(--h)); }
-.dark .av { background: oklch(0.29 0.04 var(--h)); color: oklch(0.8 0.08 var(--h)); }
-.av-0 { --h: 35; } .av-1 { --h: 85; } .av-2 { --h: 150; } .av-3 { --h: 195; } .av-4 { --h: 235; } .av-5 { --h: 120; }
+/* Avatars: one muted sage tone for everyone, so the only loud colours on screen are the green action and the orange overdue clock. */
+.av { background: #e1e7e3; color: #24332c; }
+.dark .av { background: #1f322a; color: #cfdcd5; }
 
 /* Motion: rows settle in one after another; the live dot breathes. All of it stops for people who ask for less motion. */
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -116,10 +138,11 @@ body { background: var(--canvas); }
 @media (prefers-reduced-motion: reduce) { .rise, .live-dot { animation: none; } }
 
 @layer components {
-    /* Numbers that change (clocks, counts, phone numbers) use the same Hanken Grotesk as everything else, with equal-width digits so nothing jumps.
-       No separate monospace face: it spaced the digits and colons apart and read like a terminal. */
-    .ltr-iso { direction: ltr; unicode-bidi: isolate; }
-    .clock { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-feature-settings: "tnum", "cv11"; letter-spacing: -0.02em; direction: ltr; unicode-bidi: isolate; }
+        .ltr-iso { direction: ltr; unicode-bidi: isolate; }
+    /* .clock: numbers that change (counts, money, phone numbers) in Geist with even-width digits so nothing jumps.
+       .tick: countdowns, deadlines and elapsed times in Geist Mono, the one place the monospace face is used (same rule as the website). */
+    .clock { font-family: var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; direction: ltr; unicode-bidi: isolate; }
+    .tick { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.04em; direction: ltr; unicode-bidi: isolate; }
 }
 
 /* Hide the left menu on wide screens; a thin rail keeps the button to bring it back. */

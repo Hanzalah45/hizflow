@@ -2,7 +2,7 @@
 @section('title', __('Privacy requests'))
 
 @php
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
     $btn = 'inline-flex h-10 items-center justify-center rounded-xl border border-line-strong px-4 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3';
     $c = $found['counts'] ?? [];
     $labels = ['leads' => 'Leads', 'contacts' => 'Contacts', 'messages' => 'Messages', 'files' => 'Files on their leads', 'events' => 'History lines', 'follow_ups' => 'Follow-ups', 'meetings' => 'Meetings', 'calls' => 'Calls',
@@ -12,19 +12,19 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Privacy requests') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Privacy requests') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('When someone asks to see or delete what you hold about them, find them here by email address or phone number. You can download a copy, or erase their personal data. Only admins and owners can use this page.') }}</p>
     </header>
 
     <section class="border-t border-line px-5 py-6 md:px-8" aria-label="{{ __('Find a person') }}">
         <form method="get" action="{{ route('privacy.index') }}" class="flex max-w-xl flex-wrap items-end gap-3" novalidate>
             <div class="min-w-0 flex-1 basis-64">
-                <label for="q" class="mb-1.5 block text-[13px] font-medium text-ink-2">{{ __('Their email address or phone number') }}<span class="text-late" aria-hidden="true"> *</span><span class="sr-only"> {{ __('(required)') }}</span></label>
+                <label for="q" class="mb-1.5 block text-[13px] font-medium text-ink-2">{{ __('Their email address or phone number') }}<span class="text-err" aria-hidden="true"> *</span><span class="sr-only"> {{ __('(required)') }}</span></label>
                 <input id="q" name="q" value="{{ $q }}" maxlength="254" required autocomplete="off" placeholder="emma@example.com or +1 415 555 0123" @if ($error) aria-invalid="true" aria-describedby="q-err" @endif
-                       class="h-11 w-full rounded-xl border bg-surface px-3.5 text-[14.5px] outline-none transition placeholder:text-ink-3 focus:border-accent {{ $error ? 'border-late' : 'border-line' }}">
+                       class="h-10 w-full rounded-xl border bg-surface px-3.5 text-[14px] outline-none transition placeholder:text-ink-3 focus:border-accent {{ $error ? 'border-late' : 'border-line' }}">
                 @if ($error)<p id="q-err" class="mt-1.5 text-[12.5px] text-late">{{ $error }}</p>@endif
             </div>
-            <button type="submit" class="h-11 rounded-xl bg-accent px-5 text-[14.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]">{{ __('Find') }}</button>
+            <button type="submit" class="h-10 rounded-xl bg-accent px-5 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Find') }}</button>
         </form>
         <p class="mt-2 max-w-xl text-[12.5px] text-ink-3">{{ __('For a phone number, type the country code (for example +44). Spaces and dashes do not matter.') }}</p>
     </section>
@@ -57,9 +57,9 @@
                     <a href="{{ route('privacy.export', ['q' => $q]) }}" class="{{ $btn }}">Download their data</a>
                     @unless ($found['team_member'])
                         <details class="relative" x-data="closer" @keydown.escape="close">
-                            <summary class="inline-flex h-10 cursor-pointer list-none items-center rounded-xl border border-late px-4 text-[13.5px] font-medium text-late transition hover:bg-late-soft">{{ __('Erase their data…') }}</summary>
+                            <summary class="inline-flex h-10 cursor-pointer list-none items-center rounded-xl border border-err px-4 text-[13.5px] font-medium text-err transition hover:bg-err-soft">{{ __('Erase their data…') }}</summary>
                             <button type="button" @click="close" class="fixed inset-0 z-40 cursor-default bg-ink/25" aria-label="{{ __('Close without erasing') }}" tabindex="-1"></button>
-                            <form method="post" action="{{ route('privacy.erase') }}" role="alertdialog" aria-label="{{ __('Erase their data') }}" class="fixed inset-x-4 top-[12%] z-50 mx-auto grid max-h-[80dvh] max-w-md gap-3 overflow-y-auto rounded-2xl border border-line bg-surface p-5 shadow-pop" novalidate>
+                            <form method="post" action="{{ route('privacy.erase') }}" role="alertdialog" aria-label="{{ __('Erase their data') }}" class="fixed inset-x-4 top-[12%] z-50 mx-auto grid max-h-[80dvh] max-w-md gap-3 overflow-y-auto rounded-popover border border-line bg-surface p-5 shadow-pop" novalidate>
                                 @csrf
                                 <input type="hidden" name="q" value="{{ $q }}">
                                 <p class="text-[15px] font-semibold">Erase everything that identifies {{ $id['shown'] }}?</p>
@@ -75,10 +75,10 @@
                                     <p class="mt-1 text-[12px] text-ink-3">{{ __('Saved in the audit trail. Do not type their details here.') }}</p>
                                 </div>
                                 <div>
-                                    <label for="confirm" class="mb-1 block text-[13px] font-medium text-ink-2">{{ __('Type ERASE to confirm') }}<span class="text-late" aria-hidden="true"> *</span><span class="sr-only"> {{ __('(required)') }}</span></label>
-                                    <input id="confirm" name="confirm" required autocomplete="off" placeholder="{{ __('ERASE') }}" class="h-10 w-full rounded-xl border border-line bg-surface px-3.5 text-[14px] uppercase outline-none placeholder:text-ink-3 focus:border-late">
+                                    <label for="confirm" class="mb-1 block text-[13px] font-medium text-ink-2">{{ __('Type ERASE to confirm') }}<span class="text-err" aria-hidden="true"> *</span><span class="sr-only"> {{ __('(required)') }}</span></label>
+                                    <input id="confirm" name="confirm" required autocomplete="off" placeholder="{{ __('ERASE') }}" class="h-10 w-full rounded-xl border border-line bg-surface px-3.5 text-[14px] outline-none placeholder:text-ink-3 focus:border-err">
                                 </div>
-                                <button type="submit" class="h-11 rounded-xl bg-late text-[14px] font-medium text-late-ink transition hover:opacity-90">{{ __('Erase their data') }}</button>
+                                <button type="submit" class="h-10 rounded-xl bg-err text-[14px] font-medium text-err-ink transition hover:opacity-90">{{ __('Erase their data') }}</button>
                                 <button type="button" @click="close" class="h-10 rounded-xl text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Keep it') }}</button>
                             </form>
                         </details>

@@ -2,15 +2,15 @@
 @section('title', __('Assignment'))
 
 @php
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
-    $in = 'h-11 w-full rounded-xl border border-line bg-surface px-3 text-[14.5px] outline-none transition focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/30';
+    $h = 'text-[13px] font-semibold text-ink';
+    $in = 'h-10 w-full rounded-xl border border-line bg-surface px-3 text-[14px] outline-none transition focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/30';
     $stateChip = ['next' => 'bg-accent-soft text-accent', 'ready' => 'bg-surface-3 text-ink-2', 'other' => 'bg-surface-3 text-ink-2', 'out' => 'bg-warn-soft text-warn'];
 @endphp
 
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col md:overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Assignment') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Assignment') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Who gets the next lead, and why. HizFlow does this by itself the moment a lead arrives; nobody has to press anything.') }}</p>
     </header>
 
@@ -43,7 +43,7 @@
                     <label for="kind" class="mb-1.5 block text-[13px] font-medium text-ink-2">{{ __('Kind of customer') }}</label>
                     <select id="kind" name="kind" class="{{ $in }}"><option value="small" @selected($kind === 'small')>{{ __('Small or mid-size') }}</option><option value="large" @selected($kind === 'large')>{{ __('Large (hot lead or senior title)') }}</option></select>
                 </div>
-                <div class="grid gap-2 sm:flex sm:items-center sm:gap-3"><button type="submit" class="inline-flex h-11 items-center justify-center rounded-xl border border-line-strong px-5 text-[14px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Show who would get it') }}</button><span class="text-[12.5px] text-ink-3">{{ __('Nothing is saved or sent.') }}</span></div>
+                <div class="grid gap-2 sm:flex sm:items-center sm:gap-3"><button type="submit" class="inline-flex h-10 items-center justify-center rounded-xl border border-line-strong px-5 text-[14px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Show who would get it') }}</button><span class="text-[12.5px] text-ink-3">{{ __('Nothing is saved or sent.') }}</span></div>
             </form>
             @if ($tried)
                 <div class="mt-5 max-w-xl rounded-2xl border border-line bg-surface-2 p-4" role="status">
@@ -66,7 +66,7 @@
             <ul class="mt-3 divide-y divide-line" role="list">
                 @foreach ($rows as $r)
                     <li class="py-3">
-                        <p class="text-[14.5px] font-semibold">{{ $r['owner']->name }}</p>
+                        <p class="text-[14px] font-semibold">{{ $r['owner']->name }}</p>
                         <p class="text-[12.5px] text-ink-3">Covers {{ $r['covers'] }} · {{ $r['handles'] }} · {{ $r['today'] }} of {{ $r['owner']->capacity_per_day }} leads today</p>
                         <span class="mt-1.5 inline-block rounded-md px-2 py-1 text-[12.5px] font-medium {{ $stateChip[$r['state']] }}">{{ $r['note'] }}</span>
                     </li>

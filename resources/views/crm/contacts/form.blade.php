@@ -14,7 +14,7 @@
     <x-ui.f-input name="job_title" label="{{ __('Job title') }}" :value="$contact->job_title" maxlength="120"/>
     <div>
         <label for="company" class="mb-1.5 block text-[13px] font-medium text-ink-2">{{ __('Company') }}</label>
-        <input id="company" name="company" list="company-list" value="{{ old('company', $contact->company?->name) }}" maxlength="160" autocomplete="off" class="h-11 w-full rounded-xl border border-line bg-surface px-3.5 text-[14.5px] outline-none transition focus:border-accent">
+        <input id="company" name="company" list="company-list" value="{{ old('company', $contact->company?->name) }}" maxlength="160" autocomplete="off" class="h-10 w-full rounded-xl border border-line bg-surface px-3.5 text-[14px] outline-none transition focus:border-accent">
         <datalist id="company-list">@foreach ($companies as $name)<option value="{{ $name }}">@endforeach</datalist>
         <p class="mt-1.5 text-[12.5px] text-ink-3">{{ __('Pick a company from the list, or type a new name to add it. At least 2 characters.') }}</p>
     </div>

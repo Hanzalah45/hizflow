@@ -2,15 +2,15 @@
 @section('title', __('Mock CRM'))
 
 @php
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
     $field = 'h-10 w-full rounded-lg border border-line bg-surface px-3 text-[14px] outline-none transition focus:border-accent';
-    $th = 'px-3 py-2 text-start text-[12px] font-medium uppercase tracking-wide text-ink-3';
+    $th = 'px-3 py-2 text-start text-[12px] font-medium text-ink-3';
 @endphp
 
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Mock CRM') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Mock CRM') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('A sandbox used for demos and tests. Real leads go to HizFlow\'s own CRM.') }}</p>
     </header>
 
@@ -30,7 +30,7 @@
                     </select></div>
                 <x-ui.f-input name="count" label="{{ __('How many requests should fail') }}" type="number" min="1" max="50" step="1" inputmode="numeric" value="1" hint="{{ __('1 to 50. Ignored when you choose Healthy or tick Fail until I reset it.') }}"/>
                 <label class="flex cursor-pointer items-center gap-2.5 text-[14px]"><input type="checkbox" name="until_reset" value="1" id="until" class="size-4 accent-[var(--accent)]">{{ __('Fail until I reset it') }}</label>
-                <div><button type="submit" class="h-10 rounded-xl bg-accent px-5 text-[13.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]">{{ __('Apply') }}</button></div>
+                <div><button type="submit" class="h-10 rounded-xl bg-accent px-5 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Apply') }}</button></div>
             </form>
             <p class="mt-4 max-w-xl text-[12.5px] text-ink-3">{{ __('Then send a test lead from') }} <a href="{{ route('sources.index') }}" class="text-accent hover:underline">{{ __('Sources') }}</a>{{ __('. A failing CRM never loses a lead: it is stored first and retried (30 s, 2 min, 10 min, 30 min) before it moves to Needs attention.') }}</p>
         </section>

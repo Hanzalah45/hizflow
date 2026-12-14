@@ -3,9 +3,9 @@
 
 @php
     $r = $report;
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
-    $th = 'px-3 py-2.5 text-end text-[12px] font-medium uppercase tracking-wide text-ink-3';
-    $thl = 'px-3 py-2.5 text-start text-[12px] font-medium uppercase tracking-wide text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
+    $th = 'px-3 py-2.5 text-end text-[12px] font-medium text-ink-3';
+    $thl = 'px-3 py-2.5 text-start text-[12px] font-medium text-ink-3';
     $td = 'clock px-3 py-3 text-end align-top';
     $tdl = 'px-3 py-3 align-top';
     $none = fn (int $cols, string $msg) => '<tr><td colspan="'.$cols.'" class="px-6 py-10 text-center text-[13.5px] text-ink-3">'.e($msg).'</td></tr>';
@@ -15,7 +15,7 @@
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="flex shrink-0 flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 pt-6 pb-4 md:px-8">
         <div class="min-w-0">
-            <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Pipeline report') }}</h1>
+            <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Pipeline report') }}</h1>
             <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('What is in the pipeline, what has closed, and where deals are stuck. Amounts are added up per currency and never converted.') }}</p>
         </div>
         <x-ui.period :options="$periods" :value="$r['days']"/>

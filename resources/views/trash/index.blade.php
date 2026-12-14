@@ -2,14 +2,14 @@
 @section('title', __('Trash'))
 
 @php
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
     $btn = 'inline-flex h-9 items-center rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3';
 @endphp
 
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Trash') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Trash') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">Contacts, companies and deals you delete wait here for {{ $days }} days. Bring one back and it returns with its notes and tasks, and with the deals and contacts that were linked to it, if they are still there. After {{ $days }} days it is removed for good.</p>
         <p class="mt-1 max-w-2xl text-[12.5px] text-ink-3">{{ __('You see what you created or own. Managers and admins see everything.') }}</p>
     </header>

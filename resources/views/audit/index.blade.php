@@ -9,7 +9,7 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Audit log') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Audit log') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">Who did what, and when. Entries cannot be edited or deleted here. Times are in {{ app(\App\Support\WorkspaceTime::class)->zone() }}.</p>
     </header>
     <nav class="flex shrink-0 flex-wrap gap-1.5 border-t border-line px-5 py-3 md:px-8" aria-label="{{ __('Filter by area') }}">
@@ -19,7 +19,7 @@
     </nav>
 
     <div class="overflow-x-auto"><div class="min-w-[860px]">
-    <div class="hidden shrink-0 items-center gap-x-4 border-y border-line px-5 py-2 text-[12px] font-medium uppercase tracking-wide text-ink-3 md:flex md:px-8" aria-hidden="true"><span class="w-36 shrink-0">{{ __('When') }}</span><span class="w-44 shrink-0">{{ __('Who') }}</span><span class="w-52 shrink-0">{{ __('Action') }}</span><span class="min-w-0 flex-1">{{ __('Detail') }}</span></div>
+    <div class="hidden shrink-0 items-center gap-x-4 border-y border-line px-5 py-2 text-[12px] font-medium text-ink-3 md:flex md:px-8" aria-hidden="true"><span class="w-36 shrink-0">{{ __('When') }}</span><span class="w-44 shrink-0">{{ __('Who') }}</span><span class="w-52 shrink-0">{{ __('Action') }}</span><span class="min-w-0 flex-1">{{ __('Detail') }}</span></div>
     <ul role="list" class="shrink-0">
         @forelse ($entries as $e)
             <li class="flex flex-wrap items-start gap-x-4 gap-y-1 border-b border-line px-5 py-3 text-[13.5px] md:px-8 md:flex-nowrap">

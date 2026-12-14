@@ -12,7 +12,7 @@
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-5 pt-6 pb-4 md:px-8">
         <div class="min-w-0">
-            <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Calendar') }}</h1>
+            <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Calendar') }}</h1>
             <p class="mt-1 max-w-2xl text-[14px] text-ink-2">Meetings and planned follow-ups, in {{ $zone }}. This shows what is already on your lists; nothing is changed from here.</p>
         </div>
         <nav class="flex items-center gap-2" aria-label="{{ __('Month') }}">
@@ -27,7 +27,7 @@
 
     <div class="border-t border-line px-2 py-3 md:px-8">
         <div class="grid grid-cols-7 gap-px overflow-hidden rounded-2xl border border-line bg-line" role="grid" aria-label="{{ $month->format('F Y') }}">
-            @foreach ($weekdays as $d)<div role="columnheader" class="bg-surface-2 px-2 py-2 text-center text-[11.5px] font-medium uppercase tracking-wide text-ink-3">{{ $d }}</div>@endforeach
+            @foreach ($weekdays as $d)<div role="columnheader" class="bg-surface-2 px-2 py-2 text-center text-[11.5px] font-medium text-ink-3">{{ $d }}</div>@endforeach
             @for ($day = $gridStart->copy(); $day->lte($gridEnd); $day->addDay())
                 @php
                     $key = $day->toDateString();
@@ -51,13 +51,13 @@
     </div>
 
     <section class="border-t border-line" aria-label="{{ $selected->format('l j F') }}">
-        <h2 class="px-5 pt-5 pb-2 text-[12px] font-medium uppercase tracking-[.08em] text-ink-3 md:px-8">{{ $selected->format('l j F') }}{{ $selected->isSameDay($today) ? ' (today)' : '' }}</h2>
+        <h2 class="px-5 pt-5 pb-2 text-[13px] font-semibold text-ink md:px-8">{{ $selected->format('l j F') }}{{ $selected->isSameDay($today) ? ' (today)' : '' }}</h2>
         <ul role="list">
             @forelse ($picked as $it)
                 <li class="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line px-5 py-3 md:px-8">
                     <span class="w-14 shrink-0 text-[13.5px] font-medium">{{ $it['at']->format('H:i') }}</span>
                     <span class="min-w-0 flex-1 basis-48">
-                        <span class="block truncate text-[14.5px] font-semibold">{{ $it['title'] }}</span>
+                        <span class="block truncate text-[14px] font-semibold">{{ $it['title'] }}</span>
                         <span class="block truncate text-[13px] text-ink-3">@if ($it['url'])<a href="{{ $it['url'] }}" class="hover:text-accent hover:underline">{{ $it['who'] }}</a>@else{{ $it['who'] }}@endif</span>
                     </span>
                     <span class="shrink-0 rounded-full px-2.5 py-1 text-[12px] font-medium {{ $it['kind'] === 'meeting' ? 'bg-accent-soft text-accent' : (($it['late'] ?? false) ? 'bg-late-soft text-late' : 'bg-surface-3 text-ink-2') }}">{{ $it['kind'] === 'meeting' ? 'Meeting' : (($it['late'] ?? false) ? 'Follow-up, overdue' : 'Follow-up') }}</span>

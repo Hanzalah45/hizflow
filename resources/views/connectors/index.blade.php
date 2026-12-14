@@ -4,7 +4,7 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Your other tools') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Your other tools') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Already use HubSpot or Pipedrive, or keep leads in a Google Sheet? HizFlow can send a copy of every new lead there while your team answers them here. A copy is made once, when the lead is saved. Later changes are not sent, and nothing flows back.') }}</p>
     </header>
 

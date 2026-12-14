@@ -4,8 +4,8 @@
 @php
     $a = $analysis;
     $policy = $import->options['duplicates'] ?? 'skip';
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
-    $th = 'px-3 py-2 text-start text-[12px] font-medium uppercase tracking-wide text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
+    $th = 'px-3 py-2 text-start text-[12px] font-medium text-ink-3';
     $blocked = $a['ready'] + ($policy === 'review' ? $a['existing_duplicates'] : 0) + ($policy === 'fill_blanks' ? $a['existing_duplicates'] : 0) === 0;
 @endphp
 
@@ -13,7 +13,7 @@
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
         <a href="{{ route('leads.import') }}" class="text-[13px] text-ink-3 transition hover:text-ink"><svg viewBox="0 0 24 24" class="me-1 inline size-3.5 -translate-y-px rtl:-scale-x-100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Import or export</a>
-        <h1 class="mt-3 text-[28px] font-semibold leading-[34px] tracking-[-0.02em]"><span class="text-ink-3">{{ __('3 of 4 ·') }}</span> {{ __('Review before importing') }}</h1>
+        <h1 class="mt-3 text-[22px] font-semibold leading-[34px] tracking-[-0.015em]"><span class="text-ink-3">{{ __('3 of 4 ·') }}</span> {{ __('Review before importing') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ $import->filename }}. Nothing has been saved yet.</p>
     </header>
 
@@ -59,8 +59,8 @@
 
     <form method="post" action="{{ route('leads.import.confirm', $import) }}" x-data="busyForm" x-on:submit="start" data-busy="Importing…" class="flex shrink-0 items-center gap-3 border-t border-line px-5 py-5 md:px-8">
         @csrf
-        <button type="submit" @disabled($blocked) class="h-11 rounded-xl bg-accent px-6 text-[14.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50">Import {{ number_format($a['ready']) }} {{ $a['ready'] === 1 ? 'lead' : 'leads' }}</button>
-        <a href="{{ route('leads.import.map', $import) }}" class="inline-flex h-11 items-center rounded-xl border border-line-strong px-5 text-[14px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Change the columns') }}</a>
+        <button type="submit" @disabled($blocked) class="h-10 rounded-xl bg-accent px-6 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50">Import {{ number_format($a['ready']) }} {{ $a['ready'] === 1 ? 'lead' : 'leads' }}</button>
+        <a href="{{ route('leads.import.map', $import) }}" class="inline-flex h-10 items-center rounded-xl border border-line-strong px-5 text-[14px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Change the columns') }}</a>
         @if ($blocked)<span class="text-[12.5px] text-ink-3">{{ __('Nothing here can be imported. Change the columns or the file.') }}</span>@endif
     </form>
 </div>

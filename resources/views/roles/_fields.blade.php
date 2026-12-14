@@ -13,7 +13,7 @@
         <p class="mb-2 text-[12.5px] text-ink-3">{{ __('Tick only what this role needs. A viewer cannot change anything, so only the export switch counts for a viewer.') }}</p>
         <div class="grid gap-1">
             @foreach (\App\Models\CustomRole::SWITCHES as $key => [$label, $hint])
-                <label class="flex min-h-11 cursor-pointer items-start gap-3 py-2 md:min-h-0">
+                <label class="flex min-h-10 cursor-pointer items-start gap-3 py-2 md:min-h-0">
                     <input type="checkbox" name="{{ $key }}" value="1" @checked($checked($key)) class="mt-0.5 size-4 shrink-0 accent-[var(--accent)]">
                     <span><span class="block text-[14px] font-medium">{{ $label }}</span><span class="block text-[12.5px] text-ink-3">{{ $hint }}</span></span>
                 </label>

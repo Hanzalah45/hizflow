@@ -10,13 +10,13 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Plan and usage') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Plan and usage') }}</h1>
         <p class="mt-1 text-[14px] text-ink-2">{{ __('Your plan, what it allows, and how much of it you have used.') }}</p>
     </header>
 
     <div class="flex shrink-0 flex-col border-t border-line lg:flex-row">
         <section class="min-w-0 flex-1 px-5 py-6 md:px-8" aria-label="{{ __('Current plan') }}">
-            <h2 class="text-[12px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('Current plan') }}</h2>
+            <h2 class="text-[13px] font-semibold text-ink">{{ __('Current plan') }}</h2>
             <div class="mt-3 flex items-center gap-3"><span class="text-[24px] font-semibold tracking-tight">{{ $plan['name'] }}</span><span class="rounded-full px-2.5 py-1 text-[12.5px] font-medium {{ $state[1] }}">{{ $state[0] }}</span></div>
             <div class="mt-3 grid max-w-xl gap-2.5 text-[14px] text-ink-2">
                 @if ($workspace->isTrialing())
@@ -35,7 +35,7 @@
         </section>
 
         <section class="w-full shrink-0 border-t border-line px-5 py-6 lg:w-[420px] lg:border-s lg:border-t-0 lg:px-6" aria-label="{{ __('Usage') }}">
-            <h2 class="text-[12px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('Usage') }}</h2>
+            <h2 class="text-[13px] font-semibold text-ink">{{ __('Usage') }}</h2>
             <p class="mt-1 text-[12.5px] text-ink-3">{{ __('Limits are enforced by the system, not just shown here.') }}</p>
             <div class="mt-4 grid gap-4">
                 @foreach ($usage as $row)
@@ -53,7 +53,7 @@
     </div>
 
     <section class="shrink-0 border-t border-line px-5 py-6 md:px-8" aria-label="{{ __('Plans') }}">
-        <h2 class="text-[12px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('Plans') }}</h2>
+        <h2 class="text-[13px] font-semibold text-ink">{{ __('Plans') }}</h2>
         <p class="mt-1 text-[12.5px] text-ink-3">{{ $canCheckout ? 'A plan with the Choose button can be bought online.' : 'Starter and Growth cannot be bought online'.($interval === 'year' ? ' yearly' : '').' yet. Contact us to arrange a plan. Prices shown are drafts.' }}</p>
         <nav class="mt-4 inline-flex rounded-xl border border-line p-1 text-[13px] font-medium" aria-label="{{ __('Billing period') }}">
             @foreach (['month' => 'Monthly', 'year' => 'Yearly'] as $k => $label)
@@ -62,7 +62,7 @@
         </nav>
         <div class="mt-4 overflow-x-auto overflow-y-hidden rounded-2xl border border-line">
             <table class="w-full min-w-[900px] text-[13.5px]">
-                <thead><tr class="border-b border-line bg-surface-2 text-start text-[12px] uppercase tracking-wide text-ink-3"><th class="px-4 py-2.5 text-start font-medium">{{ __('Plan') }}</th><th class="px-4 py-2.5 text-end font-medium">{{ __('Price') }}</th>@foreach ($limitLabels as $label)<th class="px-4 py-2.5 text-end font-medium">{{ \Illuminate\Support\Str::before($label, ' (') }}</th>@endforeach @foreach ($featureLabels as $label)<th class="px-4 py-2.5 text-end font-medium">{{ $label }}</th>@endforeach<th class="px-4 py-2.5"></th></tr></thead>
+                <thead><tr class="border-b border-line bg-surface-2 text-start text-[12px] text-ink-3"><th class="px-4 py-2.5 text-start font-medium">{{ __('Plan') }}</th><th class="px-4 py-2.5 text-end font-medium">{{ __('Price') }}</th>@foreach ($limitLabels as $label)<th class="px-4 py-2.5 text-end font-medium">{{ \Illuminate\Support\Str::before($label, ' (') }}</th>@endforeach @foreach ($featureLabels as $label)<th class="px-4 py-2.5 text-end font-medium">{{ $label }}</th>@endforeach<th class="px-4 py-2.5"></th></tr></thead>
                 <tbody>
                 @foreach ($plans as $key => $p)
                     <tr class="border-b border-line last:border-0 {{ $workspace->plan === $key ? 'bg-accent-soft/40' : '' }}">

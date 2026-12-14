@@ -2,7 +2,7 @@
 @section('title', __('Monday report'))
 
 @php
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
     $periods = [7 => 'Last 7 days', 14 => 'Last 14 days', 30 => 'Last 30 days'];
     $s = $r['states'];
     $t = $r['total'];
@@ -28,7 +28,7 @@
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="flex shrink-0 flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 pt-6 pb-4 md:px-8">
         <div class="min-w-0">
-            <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Monday report') }}</h1>
+            <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Monday report') }}</h1>
             <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Where enquiries went missing, who is waiting, and what to open first.') }}</p>
         </div>
         <x-ui.period :options="$periods" :value="$r['days']"/>
@@ -60,7 +60,7 @@
         </section>
 
         <div class="grid shrink-0 gap-3 border-t border-line px-5 py-5 sm:grid-cols-2 xl:grid-cols-4 md:px-8">
-            <x-ui.stat label="{{ __('Typical wait for a first contact') }}" :note="$r['median_seconds'] === null ? 'No first contact recorded yet' : 'The middle value, from arrival to a person\'s first contact'">{{ $human($r['median_seconds']) }}</x-ui.stat>
+            <x-ui.stat label="{{ __('Typical wait for a first contact') }}" time :note="$r['median_seconds'] === null ? 'No first contact recorded yet' : 'The middle value, from arrival to a person\'s first contact'">{{ $human($r['median_seconds']) }}</x-ui.stat>
             <x-ui.stat label="{{ __('Waiting past the deadline, right now') }}" :alert="$r['overdue_now'] > 0" note="{{ __('All time, not only this period') }}">{{ number_format($r['overdue_now']) }}</x-ui.stat>
             <x-ui.stat label="{{ __('Handed on, then answered') }}" :note="'Of '.number_format($r['escalated']).' escalated to someone else'">{{ number_format($r['recovered']) }}</x-ui.stat>
             <x-ui.stat label="{{ __('Contacted, then nothing') }}" :alert="$r['no_next_step_total'] > 0" :note="'No next step for '.\App\Services\Engage\LeakageReport::NO_NEXT_STEP_DAYS.' days or more'">{{ number_format($r['no_next_step_total']) }}</x-ui.stat>

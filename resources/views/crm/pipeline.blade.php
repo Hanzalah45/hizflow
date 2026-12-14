@@ -2,7 +2,7 @@
 @section('title', __('Pipeline stages'))
 
 @php
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
     $icon = 'grid size-9 place-items-center rounded-lg border border-line-strong text-ink-2 transition hover:bg-surface-3';
     $field = 'h-10 w-full rounded-lg border bg-surface px-3 text-[14px] outline-none transition focus:border-accent';
 @endphp
@@ -11,7 +11,7 @@
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
         <a href="{{ route('deals.focus') }}" class="-my-3 inline-block py-3 text-[13px] text-ink-3 transition hover:text-ink"><svg viewBox="0 0 24 24" class="me-1 inline size-3.5 -translate-y-px rtl:-scale-x-100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Pipeline</a>
-        <h1 class="mt-3 text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Pipeline stages') }}</h1>
+        <h1 class="mt-3 text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Pipeline stages') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ $pipeline->name }}. Win probability is your estimate of how often a deal in that stage is won; the pipeline report uses it. Save your name changes before you move or delete a stage: moving reloads the page.</p>
     </header>
 
@@ -54,7 +54,7 @@
                         <li class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line px-5 py-3 md:px-8">
                             <span class="min-w-0 flex-1 basis-32">
                                 <label class="sr-only" for="n-{{ $s->id }}">Name of stage {{ $loop->iteration }} (required)</label>
-                                <input class="{{ $field }} @error('stages.'.$s->id.'.name') border-late @else border-line @enderror" id="n-{{ $s->id }}" name="stages[{{ $s->id }}][name]" value="{{ old('stages.'.$s->id.'.name', $s->name) }}" maxlength="60" required aria-required="true">
+                                <input class="{{ $field }} @error('stages.'.$s->id.'.name') border-err @else border-line @enderror" id="n-{{ $s->id }}" name="stages[{{ $s->id }}][name]" value="{{ old('stages.'.$s->id.'.name', $s->name) }}" maxlength="60" required aria-required="true">
                                 @if ($s->kind !== 'open')<span class="mt-1 inline-block rounded-full px-2 py-0.5 text-[12px] font-medium {{ $s->kind === 'won' ? 'bg-ok-soft text-ok' : 'bg-late-soft text-late' }}">{{ ucfirst($s->kind) }} stage</span>@endif
                             </span>
                             <span class="w-36 shrink-0">
@@ -75,13 +75,13 @@
                                     @if ($s->id !== $openIds->last())
                                     <button type="submit" form="move-down-{{ $s->id }}" class="{{ $icon }}" aria-label="Move {{ $s->name }} down" title="Move down"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
                                     @endif
-                                    @if ($s->deals_count === 0)<button type="submit" form="del-{{ $s->id }}" class="{{ $icon }} hover:text-late" aria-label="Delete {{ $s->name }}" title="Delete this stage"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg></button>@endif
+                                    @if ($s->deals_count === 0)<button type="submit" form="del-{{ $s->id }}" class="{{ $icon }} hover:text-err" aria-label="Delete {{ $s->name }}" title="Delete this stage"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg></button>@endif
                                 @endif
                             </span>
                         </li>
                     @endforeach
                 </ul>
-                <div class="flex items-center gap-4 border-t border-line px-5 py-5 md:px-8"><button type="submit" class="h-11 rounded-xl bg-accent px-6 text-[14.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]">{{ __('Save stages') }}</button><p class="text-[12.5px] text-ink-3">{{ __('A stage with deals cannot be deleted, so its delete button is hidden. Won and Lost can never be deleted.') }}</p></div>
+                <div class="flex items-center gap-4 border-t border-line px-5 py-5 md:px-8"><button type="submit" class="h-10 rounded-xl bg-accent px-6 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Save stages') }}</button><p class="text-[12.5px] text-ink-3">{{ __('A stage with deals cannot be deleted, so its delete button is hidden. Won and Lost can never be deleted.') }}</p></div>
             </form>
             @foreach ($pipeline->stages->where('kind', 'open') as $s)
                 <form id="move-up-{{ $s->id }}" method="post" action="{{ route('pipeline.stages.move', $s) }}">@csrf <input type="hidden" name="direction" value="up"></form>
@@ -96,7 +96,7 @@
                 <input type="hidden" name="pipeline" value="{{ $pipeline->id }}">
                 <x-ui.f-input name="name" id="new-name" label="{{ __('Name') }}" required maxlength="60" hint="{{ __('Up to 60 characters.') }}"/>
                 <x-ui.f-input name="probability" id="new-prob" label="{{ __('Win probability (%)') }}" type="number" required min="0" max="100" step="1" inputmode="numeric" value="40" hint="{{ __('0 to 100. Your own estimate of how often a deal in this stage is won.') }}"/>
-                <button type="submit" class="h-11 rounded-xl border border-line-strong text-[14.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Add stage') }}</button>
+                <button type="submit" class="h-10 rounded-xl border border-line-strong text-[14px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Add stage') }}</button>
             </form>
             <p class="mt-4 text-[12.5px] text-ink-3">{{ __('New stages are open and appear after the last open stage, before Won and Lost. Won and Lost cannot be removed.') }}</p>
         </aside>

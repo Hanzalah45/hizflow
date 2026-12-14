@@ -2,7 +2,7 @@
 @section('title', 'Overview')
 
 @section('content')
-<h1 class="text-[24px] font-semibold tracking-tight">Overview</h1>
+<h1 class="text-[22px] leading-7 font-semibold tracking-[-0.015em]">Overview</h1>
 <div class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
     @foreach ([
         ['Companies', $stats['workspaces'], $stats['new_workspaces_30_days'].' new in 30 days'],
@@ -11,7 +11,7 @@
         ['Enquiries (30 days)', number_format($stats['leads_30_days']), number_format($stats['leads_total']).' in total'],
     ] as [$label, $value, $note])
         <div class="rounded-2xl border border-line bg-surface p-5">
-            <p class="text-[12.5px] uppercase tracking-wide text-ink-3">{{ $label }}</p>
+            <p class="text-[12.5px] text-ink-3">{{ $label }}</p>
             <p class="mt-2 text-[30px] font-semibold tracking-tight">{{ $value }}</p>
             <p class="mt-1 text-[12.5px] text-ink-3">{{ $note }}</p>
         </div>

@@ -15,7 +15,7 @@
         <svg viewBox="0 0 24 24" class="size-3.5 shrink-0 opacity-70" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <ul x-show="isOpen" x-cloak role="listbox" aria-label="{{ $label }}" tabindex="-1" x-ref="list"
-        class="absolute start-0 z-30 mt-1.5 max-h-72 min-w-full max-w-[280px] overflow-y-auto rounded-xl border border-line bg-surface p-1 shadow-pop">
+        class="absolute start-0 z-30 mt-1.5 max-h-72 min-w-full max-w-[280px] overflow-y-auto rounded-popover border border-line bg-surface p-1 shadow-pop">
         @if (count($options) > 12)
             <li role="presentation" class="sticky top-0 bg-surface p-1 pb-1.5"><input type="search" x-ref="find" @input="find" placeholder="Search {{ strtolower($label) }}" aria-label="Search the list of {{ strtolower($label) }}" class="h-9 w-full rounded-lg border border-line bg-surface-2 px-3 text-[13px] outline-none focus:border-accent"></li>
         @endif

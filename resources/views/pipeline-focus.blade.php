@@ -11,7 +11,7 @@
 <div class="flex min-h-0 flex-1 flex-col">
     <header class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 pt-6 pb-5 md:px-8">
         <div class="min-w-0">
-            <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Pipeline') }}</h1>
+            <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Pipeline') }}</h1>
             <p class="mt-1 text-[14px] text-ink-2">
                 {{ $pipeline->name }}.
                 @if ($openTotals) {{ $money($openTotals) }} still open. @else Nothing valued yet. @endif
@@ -23,7 +23,7 @@
                 <x-ui.pick name="owner" label="{{ __('Owner') }}" :value="request('owner')" :options="collect(['' => 'Everyone\'s deals', 'none' => 'Unassigned'])->union($owners->pluck('name', 'id')->all())->all()"/>
             </form>
             @if ($canAct)
-                <a href="{{ route('deals.create', $pipeline->is_default ? [] : ['pipeline' => $pipeline->id]) }}" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]">
+                <a href="{{ route('deals.create', $pipeline->is_default ? [] : ['pipeline' => $pipeline->id]) }}" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">
                     <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New deal
                 </a>
             @endif

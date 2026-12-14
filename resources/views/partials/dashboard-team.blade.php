@@ -1,6 +1,6 @@
 {{-- The team's figures. The controller sends them only to people who may read every lead. --}}
 @php
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
     $short = $team['days']->labels('j M');
     $people = $team['people'];
 @endphp
@@ -24,7 +24,7 @@
     <p class="mt-1 text-[12.5px] text-ink-3">{{ __('Leads given in the last 14 days, and what is waiting now. Choose a name to see that person’s own dashboard.') }}</p>
     <div class="mt-3 overflow-x-auto rounded-2xl border border-line">
         <table class="w-full min-w-[760px] text-[13.5px]">
-            <thead class="border-b border-line text-[12px] uppercase tracking-wide text-ink-3">
+            <thead class="border-b border-line text-[12px] text-ink-3">
                 <tr>
                     <th class="px-4 py-2.5 text-start font-medium">{{ __('Name') }}</th>
                     <th class="px-4 py-2.5 text-start font-medium">{{ __('Given') }}</th>
@@ -45,7 +45,7 @@
                         <td class="px-4 py-2.5"><div class="flex items-center gap-2"><div class="h-2 w-24 overflow-hidden rounded-full bg-surface-3" aria-hidden="true"><div class="h-full rounded-full bg-chart-1" style="width: {{ round($p['given'] / $most * 100) }}%"></div></div><b class="clock">{{ number_format($p['given']) }}</b></div></td>
                         <td class="clock px-4 py-2.5 text-end">{{ number_format($p['answered']) }}</td>
                         <td class="clock px-4 py-2.5 text-end">{{ $p['within'] === null ? '—' : $p['within'].'%' }}</td>
-                        <td class="clock px-4 py-2.5 text-end">{{ \App\Services\Engage\SlaMetrics::human($p['seconds']) }}</td>
+                        <td class="tick px-4 py-2.5 text-end">{{ \App\Services\Engage\SlaMetrics::human($p['seconds']) }}</td>
                         <td class="clock px-4 py-2.5 text-end {{ $p['overdue'] ? 'font-semibold text-late' : '' }}">{{ number_format($p['overdue']) }}</td>
                         <td class="clock px-4 py-2.5 text-end {{ $p['late_follow_ups'] ? 'font-semibold text-warn' : '' }}">{{ number_format($p['late_follow_ups']) }}</td>
                         <td class="clock px-4 py-2.5 text-end">{{ number_format($p['open_deals']) }}</td>

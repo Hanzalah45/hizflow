@@ -4,7 +4,7 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('My calendar') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('My calendar') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Show your HizFlow meetings in Google Calendar, Outlook or Apple Calendar. You add one private address there once, and your calendar keeps itself up to date: new, moved and cancelled meetings appear on their own. It is read only; changes you make in your calendar do not come back to HizFlow.') }}</p>
     </header>
 
@@ -13,7 +13,7 @@
             <div class="rounded-xl border border-line-strong bg-surface-2 px-4 py-4" role="status">
                 <p class="text-[14px] font-medium">{{ __('Your private calendar address') }}</p>
                 <p class="mt-1 text-[12.5px] text-ink-3">{{ __('Copy it now. For your safety it is shown only this once; if you lose it, make a new one.') }}</p>
-                <input type="text" readonly value="{{ $url }}" aria-label="{{ __('Your private calendar address') }}" class="mt-3 h-11 select-all w-full rounded-lg border border-line bg-surface px-3 font-mono text-[13px]">
+                <input type="text" readonly value="{{ $url }}" aria-label="{{ __('Your private calendar address') }}" class="mt-3 h-10 select-all w-full rounded-lg border border-line bg-surface px-3 font-mono text-[13px]">
             </div>
         @endif
 
@@ -22,13 +22,13 @@
         @if ($feed)
             <p class="mt-5 text-[14px]">{{ __('Your calendar address is') }} <b>{{ __('on') }}</b>@if ($feed->last_used_at), last read {{ $feed->last_used_at->diffForHumans() }}@else, not read yet{{ '' }}@endif. Made {{ $feed->created_at->format('j M Y') }}.</p>
             <div class="mt-4 flex flex-wrap gap-3">
-                <form method="post" action="{{ route('calendar.create') }}">@csrf<button type="submit" class="h-11 rounded-xl border border-line-strong px-5 text-[14px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Make a new address') }}</button></form>
-                <form method="post" action="{{ route('calendar.destroy') }}">@csrf @method('DELETE')<button type="submit" class="h-11 rounded-xl border border-line-strong px-5 text-[14px] font-medium text-late transition hover:bg-surface-3">{{ __('Switch it off') }}</button></form>
+                <form method="post" action="{{ route('calendar.create') }}">@csrf<button type="submit" class="h-10 rounded-xl border border-line-strong px-5 text-[14px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Make a new address') }}</button></form>
+                <form method="post" action="{{ route('calendar.destroy') }}">@csrf @method('DELETE')<button type="submit" class="h-10 rounded-xl border border-line-strong px-5 text-[14px] font-medium text-err transition hover:bg-surface-3">{{ __('Switch it off') }}</button></form>
             </div>
             <p class="mt-2 text-[12.5px] text-ink-3">{{ __('A new address stops the old one working, so remove the old calendar from your calendar app and add the new one.') }}</p>
         @else
             <p class="mt-5 text-[14px]">{{ __('You have no calendar address yet.') }}</p>
-            <form method="post" action="{{ route('calendar.create') }}" class="mt-4">@csrf<button type="submit" class="h-11 rounded-xl bg-accent px-5 text-[14.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]">{{ __('Make my calendar address') }}</button></form>
+            <form method="post" action="{{ route('calendar.create') }}" class="mt-4">@csrf<button type="submit" class="h-10 rounded-xl bg-accent px-5 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Make my calendar address') }}</button></form>
         @endif
 
         <h2 class="mt-8 text-[15px] font-semibold">{{ __('How to add it') }}</h2>

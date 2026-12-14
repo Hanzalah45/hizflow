@@ -2,7 +2,7 @@
 @section('title', __('How fast do you reply?'))
 
 @php
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
     $field = 'h-10 w-full rounded-lg border border-line bg-surface px-3 text-[14px] outline-none transition focus:border-accent';
     $label = 'mb-1 block text-[12.5px] font-medium text-ink-2';
     $main = 'h-10 rounded-xl bg-accent px-5 text-[13.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]';
@@ -14,7 +14,7 @@
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
         <a href="{{ route('leads.audit') }}" class="-my-3 inline-block py-3 text-[13px] text-ink-3 transition hover:text-ink"><span class="inline-block rtl:rotate-180" aria-hidden="true">&larr;</span> {{ __('Use a different file') }}</a>
-        <h1 class="mt-3 text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('How fast do you reply?') }}</h1>
+        <h1 class="mt-3 text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('How fast do you reply?') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Based only on the dates in your file. Nothing was saved as a lead.') }}</p>
     </header>
 
@@ -67,7 +67,7 @@
         @else
             <div class="grid shrink-0 gap-3 border-t border-line px-5 py-5 sm:grid-cols-2 xl:grid-cols-4 md:px-8">
                 <x-ui.stat label="{{ __('Leads counted') }}" :note="$result['unreadable'] ? number_format($result['unreadable']).' row(s) skipped: no readable date, or a reply dated before the lead arrived' : null">{{ number_format($result['counted']) }}</x-ui.stat>
-                <x-ui.stat label="{{ __('Typical wait for a first reply') }}" :note="$result['replied'] ? 'The middle of '.number_format($result['replied']).' replied leads' : null">{{ $result['median'] === null ? 'No replies' : $words($result['median']) }}</x-ui.stat>
+                <x-ui.stat label="{{ __('Typical wait for a first reply') }}" time :note="$result['replied'] ? 'The middle of '.number_format($result['replied']).' replied leads' : null">{{ $result['median'] === null ? 'No replies' : $words($result['median']) }}</x-ui.stat>
                 <x-ui.stat label="{{ __('Never replied') }}" :alert="$result['never'] > 0" :note="$pct($result['never']).' of leads counted'">{{ number_format($result['never']) }}</x-ui.stat>
                 <x-ui.stat label="{{ __('Waited more than a day, or never replied') }}" :alert="$result['slow'] > 0" :note="$pct($result['slow']).' of leads counted'">{{ number_format($result['slow']) }}</x-ui.stat>
             </div>

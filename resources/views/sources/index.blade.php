@@ -19,7 +19,7 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Lead sources') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Lead sources') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Each source is a place leads come from: your website form, an ad platform, a partner. It gets its own address and its own signing secret. A request is refused unless it carries a valid, recent signature.') }}</p>
     </header>
 
@@ -59,7 +59,7 @@ Thank you.</pre>
 
     <div class="flex shrink-0 flex-col border-t border-line lg:flex-row">
         <div class="min-w-0 flex-1">
-            <h2 class="px-5 pt-5 pb-2 text-[12px] font-medium uppercase tracking-[.08em] text-ink-3 md:px-8">Sources · {{ $sources->count() }}</h2>
+            <h2 class="px-5 pt-5 pb-2 text-[13px] font-semibold text-ink md:px-8">Sources · {{ $sources->count() }}</h2>
             @forelse ($sources as $s)
                 <section class="border-t border-line px-5 py-5 md:px-8" aria-label="{{ $s->name }}">
                     <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -72,13 +72,13 @@ Thank you.</pre>
                     @if ($hs)<p class="mt-3 text-[13px] {{ $hs['problem'] ? 'rounded-xl bg-late-soft px-3 py-2 text-late' : 'text-ink-2' }}" @if ($hs['problem']) role="alert" @endif><b class="font-medium">{{ __('Connection:') }}</b> {{ $hs['text'] }}</p>@endif
                     <p class="mt-3 text-[13px] text-ink-2">{{ __('Website form:') }} <b class="font-medium">{{ $s->form_enabled ? 'on' : 'off' }}</b> · <a href="{{ route('sources.connect', $s) }}" class="font-medium text-accent underline">{{ $s->form_enabled ? 'Manage the website form' : 'Set up a website form' }}</a></p>
 
-                    <p class="mt-4 text-[12px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('Address to send leads to') }}</p>
+                    <p class="mt-4 text-[12px] font-medium text-ink-3">{{ __('Address to send leads to') }}</p>
                     <div class="mt-1.5 flex items-center gap-2" x-data="copyBtn" data-target="ep-{{ $s->id }}">
                         <code id="ep-{{ $s->id }}" class="min-w-0 flex-1 break-all rounded-lg bg-surface-2 px-3 py-2 text-[12.5px] text-ink">POST {{ $base }}/{{ $s->slug }}</code>
                         <button type="button" class="{{ $copy }}" x-on:click="copy" aria-label="Copy the address of {{ $s->name }}"><span x-text="label">{{ __('Copy') }}</span></button>
                     </div>
 
-                    <p class="mt-4 text-[12px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('Signing secret') }}</p>
+                    <p class="mt-4 text-[12px] font-medium text-ink-3">{{ __('Signing secret') }}</p>
                     @if (isset($revealed[$s->id]))
                         <div class="mt-1.5 flex items-center gap-2" x-data="copyBtn" data-target="sec-{{ $s->id }}">
                             <code id="sec-{{ $s->id }}" class="min-w-0 flex-1 break-all rounded-lg bg-warn-soft px-3 py-2 text-[12.5px] text-ink">{{ $revealed[$s->id] }}</code>
@@ -105,28 +105,28 @@ Thank you.</pre>
 
         <aside class="w-full shrink-0 border-t border-line px-5 py-6 lg:w-[360px] lg:border-s lg:border-t-0 lg:px-6" aria-label="{{ __('New source and help') }}">
             @if ($admin)
-                <h2 class="text-[12px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('New source') }}</h2>
+                <h2 class="text-[13px] font-semibold text-ink">{{ __('New source') }}</h2>
                 <form method="post" action="{{ route('sources.store') }}" novalidate class="mt-4 grid gap-4">@csrf
                     <x-ui.f-input name="name" minlength="2" label="{{ __('Name') }}" required maxlength="80" placeholder="{{ __('e.g. LinkedIn lead gen forms') }}" hint="{{ __('Makes an address and a secret. The secret is shown once.') }}"/>
-                    <button type="submit" class="h-11 rounded-xl bg-accent text-[14.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]">{{ __('Create source') }}</button>
+                    <button type="submit" class="h-10 rounded-xl bg-accent text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Create source') }}</button>
                 </form>
             @endif
 
-            <h2 class="{{ $admin ? 'mt-8 ' : '' }}text-[12px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('Answers you will get back') }}</h2>
+            <h2 class="{{ $admin ? 'mt-8 ' : '' }}text-[13px] font-semibold text-ink">{{ __('Answers you will get back') }}</h2>
             <dl class="mt-3 grid gap-2 text-[13px]">
                 @foreach ([['201', 'Accepted. A lead was created.'], ['200', 'Already known: same external id, nothing new created.'], ['401', 'Signature wrong or too old.'], ['403', 'The source is paused.'], ['404', 'No such source.'], ['413', 'Request too large.'], ['422', 'Invalid fields.'], ['429', 'Too many requests. Try again shortly.']] as [$code200, $what])
                     <div class="flex gap-3"><dt class="clock w-9 shrink-0 font-semibold">{{ $code200 }}</dt><dd class="text-ink-2">{{ $what }}</dd></div>
                 @endforeach
             </dl>
-            <h2 class="mt-8 text-[12px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('Fields you can send') }}</h2>
+            <h2 class="mt-8 text-[13px] font-semibold text-ink">{{ __('Fields you can send') }}</h2>
             <p class="mt-2 text-[13px] text-ink-2">{{ __('An email or a phone number (one is required), a name or first and last name, company, job title, country, message, consent, external id. Anything else is kept with the lead, not thrown away.') }}</p>
-            <h2 class="mt-8 text-[12px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('Sending the same lead twice') }}</h2>
+            <h2 class="mt-8 text-[13px] font-semibold text-ink">{{ __('Sending the same lead twice') }}</h2>
             <p class="mt-2 text-[13px] text-ink-2">{{ __('Put') }} <span class="clock">{{ __('external_id') }}</span> {{ __('in the body, or an') }} <span class="clock">{{ __('Idempotency-Key') }}</span> {{ __('header. The same value from the same source returns the first lead and creates nothing new.') }}</p>
         </aside>
     </div>
 
     <section class="shrink-0 border-t border-line px-5 py-6 md:px-8" aria-label="{{ __('How to sign a request') }}">
-        <h2 class="text-[12px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('How to sign a request') }}</h2>
+        <h2 class="text-[13px] font-semibold text-ink">{{ __('How to sign a request') }}</h2>
         <p class="mt-2 max-w-3xl text-[13.5px] text-ink-2">{{ __('Send the header') }} <span class="clock text-ink">X-HizFlow-Signature: t=&lt;unix seconds&gt;,v1=&lt;hex&gt;</span>. <span class="clock text-ink">v1</span> {{ __('is the HMAC-SHA256 of') }} <span class="clock text-ink">&quot;&lt;t&gt;.&lt;raw body&gt;&quot;</span> made with the source's secret. A request whose time is more than {{ number_format($tolerance) }} seconds away from the server's clock is refused.</p>
 
         @if ($sources->count() > 1)
@@ -139,7 +139,7 @@ Thank you.</pre>
         <div class="mt-4 grid max-w-4xl gap-3">
             @foreach ($samples as $i => [$id, $title, $snippet])
                 <details class="min-w-0 rounded-2xl border border-line" @if ($i === 0) open @endif>
-                    <summary class="flex h-11 cursor-pointer list-none items-center justify-between px-4 text-[14px] font-medium">{{ $title }}<span class="text-[12.5px] font-normal text-ink-3">{{ __('Open to copy') }}</span></summary>
+                    <summary class="flex h-10 cursor-pointer list-none items-center justify-between px-4 text-[14px] font-medium">{{ $title }}<span class="text-[12.5px] font-normal text-ink-3">{{ __('Open to copy') }}</span></summary>
                     <div class="border-t border-line p-3" x-data="copyBtn" data-target="c-{{ $id }}">
                         <div class="mb-2 flex justify-end"><button type="button" class="{{ $copy }}" x-on:click="copy" aria-label="Copy the {{ $title }} example"><span x-text="label">{{ __('Copy') }}</span></button></div>
                         <pre id="c-{{ $id }}" class="{{ $code }}" tabindex="0">{{ $snippet }}</pre>

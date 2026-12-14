@@ -10,7 +10,7 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Coaching') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Coaching') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Scorecards and coaching notes managers left on calls. A score is a person\'s judgement of one call, from 0 to 100 percent.') }}</p>
     </header>
     @if ($canReview)
@@ -29,7 +29,7 @@
                 <ul role="list">
                     @forelse ($rows as $s)
                         <li class="border-t border-line px-5 py-4 md:px-8">
-                            <div class="flex items-center justify-between gap-3"><b class="truncate text-[14.5px]">{{ $s->call?->lead?->fullName() ?? 'A call' }}</b><span class="rounded-full px-2.5 py-1 text-[12.5px] font-medium {{ $tone($s->percent) }}" title="Score of this call, out of 100 percent">{{ $s->percent }}%</span></div>
+                            <div class="flex items-center justify-between gap-3"><b class="truncate text-[14px]">{{ $s->call?->lead?->fullName() ?? 'A call' }}</b><span class="rounded-full px-2.5 py-1 text-[12.5px] font-medium {{ $tone($s->percent) }}" title="Score of this call, out of 100 percent">{{ $s->percent }}%</span></div>
                             <p class="mt-1.5 whitespace-pre-line break-words text-[14px]">{{ $s->coaching_note }}</p>
                             <p class="mt-1 text-[12.5px] text-ink-3">From {{ $s->scorer?->name ?? 'a manager' }}, {{ $s->created_at->diffForHumans() }}@if ($s->call?->lead) · <a href="{{ route('leads.show', $s->call->lead) }}#calls" class="text-accent hover:underline">Open the call</a>@endif</p>
                             @if ($s->coaching_seen_at)
@@ -48,7 +48,7 @@
     @else
         <section class="shrink-0 border-t border-line" aria-label="{{ __('All scorecards') }}">
             <div class="overflow-x-auto"><div class="min-w-[880px]">
-            <div class="hidden items-center gap-x-4 border-b border-line px-5 py-2 text-[12px] font-medium uppercase tracking-wide text-ink-3 md:flex md:px-8" aria-hidden="true"><span class="w-40 shrink-0">{{ __('Lead') }}</span><span class="w-32 shrink-0">{{ __('Owner') }}</span><span class="w-16 shrink-0 text-end">{{ __('Score') }}</span><span class="w-36 shrink-0">{{ __('Scored by') }}</span><span class="min-w-0 flex-1">{{ __('Coaching note') }}</span><span class="w-16 shrink-0">{{ __('Read') }}</span></div>
+            <div class="hidden items-center gap-x-4 border-b border-line px-5 py-2 text-[12px] font-medium text-ink-3 md:flex md:px-8" aria-hidden="true"><span class="w-40 shrink-0">{{ __('Lead') }}</span><span class="w-32 shrink-0">{{ __('Owner') }}</span><span class="w-16 shrink-0 text-end">{{ __('Score') }}</span><span class="w-36 shrink-0">{{ __('Scored by') }}</span><span class="min-w-0 flex-1">{{ __('Coaching note') }}</span><span class="w-16 shrink-0">{{ __('Read') }}</span></div>
             <ul role="list">
                 @forelse ($rows as $s)
                     <li class="flex flex-wrap items-start gap-x-4 gap-y-1 border-b border-line px-5 py-3 text-[13.5px] md:px-8 md:flex-nowrap">

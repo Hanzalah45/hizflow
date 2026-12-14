@@ -4,7 +4,7 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col">
     <header class="px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Meetings') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Meetings') }}</h1>
         <p class="mt-1 text-[14px] text-ink-2">Meetings planned with leads, in {{ $time->zone() }}. This is HizFlow's own list: nothing is written to Google or Outlook, and nobody is invited by it.</p>
     </header>
 
@@ -22,7 +22,7 @@
                 <li class="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line px-5 py-3.5 md:px-8">
                     <span class="w-44 shrink-0 text-[13.5px] font-medium">{{ $time->show($m->starts_at) }}<span class="block text-[12.5px] font-normal text-ink-3">to {{ $time->show($m->ends_at, 'H:i') }}</span></span>
                     <span class="min-w-0 flex-1 basis-56">
-                        <span class="block truncate text-[14.5px] font-semibold">{{ $m->title }}</span>
+                        <span class="block truncate text-[14px] font-semibold">{{ $m->title }}</span>
                         <span class="block truncate text-[13px] text-ink-3"><a href="{{ route('leads.show', $m->lead) }}#meetings" class="hover:text-accent hover:underline">{{ $m->lead->fullName() }}</a>@if ($m->location) · {{ $m->location }}@endif @if ($m->outcome) · {{ $m->outcome }}@endif</span>
                     </span>
                     <span class="hidden w-36 shrink-0 truncate text-[13px] text-ink-2 md:block">{{ $m->owner?->name ?? 'Unassigned' }}</span>

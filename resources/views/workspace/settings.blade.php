@@ -2,7 +2,7 @@
 @section('title', __('Workspace'))
 
 @php
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
     $main = 'h-10 rounded-xl bg-accent px-5 text-[13.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]';
     $inScope = ['own' => 'Only their own leads', 'team' => 'Their own and their team\'s leads', 'all' => 'Every lead'];
 @endphp
@@ -10,7 +10,7 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Workspace') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Workspace') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('The basics of this account, and who can see and do what.') }}</p>
     </header>
 
@@ -23,7 +23,7 @@
                     <x-ui.f-select name="country" label="{{ __('Country') }}" required>@if (! old('country', $workspace->country))<option value="">{{ __('Choose a country') }}</option>@endif @foreach ($countries as $code => $text)<option value="{{ $code }}" @selected(old('country', $workspace->country) === $code)>{{ $text }}</option>@endforeach</x-ui.f-select>
                     <x-ui.f-select name="timezone" label="{{ __('Time zone') }}" required x-data="zoneGuess" :data-chosen="$workspace->timezone ? '1' : '0'" hint="{{ __('Used for every time you see in HizFlow, and for business hours unless you set another zone under Response time.') }}">@foreach ($timezones as $tz)<option value="{{ $tz }}" @selected(old('timezone', $workspace->timezone) === $tz)>{{ str_replace(['_', '/'], [' ', ' / '], $tz) }} (UTC{{ now($tz)->format('P') }})</option>@endforeach</x-ui.f-select>
                     <div class="sm:col-span-2"><x-ui.f-select name="business_type" label="{{ __('Business type') }}" required>@if (! old('business_type', $workspace->business_type))<option value="">{{ __('Choose a business type') }}</option>@endif @foreach (\App\Models\Workspace::BUSINESS_TYPES as $k => $text)<option value="{{ $k }}" @selected(old('business_type', $workspace->business_type) === $k)>{{ $text }}</option>@endforeach</x-ui.f-select></div>
-                    <div class="flex items-center gap-4 sm:col-span-2"><button type="submit" class="{{ $main }}">{{ __('Save details') }}</button><p class="text-[12.5px] text-ink-3"><span class="text-late">*</span> {{ __('Required') }}</p></div>
+                    <div class="flex items-center gap-4 sm:col-span-2"><button type="submit" class="{{ $main }}">{{ __('Save details') }}</button><p class="text-[12.5px] text-ink-3"><span class="text-err">*</span> {{ __('Required') }}</p></div>
                 </form>
             </section>
 
@@ -33,7 +33,7 @@
                 <form method="post" action="{{ route('workspace.access') }}" novalidate class="mt-4 grid max-w-2xl gap-5">
                     @csrf @method('PUT')
                     <x-ui.f-select name="member_scope" label="{{ __('A member can see') }}" required hint="{{ __('Their own leads means the ones assigned to them and the ones they entered. Applies to leads, contacts, companies, deals, the dashboard and the reports. A member must be linked to a lead owner profile (Lead owners page) to see what is assigned to them. “Their team’s leads” needs teams: a member whose profile is in no team sees only their own.') }}">@foreach ($inScope as $k => $text)<option value="{{ $k }}" @selected(old('member_scope', $memberScope) === $k)>{{ $text }}</option>@endforeach</x-ui.f-select>
-                    <label class="flex min-h-11 cursor-pointer items-center gap-2.5 text-[14px] md:min-h-0"><input type="hidden" name="member_reassign" value="0"><input type="checkbox" name="member_reassign" value="1" class="size-4 accent-[var(--accent)]" @checked(old('member_reassign', $memberReassign))>{{ __('Members can assign leads to other owners') }}</label>
+                    <label class="flex min-h-10 cursor-pointer items-center gap-2.5 text-[14px] md:min-h-0"><input type="hidden" name="member_reassign" value="0"><input type="checkbox" name="member_reassign" value="1" class="size-4 accent-[var(--accent)]" @checked(old('member_reassign', $memberReassign))>{{ __('Members can assign leads to other owners') }}</label>
                     <div>
                         <h3 class="mb-3 text-[13px] font-medium text-ink-2">{{ __('Lowest role that may…') }}</h3>
                         <div class="grid gap-4 sm:grid-cols-2">

@@ -3,7 +3,7 @@
 
 @php
     $dur = fn (?int $s) => $s === null ? '–' : ($s >= 3600 ? intdiv($s, 3600).' h '.intdiv($s % 3600, 60).' min' : ($s >= 60 ? intdiv($s, 60).' min '.($s % 60).' s' : $s.' s'));
-    $th = 'px-3 py-2.5 text-end text-[12px] font-medium uppercase tracking-wide text-ink-3';
+    $th = 'px-3 py-2.5 text-end text-[12px] font-medium text-ink-3';
     $td = 'clock px-3 py-3 text-end';
     $pill = fn (string $c) => 'rounded-full px-2 py-0.5 text-[12px] font-medium '.$c;
     $periods = [7 => 'Last 7 days', 14 => 'Last 14 days', 30 => 'Last 30 days', 90 => 'Last 90 days'];
@@ -13,7 +13,7 @@
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="flex shrink-0 flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 pt-6 pb-4 md:px-8">
         <div class="min-w-0">
-            <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Call report') }}</h1>
+            <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Call report') }}</h1>
             <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Calls the phone system reported, per lead owner. "Answered" is the phone system\'s word, not proof of a conversation.') }}</p>
         </div>
         <x-ui.period :options="$periods" :value="$days"/>
@@ -21,7 +21,7 @@
 
     <div class="grid shrink-0 gap-3 border-t border-line px-5 py-5 sm:grid-cols-2 lg:grid-cols-4 md:px-8">
         <x-ui.stat label="{{ __('Calls') }}" note="{{ __('Finished calls on a lead') }}">{{ number_format($totals['calls']) }}</x-ui.stat>
-        <x-ui.stat label="{{ __('Talk time') }}" note="{{ __('Answered calls only') }}">{{ $dur($totals['talk_seconds']) }}</x-ui.stat>
+        <x-ui.stat label="{{ __('Talk time') }}" time note="{{ __('Answered calls only') }}">{{ $dur($totals['talk_seconds']) }}</x-ui.stat>
         <x-ui.stat label="{{ __('Missed incoming') }}" note="{{ __('In this period') }}">{{ number_format($totals['missed']) }}</x-ui.stat>
         <x-ui.stat label="{{ __('Missed, not called back') }}" note="{{ __('No outgoing call since') }}" :alert="$totals['waiting'] > 0">{{ number_format($totals['waiting']) }}</x-ui.stat>
     </div>
@@ -29,7 +29,7 @@
     <div class="shrink-0 overflow-x-auto border-t border-line">
         <table class="w-full min-w-[1040px] text-[13.5px]">
             <thead><tr class="border-b border-line bg-surface-2">
-                <th class="px-3 py-2.5 ps-5 text-start text-[12px] font-medium uppercase tracking-wide text-ink-3 md:ps-8">{{ __('Owner') }}</th>
+                <th class="px-3 py-2.5 ps-5 text-start text-[12px] font-medium text-ink-3 md:ps-8">{{ __('Owner') }}</th>
                 <th class="{{ $th }}">{{ __('Calls') }}</th>
                 <th class="{{ $th }}" title="{{ __('Incoming / outgoing') }}">{{ __('In / out') }}</th>
                 <th class="{{ $th }}">{{ __('Answered') }}</th>

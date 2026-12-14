@@ -16,7 +16,7 @@
     {{-- The people who wrote --}}
     <section class="{{ $chosen && $tab !== 'unmatched' ? 'hidden xl:flex' : 'flex' }} min-h-0 w-full shrink-0 flex-col border-line xl:w-[360px] xl:border-e" aria-label="{{ __('Conversations') }}">
         <header class="px-5 pt-6 pb-3 md:px-6">
-            <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Inbox') }}</h1>
+            <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Inbox') }}</h1>
             <nav class="mt-4 flex gap-1 text-[13px]" aria-label="{{ __('Filter') }}">
                 @foreach (['reply' => 'To reply', 'all' => 'All', 'unmatched' => 'Unmatched'] as $key => $label)
                     @continue($key === 'unmatched' && ! $review)
@@ -45,7 +45,7 @@
                                 <span class="av av-{{ $hue($m->lead) }} grid size-10 shrink-0 place-items-center rounded-full text-[13px] font-semibold">{{ $initials($m->lead) }}</span>
                                 <span class="min-w-0 flex-1">
                                     <span class="flex items-baseline justify-between gap-3">
-                                        <span class="flex min-w-0 items-center gap-1.5"><span class="truncate text-[14.5px] {{ $m->direction === 'in' ? 'font-semibold' : 'font-medium' }}">{{ $m->lead->fullName() }}</span>@if ($m->lead->handover_at)<span class="shrink-0 rounded-md bg-late-soft px-1.5 py-0.5 text-[11px] font-medium text-late">{{ __('Needs a person') }}</span>@endif</span>
+                                        <span class="flex min-w-0 items-center gap-1.5"><span class="truncate text-[14px] {{ $m->direction === 'in' ? 'font-semibold' : 'font-medium' }}">{{ $m->lead->fullName() }}</span>@if ($m->lead->handover_at)<span class="shrink-0 rounded-md bg-late-soft px-1.5 py-0.5 text-[11px] font-medium text-late">{{ __('Needs a person') }}</span>@endif</span>
                                         <span class="shrink-0 text-[12px] text-ink-3">{{ $m->created_at->diffForHumans(null, true, true) }} ago</span>
                                     </span>
                                     <span class="mt-0.5 flex items-center gap-1.5 text-[13px] text-ink-2">
@@ -83,7 +83,7 @@
     <section class="{{ $chosen ? 'flex' : 'hidden xl:flex' }} min-h-0 min-w-0 flex-1 flex-col" aria-label="{{ __('Conversation') }}">
         @if ($tab === 'unmatched')
             <div class="min-h-0 flex-1 overflow-y-auto px-5 py-6 md:px-8">
-                <h2 class="text-[11.5px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('Could not be matched') }}</h2>
+                <h2 class="text-[13px] font-semibold text-ink">{{ __('Could not be matched') }}</h2>
                 <ul class="mt-4 grid max-w-2xl gap-4" role="list">
                     @forelse ($unmatched as $u)
                         <li class="rounded-2xl border border-line p-4">
@@ -98,7 +98,7 @@
                                 </form>
                                 <x-ui.confirm-delete :action="route('inbox.dismiss', $u)" method="POST" message="{{ __('This message will not be attached to any lead.') }}" label="{{ __('Dismiss') }}" confirm="{{ __('Yes, dismiss') }}"/>
                             </div>
-                            @error('lead_row_'.$u->id)<p class="mt-2 text-[12.5px] text-late">{{ $message }}</p>@enderror
+                            @error('lead_row_'.$u->id)<p class="mt-2 text-[12.5px] text-err">{{ $message }}</p>@enderror
                         </li>
                     @empty
                         <li class="text-[14px] text-ink-3">{{ __('Nothing is waiting for a person to place it.') }}</li>
@@ -114,7 +114,7 @@
                     <h2 class="truncate text-[20px] font-semibold tracking-[-0.01em]">{{ $lead->fullName() }}</h2>
                     <p class="truncate text-[13px] text-ink-3">{{ collect([$lead->company, $lead->owner?->name ? 'Owner '.$lead->owner->name : null])->filter()->implode(' · ') }}</p>
                 </div>
-                <a href="{{ route('leads.show', $lead->uuid) }}#{{ $thread->last()?->channel === 'email' ? 'email' : 'conversation' }}" class="inline-flex h-10 items-center rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:opacity-90">Reply</a>
+                <a href="{{ route('leads.show', $lead->uuid) }}#{{ $thread->last()?->channel === 'email' ? 'email' : 'conversation' }}" class="inline-flex h-10 items-center rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover">Reply</a>
                 <a href="{{ route('leads.focus', $lead->uuid) }}" class="inline-flex h-10 items-center rounded-xl px-3 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">Open lead</a>
             </header>
             <div class="min-h-0 flex-1 overflow-y-auto px-5 py-6 md:px-8">
@@ -128,7 +128,7 @@
                         <li class="flex {{ $in ? 'justify-start' : 'justify-end' }}">
                             <div class="max-w-[82%]">
                                 @if ($m->subject)<p class="mb-1 text-[12.5px] font-medium text-ink-2 {{ $in ? '' : 'text-end' }}">{{ $m->subject }}</p>@endif
-                                <div class="whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-[14.5px] leading-relaxed {{ $in ? 'rounded-es-md bg-surface-3 text-ink' : 'rounded-ee-md bg-accent-soft text-ink' }}">{{ $m->body }}</div>
+                                <div class="whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-[14px] leading-relaxed {{ $in ? 'rounded-es-md bg-surface-3 text-ink' : 'rounded-ee-md bg-accent-soft text-ink' }}">{{ $m->body }}</div>
                                 @php($st = \App\Support\MessageStates::describe($m))
                                 <p class="mt-1 text-[12px] {{ $st['problem'] ? 'font-medium text-late' : 'text-ink-3' }} {{ $in ? '' : 'text-end' }}">{{ \App\Support\MessageStates::line($m) }} · {{ $m->created_at->diffForHumans() }}</p>
                             </div>

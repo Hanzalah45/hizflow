@@ -17,7 +17,7 @@
         'chat' => 'M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12Z',
         'chev' => 'm9 6 6 6-6 6',
     ];
-    $tierClass = ['hot' => 'bg-ok-soft text-ok', 'warm' => 'bg-warn-soft text-warn', 'cold' => 'bg-surface-3 text-ink-2'][$lead->tier] ?? 'bg-surface-3 text-ink-2';
+    $tierClass = ['hot' => 'bg-accent-soft text-accent', 'warm' => 'bg-surface-3 text-ink', 'cold' => 'bg-surface-3 text-ink-2'][$lead->tier] ?? 'bg-surface-3 text-ink-2';
 @endphp
 
 @section('content')
@@ -31,19 +31,19 @@
     </div>
 
     {{-- Header: the person, the one sentence, the clock, the one action --}}
-    <header class="flex flex-col gap-6 border-t border-line px-5 pt-7 pb-6 md:px-8 xl:flex-row xl:flex-wrap xl:items-start xl:justify-between xl:gap-x-10">
+    <header class="flex flex-col gap-6 border-t border-line px-5 pt-6 pb-5 md:px-8 xl:flex-row xl:flex-wrap xl:items-start xl:justify-between xl:gap-x-10">
         <div class="flex w-full min-w-0 gap-5 xl:max-w-2xl xl:flex-1">
-            <span class="av av-{{ $hue }} hidden size-[64px] shrink-0 place-items-center rounded-full text-[20px] font-semibold sm:grid">{{ $initials }}</span>
+            <span class="av av-{{ $hue }} hidden size-12 shrink-0 place-items-center rounded-full text-[16px] font-semibold sm:grid">{{ $initials }}</span>
             <div class="min-w-0">
-                <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em] md:text-[32px] md:leading-[38px]">{{ $lead->fullName() }}</h1>
+                <h1 class="text-[22px] font-semibold leading-7 tracking-[-0.015em]">{{ $lead->fullName() }}</h1>
                 <p class="mt-1 text-[14px] text-ink-3">{{ collect([$lead->job_title, $lead->company])->filter()->implode(' · ') ?: 'No role or company on file' }}</p>
                 <p class="mt-3 text-[15px] leading-relaxed text-ink">{{ $line }}</p>
                 <div class="mt-4 flex flex-wrap items-center gap-2 text-[12.5px]">
-                    <span class="rounded-full border border-line px-2.5 py-1 text-ink-2">{{ ucfirst((string) $lead->tier) }} · score {{ $lead->score }}</span>
-                    <span class="rounded-full border border-line px-2.5 py-1 text-ink-2">{{ $lead->source?->name ?? 'Direct' }}</span>
-                    <span class="rounded-full border border-line px-2.5 py-1 text-ink-2">{{ $lead->owner?->name ?? 'Unassigned' }}</span>
+                    <span class="rounded-md border border-line bg-surface px-2 py-0.5 text-ink-2">{{ ucfirst((string) $lead->tier) }} · score {{ $lead->score }}</span>
+                    <span class="rounded-md border border-line bg-surface px-2 py-0.5 text-ink-2">{{ $lead->source?->name ?? 'Direct' }}</span>
+                    <span class="rounded-md border border-line bg-surface px-2 py-0.5 text-ink-2">{{ $lead->owner?->name ?? 'Unassigned' }}</span>
                     @if ($lead->isClosed())<span class="rounded-full bg-surface-3 px-2.5 py-1 font-medium text-ink-2">Closed · {{ \App\Models\Lead::closeLabel($lead->closed_reason) }}</span>@endif
-                    @if ($localTime)<span class="rounded-full border border-line px-2.5 py-1 text-ink-2">{{ $localTime }} there · estimated</span>@endif
+                    @if ($localTime)<span class="rounded-md border border-line bg-surface px-2 py-0.5 text-ink-2">{{ $localTime }} there · estimated</span>@endif
                 </div>
             </div>
         </div>
@@ -56,8 +56,8 @@
                 </div>
             @endif
             <div class="flex w-full flex-wrap items-center gap-x-5 gap-y-3 xl:w-auto">
-                @if ($lead->isClosed())@if (! $lead->erased_at)@can('act')<form method="post" action="{{ route('leads.reopen', $lead->uuid) }}" class="flex-1 sm:flex-none">@csrf<button type="submit" class="inline-flex h-12 w-full items-center justify-center rounded-xl bg-accent px-6 text-[15px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]">{{ __('Reopen this lead') }}</button></form>@endcan @endif @else
-                <a href="{{ $href }}" class="inline-flex h-12 flex-1 items-center justify-center gap-2 sm:flex-none rounded-xl bg-accent px-6 text-[15px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]">
+                @if ($lead->isClosed())@if (! $lead->erased_at)@can('act')<form method="post" action="{{ route('leads.reopen', $lead->uuid) }}" class="flex-1 sm:flex-none">@csrf<button type="submit" class="inline-flex h-12 w-full items-center justify-center rounded-xl bg-accent px-6 text-[15px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Reopen this lead') }}</button></form>@endcan @endif @else
+                <a href="{{ $href }}" class="inline-flex h-10 flex-1 items-center justify-center gap-2 sm:flex-none rounded-xl bg-accent px-5 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover">
                     <svg viewBox="0 0 24 24" class="size-[18px]" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $action === 'Call' ? $ic['phone'] : $ic['mail'] }}"/></svg>
                     {{ $action }} now
                 </a>
@@ -69,21 +69,29 @@
         </div>
     </header>
 
-    {{-- Activity first, the facts beside it --}}
+    {{-- Phone: while the reply clock runs it stays pinned at the top with the one action, so the deadline is never scrolled away. --}}
+    @if ($waiting && ! $lead->isClosed())
+        <div class="sticky top-0 z-10 flex items-center justify-between gap-3 border-y border-line bg-surface/95 px-5 py-2 backdrop-blur md:hidden" x-data="focusClock" data-due="{{ $dueMs }}">
+            <div class="min-w-0"><div class="text-[11.5px] font-medium text-ink-3" x-text="caption"></div><div :class="barClass" x-text="label"></div></div>
+            <a href="{{ $href }}" class="inline-flex h-9 shrink-0 items-center rounded-lg bg-accent px-4 text-[13.5px] font-medium text-accent-ink">{{ $action }} now</a>
+        </div>
+    @endif
+
+    {{-- Close-style zones: the facts on the left (after the activity on a phone), the activity in the centre --}}
     <div class="flex min-h-0 flex-1 flex-col border-t border-line lg:flex-row">
         <section class="min-w-0 flex-1 px-5 py-6 md:px-8" aria-label="{{ __('Activity') }}">
             @if (filled($lead->message))
                 <figure class="mb-5 max-w-2xl rounded-2xl bg-surface-2 px-4 py-3.5" aria-label="What {{ $lead->first_name ?: 'the customer' }} wrote">
-                    <figcaption class="text-[12px] font-medium uppercase tracking-[.08em] text-ink-3">What {{ $lead->first_name ?: 'the customer' }} wrote</figcaption>
-                    <blockquote class="mt-1.5 whitespace-pre-line break-words text-[14.5px] leading-relaxed text-ink">{{ $lead->message }}</blockquote>
+                    <figcaption class="text-[12px] font-medium text-ink-3">What {{ $lead->first_name ?: 'the customer' }} wrote</figcaption>
+                    <blockquote class="mt-1.5 whitespace-pre-line break-words text-[14px] leading-relaxed text-ink">{{ $lead->message }}</blockquote>
                 </figure>
             @endif
             @can('act')
             <form method="post" action="{{ route('leads.note', $lead->uuid) }}" class="max-w-2xl rounded-2xl border border-line bg-surface p-3 focus-within:border-accent">
                 @csrf
                 <label for="note-body" class="sr-only">{{ __('Write a note') }}</label>
-                <textarea id="note-body" name="body" rows="2" maxlength="1000" required aria-label="{{ __('Note about this lead (required)') }}" placeholder="Write a note about this lead… (type @ and a teammate's name to tell them)" class="w-full resize-none bg-transparent px-1 py-1 text-[14.5px] outline-none placeholder:text-ink-3">{{ old('body') }}</textarea>
-                @error('body')<p class="px-1 text-[12.5px] text-late">{{ $message }}</p>@enderror
+                <textarea id="note-body" name="body" rows="2" maxlength="1000" required aria-label="{{ __('Note about this lead (required)') }}" placeholder="Write a note about this lead… (type @ and a teammate's name to tell them)" class="w-full resize-none bg-transparent px-1 py-1 text-[14px] outline-none placeholder:text-ink-3">{{ old('body') }}</textarea>
+                @error('body')<p class="px-1 text-[12.5px] text-err">{{ $message }}</p>@enderror
                 @php
                     $people = \App\Services\Leads\Mentions::people(auth()->user());
                 @endphp
@@ -104,7 +112,7 @@
                 </div>
             </form>
             @endcan
-            <h2 class="mt-8 text-[11.5px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('Activity') }}</h2>
+            <h2 class="mt-8 text-[13px] font-semibold text-ink">{{ __('Activity') }}</h2>
             @if ($feed->isEmpty())
                 <p class="mt-4 text-[14px] text-ink-3">{{ __('Nothing has happened yet. The first call or message will appear here.') }}</p>
             @else
@@ -118,7 +126,7 @@
                             <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $ic[$tone[2]] }}"/></svg>
                         </span>
                         <div class="min-w-0 flex-1">
-                            <p class="text-[14.5px] leading-relaxed {{ $item['kind'] === 'alert' ? 'font-medium text-ink' : 'text-ink-2' }}">{{ \Illuminate\Support\Str::limit($item['text'], 320) }}</p>
+                            <p class="text-[14px] leading-relaxed {{ $item['kind'] === 'alert' ? 'font-medium text-ink' : 'text-ink-2' }}">{{ \Illuminate\Support\Str::limit($item['text'], 320) }}</p>
                             <p class="mt-0.5 text-[12.5px] text-ink-3">{{ isset($item['meta']) ? $item['meta'].' · ' : '' }}{{ $item['at']->diffForHumans() }}</p>
                         </div>
                     </li>
@@ -131,7 +139,7 @@
             @endif
         </section>
 
-        <aside class="w-full shrink-0 border-t border-line px-5 py-6 lg:w-[340px] lg:border-s lg:border-t-0 lg:px-6" aria-label="{{ __('About this lead') }}">
+        <aside class="w-full shrink-0 border-t border-line bg-canvas/40 px-5 py-6 lg:order-first lg:w-[320px] lg:border-e lg:border-t-0 lg:px-6" aria-label="{{ __('About this lead') }}">
             @include('leads.partials.erased-notice')
             @include('leads.partials.write-here')
             @include('leads.partials.duplicates')
@@ -152,7 +160,7 @@
             @can('act')
             @if ($waiting)
             <details id="record-contact" class="mb-8 rounded-2xl border border-line bg-surface">
-                <summary class="flex h-11 cursor-pointer list-none items-center px-4 text-[14px] font-medium">{{ __('I already contacted them') }}</summary>
+                <summary class="flex h-10 cursor-pointer list-none items-center px-4 text-[14px] font-medium">{{ __('I already contacted them') }}</summary>
                 <form method="post" action="{{ route('leads.contacted', $lead->uuid) }}" class="grid gap-3 border-t border-line p-4">
                     @csrf
                     <label class="text-[13px] text-ink-2" for="contact-channel">{{ __('How') }}</label>
@@ -163,7 +171,7 @@
             </details>
             @endif
 
-            <h2 class="text-[11.5px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('Next steps') }}</h2>
+            <h2 class="text-[13px] font-semibold text-ink">{{ __('Next steps') }}</h2>
             @if ($followUps->isNotEmpty())
             <ul class="mt-3 grid gap-2.5 text-[13.5px]">
                 @foreach ($followUps as $f)
@@ -191,11 +199,11 @@
                     <label class="text-[12.5px] font-medium text-ink-2" for="fk-due">When ({{ $timeZone }}) <span class="text-late" aria-hidden="true">*</span><span class="sr-only">{{ __('(required)') }}</span></label>
                     <input id="fk-due" type="datetime-local" name="due_at" required value="{{ old('due_at', now()->setTimezone($timeZone)->addDay()->setTime(9, 0)->format('Y-m-d\TH:i')) }}" class="h-10 min-w-0 rounded-lg border border-line bg-surface px-2 text-[13.5px]">
                 </div>
-                @error('due_at')<p class="text-[12.5px] text-late">{{ $message }}</p>@enderror
+                @error('due_at')<p class="text-[12.5px] text-err">{{ $message }}</p>@enderror
                 <label class="text-[12.5px] font-medium text-ink-2" for="fk-note">{{ __('Note (optional)') }}</label>
                 <input id="fk-note" name="note" maxlength="300" placeholder="{{ __('Up to 300 characters') }}" class="h-10 rounded-lg border border-line bg-surface px-3 text-[14px] outline-none placeholder:text-ink-3 focus:border-accent">
                 <button type="submit" class="h-10 rounded-lg border border-line-strong text-[14px] font-medium transition hover:bg-surface-2">{{ __('Add follow-up') }}</button>
-                <p class="text-[12.5px] text-ink-3"><span class="text-late">*</span> {{ __('Required') }}</p>
+                <p class="text-[12.5px] text-ink-3"><span class="text-err">*</span> {{ __('Required') }}</p>
             </form>
             @endcan
 
@@ -215,7 +223,7 @@
             @endif
 
             <details id="close-lead" class="mt-4 rounded-2xl border border-line bg-surface">
-                <summary class="flex h-11 cursor-pointer list-none items-center px-4 text-[14px] font-medium">{{ __('Close this lead') }}</summary>
+                <summary class="flex h-10 cursor-pointer list-none items-center px-4 text-[14px] font-medium">{{ __('Close this lead') }}</summary>
                 <form method="post" action="{{ route('leads.close', $lead->uuid) }}" class="grid gap-2.5 border-t border-line p-4">
                     @csrf
                     <p class="text-[12.5px] text-ink-3">{{ __('A closed lead stops its reminders and leaves the "no next step" lists. You can reopen it later.') }}</p>
@@ -229,7 +237,7 @@
             @endunless
             @endcan
 
-            <h2 class="mt-8 text-[11.5px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('About') }}</h2>
+            <h2 class="mt-8 text-[13px] font-semibold text-ink">{{ __('About') }}</h2>
             <dl class="mt-4 grid gap-4 text-[13.5px]">
                 @foreach ([['phone', 'Phone', $lead->phone, true], ['mail', 'Email', $lead->email, false], ['building', 'Company', $lead->company, false], ['pin', 'Country', $lead->country ? \App\Support\Countries::all()[strtoupper($lead->country)] ?? $lead->country : null, false], ['clock', 'Received', app(\App\Support\WorkspaceTime::class)->show($lead->received_at, 'j M Y, H:i'), false], ['user', 'Owner', $lead->owner?->name, false]] as [$icon, $label, $value, $mono])
                     <div class="flex items-start gap-3">
@@ -243,7 +251,7 @@
             </dl>
 
             @if (! empty($lead->attribution))
-            <h2 class="mt-8 text-[11.5px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('Where it came from') }}</h2>
+            <h2 class="mt-8 text-[13px] font-semibold text-ink">{{ __('Where it came from') }}</h2>
             <dl class="mt-3 grid gap-2.5 text-[13px]">
                 @foreach (\App\Services\Leads\Attribution::FIELDS as $key => $text)
                     @if (! empty($lead->attribution[$key]))
@@ -254,7 +262,7 @@
             @endif
 
             @if ($reasons->isNotEmpty())
-            <h2 class="mt-8 text-[11.5px] font-medium uppercase tracking-[.08em] text-ink-3">Why {{ $lead->score }}</h2>
+            <h2 class="mt-8 text-[13px] font-semibold text-ink">Why {{ $lead->score }}</h2>
             <ul class="mt-3 grid gap-2.5 text-[13px] text-ink-2">
                 @foreach ($reasons as $r)
                     <li class="flex items-start gap-2.5"><svg viewBox="0 0 24 24" class="mt-0.5 size-4 shrink-0 text-ok" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $ic['check'] }}"/></svg><span>{{ $r['label'] }}</span></li>

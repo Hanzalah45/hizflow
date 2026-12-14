@@ -11,7 +11,7 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Deliveries') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Deliveries') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Every request that reached a webhook address, including the ones that were refused. The content is not stored here, only a fingerprint and its size.') }}</p>
     </header>
     <nav class="flex shrink-0 flex-wrap gap-1.5 border-t border-line px-5 py-3 md:px-8" aria-label="{{ __('Filter by outcome') }}">
@@ -21,7 +21,7 @@
     </nav>
 
     <div class="overflow-x-auto"><div class="min-w-[940px]">
-    <div class="hidden shrink-0 items-center gap-x-4 border-y border-line px-5 py-2 text-[12px] font-medium uppercase tracking-wide text-ink-3 md:flex md:px-8" aria-hidden="true"><span class="w-36 shrink-0">{{ __('Time') }}</span><span class="w-36 shrink-0">{{ __('Source') }}</span><span class="min-w-0 flex-1">{{ __('Outcome') }}</span><span class="w-12 shrink-0" title="{{ __('Answer code sent back') }}">{{ __('HTTP') }}</span><span class="w-36 shrink-0">{{ __('Lead') }}</span><span class="w-32 shrink-0">{{ __('Sender IP address') }}</span><span class="w-16 shrink-0 text-end">{{ __('Size') }}</span></div>
+    <div class="hidden shrink-0 items-center gap-x-4 border-y border-line px-5 py-2 text-[12px] font-medium text-ink-3 md:flex md:px-8" aria-hidden="true"><span class="w-36 shrink-0">{{ __('Time') }}</span><span class="w-36 shrink-0">{{ __('Source') }}</span><span class="min-w-0 flex-1">{{ __('Outcome') }}</span><span class="w-12 shrink-0" title="{{ __('Answer code sent back') }}">{{ __('HTTP') }}</span><span class="w-36 shrink-0">{{ __('Lead') }}</span><span class="w-32 shrink-0">{{ __('Sender IP address') }}</span><span class="w-16 shrink-0 text-end">{{ __('Size') }}</span></div>
     <ul role="list" class="shrink-0">
         @forelse ($deliveries as $d)
             <li class="flex flex-wrap items-start gap-x-4 gap-y-1 border-b border-line px-5 py-3 text-[13.5px] md:px-8 md:flex-nowrap">

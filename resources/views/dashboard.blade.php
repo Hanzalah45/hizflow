@@ -2,19 +2,19 @@
 @section('title', __('Dashboard'))
 
 @php
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
     $link = 'inline-flex h-9 items-center rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3';
     $age = \App\Services\SchedulerHealth::ageSeconds();
     $series = collect($series)->values();
     $max = max(4, $series->max('total'));
-    $tierFill = ['hot' => 'bg-late', 'warm' => 'bg-[#d9992b]', 'cold' => 'bg-[#8a9bb0]', 'spam' => 'bg-line-strong'];
+    $tierFill = ['hot' => 'bg-accent', 'warm' => 'bg-[#6fae93]', 'cold' => 'bg-[#b9c6bf]', 'spam' => 'bg-line-strong'];
 @endphp
 
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="flex shrink-0 flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 pt-6 pb-4 md:px-8">
         <div class="min-w-0">
-            <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Dashboard') }}</h1>
+            <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Dashboard') }}</h1>
             <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('What came in over the last 14 days, where it went, and what needs a person. For the day\'s work, open') }} <a href="{{ route('today') }}" class="text-accent hover:underline">{{ __('Today') }}</a>.</p>
         </div>
         <div class="flex flex-wrap gap-2"><a href="{{ route('leads.list', ['status' => 'attention']) }}" class="{{ $link }}">Needs attention</a><a href="{{ route('reports.sources') }}" class="{{ $link }}">{{ __('Source report') }}</a><a href="{{ route('sources.index') }}" class="{{ $link }}">{{ __('Lead sources') }}</a></div>
@@ -26,7 +26,7 @@
         <x-ui.stat label="{{ __('Leads received, 14 days') }}" :note="number_format($kpis['received_today']).' today'">{{ number_format($kpis['received']) }}</x-ui.stat>
         <x-ui.stat label="{{ __('Hot leads, 14 days') }}" :note="$kpis['hot_rate'].'% of qualified leads'">{{ number_format($kpis['hot']) }}</x-ui.stat>
         <x-ui.stat label="{{ __('Saved to the CRM') }}" :note="number_format($kpis['synced']).' leads saved'.($kpis['median_seconds'] !== null ? ', median '.$kpis['median_seconds'].' seconds' : '')">{{ $kpis['sync_rate'] === null ? 'No attempts yet' : $kpis['sync_rate'].'%' }}</x-ui.stat>
-        <x-ui.stat label="{{ __('Needs attention (all time)') }}" :alert="$kpis['attention'] > 0"><span>{{ number_format($kpis['attention']) }}</span><x-slot:note>@foreach (['dead' => 'could not be saved to the CRM', 'retrying' => 'being retried', 'held' => 'held for no consent', 'unowned' => 'without an owner'] as $k => $text)@if ($attentionBreakdown[$k] > 0)<span class="block">{{ $attentionBreakdown[$k] }} {{ $text }}</span>@endif @endforeach</x-slot:note></x-ui.stat>
+        <x-ui.stat label="{{ __('Needs attention (all time)') }}" :alert="$kpis['attention'] > 0" tone="warn"><span>{{ number_format($kpis['attention']) }}</span><x-slot:note>@foreach (['dead' => 'could not be saved to the CRM', 'retrying' => 'being retried', 'held' => 'held for no consent', 'unowned' => 'without an owner'] as $k => $text)@if ($attentionBreakdown[$k] > 0)<span class="block">{{ $attentionBreakdown[$k] }} {{ $text }}</span>@endif @endforeach</x-slot:note></x-ui.stat>
     </div>
 
     <section class="shrink-0 border-t border-line px-5 py-6 md:px-8" aria-label="{{ __('Speed to lead') }}">
@@ -35,7 +35,7 @@
             <div class="flex flex-wrap gap-2"><a href="{{ route('leads.list', ['sla' => 'open']) }}" class="{{ $link }}">Waiting for contact</a><a href="{{ route('engage.settings') }}" class="{{ $link }}">{{ __('Response time settings') }}</a></div>
         </div>
         <div class="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <x-ui.stat label="{{ __('Median first contact') }}">{{ $sla['median_seconds'] === null ? 'No lead contacted yet' : \App\Services\Engage\SlaMetrics::human($sla['median_seconds']) }}</x-ui.stat>
+            <x-ui.stat label="{{ __('Median first contact') }}" time>{{ $sla['median_seconds'] === null ? 'No lead contacted yet' : \App\Services\Engage\SlaMetrics::human($sla['median_seconds']) }}</x-ui.stat>
             <x-ui.stat label="{{ __('Within deadline') }}">{{ $sla['met_pct'] === null ? 'No lead contacted yet' : $sla['met_pct'].'%' }}</x-ui.stat>
             <x-ui.stat label="{{ __('Overdue now') }}" :alert="$sla['open_breached'] > 0">{{ number_format($sla['open_breached']) }}</x-ui.stat>
             <x-ui.stat label="{{ __('Escalated, 14 days') }}">{{ number_format($sla['escalated']) }}</x-ui.stat>
@@ -61,7 +61,7 @@
             </div>
             <div class="mt-1 flex gap-1.5 text-[11px] text-ink-3" aria-hidden="true">@foreach ($series as $d)<span class="min-w-0 flex-1 truncate text-center">{{ $loop->index % 2 === 0 ? $d['date']->format('j M') : '' }}</span>@endforeach</div>
             <details class="mt-3"><summary class="cursor-pointer text-[13px] font-medium text-accent">{{ __('Show the numbers') }}</summary>
-                <div class="mt-2 overflow-x-auto"><table class="w-full min-w-[420px] text-[13px]"><thead><tr class="border-b border-line text-start text-[12px] uppercase tracking-wide text-ink-3"><th class="py-2 text-start font-medium">{{ __('Day') }}</th><th class="py-2 text-end font-medium">{{ __('Hot') }}</th><th class="py-2 text-end font-medium">{{ __('Warm') }}</th><th class="py-2 text-end font-medium">{{ __('Cold') }}</th><th class="py-2 text-end font-medium">{{ __('Spam') }}</th><th class="py-2 text-end font-medium">{{ __('Total') }}</th></tr></thead>
+                <div class="mt-2 overflow-x-auto"><table class="w-full min-w-[420px] text-[13px]"><thead><tr class="border-b border-line text-start text-[12px] text-ink-3"><th class="py-2 text-start font-medium">{{ __('Day') }}</th><th class="py-2 text-end font-medium">{{ __('Hot') }}</th><th class="py-2 text-end font-medium">{{ __('Warm') }}</th><th class="py-2 text-end font-medium">{{ __('Cold') }}</th><th class="py-2 text-end font-medium">{{ __('Spam') }}</th><th class="py-2 text-end font-medium">{{ __('Total') }}</th></tr></thead>
                     <tbody>@foreach ($series as $d)<tr class="border-b border-line"><td class="py-1.5">{{ $d['date']->format('D j M') }}</td><td class="clock py-1.5 text-end">{{ $d['hot'] }}</td><td class="clock py-1.5 text-end">{{ $d['warm'] }}</td><td class="clock py-1.5 text-end">{{ $d['cold'] }}</td><td class="clock py-1.5 text-end">{{ $d['other'] }}</td><td class="clock py-1.5 text-end font-medium">{{ $d['total'] }}</td></tr>@endforeach</tbody></table></div>
             </details>
         </section>

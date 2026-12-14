@@ -7,11 +7,11 @@
 <div class="flex min-h-0 flex-1 flex-col">
     <header class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 pt-6 pb-4 md:px-8">
         <div class="min-w-0">
-            <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Companies') }}</h1>
+            <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Companies') }}</h1>
             <p class="mt-1 text-[14px] text-ink-2">{{ number_format($total) }} {{ $total === 1 ? 'company' : 'companies' }}. A new lead is matched to a company by its exact name or web domain, so names spelled differently can still appear twice.</p>
         </div>
         @if ($canAct)
-            <a href="{{ route('companies.create') }}" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add company</a>
+            <a href="{{ route('companies.create') }}" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add company</a>
         @endif
     </header>
 
@@ -32,7 +32,7 @@
                     <a href="{{ route('companies.show', $c) }}" class="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line px-5 py-3.5 transition-colors hover:bg-surface-2 md:px-8">
                         <span class="av av-{{ crc32($c->name) % 6 }} grid size-10 shrink-0 place-items-center rounded-xl text-[13px] font-semibold">{{ strtoupper(mb_substr($c->name, 0, 2)) }}</span>
                         <span class="min-w-0 flex-1 basis-56">
-                            <span class="block truncate text-[14.5px] font-semibold">{{ $c->name }}</span>
+                            <span class="block truncate text-[14px] font-semibold">{{ $c->name }}</span>
                             <span class="block truncate text-[13px] text-ink-3">{{ $c->domain ?? 'No domain' }}</span>
                         </span>
                         <span class="hidden w-44 shrink-0 truncate text-[13px] text-ink-2 md:block">{{ $c->industry ?? '—' }}</span>

@@ -2,7 +2,7 @@
 @section('title', __('Custom roles'))
 
 @php
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
     $btn = 'inline-flex h-9 items-center rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3';
     $blank = new \App\Models\CustomRole(['base_role' => 'member', 'scope' => 'own']);
 @endphp
@@ -10,7 +10,7 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Custom roles') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Custom roles') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Make your own roles, like "Sales rep" or "Reports only". Each one starts from a built-in role, then you choose which leads it can read and what else it may do. Give a role to someone on the') }} <a href="{{ route('members.index') }}" class="font-medium underline">{{ __('People') }}</a> {{ __('page.') }}</p>
     </header>
 
@@ -47,7 +47,7 @@
             @else
                 <form method="post" action="{{ route('roles.store') }}" novalidate class="mt-4 grid gap-4">@csrf
                     @include('roles._fields', ['role' => $blank])
-                    <button type="submit" class="h-11 rounded-xl bg-accent text-[14.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]">{{ __('Create role') }}</button>
+                    <button type="submit" class="h-10 rounded-xl bg-accent text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Create role') }}</button>
                 </form>
             @endif
         </aside>

@@ -5,7 +5,7 @@
 @endphp
 @if ($canMerge || $recent->isNotEmpty())
     <section class="mb-8" aria-label="{{ __('Merge leads') }}">
-        <h2 class="text-[11.5px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('Same person twice?') }}</h2>
+        <h2 class="text-[13px] font-semibold text-ink">{{ __('Same person twice?') }}</h2>
         @if ($canMerge)
             <details class="mt-2 rounded-2xl bg-surface-2 px-4 py-3" x-data="closer" @keydown.escape="close">
                 <summary class="cursor-pointer list-none text-[13.5px] font-medium text-ink-2">{{ __('Merge another lead into this one') }}</summary>

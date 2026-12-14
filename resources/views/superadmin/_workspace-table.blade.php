@@ -1,6 +1,6 @@
 <div class="mt-3 overflow-x-auto rounded-2xl border border-line bg-surface">
     <table class="w-full min-w-[760px] text-start text-[13.5px]">
-        <thead class="border-b border-line text-[12px] uppercase tracking-wide text-ink-3">
+        <thead class="border-b border-line text-[12px] text-ink-3">
             <tr><th class="px-4 py-3 font-medium">Company</th><th class="px-4 py-3 font-medium">Owners and admins</th><th class="px-4 py-3 font-medium">Plan</th><th class="px-4 py-3 text-end font-medium">People</th><th class="px-4 py-3 text-end font-medium">Enquiries</th><th class="px-4 py-3 font-medium">Last enquiry</th><th class="px-4 py-3 font-medium">Status</th></tr>
         </thead>
         <tbody>

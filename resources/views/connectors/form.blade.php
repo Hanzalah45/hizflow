@@ -4,7 +4,7 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ $connector ? $connector->name : 'Connect '.$kinds[$kind] }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ $connector ? $connector->name : 'Connect '.$kinds[$kind] }}</h1>
         <p class="mt-1 text-[14px] text-ink-2"><a href="{{ route('connectors.index') }}" class="underline">{{ __('Your other tools') }}</a> · {{ $kinds[$kind] }}</p>
     </header>
 
@@ -13,7 +13,7 @@
             <div class="mb-5 rounded-xl border border-line-strong bg-surface-2 px-4 py-4" role="status">
                 <p class="text-[14px] font-medium">{{ __('Signing key') }}</p>
                 <p class="mt-1 text-[12.5px] text-ink-3">{{ __('Your receiver can use it to check a message really came from HizFlow. It is shown only now.') }}</p>
-                <input type="text" readonly value="{{ session('signing_secret') }}" aria-label="{{ __('Signing key') }}" class="mt-3 h-11 w-full select-all rounded-lg border border-line bg-surface px-3 font-mono text-[13px]">
+                <input type="text" readonly value="{{ session('signing_secret') }}" aria-label="{{ __('Signing key') }}" class="mt-3 h-10 w-full select-all rounded-lg border border-line bg-surface px-3 font-mono text-[13px]">
             </div>
         @endif
         @if ($connector?->last_error)<p class="mb-4 rounded-xl bg-late-soft px-4 py-3 text-[13.5px] text-late" role="alert">Last problem: {{ $connector->last_error }}</p>@endif
@@ -32,7 +32,7 @@
                 @endif
             </div>
             <div class="mt-6 flex items-center gap-3">
-                <button type="submit" class="h-11 rounded-xl bg-accent px-5 text-[14.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]">{{ __('Save') }}</button>
+                <button type="submit" class="h-10 rounded-xl bg-accent px-5 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Save') }}</button>
                 <a href="{{ route('connectors.index') }}" class="text-[13.5px] text-ink-3 hover:text-ink">{{ __('Back') }}</a>
             </div>
         </form>
@@ -50,7 +50,7 @@
                 <p class="mt-1 text-[13.5px] text-ink-2">{{ number_format($backfillCount) }} saved lead{{ $backfillCount === 1 ? '' : 's' }} {{ $backfillCount === 1 ? 'has' : 'have' }} not been sent here @if ($backfillCount >= 500) (up to 500 at a time)@endif. This puts real contacts into your {{ $kinds[$kind] }} account.</p>
                 <form method="post" action="{{ route('connectors.backfill', $connector->uuid) }}" class="mt-3">@csrf
                     <label class="flex items-start gap-3 text-[14px]"><input type="checkbox" name="confirm" value="1" class="mt-1 h-5 w-5"><span>Yes, copy these leads to {{ $kinds[$kind] }}.</span></label>
-                    @error('confirm')<p class="mt-1 text-[12.5px] text-late">{{ $message }}</p>@enderror
+                    @error('confirm')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror
                     <button type="submit" class="mt-3 h-10 rounded-xl border border-line-strong px-4 text-[13.5px] font-medium text-ink-2 hover:bg-surface-3">{{ __('Copy earlier leads') }}</button>
                 </form>
             @else

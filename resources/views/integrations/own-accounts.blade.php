@@ -68,7 +68,7 @@
             <x-ui.f-input name="key" id="ai-key" label="{{ __('API key') }}" type="password" required minlength="20" maxlength="300" autocomplete="new-password" hint="{{ __('Stored encrypted. It is never shown again.') }}"/>
             <div>
                 <label class="flex items-start gap-2.5 text-[13.5px]"><input type="checkbox" name="agree" value="1" class="mt-0.5 size-4 accent-[var(--accent)]">{{ __('I agree that the text of enquiries and calls is sent to this AI service, and that our privacy notice tells customers so.') }}</label>
-                @error('agree')<p class="mt-1 text-[12.5px] text-late">{{ $message }}</p>@enderror
+                @error('agree')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror
             </div>
             <div><button type="submit" class="{{ $main }}">{{ __('Save AI key') }}</button></div>
         </form>

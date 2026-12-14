@@ -66,7 +66,7 @@
     </div>
     <details class="mt-2"><summary class="cursor-pointer text-[13px] font-medium text-accent">{{ __('Show the numbers') }}</summary>
         <div class="mt-2 max-h-72 overflow-auto"><table class="w-full text-[13px]">
-            <thead><tr class="border-b border-line text-[12px] uppercase tracking-wide text-ink-3"><th class="py-2 text-start font-medium">{{ $column ?? __('Day') }}</th>@foreach ($series as $s)<th class="py-2 text-end font-medium">{{ $s['name'] }}</th>@endforeach</tr></thead>
+            <thead><tr class="border-b border-line text-[12px] text-ink-3"><th class="py-2 text-start font-medium">{{ $column ?? __('Day') }}</th>@foreach ($series as $s)<th class="py-2 text-end font-medium">{{ $s['name'] }}</th>@endforeach</tr></thead>
             <tbody>@foreach ($labels as $i => $label)<tr class="border-b border-line"><td class="py-1.5">{{ $label }}</td>@foreach ($series as $s)<td class="clock py-1.5 text-end">{{ number_format($s['values'][$i]) }}</td>@endforeach</tr>@endforeach</tbody>
         </table></div>
     </details>

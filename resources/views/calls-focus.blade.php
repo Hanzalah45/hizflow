@@ -15,7 +15,7 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col">
     <header class="px-5 pt-6 pb-3 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Calls') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Calls') }}</h1>
         <p class="mt-1 text-[14px] text-ink-2">{{ __('Calls your phone system reported. A call joins a lead only when exactly one lead has that number.') }}</p>
         <nav class="mt-4 flex flex-wrap gap-1 text-[13px]" aria-label="{{ __('Filter') }}">
             @foreach (['all' => 'All calls', 'unmatched' => 'Needs a lead', 'unreviewed' => 'Not reviewed'] as $key => $label)
@@ -31,7 +31,7 @@
     @endunless
 
     <div class="min-h-0 flex-1 overflow-y-auto border-t border-line">
-        <div class="hidden items-center gap-x-4 border-b border-line px-5 py-2 text-[11.5px] font-medium uppercase tracking-wide text-ink-3 xl:flex xl:px-8" aria-hidden="true">
+        <div class="hidden items-center gap-x-4 border-b border-line px-5 py-2 text-[11.5px] font-medium text-ink-3 xl:flex xl:px-8" aria-hidden="true">
             <span class="size-9 shrink-0"></span><span class="min-w-0 flex-1">{{ __('Caller') }}</span><span class="w-36 shrink-0">{{ __('Result and length') }}</span><span class="w-36 shrink-0">{{ __('When (workspace time)') }}</span><span class="w-60 shrink-0 text-end">{{ __('Action') }}</span>
         </div>
         <ul role="list">
@@ -47,9 +47,9 @@
                     </span>
                     <div class="min-w-0 flex-1 basis-56">
                         @if ($c->lead)
-                            <a href="{{ route('leads.focus', $c->lead->uuid) }}" class="block truncate text-[14.5px] font-semibold hover:text-accent">{{ $c->lead->fullName() }}</a>
+                            <a href="{{ route('leads.focus', $c->lead->uuid) }}" class="block truncate text-[14px] font-semibold hover:text-accent">{{ $c->lead->fullName() }}</a>
                         @else
-                            <p class="truncate text-[14.5px] font-semibold text-ink-2">{{ $who ?: 'Unknown number' }}</p>
+                            <p class="truncate text-[14px] font-semibold text-ink-2">{{ $who ?: 'Unknown number' }}</p>
                         @endif
                         <p class="truncate text-[13px] text-ink-3">
                             {{ ['inbound' => 'Incoming', 'outbound' => 'Outgoing', 'unknown' => 'Call'][$c->direction] ?? 'Call' }}
@@ -77,7 +77,7 @@
                     </div>
                     @unless ($c->lead_id)
                         @error('lead_row_'.$c->id)
-                            <p class="w-full text-[12.5px] text-late">{{ $message }}</p>
+                            <p class="w-full text-[12.5px] text-err">{{ $message }}</p>
                         @enderror
                     @endunless
                 </li>

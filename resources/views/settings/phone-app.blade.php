@@ -4,12 +4,12 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Phone app') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Phone app') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Put HizFlow on your home screen so it opens like an app, full screen, with its own icon. There is nothing to download from a store. It is the same HizFlow, just easier to reach when a new lead arrives.') }}</p>
     </header>
 
     <div class="max-w-2xl border-t border-line px-5 py-6 md:px-8">
-        <button type="button" data-install-button hidden class="h-11 rounded-xl bg-accent px-5 text-[14.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]">{{ __('Install HizFlow') }}</button>
+        <button type="button" data-install-button hidden class="h-10 rounded-xl bg-accent px-5 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Install HizFlow') }}</button>
         <p data-install-done hidden class="rounded-xl bg-ok-soft px-4 py-3 text-[13.5px] text-ok" role="status">{{ __('HizFlow is running as an app on this device.') }}</p>
 
         <h2 class="mt-2 text-[15px] font-semibold">{{ __('How to install') }}</h2>

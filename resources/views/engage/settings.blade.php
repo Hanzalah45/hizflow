@@ -4,15 +4,15 @@
 @php
     $admin = auth()->user()->isAdmin();
     $dayNames = [1 => 'Mon', 2 => 'Tue', 3 => 'Wed', 4 => 'Thu', 5 => 'Fri', 6 => 'Sat', 7 => 'Sun'];
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
-    $box = 'flex min-h-11 cursor-pointer items-center gap-2.5 text-[14px] md:min-h-0';
+    $h = 'text-[13px] font-semibold text-ink';
+    $box = 'flex min-h-10 cursor-pointer items-center gap-2.5 text-[14px] md:min-h-0';
     $chk = 'size-4 accent-[var(--accent)]';
 @endphp
 
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Response time') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Response time') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('How quickly a person must make first contact, what happens when they do not, and the instant reply a lead receives.') }}</p>
     </header>
     @unless ($admin)<p class="mx-5 mb-3 rounded-xl bg-surface-3 px-4 py-2.5 text-[13px] text-ink-2 md:mx-8" role="note">{{ __('Read-only. Only admins can change the response rules.') }}</p>@endunless
@@ -50,7 +50,7 @@
                                 <label class="{{ $box }}"><input type="checkbox" name="hours_days[]" value="{{ $n }}" class="{{ $chk }}" @checked(in_array($n, session()->hasOldInput() ? (array) old('hours_days', []) : $hours['days']))>{{ $label }}</label>
                             @endforeach
                         </div>
-                        @error('hours_days')<p class="mt-1.5 text-[12.5px] text-late">{{ $message }}</p>@enderror
+                        @error('hours_days')<p class="mt-1.5 text-[12.5px] text-err">{{ $message }}</p>@enderror
                     </fieldset>
                     <div class="mt-5 grid max-w-3xl gap-5">
                         <x-ui.f-area name="closed_dates" label="{{ __('Closed days (holidays)') }}" :value="$closed" rows="3" placeholder="2026-12-25" hint="{{ __('One date per line, written YYYY-MM-DD. On these days no minutes count towards a deadline, even on a working weekday. Only used when business hours are switched on.') }}"/>
@@ -68,8 +68,8 @@
 
                 @if ($admin)
                     <div class="flex items-center gap-4 border-t border-line px-5 py-5 md:px-8">
-                        <button type="submit" class="h-11 rounded-xl bg-accent px-6 text-[14.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]">{{ __('Save settings') }}</button>
-                        <p class="text-[12.5px] text-ink-3"><span class="text-late">*</span> {{ __('Required') }}</p>
+                        <button type="submit" class="h-10 rounded-xl bg-accent px-6 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Save settings') }}</button>
+                        <p class="text-[12.5px] text-ink-3"><span class="text-err">*</span> {{ __('Required') }}</p>
                     </div>
                 @endif
             </fieldset>

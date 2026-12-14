@@ -6,7 +6,7 @@
     $tone = ['working' => 'bg-ok-soft text-ok', 'connected' => 'bg-ok-soft text-ok', 'setup' => 'bg-warn-soft text-warn', 'built' => 'bg-accent-soft text-accent', 'notbuilt' => 'bg-surface-3 text-ink-2'];
     $btn = 'inline-flex h-9 items-center rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3';
     $main = 'h-10 rounded-xl bg-accent px-5 text-[13.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]';
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
     $mono = 'break-all rounded-lg bg-surface-2 px-3 py-2 text-[12.5px] text-ink';
     $readonly = 'Only admins and owners connect integrations.';
 @endphp
@@ -14,7 +14,7 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Integrations') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Integrations') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Connect HizFlow to the tools you already use. You do not need all of them: your website form is enough to start. Each card says what you get, how it stands right now, and the steps to connect it. Where a step needs someone technical, you can send them this page.') }}</p>
         <p class="mt-2 text-[14px]"><a href="{{ route('docs.page', 'connect-your-tools') }}" target="_blank" rel="noopener" class="font-medium text-accent underline">{{ __('Step-by-step guide to connecting your tools') }}</a></p>
     </header>

@@ -1,6 +1,5 @@
-import '@fontsource-variable/hanken-grotesk';
-import '@fontsource/ibm-plex-mono/latin-400.css';
-import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
 // The CSP build: the page policy forbids unsafe-eval, so every expression below is a plain property or method.
 import Alpine from '@alpinejs/csp';
 // Sentences built in the browser are looked up in window.hzT (written by the page in the person's language); anything missing stays English.
@@ -130,8 +129,8 @@ Alpine.data('today', () => ({
     get curDue() { return this.cur ? t(this.curLate ? 'Reply was due :time' : 'Reply is due :time', { time: this.cur.dueAt }) : ''; },
     get curClockLabel() { return this.curLate ? t('Reply is overdue by') : t('Time left to reply'); },
     get curBox() { return 'mx-6 mt-5 border-y border-line py-4'; },
-    get curBoxLabel() { return 'text-[11.5px] font-medium uppercase tracking-wide ' + (this.curLate ? 'text-late' : 'text-ink-3'); },
-    get curBoxClock() { return 'clock mt-1 text-[34px] font-medium leading-none ' + (this.curLate ? 'text-late' : 'text-ink'); },
+    get curBoxLabel() { return 'text-[12px] font-medium ' + (this.curLate ? 'text-late' : 'text-ink-3'); },
+    get curBoxClock() { return 'tick mt-1 text-[30px] font-medium leading-none ' + (this.curLate ? 'text-late' : 'text-ink'); },
     get curOwner() { return this.cur && this.cur.owner ? this.cur.owner : t('Not assigned'); },
     get curOwnerClass() { return this.cur && this.cur.owner ? '' : 'text-late'; },
     get curAction() { return this.cur ? (this.cur.action === 'Open' ? t('Open this lead') : t(':action now', { action: t(this.cur.action) })) : ''; },
@@ -541,8 +540,9 @@ Alpine.data('focusClock', () => ({
     get late() { return this.now > this.due; },
     get label() { return clockText(this.due, this.now, true); },
     get caption() { return this.late ? 'REPLY IS OVERDUE BY' : 'TIME LEFT TO REPLY'; },
-    get captionClass() { return 'text-[11.5px] font-medium tracking-[.08em] ' + (this.late ? 'text-late' : 'text-ink-3'); },
-    get clockClass() { return 'clock text-[40px] md:text-[44px] font-medium leading-none ' + (this.late ? 'text-late' : 'text-ink'); },
+    get captionClass() { return 'text-[12px] font-medium ' + (this.late ? 'text-late' : 'text-ink-3'); },
+    get clockClass() { return 'tick text-[32px] md:text-[36px] font-medium leading-none ' + (this.late ? 'text-late' : 'text-ink'); },
+    get barClass() { return 'tick text-[18px] font-medium leading-6 ' + (this.late ? 'text-late' : 'text-ink'); },
 }));
 
 /** One queue row. Deadline and zone are data attributes; the browser only counts. */
@@ -563,7 +563,7 @@ Alpine.data('leadRow', () => ({
     get late() { return this.left < 0; },
     get state() { return this.left < 0 ? 'late' : this.left < 300000 ? 'soon' : 'ok'; },
     get clock() { return clockText(this.due, this.now); },
-    get clockClass() { return 'clock text-[20px] font-semibold leading-6 ' + (this.state === 'late' ? 'text-late' : this.state === 'soon' ? 'text-warn' : 'text-ink'); },
+    get clockClass() { return 'tick text-[19px] font-medium leading-6 ' + (this.state === 'late' ? 'text-late' : this.state === 'soon' ? 'text-warn' : 'text-ink'); },
     // Every clock says what it measures: time left to reply, or how long the reply is overdue.
     get clockCaption() { return this.state === 'late' ? t('overdue') : this.state === 'soon' ? t('left, due soon') : t('left to reply'); },
     get captionClass() { return 'text-[11px] font-medium ' + (this.state === 'late' ? 'text-late' : this.state === 'soon' ? 'text-warn' : 'text-ink-3'); },
@@ -618,3 +618,12 @@ document.addEventListener('click', (e) => {
 if (window.matchMedia && matchMedia('(display-mode: standalone)').matches) {
     document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('[data-install-done]').forEach((b) => { b.hidden = false; }));
 }
+
+// Ctrl K (or Cmd K, or "/" outside a text field) jumps to the search box in the side menu.
+document.addEventListener('keydown', (e) => {
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+    if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing)) {
+        const box = document.getElementById('search-side');
+        if (box && box.offsetParent !== null) { e.preventDefault(); box.focus(); box.select(); }
+    }
+});

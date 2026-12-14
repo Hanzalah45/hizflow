@@ -12,11 +12,11 @@
         <input type="hidden" name="segments_form" value="1">
         @php($mine = array_filter(array_map('trim', explode(',', (string) old('segments', $owner->segments)))))
         <div class="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-[14px]">
-            <label class="flex min-h-11 items-center gap-2 md:min-h-0"><input type="checkbox" name="segments_list[]" value="enterprise" class="size-4 accent-[var(--accent)]" @checked(in_array('enterprise', $mine, true) || in_array('enterprise', (array) old('segments_list', []), true))>{{ __('Large accounts (hot leads, senior titles)') }}</label>
-            <label class="flex min-h-11 items-center gap-2 md:min-h-0"><input type="checkbox" name="segments_list[]" value="smb" class="size-4 accent-[var(--accent)]" @checked(in_array('smb', $mine, true) || in_array('smb', (array) old('segments_list', []), true))>{{ __('Small businesses') }}</label>
+            <label class="flex min-h-10 items-center gap-2 md:min-h-0"><input type="checkbox" name="segments_list[]" value="enterprise" class="size-4 accent-[var(--accent)]" @checked(in_array('enterprise', $mine, true) || in_array('enterprise', (array) old('segments_list', []), true))>{{ __('Large accounts (hot leads, senior titles)') }}</label>
+            <label class="flex min-h-10 items-center gap-2 md:min-h-0"><input type="checkbox" name="segments_list[]" value="smb" class="size-4 accent-[var(--accent)]" @checked(in_array('smb', $mine, true) || in_array('smb', (array) old('segments_list', []), true))>{{ __('Small businesses') }}</label>
         </div>
         <p class="mt-1.5 text-[12.5px] text-ink-3">{{ __('Tick none to take any kind of lead.') }}</p>
-        @error('segments')<p class="mt-1.5 text-[12.5px] text-late">{{ $message }}</p>@enderror
+        @error('segments')<p class="mt-1.5 text-[12.5px] text-err">{{ $message }}</p>@enderror
     </fieldset>
     <x-ui.f-input name="capacity_per_day" label="{{ __('Leads per day') }}" type="number" :value="$owner->capacity_per_day" required min="1" max="500" hint="{{ __('How many new leads this person can take in a day (1 to 500).') }}"/>
     <x-ui.f-input name="away_until" label="{{ __('Away until') }}" type="datetime-local" :value="$owner->away_until ? app(\App\Support\WorkspaceTime::class)->input($owner->away_until) : ''" hint="Leave empty if this person is working. While they are away they get no new leads, and leads they already hold stay with them. Times are in {{ app(\App\Support\WorkspaceTime::class)->zone() }}."/>
@@ -28,7 +28,7 @@
     </div>
     <x-ui.f-input name="whatsapp_number" label="{{ __('WhatsApp number') }}" type="tel" inputmode="tel" autocomplete="off" :value="$owner->whatsapp_e164" placeholder="+971 4 555 0188" maxlength="30" hint="{{ __('Their own number, with the country code. Leave empty for email only.') }}"/>
     <div class="sm:col-span-2">
-        <label class="flex min-h-11 items-start gap-3 text-[14px] md:min-h-0"><input type="checkbox" name="whatsapp_allowed" value="1" @checked(old('whatsapp_allowed', $owner->canGetWhatsAppAlerts() ? 1 : 0)) class="mt-1 size-4 accent-[var(--color-accent)]"><span>{{ __('This person has agreed to get alerts on WhatsApp') }}<span class="mt-0.5 block text-[12.5px] text-ink-3">{{ __('Tick only if they said yes. Alerts are never sent without this. They can write STOP in WhatsApp at any time to stop them.') }}</span></span></label>
+        <label class="flex min-h-10 items-start gap-3 text-[14px] md:min-h-0"><input type="checkbox" name="whatsapp_allowed" value="1" @checked(old('whatsapp_allowed', $owner->canGetWhatsAppAlerts() ? 1 : 0)) class="mt-1 size-4 accent-[var(--color-accent)]"><span>{{ __('This person has agreed to get alerts on WhatsApp') }}<span class="mt-0.5 block text-[12.5px] text-ink-3">{{ __('Tick only if they said yes. Alerts are never sent without this. They can write STOP in WhatsApp at any time to stop them.') }}</span></span></label>
         @if ($owner->exists && $owner->whatsapp_opted_out_at)
             <p class="mt-2 rounded-lg bg-warn-soft px-3 py-2 text-[12.5px] font-medium text-warn" role="status">{{ $owner->name }} wrote STOP on {{ app(\App\Support\WorkspaceTime::class)->show($owner->whatsapp_opted_out_at, 'j M Y, H:i') }}. No WhatsApp alerts are sent. Tick the box again, once they agree, to switch them back on.</p>
         @elseif ($owner->exists && $owner->whatsapp_consent_at)

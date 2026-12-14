@@ -2,7 +2,7 @@
 @section('title', __('Security'))
 
 @php
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
     $btn = 'inline-flex h-10 items-center rounded-xl border border-line-strong px-4 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3';
     $main = 'h-10 rounded-xl bg-accent px-5 text-[13.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]';
     $danger = 'h-10 rounded-xl border border-late/50 px-4 text-[13.5px] font-medium text-late transition hover:bg-late-soft';
@@ -11,7 +11,7 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Security') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Security') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Your password and a second step at sign-in. Only you see this page.') }}</p>
     </header>
 
@@ -22,7 +22,7 @@
             <x-ui.f-input name="profile_name" id="pf-name" label="{{ __('Your name') }}" required minlength="2" maxlength="120" :value="$user->name" autocomplete="name"/>
             <button type="submit" class="{{ $btn }}">{{ __('Save name') }}</button>
         </form>
-        <h3 class="mt-8 text-[12px] font-medium uppercase tracking-[.08em] text-ink-3">{{ __('Change your sign-in email') }}</h3>
+        <h3 class="mt-8 text-[13px] font-semibold text-ink">{{ __('Change your sign-in email') }}</h3>
         <p class="mt-1 max-w-2xl text-[12.5px] text-ink-3">{{ __('We send a link to the new address. Until you open it, you cannot use the app.') }}</p>
         <form method="post" action="{{ route('account.email') }}" novalidate class="mt-3 grid max-w-xl gap-3 sm:grid-cols-2" x-data="busyForm" @submit="start" data-busy="Sending…">@csrf @method('PUT')
             <x-ui.f-input name="new_email" id="ne-email" label="{{ __('New email') }}" type="email" required maxlength="190" autocomplete="off"/>

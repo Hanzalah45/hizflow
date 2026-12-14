@@ -3,7 +3,7 @@
 
 @php
     $admin = auth()->user()->isAdmin();
-    $h = 'text-[12px] font-medium uppercase tracking-[.08em] text-ink-3';
+    $h = 'text-[13px] font-semibold text-ink';
     $field = 'w-full rounded-lg border border-line bg-surface px-3 text-[14px] outline-none transition focus:border-accent disabled:opacity-60';
     $label = 'mb-1 block text-[12.5px] font-medium text-ink-2';
     $main = 'h-10 rounded-xl bg-accent px-5 text-[13.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]';
@@ -15,7 +15,7 @@
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
         <a href="{{ route('sources.index') }}" class="-my-3 inline-block py-3 text-[13px] text-ink-3 transition hover:text-ink"><span class="inline-block rtl:rotate-180" aria-hidden="true">&larr;</span> {{ __('Lead sources') }}</a>
-        <h1 class="mt-3 text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">Connect {{ $source->name }}</h1>
+        <h1 class="mt-3 text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">Connect {{ $source->name }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Every enquiry from this source lands in HizFlow the moment it is sent, with the person owning it and the reply timer running.') }}</p>
     </header>
 
@@ -35,15 +35,15 @@
 
             <div>
                 <label class="{{ $label }}" for="allowed_origins">{{ __('Websites allowed to use the form') }}</label>
-                <textarea id="allowed_origins" name="allowed_origins" rows="3" maxlength="1500" placeholder="{{ __('www.your-website.com') }}" @disabled(! $admin) @error('allowed_origins') aria-invalid="true" @enderror class="{{ $field }} py-2 @error('allowed_origins') border-late @enderror">{{ old('allowed_origins', $source->allowed_origins) }}</textarea>
-                @error('allowed_origins')<p class="mt-1 text-[12.5px] text-late">{{ $message }}</p>@enderror
+                <textarea id="allowed_origins" name="allowed_origins" rows="3" maxlength="1500" placeholder="{{ __('www.your-website.com') }}" @disabled(! $admin) @error('allowed_origins') aria-invalid="true" @enderror class="{{ $field }} py-2 @error('allowed_origins') border-err @enderror">{{ old('allowed_origins', $source->allowed_origins) }}</textarea>
+                @error('allowed_origins')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror
                 <p class="mt-1 text-[12.5px] text-ink-3">One website per line. Browsers only let these sites send messages from a visitor's page. This is a tidiness setting, not protection: someone who wants to can still post to the form from a script, so spam is stopped by the hidden spam-trap field, the rate limit and the duplicate checks, not by this list. @if ($source->form_enabled && $source->allowedHosts() === [])<b class="font-medium text-warn">{{ __('Right now the list is empty, so any website can use the form. Add yours to stop others.') }}</b>@else Leave it empty to allow any website.@endif</p>
             </div>
 
             <div>
                 <label class="{{ $label }}" for="thanks_message">{{ __('Message the visitor sees after sending') }}</label>
-                <input id="thanks_message" name="thanks_message" maxlength="200" value="{{ old('thanks_message', $source->thanks_message) }}" placeholder="Thank you. We have your message and will reply soon." @disabled(! $admin) @error('thanks_message') aria-invalid="true" @enderror class="{{ $field }} h-10 @error('thanks_message') border-late @enderror">
-                @error('thanks_message')<p class="mt-1 text-[12.5px] text-late">{{ $message }}</p>@enderror
+                <input id="thanks_message" name="thanks_message" maxlength="200" value="{{ old('thanks_message', $source->thanks_message) }}" placeholder="Thank you. We have your message and will reply soon." @disabled(! $admin) @error('thanks_message') aria-invalid="true" @enderror class="{{ $field }} h-10 @error('thanks_message') border-err @enderror">
+                @error('thanks_message')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror
                 <p class="mt-1 text-[12.5px] text-ink-3">{{ __('Shown on a plain page, unless your website sends the visitor to its own thank-you page (see the code below).') }}</p>
             </div>
 
@@ -112,13 +112,13 @@
                     @csrf @method('PUT')
                     <div>
                         <label class="{{ $label }}" for="meta_page_id">{{ __('Facebook Page number') }} <span class="text-late" aria-hidden="true">*</span><span class="sr-only">{{ __('(required)') }}</span></label>
-                        <input id="meta_page_id" name="meta_page_id" inputmode="numeric" maxlength="30" value="{{ old('meta_page_id', $source->meta_page_id) }}" @error('meta_page_id') aria-invalid="true" @enderror class="{{ $field }} h-10 @error('meta_page_id') border-late @enderror">
-                        @error('meta_page_id')<p class="mt-1 text-[12.5px] text-late">{{ $message }}</p>@enderror
+                        <input id="meta_page_id" name="meta_page_id" inputmode="numeric" maxlength="30" value="{{ old('meta_page_id', $source->meta_page_id) }}" @error('meta_page_id') aria-invalid="true" @enderror class="{{ $field }} h-10 @error('meta_page_id') border-err @enderror">
+                        @error('meta_page_id')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror
                     </div>
                     <div>
                         <label class="{{ $label }}" for="meta_token">{{ __('Page access token') }} <span class="text-late" aria-hidden="true">*</span><span class="sr-only">{{ __('(required)') }}</span></label>
-                        <input id="meta_token" name="meta_token" type="password" autocomplete="off" maxlength="1000" @error('meta_token') aria-invalid="true" @enderror class="{{ $field }} h-10 @error('meta_token') border-late @enderror">
-                        @error('meta_token')<p class="mt-1 text-[12.5px] text-late">{{ $message }}</p>@enderror
+                        <input id="meta_token" name="meta_token" type="password" autocomplete="off" maxlength="1000" @error('meta_token') aria-invalid="true" @enderror class="{{ $field }} h-10 @error('meta_token') border-err @enderror">
+                        @error('meta_token')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror
                         <p class="mt-1 text-[12.5px] text-ink-3">{{ __('A token that is allowed to read leads for this Page. It is stored encrypted and never shown again.') }}</p>
                     </div>
                     <div><button type="submit" class="h-10 rounded-xl border border-line-strong px-5 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ $source->meta_page_id ? 'Replace the token' : 'Connect the Page' }}</button></div>

@@ -75,7 +75,7 @@
 @section('content')
 <div class="min-h-0 flex-1 overflow-y-auto">
     <header class="px-5 pt-6 pb-5 md:px-8">
-        <h1 class="text-[28px] font-semibold leading-[34px] tracking-[-0.02em]">{{ __('Settings') }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Settings') }}</h1>
         <p class="mt-1 text-[14px] text-ink-2">{{ __('Everything else in HizFlow lives here, grouped by what you are trying to do.') }}</p>
     </header>
 
@@ -84,13 +84,13 @@
             @php($visible = collect($items)->filter(fn ($i) => $i[4]))
             @continue($visible->isEmpty())
             <section aria-label="{{ $title }}">
-                <h2 class="text-[11.5px] font-medium uppercase tracking-[.08em] text-ink-3">{{ $title }}</h2>
+                <h2 class="text-[13px] font-semibold text-ink">{{ $title }}</h2>
                 <ul class="mt-3" role="list">
                     @foreach ($visible as [$icon, $name, $desc, $href])
                         <li>
                             <a href="{{ $href }}" class="group flex items-center gap-4 rounded-xl px-3 py-3 transition-colors hover:bg-surface-2">
                                 <span class="min-w-0 flex-1">
-                                    <span class="block text-[14.5px] font-medium">{{ $name }}</span>
+                                    <span class="block text-[14px] font-medium">{{ $name }}</span>
                                     <span class="block text-[13px] text-ink-3">{{ $desc }}</span>
                                 </span>
                                 <svg viewBox="0 0 24 24" class="size-4 shrink-0 text-ink-3 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $ic['chev'] }}"/></svg>
