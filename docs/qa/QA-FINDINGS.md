@@ -577,3 +577,16 @@ Passed: closed page says "Booking is not available"; open page lists free times 
 Mails not triggered because nothing was due in the seeded data: booking reminder to the customer and meeting reminder to the owner.
 - 26 Import: a row with one good and one bad contact detail is now imported without the bad one (a good email with a bad phone, or a good phone with a bad email). The review shows it in amber ("Imported without the phone number, because ... is not valid") and the result file lists it. A row with both bad is still refused.
 - 20 Customer emails: Settings, Workspace, "Emails to customers". Plain text stays the default. A box turns on a styled email (business name at the top, sender and business at the bottom, light card layout, no HizFlow branding) for lead emails and booking emails. An optional signature (up to 300 characters, no < or >) is added to both plain and styled emails. Customer text is escaped; links in it are clickable.
+
+## Round 19 part 10: customer booking reminder and owner meeting reminder (local copy, meetings made due)
+
+Both reminders now triggered and read.
+
+**Customer booking reminder (`bookings:remind`):** sent once per booking that starts within 24 hours and was booked more than 2 hours ago. Subject "Reminder: your booking with our sales team is Wed 16 Dec, 09:00", names the visit, the date, time and zone, and has a signed cancel link ("Cannot make it? Cancel here so we can offer the time to someone else"). A second run sends nothing again. Passed.
+
+**Owner meeting reminder (`meetings:remind`):** with an owner set, an outbox mail "Meeting soon: Out 7" to the owner says the meeting title, the date and time, and where. Passed.
+
+34. **Low: the owner reminder is a bare sentence.** "Visit starts at 15 Dec 2026, 13:32. Where: 12 High St". No lead phone, no link to the lead, no button. Add the lead's name, phone and an Open button.
+35. **Low: a meeting with no owner says "The owner was told" on the lead history while nothing was sent.** Meeting 1 had no owner, the history line was written and no mail was created. Say "No owner, nobody was told" or send to the workspace admin.
+36. **Low: the customer is greeted as "Hi Qa" when the name was typed "QA Bk".** The first name is re-capitalised. Keep the name as typed.
+37. **Info: the customer reminder is plain text.** Same as the confirmation mail. Use the branded layout with the workspace name for customer mails too.
