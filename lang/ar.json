@@ -3627,5 +3627,6 @@
  "Send the first reply.": "أرسل الرد الأول.",
  "Follow-up overdue: :kind was due :when.": "متابعة متأخرة: كان :kind مستحقًا :when.",
  "Next: :kind :when.": "التالي: :kind :when.",
- "Nothing is scheduled. Add a follow-up so this enquiry does not go quiet.": "لا شيء مجدول. أضف متابعة حتى لا يخمد هذا الاستفسار."
+ "Nothing is scheduled. Add a follow-up so this enquiry does not go quiet.": "لا شيء مجدول. أضف متابعة حتى لا يخمد هذا الاستفسار.",
+ "OK": "حسنًا"
 }

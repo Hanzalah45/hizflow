@@ -3627,5 +3627,6 @@
  "Send the first reply.": "Erste Antwort senden.",
  "Follow-up overdue: :kind was due :when.": "Nachfassen überfällig: :kind war :when fällig.",
  "Next: :kind :when.": "Als Nächstes: :kind :when.",
- "Nothing is scheduled. Add a follow-up so this enquiry does not go quiet.": "Nichts geplant. Legen Sie ein Nachfassen an, damit die Anfrage nicht einschläft."
+ "Nothing is scheduled. Add a follow-up so this enquiry does not go quiet.": "Nichts geplant. Legen Sie ein Nachfassen an, damit die Anfrage nicht einschläft.",
+ "OK": "OK"
 }

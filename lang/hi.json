@@ -3627,5 +3627,6 @@
  "Send the first reply.": "पहला जवाब भेजें।",
  "Follow-up overdue: :kind was due :when.": "फ़ॉलो-अप देर से: :kind :when था।",
  "Next: :kind :when.": "अगला: :kind :when।",
- "Nothing is scheduled. Add a follow-up so this enquiry does not go quiet.": "कुछ तय नहीं है। फ़ॉलो-अप जोड़ें ताकि यह पूछताछ ठंडी न पड़े।"
+ "Nothing is scheduled. Add a follow-up so this enquiry does not go quiet.": "कुछ तय नहीं है। फ़ॉलो-अप जोड़ें ताकि यह पूछताछ ठंडी न पड़े।",
+ "OK": "ठीक है"
 }

@@ -865,7 +865,7 @@
  "Does it replace my CRM?": "¿Sustituye a mi CRM?",
  "Does not exist yet.": "Does not exist yet.",
  "Does not exist yet. A plan is not a promise of a date.": "Does not exist yet. A plan is not a promise of a date.",
- "Done": "Listo",
+ "Done": "Done",
  "Done. This person will not be contacted from HizFlow (:count of their leads marked).": "Done. This person will not be contacted from HizFlow (:count of their leads marked).",
  "Done. This person will not be contacted from HizFlow.": "Done. This person will not be contacted from HizFlow.",
  "Download": "Download",
@@ -3627,5 +3627,6 @@
  "Send the first reply.": "Send the first reply.",
  "Follow-up overdue: :kind was due :when.": "Follow-up overdue: :kind was due :when.",
  "Next: :kind :when.": "Next: :kind :when.",
- "Nothing is scheduled. Add a follow-up so this enquiry does not go quiet.": "Nothing is scheduled. Add a follow-up so this enquiry does not go quiet."
+ "Nothing is scheduled. Add a follow-up so this enquiry does not go quiet.": "Nothing is scheduled. Add a follow-up so this enquiry does not go quiet.",
+ "OK": "OK"
 }

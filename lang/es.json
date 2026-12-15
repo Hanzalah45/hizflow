@@ -3627,5 +3627,6 @@
  "Send the first reply.": "Enviar la primera respuesta.",
  "Follow-up overdue: :kind was due :when.": "Seguimiento atrasado: :kind estaba previsto :when.",
  "Next: :kind :when.": "Siguiente: :kind :when.",
- "Nothing is scheduled. Add a follow-up so this enquiry does not go quiet.": "No hay nada programado. Añada un seguimiento para que esta consulta no se enfríe."
+ "Nothing is scheduled. Add a follow-up so this enquiry does not go quiet.": "No hay nada programado. Añada un seguimiento para que esta consulta no se enfríe.",
+ "OK": "Aceptar"
 }
