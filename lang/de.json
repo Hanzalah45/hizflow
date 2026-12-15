@@ -3849,5 +3849,10 @@
  "Show password": "Passwort anzeigen",
  "Hide password": "Passwort verbergen",
  "A follow-up is a next step with a date. Open a lead and use “Add follow-up”. Calls and meetings you log are history; they do not appear here.": "Ein Follow-up ist ein nächster Schritt mit Datum. Öffnen Sie einen Lead und nutzen Sie „Add follow-up“. Protokollierte Anrufe und Termine sind Verlauf und erscheinen hier nicht.",
- "Your open deals have no amount yet, so the value cards are empty. Open a deal and add an amount and an expected close date to see value and the forecast here.": "Ihre offenen Deals haben noch keinen Betrag, daher sind die Wertkarten leer. Öffnen Sie einen Deal und tragen Sie Betrag und erwartetes Abschlussdatum ein, um Wert und Prognose zu sehen."
+ "Your open deals have no amount yet, so the value cards are empty. Open a deal and add an amount and an expected close date to see value and the forecast here.": "Ihre offenen Deals haben noch keinen Betrag, daher sind die Wertkarten leer. Öffnen Sie einen Deal und tragen Sie Betrag und erwartetes Abschlussdatum ein, um Wert und Prognose zu sehen.",
+ "Your email address is verified. Next, create your workspace.": "Ihre E-Mail-Adresse ist bestätigt. Legen Sie als Nächstes Ihren Workspace an.",
+ "A note, call or meeting is saved as history. For a reminder, choose Task and set when it is due (:zone time).": "Notiz, Anruf oder Termin werden als Verlauf gespeichert. Für eine Erinnerung wählen Sie Aufgabe und legen die Fälligkeit fest (Zeit :zone).",
+ "Leave it as Manual entry for a phone call or a walk-in.": "Lassen Sie „Manuelle Eingabe“ für einen Anruf oder Laufkundschaft.",
+ "Manual entry": "Manuelle Eingabe",
+ "Write a note about this lead…": "Notiz zu diesem Lead schreiben…"
 }

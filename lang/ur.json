@@ -3849,5 +3849,10 @@
  "Show password": "پاس ورڈ دکھائیں",
  "Hide password": "پاس ورڈ چھپائیں",
  "A follow-up is a next step with a date. Open a lead and use “Add follow-up”. Calls and meetings you log are history; they do not appear here.": "فالو اپ تاریخ والا اگلا قدم ہے۔ لیڈ کھولیں اور “Add follow-up” استعمال کریں۔ درج کی گئی کالز اور میٹنگز ہسٹری ہیں، یہاں نظر نہیں آتیں۔",
- "Your open deals have no amount yet, so the value cards are empty. Open a deal and add an amount and an expected close date to see value and the forecast here.": "آپ کی کھلی ڈیلز میں ابھی رقم نہیں، اس لیے ویلیو کارڈ خالی ہیں۔ ڈیل کھولیں اور رقم اور متوقع بند ہونے کی تاریخ ڈالیں تاکہ ویلیو اور پیشگوئی نظر آئے۔"
+ "Your open deals have no amount yet, so the value cards are empty. Open a deal and add an amount and an expected close date to see value and the forecast here.": "آپ کی کھلی ڈیلز میں ابھی رقم نہیں، اس لیے ویلیو کارڈ خالی ہیں۔ ڈیل کھولیں اور رقم اور متوقع بند ہونے کی تاریخ ڈالیں تاکہ ویلیو اور پیشگوئی نظر آئے۔",
+ "Your email address is verified. Next, create your workspace.": "آپ کا ای میل تصدیق ہو گیا۔ اب اپنا ورک اسپیس بنائیں۔",
+ "A note, call or meeting is saved as history. For a reminder, choose Task and set when it is due (:zone time).": "نوٹ، کال یا میٹنگ ہسٹری میں محفوظ ہوتی ہے۔ یاد دہانی کے لیے ٹاسک چنیں اور وقت مقرر کریں (:zone وقت)۔",
+ "Leave it as Manual entry for a phone call or a walk-in.": "فون کال یا خود آنے والے کے لیے دستی اندراج رہنے دیں۔",
+ "Manual entry": "دستی اندراج",
+ "Write a note about this lead…": "اس لیڈ کے بارے میں نوٹ لکھیں…"
 }

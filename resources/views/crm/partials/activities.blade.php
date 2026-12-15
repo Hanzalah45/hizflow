@@ -19,6 +19,7 @@
             </div>
             @error('due_at')<p class="px-1 pt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror
             @error('kind')<p class="px-1 pt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror
+            <p class="px-1 pt-2 text-[12.5px] text-ink-3">{{ __('A note, call or meeting is saved as history. For a reminder, choose Task and set when it is due (:zone time).', ['zone' => str_replace('_', ' ', app(\App\Support\WorkspaceTime::class)->zone())]) }}</p>
         </form>
     @endif
 

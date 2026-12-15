@@ -18,6 +18,7 @@ use App\Models\AuditLog;
 use App\Models\Contact;
 use App\Models\Deal;
 use App\Models\Lead;
+use App\Models\LeadSource;
 use App\Models\Mention;
 use App\Models\OutboxMessage;
 use App\Models\Owner;
@@ -75,7 +76,8 @@ class LeadController extends Controller
 
     public function create(): View
     {
-        return view('leads.create', ['owners' => Owner::where('active', true)->orderBy('name')->get(), 'countries' => Countries::all()]);
+        return view('leads.create', ['owners' => Owner::where('active', true)->orderBy('name')->get(), 'countries' => Countries::all(),
+            'sources' => LeadSource::where('active', true)->where(fn ($q) => $q->whereNull('kind')->orWhereNotIn('kind', ['manual', 'import']))->orderBy('name')->get(['id', 'name'])]);
     }
 
     public function store(CreateLeadRequest $request, CreateManualLead $create): RedirectResponse

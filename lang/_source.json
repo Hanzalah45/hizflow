@@ -3849,5 +3849,10 @@
  "Show password": "Show password",
  "Hide password": "Hide password",
  "A follow-up is a next step with a date. Open a lead and use “Add follow-up”. Calls and meetings you log are history; they do not appear here.": "A follow-up is a next step with a date. Open a lead and use “Add follow-up”. Calls and meetings you log are history; they do not appear here.",
- "Your open deals have no amount yet, so the value cards are empty. Open a deal and add an amount and an expected close date to see value and the forecast here.": "Your open deals have no amount yet, so the value cards are empty. Open a deal and add an amount and an expected close date to see value and the forecast here."
+ "Your open deals have no amount yet, so the value cards are empty. Open a deal and add an amount and an expected close date to see value and the forecast here.": "Your open deals have no amount yet, so the value cards are empty. Open a deal and add an amount and an expected close date to see value and the forecast here.",
+ "Your email address is verified. Next, create your workspace.": "Your email address is verified. Next, create your workspace.",
+ "A note, call or meeting is saved as history. For a reminder, choose Task and set when it is due (:zone time).": "A note, call or meeting is saved as history. For a reminder, choose Task and set when it is due (:zone time).",
+ "Leave it as Manual entry for a phone call or a walk-in.": "Leave it as Manual entry for a phone call or a walk-in.",
+ "Manual entry": "Manual entry",
+ "Write a note about this lead…": "Write a note about this lead…"
 }

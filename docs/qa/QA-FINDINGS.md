@@ -656,3 +656,15 @@ Reported by a second tester, not by me. I read the code for two of the points (m
 49. **Info: leads with different companies on one email domain are merged into one company.** Test data used `example.com` for several firms and they all became "Carter Plumbing". Checked in code: `ResolveCompany` matches by web domain and the free-mail list is skipped, so a shared business domain (an agency, a landlord, a shared office) would merge firms too. Consider matching by domain and company name together, or ask before merging.
 
 Test data left on the live site by Ishtiaq: 6 leads and their deals, one follow-up, notes. The "New lead" manager email alert is switched on in his workspace.
+
+## Fixing chat, after part 12 (15 Dec 2026)
+- Real scenario, Simran: a migration (`2026_12_21_000002`) moves every real lead, deal, contact, company, follow-up and meeting held by a sample owner to the workspace's real person (the backup owner if real, else the first active real owner). Practice leads stay with the practice team. New real leads never go to sample owners (LeadRouter), tested with six real leads in a workspace that has sample data.
+- Michelle owner role: the invitation flow can only give the invited role (AcceptInvitation adds the member with `$invitation->role` and never changes an existing role), so the change to owner was made on the People page. The audit log row `membership.role_changed` in her workspace shows who did it.
+- Follow-up reminders go to the follow-up's owner through the outbox; a practice address is skipped there too.
+- Hints: Follow-ups empty state; the activity form says a note, call or meeting is history and a reminder is a Task with a due time (workspace zone shown); the meeting Start field shows the zone.
+- 42: after verifying the email, a person with no workspace goes straight to "Create your workspace" (an invitation link still wins).
+- 44: the Add lead form has "Where it came from" (the workspace's active sources, default Manual entry).
+- 45: the normal lead page has a "Write a note" box above the timeline.
+- 46: "job" alone no longer marks a job seeker; it needs "looking for a job", "apply for", "vacancy", "CV attached", "are you hiring" and similar.
+- 49: a shared web domain only joins a company when the names agree; another name on the same domain becomes its own company.
+- 48: sample names kept as they are (UK teams have these names); the owner can change this later.

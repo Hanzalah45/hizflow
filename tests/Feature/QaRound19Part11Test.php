@@ -3,7 +3,13 @@
 namespace Tests\Feature;
 
 use App\Mail\NotificationEmail;
+use App\Models\Lead;
+use App\Models\LeadSource;
+use App\Models\Owner;
 use App\Models\User;
+use App\Models\Workspace;
+use App\Services\Leads\LeadPipeline;
+use App\Support\CurrentWorkspace;
 use App\Support\ReservedAddress;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -48,5 +54,33 @@ class QaRound19Part11Test extends TestCase
         $user = User::factory()->create();
         $this->actingAs($user)->get('/today')->assertRedirect();
         $this->actingAs($user)->followingRedirects()->get('/today')->assertOk()->assertSee('name="timezone"', false);
+    }
+
+    public function test_real_leads_never_go_to_sample_owners_and_old_ones_are_moved_back(): void
+    {
+        $user = User::factory()->create(['name' => 'Simran']);
+        $input = ['name' => 'Simran Salon', 'country' => 'PK', 'timezone' => 'Asia/Karachi', 'business_type' => 'agency', 'team_size' => '2-5', 'primary_use_case' => 'lead_routing', 'sample_data' => '1'];
+        $this->actingAs($user)->post('/onboarding', $input);
+        $workspace = Workspace::firstOrFail();
+        $run = fn (callable $f) => app(CurrentWorkspace::class)->runAs($workspace, $f);
+
+        $real = $run(function () {
+            $source = LeadSource::firstOrFail();
+            foreach (range(1, 6) as $i) {
+                app(LeadPipeline::class)->ingest($source, ['name' => "Real Person {$i}", 'email' => "real{$i}@clinic.co.uk", 'message' => 'Need a quote', 'consent' => true], "real-{$i}");
+            }
+
+            return Lead::where('external_id', 'like', 'real-%')->with('owner')->get();
+        });
+        $this->assertTrue($real->every(fn (Lead $l) => $l->owner && ! str_ends_with($l->owner->email, '@sample.hizflow.example')), 'no real lead goes to a sample owner');
+
+        // An old lead that a sample owner got before the fix moves to the real person.
+        $run(function () {
+            $sampleOwner = Owner::where('email', 'like', '%@sample.hizflow.example')->firstOrFail();
+            Lead::where('external_id', 'real-1')->update(['owner_id' => $sampleOwner->id]);
+        });
+        (require database_path('migrations/2026_12_21_000002_move_real_work_off_sample_owners.php'))->up();
+        $owner = $run(fn () => Lead::where('external_id', 'real-1')->firstOrFail()->owner);
+        $this->assertSame('Simran', $owner->name);
     }
 }

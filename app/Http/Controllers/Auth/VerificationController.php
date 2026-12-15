@@ -24,6 +24,11 @@ class VerificationController extends Controller
             AuditLog::record('auth.email_verified', $request->user());
         }
 
+        // Nobody to work with yet: go straight to the next step instead of an empty app.
+        if (! $request->user()->currentWorkspace() && ! str_contains((string) $request->session()->get('url.intended'), '/invitations/')) {
+            return redirect()->route('onboarding.create')->with('status', __('Your email address is verified. Next, create your workspace.'));
+        }
+
         return redirect()->intended(route('today'))->with('status', __('Your email address is verified.'));
     }
 

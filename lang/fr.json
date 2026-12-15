@@ -3849,5 +3849,10 @@
  "Show password": "Afficher le mot de passe",
  "Hide password": "Masquer le mot de passe",
  "A follow-up is a next step with a date. Open a lead and use “Add follow-up”. Calls and meetings you log are history; they do not appear here.": "Un suivi est une prochaine étape datée. Ouvrez un lead et utilisez « Add follow-up ». Les appels et rendez-vous enregistrés sont de l’historique et n’apparaissent pas ici.",
- "Your open deals have no amount yet, so the value cards are empty. Open a deal and add an amount and an expected close date to see value and the forecast here.": "Vos affaires ouvertes n’ont pas encore de montant, les cartes de valeur sont donc vides. Ouvrez une affaire et ajoutez un montant et une date de clôture prévue pour voir la valeur et la prévision."
+ "Your open deals have no amount yet, so the value cards are empty. Open a deal and add an amount and an expected close date to see value and the forecast here.": "Vos affaires ouvertes n’ont pas encore de montant, les cartes de valeur sont donc vides. Ouvrez une affaire et ajoutez un montant et une date de clôture prévue pour voir la valeur et la prévision.",
+ "Your email address is verified. Next, create your workspace.": "Votre adresse e-mail est vérifiée. Créez maintenant votre espace.",
+ "A note, call or meeting is saved as history. For a reminder, choose Task and set when it is due (:zone time).": "Une note, un appel ou un rendez-vous est enregistré dans l’historique. Pour un rappel, choisissez Tâche et indiquez l’échéance (heure :zone).",
+ "Leave it as Manual entry for a phone call or a walk-in.": "Laissez « Saisie manuelle » pour un appel ou une visite.",
+ "Manual entry": "Saisie manuelle",
+ "Write a note about this lead…": "Écrire une note sur ce lead…"
 }

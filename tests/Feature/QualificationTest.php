@@ -55,6 +55,8 @@ class QualificationTest extends TestCase
     public function test_the_rule_reader_tells_other_kinds_of_message_apart(): void
     {
         $this->assertSame('job_seeker', $this->read("Are you hiring? I'd like to send my CV.")['intent']);
+        $this->assertNotSame('job_seeker', $this->read('Can you do a one-off job this weekend? How much for the job?')['intent'], 'a trade job is work, not a job application');
+        $this->assertSame('job_seeker', $this->read('I am looking for a job as a plumber, CV attached.')['intent']);
         $this->assertSame('support', $this->read('Our login is not working and I want a refund.')['intent']);
         $this->assertSame('partnership', $this->read('We would like to partner with you as a reseller.')['intent']);
         $this->assertSame('researching', $this->read('Can you tell me more about how it works?')['intent']);

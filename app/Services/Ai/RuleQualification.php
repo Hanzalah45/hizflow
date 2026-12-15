@@ -44,7 +44,9 @@ class RuleQualification implements QualificationProvider
 
         return match (true) {
             $spam => 'spam',
-            (bool) preg_match('/\b(jobs?|hiring|vacanc(y|ies)|resume|cv|internship|careers?)\b/', $t) => 'job_seeker',
+            // For a trade "job" is the normal word for the work ("a one-off job this weekend"), so only clear signs of someone
+            // looking for work count: applying, a vacancy, a CV, an internship, "looking for a job", "are you hiring".
+            (bool) preg_match('/\b(vacanc(y|ies)|resume|cv attached|my cv|internship|careers? page|apply(ing)? for|job application|(looking|searching) for (a |an )?(job|work|position|role)|are you hiring|any (jobs|openings|positions))\b/', $t) => 'job_seeker',
             (bool) preg_match("/(not working|doesn'?t work|refund|cancell?ation|invoice problem|can'?t log ?in|broken|complain)/", $t) => 'support',
             (bool) preg_match('/(partner|reseller|white.?label|collaborat|affiliate)/', $t) => 'partnership',
             (bool) preg_match('/\b(pricing|price|quote|demo|trial|buy|purchase|proposal|contract|budget|how much|cost|seats|per user)\b/', $t) => 'buying',

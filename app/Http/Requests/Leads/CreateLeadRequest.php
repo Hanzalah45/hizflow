@@ -32,6 +32,7 @@ class CreateLeadRequest extends FormRequest
             'postcode' => ['nullable', 'string', 'max:12', 'regex:/^[A-Za-z0-9 -]{2,12}$/'],
             'message' => ['nullable', 'string', 'max:4000'],
             'consent' => ['nullable', 'boolean'],
+            'source_id' => ['nullable', 'integer', Rule::exists('lead_sources', 'id')->where('workspace_id', app(CurrentWorkspace::class)->id())->where('active', true)],
             'owner_id' => ['nullable', Rule::exists('owners', 'id')->where('workspace_id', app(CurrentWorkspace::class)->id())->where('active', true)],
             'temperature' => ['nullable', Rule::in(Lead::TEMPERATURES)],
             'temperature_reason' => ['nullable', 'string', 'max:200', 'prohibited_unless:temperature,hot,warm,cold'],

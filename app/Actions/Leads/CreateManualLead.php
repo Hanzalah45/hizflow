@@ -38,7 +38,9 @@ class CreateManualLead
             'consent' => ! empty($data['consent']) ? true : null,
         ], fn ($v) => $v !== null && $v !== '');
 
-        $lead = $this->pipeline->ingest(LeadSource::manual(), $payload);
+        // A person can say where the enquiry came from (one of the workspace's own sources); otherwise it is filed under Manual.
+        $source = ! empty($data['source_id']) ? LeadSource::where('active', true)->find((int) $data['source_id']) : null;
+        $lead = $this->pipeline->ingest($source ?? LeadSource::manual(), $payload);
         $lead->update(['created_by' => $actor->id]);
         $lead->record('created_manual', Say::t('Entered by :name.', ['name' => $actor->name]));
 

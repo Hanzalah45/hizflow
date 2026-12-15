@@ -252,6 +252,18 @@
                 </section>
             @endunless
 
+            @can('act')
+            <section class="border-t border-line px-5 py-6 lg:px-6" aria-label="{{ __('Write a note') }}">
+                <h2 class="{{ $h }}">{{ __('Write a note') }}</h2>
+                <form method="post" action="{{ route('leads.note', $lead->uuid) }}" class="mt-3 rounded-2xl border border-line bg-surface p-3 focus-within:border-accent">
+                    @csrf
+                    <label for="show-note" class="sr-only">{{ __('Note about this lead (required)') }}</label>
+                    <textarea id="show-note" name="body" rows="2" maxlength="1000" required placeholder="{{ __('Write a note about this lead…') }}" class="w-full resize-none bg-transparent px-1 py-1 text-[14px] outline-none placeholder:text-ink-3"></textarea>
+                    @error('body')<p class="px-1 text-[12.5px] text-err">{{ $message }}</p>@enderror
+                    <div class="flex justify-end pt-1"><button type="submit" class="h-9 rounded-lg bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover">{{ __('Save note') }}</button></div>
+                </form>
+            </section>
+            @endcan
             <section class="border-t border-line px-5 py-6 lg:px-6" aria-label="{{ __('Timeline') }}">
                 <h2 class="{{ $h }}">{{ __('Timeline') }} <span class="normal-case tracking-normal">{{ __('· oldest first') }}</span></h2>
                 @if ($eventsTotal > $lead->events->count())<p class="mt-1 text-[12.5px] text-ink-3">Showing the newest {{ $lead->events->count() }} of {{ number_format($eventsTotal) }} events. <a href="{{ request()->fullUrlWithQuery(['history' => min(400, $historySize + 40)]) }}" class="font-medium text-accent hover:underline">Show 40 more</a></p>@endif
