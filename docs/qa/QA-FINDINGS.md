@@ -498,3 +498,19 @@ Answer to Round 19 parts 3 and 4 (fixing chat):
 19. Invitation mail: heading "Join <workspace> on HizFlow", who invited, the role, and one line on what that role can do.
 22. /calls no longer breaks on an unknown direction; it shows "Call".
 Not done yet: 20 (optional HTML layout for customer mails) and 23 (touch targets on Integrations, Docs and import). Next round.
+
+## Round 19 part 5: comparison with Close and Pipedrive (from their own product pages)
+
+Sources read: close.com/crm, close.com/product, pipedrive.com features and sales-pipeline pages.
+
+What they lead with, and where HizFlow stands:
+- **Saved filtered lists (Close "Smart Views"):** HizFlow has saved views. Check that they update live, can be shared with a team, and can feed bulk actions (Close: dialer, bulk email, workflow).
+- **Pipeline views (Pipedrive kanban, list, forecast):** HizFlow has a board and a pipeline report with forecast. Gap to check: a list view of deals with editable columns and bulk edit (Pipedrive does this), and "deals going quiet" markers on cards (Close "Pipeline Guidance").
+- **Overdue first:** Pipedrive floats deals with overdue activities to the top of a stage. HizFlow board has no overdue marker on a card at 390 px or desktop in the checked pages.
+- **Unified inbox (email, calls, SMS, WhatsApp):** HizFlow has an inbox with email and WhatsApp. SMS is not offered.
+- **Email open and click tracking:** both competitors show it. HizFlow shows delivery status only.
+- **Dialer:** Close has Power Dialer. HizFlow has a Call button that opens the phone, plus Zoom Phone import. Not a gap for the target customer, but worth stating on the site.
+- **Automations:** both have multi-step workflows with delays and branches. HizFlow has rules for no-reply and missed calls. Fewer triggers.
+- **Setup and trust:** Pipedrive and Close show a guided setup. HizFlow has onboarding; the first screen after sign-up should end on a real action (first lead).
+
+Suggested small wins, in order: overdue marker on board cards, deal list view with bulk edit, shareable saved views, open tracking for emails sent from the lead page.
