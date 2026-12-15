@@ -18,6 +18,21 @@
     @endforeach
 </div>
 
+<div class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+    @foreach ([
+        ['Free trials running', $stats['trials_active'], $stats['trials_ending_7_days'].' end within 7 days'],
+        ['Trials ended', $stats['trials_expired'], 'no plan bought yet'],
+        ['Paying companies', $stats['paying'], $stats['given_by_hand'].' given a plan by hand'],
+        ['Monthly income (list price)', '£'.number_format($stats['monthly_gbp']), collect($stats['by_paid_plan'])->map(fn ($n, $k) => $n.' '.(config("plans.plans.{$k}.name") ?? $k))->implode(', ') ?: 'nobody pays yet'],
+    ] as [$label, $value, $note])
+        <div class="rounded-2xl border border-line bg-surface p-5">
+            <p class="text-[12.5px] text-ink-3">{{ $label }}</p>
+            <p class="mt-2 text-[30px] font-semibold tracking-tight">{{ $value }}</p>
+            <p class="mt-1 text-[12.5px] text-ink-3">{{ $note }}</p>
+        </div>
+    @endforeach
+</div>
+
 @php($card = 'rounded-2xl border border-line bg-surface p-5')
 <div class="mt-5 grid gap-4 lg:grid-cols-2">
     <section class="{{ $card }} lg:col-span-2">
@@ -51,6 +66,20 @@
         <p class="mb-4 text-[12.5px] text-ink-3">Two-factor sign-in · {{ $charts['tokens'] }} API {{ $charts['tokens'] === 1 ? 'token' : 'tokens' }} in use</p>
         <x-chart.bars :rows="[['label' => 'Two-factor on', 'value' => $charts['security']['on'], 'color' => 'bg-ok'], ['label' => 'Two-factor off', 'value' => $charts['security']['off'], 'color' => 'bg-warn']]"/>
     </section>
+</div>
+
+<h2 class="mt-8 text-[16px] font-semibold">Recent payments and plan changes</h2>
+<div class="mt-3 overflow-x-auto rounded-2xl border border-line bg-surface">
+    <table class="w-full min-w-[560px] text-start text-[13.5px]">
+        <thead class="border-b border-line text-[12px] text-ink-3"><tr><th class="px-4 py-3 font-medium">When</th><th class="px-4 py-3 font-medium">Company</th><th class="px-4 py-3 font-medium">What happened</th></tr></thead>
+        <tbody>
+        @forelse ($stats['payments'] as $e)
+            <tr class="border-t border-line"><td class="px-4 py-3 whitespace-nowrap">{{ $e->created_at?->format('j M Y, H:i') }}</td><td class="px-4 py-3">@if ($e->workspace_uuid)<a class="underline" href="{{ route('superadmin.workspace', $e->workspace_uuid) }}">{{ $e->workspace_name }}</a>@else<span class="text-ink-3">None</span>@endif</td><td class="px-4 py-3">{{ str_replace(['stripe:', '_', '.'], ['Stripe: ', ' ', ' '], $e->type) }}</td></tr>
+        @empty
+            <tr><td colspan="3" class="px-4 py-6 text-center text-ink-3">No payments or plan changes yet.</td></tr>
+        @endforelse
+        </tbody>
+    </table>
 </div>
 
 <div class="mt-8 flex items-center justify-between"><h2 class="text-[16px] font-semibold">Newest companies</h2><a href="{{ route('superadmin.workspaces') }}" class="text-[13.5px] underline">See all</a></div>

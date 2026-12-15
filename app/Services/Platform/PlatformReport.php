@@ -36,6 +36,33 @@ class PlatformReport
             'leads_total' => DB::table('leads')->count(),
             'leads_30_days' => DB::table('leads')->where('received_at', '>=', $since)->count(),
             'by_plan' => Workspace::selectRaw('plan, count(*) c')->groupBy('plan')->orderBy('plan')->pluck('c', 'plan')->all(),
+        ] + $this->money();
+    }
+
+    /**
+     * Trials and money. A workspace is "paying" when its plan is one that is sold and its subscription came from a payment provider;
+     * a plan given by hand (provider "manual") is counted apart. Monthly figure = list price of each paying workspace (yearly price / 12).
+     *
+     * @return array<string,mixed>
+     */
+    private function money(): array
+    {
+        $real = fn () => Workspace::where('is_demo', false);
+        $trialing = fn () => $real()->where('plan', 'trial')->whereNotNull('trial_ends_at');
+        $subs = Subscription::withoutGlobalScopes()->where('status', 'active')->whereIn('plan_key', ['starter', 'growth'])->get();
+        $paid = $subs->where('provider', '!=', 'manual');
+        $mrr = $paid->sum(fn ($sub) => (float) (config("plans.plans.{$sub->plan_key}.price.month") ?? 0));
+
+        return [
+            'trials_active' => $trialing()->where('trial_ends_at', '>', now())->count(),
+            'trials_ending_7_days' => $trialing()->whereBetween('trial_ends_at', [now(), now()->addDays(7)])->count(),
+            'trials_expired' => $trialing()->where('trial_ends_at', '<=', now())->count() + $real()->where('plan', 'expired')->count(),
+            'paying' => $paid->count(),
+            'given_by_hand' => $subs->where('provider', 'manual')->count(),
+            'monthly_gbp' => $mrr,
+            'by_paid_plan' => $paid->groupBy('plan_key')->map->count()->all(),
+            'payments' => BillingEvent::withoutGlobalScopes()->leftJoin('workspaces', 'workspaces.id', '=', 'billing_events.workspace_id')
+                ->orderByDesc('billing_events.id')->limit(12)->get(['billing_events.type', 'billing_events.created_at', 'billing_events.meta', 'workspaces.name as workspace_name', 'workspaces.uuid as workspace_uuid']),
         ];
     }
 

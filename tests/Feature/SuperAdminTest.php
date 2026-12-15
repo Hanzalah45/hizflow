@@ -29,6 +29,26 @@ class SuperAdminTest extends TestCase
         Lead::create(['uuid' => (string) Str::uuid(), 'lead_source_id' => $this->source()->id, 'first_name' => 'Secretina', 'email' => $email, 'email_normalized' => $email, 'message' => 'Very private message', 'status' => 'synced', 'received_at' => now()]);
     }
 
+    public function test_the_overview_counts_trials_paying_companies_and_recent_payments(): void
+    {
+        $ws = $this->customer->currentWorkspace();
+        $ws->forceFill(['plan' => 'trial', 'trial_ends_at' => now()->addDays(3)])->save();
+        $page = $this->actingAs($this->boss)->get('/superadmin')->assertOk();
+        $page->assertSee('Free trials running')->assertSee('end within 7 days')->assertSee('Paying companies')->assertSee('Monthly income')->assertSee('Recent payments and plan changes');
+        $stats = app(\App\Services\Platform\PlatformReport::class)->overview();
+        $this->assertGreaterThanOrEqual(1, $stats['trials_active']);
+        $this->assertGreaterThanOrEqual(1, $stats['trials_ending_7_days']);
+
+        \App\Models\Subscription::withoutGlobalScopes()->create(['workspace_id' => $ws->id, 'plan_key' => 'growth', 'status' => 'active', 'provider' => 'stripe', 'current_period_ends_at' => now()->addMonth()]);
+        \App\Models\BillingEvent::record('stripe:invoice.paid', $ws, [], 'evt_test_1');
+        $ws->forceFill(['plan' => 'growth', 'trial_ends_at' => null])->save();
+        $stats = app(\App\Services\Platform\PlatformReport::class)->overview();
+        $this->assertSame(1, $stats['paying']);
+        $this->assertEquals(99.0, $stats['monthly_gbp']);
+        $this->actingAs($this->boss)->get('/superadmin')->assertSee('Stripe: invoice paid');
+        $this->actingAs($this->customer)->get('/superadmin')->assertNotFound();
+    }
+
     public function test_only_a_super_admin_gets_in_and_the_flag_cannot_be_mass_assigned(): void
     {
         $this->get('/superadmin')->assertRedirect('/login');

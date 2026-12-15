@@ -11,7 +11,7 @@
                     @foreach ($w->admins->take(3) as $a)<div>{{ $a->name }} <span class="text-ink-3">{{ $a->email }}</span> @if($a->role === 'admin')<span class="text-[11.5px] text-ink-3">(admin)</span>@endif</div>@endforeach
                     @if ($w->admins->count() > 3)<div class="text-ink-3">+{{ $w->admins->count() - 3 }} more</div>@endif
                 </td>
-                <td class="px-4 py-3">{{ config("plans.plans.{$w->plan}.name") ?? $w->plan }}</td>
+                <td class="px-4 py-3">{{ config("plans.plans.{$w->plan}.name") ?? $w->plan }}@if ($w->plan === 'trial' && $w->trial_ends_at)<br><span class="text-[12px] text-ink-3">{{ $w->trial_ends_at->isPast() ? 'ended '.$w->trial_ends_at->diffForHumans() : 'ends '.$w->trial_ends_at->diffForHumans() }}</span>@endif</td>
                 <td class="px-4 py-3 text-end">{{ $w->members_count }}</td>
                 <td class="px-4 py-3 text-end">{{ number_format($w->leads_count) }}</td>
                 <td class="px-4 py-3">{{ $w->last_lead_at ? \Illuminate\Support\Carbon::parse($w->last_lead_at)->diffForHumans() : 'None' }}</td>

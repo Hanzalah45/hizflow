@@ -18,7 +18,7 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'min:2', 'max:120'],
+            'name' => ['required', 'string', 'min:2', 'max:120', 'regex:/^[^<>{}\\[\\]\\\\\\/\\x00-\\x1F]+$/u'],
             'email' => ['required', 'email:rfc', 'max:190', 'unique:users,email'],
             'password' => ['required', 'confirmed', Password::min(10)->max(72)->letters()->numbers()],
             'terms' => ['accepted'],
@@ -28,6 +28,7 @@ class RegisterRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'name.regex' => 'The name cannot contain the characters < > { } [ ] \ /.',
             'terms.accepted' => 'Please accept the terms and privacy policy to continue.',
             'email.unique' => __('There is already an account with this email. Sign in, or reset your password.'),
             'password.confirmed' => __('The two passwords do not match.'),
