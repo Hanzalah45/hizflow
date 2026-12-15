@@ -153,3 +153,17 @@ FOUND:
 - MINOR duplicate rules "M = 5" and "M = 6" are accepted silently (first wins). Warn, or keep the shortest as the hint says ("the shortest deadline wins").
 - MINOR the hint says "M" covers every Manchester postcode; single letters like B (Birmingham), L (Liverpool) work the same way, so say "M covers every M postcode".
 NOT TESTED: area rules together with an emergency (shortest wins, history line), owner with several areas plus away status, area import via CSV, the API field.
+
+## Round 8 - combined rules and API tests (on 006ff34, local, no code changed)
+PASSED:
+- Emergency plus area deadline: emergency 5 min with area M = 3 gives 3 minutes (shortest wins); emergency 5 with area WA14 = 10 gives 5; a normal enquiry in WA14 gives 10 ("area WA14").
+- Area routing: WA14 goes to the owner covering WA14, M14 to the owner covering M, B1 (nobody) goes to the backup owner with the reason "No owner covers postcode B11AA".
+- API tokens: no token, garbage, expired and revoked tokens give 401; a read-only token can GET (200) but POST gives 403 "token_read_only"; a write token with a bad email gives 422 with the field error; a good POST gives 201; a token in the URL (?token=) gives 401; a workspace token on /api/v1/admin gives 403; /api/v1/health gives 404 until a health token is configured (by design).
+- Workspace isolation: a workspace 2 token gets 404 for GET, PATCH and DELETE of a workspace 1 lead or contact, and the list never contains workspace 1 records; per_page=100000 gives 422; a bad uuid gives 404; a SQL-style search string is harmless; the throttle answers 429 after about 120 calls a minute.
+FOUND:
+- MINOR when emergency and area both apply and the area deadline is the shorter one, the history says "(emergency: burst pipe)" and not "area M". The minutes are right, the label names only the emergency.
+- MINOR the API returns the postcode as "B11AA" and "M145RT" (no space). Return "B1 1AA" and "M14 5RT", or document the format.
+- MINOR the API lead object shows "emergency": false but the matched word is not included. Add "emergency_reason".
+- MINOR owner Areas accepts "M, , SK4" (empty item between commas) silently; fine, but it saves as typed. Normalise or refuse.
+- NOTE a lead with no postcode goes to an owner whose area list is "WA14" ("covers any region"). Agree this on purpose: the notes said only owners with no areas are the fallback.
+NOT TESTED: API rate limit headers for tokens, the platform admin API writes (plan, suspend), OpenAPI page against real responses, webhook signature checks, privacy requests and reports pages.
