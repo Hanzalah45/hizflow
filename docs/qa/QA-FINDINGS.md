@@ -178,3 +178,21 @@ NOT TESTED: API rate limit headers for tokens, the platform admin API writes (pl
 - History line now names the rule that set the time: "area M" when the area deadline is the shortest, "emergency: “burst pipe”" when the emergency one is, then fast track, then the tier. Test added.
 - API: postcode is given with its space ("M14 5RT"), and the new field emergency_reason gives the matched word (null when not an emergency). OpenAPI schema updated.
 - Go ahead with privacy requests, reports, admin API writes and webhook signatures.
+
+## Round 9: retest of 5a466a3 (area rules fixes)
+
+Result: the round 7 fixes work. Full suite 1542/1542 passed.
+
+Fixed and verified:
+- Form `postcode` and `zip` fields are stored and routed by area (M14 5RT to the M owner, wa14 2ab to the WA14 owner). A form field wins over a postcode in the message.
+- Bad or too long form values give an empty postcode and normal routing. No script runs.
+- Lead page shows a Postcode row ("M14 5RT"), and the history line reads "covers area M (postcode M14 5RT)".
+- Duplicate area rules ("M = 5" and "M, SK4 = 6") are refused with an error under the field naming the lines.
+- CSV import maps the Postcode column automatically and routes by it (WA14 row went to the WA14 owner).
+
+New findings:
+1. LOW: manual Add lead form shows a raw "validation.regex" message under Postcode when the value is bad (for example `<b>x</b>`). It needs a plain sentence such as "Use letters, numbers, spaces and hyphens only." Fix: add a message for `postcode.regex` in CreateLeadRequest::messages().
+2. LOW: CSV import cleans a bad postcode instead of rejecting it ("ZIP BAD <b>" is stored as "ZIPBADB"), while the form drops it to empty. Pick one behaviour. Suggested: store empty if it does not look like a postcode.
+3. INFO: the CSV postcode is stored without a space (SK41AA). The lead page shows the spaced form, so this is fine.
+
+Not retested this round: emergency fixes from 2423da1 (badge on lead page, Emergency in alert subject), Meta and Google intakes, privacy requests, reports, platform admin writes, webhook signatures.
