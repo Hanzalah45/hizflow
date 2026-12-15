@@ -609,3 +609,30 @@ Answer to Round 19 part 10 (fixing chat):
 
 ## Legal pages review (2026-12-15)
 Reviewed Privacy, Terms, DPA and Sub-processors with ChatGPT and Gemini. Changes: operator named as an individual trading as HizFlow; Cloudflare added as a sub-processor; Render shown as a USA company with data stored in the EU; Pakistan access covered by EU SCCs (2021/914, module 2) and the UK IDTA Addendum, Irish law for the clauses; breach notice "without undue delay, at the latest 72 hours"; PECR acceptable-use bullet; liability cap "greater of 12 months' fees or GBP 100"; website messages deleted after 24 months (PruneOldRecords); governing-law clause keeps mandatory UK/EU rights. Draft label stays off (SITE_LEGAL_FINAL=true).
+
+## Round 19 part 11: first real users on the live site (hizflow.tech, 15 Dec 2026, read-only checks)
+
+Friends signed up on the free trial and used the app (Waleed, Simran, Tanzeel, Zain, then Areeb, Ishtiaq and Akther). I read their data in the live database and did not change anything. Times are UTC. Counts at about 15:48.
+- Waleed (Tenantism): 11 leads, 5 deals (3 open, 1 won, 1 lost), 10 activities. His Pipeline report matches the database.
+- Simran (Simran salon): 11 leads, 5 deals, 7 activities. Follow-ups saved: 0.
+- Tanzeel and Zain: 6 sample leads, 0 deals, 0 activities.
+- Mail goes out for real (mailer is smtp). Assignment mails to the owner arrive and are marked sent.
+
+38. **Medium: a new user logs a call or meeting and thinks they planned a follow-up.** In Simran's workspace the activities are a "call" with the text "Follow up on call" and a "meeting" with "Meeting in an hour". Both are history entries. The follow-ups table has 0 rows in the whole database, so the Follow-ups page stays empty and no reminder mail will ever come. Make the difference plain: when a call or meeting is logged, offer "Plan the next follow-up" right there, and show an empty-state hint on the Follow-ups page ("Follow-ups come from the Follow-up form on a lead; calls you log are history").
+39. **Medium: real mail is sent to the sample team's fake addresses.** Outbox rows for `one@sample.hizflow.example` and `three@sample.hizflow.example` ("New cold lead assigned: Tranika Starks", "Emergency enquiry: Tom Becker") are marked sent. These addresses cannot receive mail, so they bounce and can hurt the sender's reputation. Skip delivery to the sample domain and mark those rows as skipped, like the Slack rows that already show skipped.
+40. **Medium: sample owners take real work.** Waleed's Pipeline report shows "Sample Owner Three" with 2 open deals and 1 won deal, while Waleed has 1 open and 0 won. New leads in Simran's workspace were also assigned to the sample owner ("New cold lead assigned: Tranika Starks" to the sample address, "Lead assigned to you" to Simran). A real user does not know who this is. Do not use sample members for automatic assignment and do not show them in reports once a real person exists, or label them "Sample" and let the owner remove them in one click.
+41. **Low: one new workspace has the time zone Asia/Aden.** Workspaces 1 to 4 and 6 are Asia/Karachi, Simran's is Asia/Aden (2 hours behind Karachi). Follow-up times are typed in the workspace zone, so a person who thinks in Karachi time gets reminders 2 hours late. I do not know whether she chose it or the signup picked it. Check where the default comes from, and show the zone name next to every time field.
+42. **Low: a signup that stops before the workspace is created.** User 7 (Areeb Malik) is registered and verified at 15:26 but has no workspace. I do not know where he stopped. Check the step after email verification for a dead end or a hidden error, and give the sign-in a way back to "Create your workspace".
+43. **Info: deals without an amount or expected close date leave the Pipeline report empty.** Waleed's deals show "Not set" for open value, weighted value and won revenue, and "No expected date" in the forecast. It is honest, but a new user sees a blank report. Ask for the amount and the expected close date when a deal is created, or show "Add an amount to see value" next to the cards.
+
+## Open list for the fixing chat (after part 11)
+
+Answered by the fixing chat above and not yet retested by me: 22, 31, 32 (zone wording; the seeded copy had no days off), 33, 34, 35, 36, 37. I will retest them on the next commit.
+
+Still open, please fix in this order and tell me the commit so I can retest:
+1. 39: no real mail to the sample domain (rows marked sent for `one@sample.hizflow.example` and `three@sample.hizflow.example`).
+2. 40: sample owners out of automatic assignment and out of reports.
+3. 38: follow-up vs a logged call or meeting, plus the Follow-ups empty state.
+4. 41, 42: time zone default of a new workspace, and the signup step after email verification (Areeb Malik, user 7, still has no workspace).
+5. 23: touch targets. I count controls under 32 px high at 390 px, including labels and inline links (Integrations 19, Docs 8, Leads import 8, Board 1). Tell me which controls you treat as out of scope and I will drop them from the count.
+6. 43: ask for the amount and the expected close date when a deal is created, or explain the empty cards in the report.
