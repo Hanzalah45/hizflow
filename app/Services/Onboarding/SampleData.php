@@ -11,15 +11,16 @@ use App\Support\CurrentWorkspace;
 /** Clearly labelled demo content for a new workspace. Everything it creates is marked "sample-" so it can be removed without touching real data. */
 class SampleData
 {
-    private const OWNERS = [['Sample Owner One', 'one', 'US,CA'], ['Sample Owner Two', 'two', 'GB,DE,FR'], ['Sample Owner Three', 'three', null]];
+    private const OWNERS = [['Sample: Jo Harris', 'one', 'GB,IE'], ['Sample: Ryan Patel', 'two', 'DE,FR,NL'], ['Sample: Mia Clarke', 'three', null]];
 
+    // Home-service enquiries like the ones HizFlow is for: an urgent job, a quote, a vague one-word message, spam, and one without consent.
     private const LEADS = [
-        ['sample-1', ['name' => 'Alex Morgan', 'email' => 'alex@northwind.sample.example', 'phone' => '+1 415 555 0101', 'company' => 'Sample: Northwind Ltd', 'job_title' => 'Head of Sales', 'country' => 'US', 'message' => 'We need pricing and a demo this week for 20 seats.', 'consent' => true]],
-        ['sample-2', ['name' => 'Emma Hughes', 'email' => 'emma@brightline.sample.example', 'phone' => '+44 20 7946 0100', 'company' => 'Sample: Brightline', 'job_title' => 'Director', 'country' => 'GB', 'message' => 'Looking for a quote. Budget approved for next quarter.', 'consent' => true]],
+        ['sample-1', ['name' => 'Tom Becker', 'email' => 'tom@becker.sample.example', 'phone' => '+44 7700 900123', 'country' => 'GB', 'message' => 'Water leaking under the kitchen sink, can someone come today?', 'consent' => true]],
+        ['sample-2', ['name' => 'Rachel Lewis', 'email' => 'rachel@lewislettings.sample.example', 'phone' => '+44 20 7946 0100', 'company' => 'Sample: Lewis Lettings', 'job_title' => 'Landlord', 'country' => 'GB', 'message' => 'Boiler service quote for a 3-bed semi, and yearly servicing for four flats.', 'consent' => true]],
         ['sample-3', ['name' => 'Sam Webster', 'email' => 'sam@gmail.sample.example', 'country' => 'DE', 'message' => 'info', 'consent' => true]],
-        ['sample-4', ['name' => 'Dana Cole', 'email' => 'dana@harbor.sample.example', 'phone' => '+1 206 555 0188', 'company' => 'Sample: Harbor Co', 'job_title' => 'Owner', 'country' => 'US', 'message' => 'How does it work and what does it cost for a small team?', 'consent' => true]],
+        ['sample-4', ['name' => 'Priya Shah', 'email' => 'priya@shah.sample.example', 'phone' => '+44 7700 900456', 'country' => 'GB', 'message' => 'How much for a new combi boiler, fitted? We are in Leeds.', 'consent' => true]],
         ['sample-5', ['name' => 'Spam Bot', 'email' => 'bot@mailinator.com', 'company' => 'x', 'message' => 'We offer SEO services and cheap backlinks. Click here', 'consent' => true]],
-        ['sample-6', ['name' => 'Lee Park', 'email' => 'lee@optout.sample.example', 'company' => 'Sample: Opt-out Inc', 'country' => 'US', 'message' => 'Quote please', 'consent' => false]],
+        ['sample-6', ['name' => 'Lee Park', 'email' => 'lee@optout.sample.example', 'country' => 'IE', 'message' => 'Quote please for a bathroom refit', 'consent' => false]],
     ];
 
     public function __construct(private readonly LeadPipeline $pipeline, private readonly CurrentWorkspace $current) {}
