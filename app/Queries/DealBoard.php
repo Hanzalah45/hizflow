@@ -41,7 +41,13 @@ class DealBoard
 
             $first = $stage->isClosed() ? self::CLOSED_LIMIT : self::PAGE;   // won and lost columns open on the latest few, and can be widened like any other
             $limit = max($first, min(self::MAX, (int) ($limits[$stage->id] ?? $first)));
-            $deals = (clone $base)->with(['contact', 'company', 'owner'])->orderByDesc($stage->isClosed() ? 'closed_at' : 'updated_at')->orderByDesc('id')->limit($limit)->get();
+            $deals = (clone $base)->with(['contact', 'company', 'owner'])
+                ->withMin(['activities as next_due_at' => fn ($q) => $q->whereNull('completed_at')->whereNotNull('due_at')], 'due_at')
+                ->orderByDesc($stage->isClosed() ? 'closed_at' : 'updated_at')->orderByDesc('id')->limit($limit)->get();
+            if (! $stage->isClosed()) {
+                // Like Pipedrive: deals with an overdue task float to the top of their column, the most overdue first.
+                $deals = $deals->sortBy(fn ($d) => $d->next_due_at && now()->gt($d->next_due_at) ? '0'.$d->next_due_at : '1')->values();
+            }
 
             return [
                 'stage' => $stage,

@@ -166,3 +166,10 @@ pre { margin: 0; padding: .9rem 1.1rem; overflow-x: auto; background: var(--code
     .d-title h1 { font-size: 1.7rem; }
     .d-pager { flex-direction: column; }
 }
+
+/* Touch targets on phones */
+@media (max-width: 767px) {
+    .d-copy { min-height: 36px; min-width: 56px; top: .25rem; right: .25rem; }
+    .d-brand { min-height: 40px; align-items: center; }
+    .d-copy-page { min-height: 40px; }
+}

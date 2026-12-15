@@ -3795,5 +3795,8 @@
  "The link works for 60 minutes. If you did not ask for this, ignore this email and your password stays the same.": "الرابط صالح لمدة 60 دقيقة. إذا لم تطلب ذلك فتجاهل هذه الرسالة وستبقى كلمة المرور كما هي.",
  "The link works for 60 minutes. If you did not create an account, you can ignore this email.": "الرابط صالح لمدة 60 دقيقة. إذا لم تنشئ حسابًا يمكنك تجاهل هذه الرسالة.",
  "We got a request to reset the password for your HizFlow account.": "تلقينا طلبًا لإعادة تعيين كلمة مرور حسابك في HizFlow.",
- "You get this email because of your HizFlow account.": "تصلك هذه الرسالة بسبب حسابك في HizFlow."
+ "You get this email because of your HizFlow account.": "تصلك هذه الرسالة بسبب حسابك في HizFlow.",
+ "Task overdue :time": "مهمة متأخرة :time",
+ "Task due today": "مهمة مستحقة اليوم",
+ "No next step planned": "لا توجد خطوة تالية مخططة"
 }

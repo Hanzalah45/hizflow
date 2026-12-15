@@ -3795,5 +3795,8 @@
  "The link works for 60 minutes. If you did not ask for this, ignore this email and your password stays the same.": "लिंक 60 मिनट तक काम करता है। अगर आपने यह नहीं माँगा तो ईमेल अनदेखा करें, आपका पासवर्ड वही रहेगा।",
  "The link works for 60 minutes. If you did not create an account, you can ignore this email.": "लिंक 60 मिनट तक काम करता है। अगर आपने खाता नहीं बनाया तो यह ईमेल अनदेखा करें।",
  "We got a request to reset the password for your HizFlow account.": "हमें आपके HizFlow खाते का पासवर्ड रीसेट करने का अनुरोध मिला।",
- "You get this email because of your HizFlow account.": "आपको यह ईमेल आपके HizFlow खाते की वजह से मिला है।"
+ "You get this email because of your HizFlow account.": "आपको यह ईमेल आपके HizFlow खाते की वजह से मिला है।",
+ "Task overdue :time": "काम :time से देर",
+ "Task due today": "काम आज करना है",
+ "No next step planned": "अगला कदम तय नहीं"
 }

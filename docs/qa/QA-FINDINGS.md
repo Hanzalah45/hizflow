@@ -525,3 +525,6 @@ Suggested small wins, in order: overdue marker on board cards, deal list view wi
 **Import flow (upload, map columns, review, result) passed:** blank line skipped and line numbers match the file, bad email and bad phone are named per line with the fix ("include the country code"), counts add up (3 rows = 1 created + 2 not imported), the failed-rows download is offered, nothing is saved before the last step.
 
 26. **Low: a row with a valid email but an invalid phone is rejected whole.** "Imp Four" had a good email and a bad phone and was not imported. Offer "import without the phone" or say clearly that one bad field rejects the row.
+Fixing chat, after Round 19 part 5:
+- 23 Touch targets: at 390 px, site header/footer links, breadcrumbs and logos are 40 px tall, docs copy buttons 36 px, and every "details" toggle (for example "Technical details" on Integrations) has more height. Measured again: no tappable control under 32 px on Integrations, Docs, the site pages and import (form labels are not counted).
+- Pipeline board (from the Close/Pipedrive comparison): open-stage cards show "Task overdue 3d" (red), "Task due today" (amber) or "No next step planned". Deals with an overdue task go to the top of their column, most overdue first.

@@ -181,3 +181,8 @@ fieldset:disabled :is(input:not([type=checkbox]):not([type=radio]), select, text
 fieldset:disabled :is(input, select, textarea)::placeholder { color: transparent; }
 fieldset:disabled label, fieldset:disabled input { cursor: not-allowed; }
 fieldset:disabled label .text-err { display: none; }
+
+/* Touch targets on phones: "details" toggles are at least 40px tall. */
+@media (max-width: 767px) {
+    summary { padding-block: 0.6rem; }
+}

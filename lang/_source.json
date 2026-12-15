@@ -3795,5 +3795,8 @@
  "The link works for 60 minutes. If you did not ask for this, ignore this email and your password stays the same.": "The link works for 60 minutes. If you did not ask for this, ignore this email and your password stays the same.",
  "The link works for 60 minutes. If you did not create an account, you can ignore this email.": "The link works for 60 minutes. If you did not create an account, you can ignore this email.",
  "We got a request to reset the password for your HizFlow account.": "We got a request to reset the password for your HizFlow account.",
- "You get this email because of your HizFlow account.": "You get this email because of your HizFlow account."
+ "You get this email because of your HizFlow account.": "You get this email because of your HizFlow account.",
+ "Task overdue :time": "Task overdue :time",
+ "Task due today": "Task due today",
+ "No next step planned": "No next step planned"
 }

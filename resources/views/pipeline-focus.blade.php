@@ -50,6 +50,16 @@
                             <a href="{{ route('deals.show', $deal) }}" draggable="false" class="-my-2 block py-2 text-[14px] font-semibold leading-snug hover:text-accent">{{ $deal->name }}</a>
                             <p class="mt-1 text-[14px] font-medium">{{ \App\Support\Money::format($deal->amount_cents, $deal->currency) }}@if ($deal->amount_cents !== null) <span class="text-[12px] font-normal text-ink-3">{{ strtolower($deal->amountLabel()) }}</span>@endif</p>
                             <p class="mt-1 truncate text-[12.5px] text-ink-3">{{ $deal->contact?->fullName() ?? 'No contact' }}@if ($deal->company) · {{ $deal->company->name }}@endif</p>
+                            @if ($col['stage']->kind === 'open')
+                                @php($due = $deal->next_due_at ? \Illuminate\Support\Carbon::parse($deal->next_due_at) : null)
+                                @if ($due && $due->isPast())
+                                    <p class="mt-1.5"><span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-late-soft px-2 py-0.5 text-[12px] font-medium text-late"><svg viewBox="0 0 24 24" class="size-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ __('Task overdue :time', ['time' => $due->diffForHumans(null, true, true)]) }}</span></p>
+                                @elseif ($due && $due->isToday())
+                                    <p class="mt-1.5"><span class="inline-flex items-center rounded-full bg-warn-soft px-2 py-0.5 text-[12px] font-medium text-warn">{{ __('Task due today') }}</span></p>
+                                @elseif (! $due)
+                                    <p class="mt-1.5 text-[12px] text-ink-3">{{ __('No next step planned') }}</p>
+                                @endif
+                            @endif
                             <div class="mt-3 flex items-center justify-between gap-2">
                                 @if ($deal->owner)
                                     <span class="flex min-w-0 items-center gap-2 text-[12.5px] text-ink-2"><span class="av av-{{ $hue($deal->owner->name) }} grid size-6 shrink-0 place-items-center rounded-full text-[10px] font-semibold">{{ strtoupper(mb_substr($deal->owner->name, 0, 1)) }}</span><span class="truncate">{{ $deal->owner->name }}</span></span>

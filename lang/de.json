@@ -3795,5 +3795,8 @@
  "The link works for 60 minutes. If you did not ask for this, ignore this email and your password stays the same.": "Der Link ist 60 Minuten gültig. Wenn Sie das nicht angefordert haben, ignorieren Sie diese E-Mail, Ihr Passwort bleibt gleich.",
  "The link works for 60 minutes. If you did not create an account, you can ignore this email.": "Der Link ist 60 Minuten gültig. Wenn Sie kein Konto erstellt haben, können Sie diese E-Mail ignorieren.",
  "We got a request to reset the password for your HizFlow account.": "Wir haben eine Anfrage erhalten, das Passwort Ihres HizFlow-Kontos zurückzusetzen.",
- "You get this email because of your HizFlow account.": "Sie erhalten diese E-Mail wegen Ihres HizFlow-Kontos."
+ "You get this email because of your HizFlow account.": "Sie erhalten diese E-Mail wegen Ihres HizFlow-Kontos.",
+ "Task overdue :time": "Aufgabe überfällig seit :time",
+ "Task due today": "Aufgabe heute fällig",
+ "No next step planned": "Kein nächster Schritt geplant"
 }

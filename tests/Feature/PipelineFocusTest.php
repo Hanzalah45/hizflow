@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Activity;
 use App\Models\Company;
 use App\Models\Contact;
 use App\Models\Deal;
@@ -94,5 +95,23 @@ class PipelineFocusTest extends TestCase
         $other = $this->makeWorkspace('Customer B');
 
         $this->actingAs($this->member($other))->get('/deals/board')->assertOk()->assertDontSee('Anadeal');
+    }
+
+    public function test_cards_flag_overdue_tasks_first_and_deals_with_no_next_step(): void
+    {
+        $owner = $this->owner('Ana Agent');
+        $calm = $this->deal('Calmdeal', $owner, 1000);
+        $late = $this->deal('Latedeal', $owner, 2000);
+        $today = $this->deal('Todaydeal', $owner, 3000);
+        $calm->forceFill(['updated_at' => now()->addMinute()])->save();   // newest, so it would come first without the overdue rule
+        Activity::forceCreate(['workspace_id' => $this->workspace->id, 'deal_id' => $late->id, 'kind' => 'task', 'body' => 'Send quote', 'due_at' => now()->subDays(2)]);
+        Activity::forceCreate(['workspace_id' => $this->workspace->id, 'deal_id' => $today->id, 'kind' => 'task', 'body' => 'Call back', 'due_at' => now()->endOfDay()->subMinute()]);
+
+        $html = $this->actingAs($this->member($this->workspace))->get('/deals/board')->assertOk()->getContent();
+
+        $this->assertStringContainsString('Task overdue 2d', $html);
+        $this->assertStringContainsString('Task due today', $html);
+        $this->assertStringContainsString('No next step planned', $html);
+        $this->assertLessThan(strpos($html, 'Calmdeal'), strpos($html, 'Latedeal'), 'the overdue deal comes first in its column');
     }
 }

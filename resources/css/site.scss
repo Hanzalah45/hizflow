@@ -1245,3 +1245,11 @@ h1, h2, h3 { text-wrap: balance; }
 // Links take the theme's own green, so they stay readable in dark mode (Bootstrap's link colour is fixed at build time).
 main a:not([class]) { color: var(--primary); }
 main .muted a { text-decoration: underline; text-underline-offset: 2px; }
+
+// Touch targets on phones: every footer and header link is at least 40px tall to tap.
+@media (max-width: 767px) {
+    .site-footer ul { gap: 0.15rem; }
+    .site-footer ul a, .site-footer .legal a { display: inline-flex; align-items: center; min-height: 40px; }
+    .brandmark, .site-footer .footer-logo, .crumbs a { display: inline-flex; min-height: 40px; align-items: center; }
+    a.hz-link { display: inline-flex; align-items: center; min-height: 40px; }
+}
