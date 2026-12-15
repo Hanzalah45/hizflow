@@ -88,6 +88,8 @@ class CrmRecordTagsTest extends TestCase
             $this->actingAs($this->manager)->post("/{$base}/{$r->uuid}/tags", ['name' => $bad])->assertSessionHasErrors('name');
         }
         $this->actingAs($this->manager)->post("/{$base}/{$r->uuid}/tags", ['name' => ['x']])->assertSessionHasErrors('name');
+        $page = $this->actingAs($this->manager)->from("/{$base}/{$r->uuid}")->followingRedirects()->post("/{$base}/{$r->uuid}/tags", ['name' => '<b>t</b>']);
+        $page->assertSee('A tag is 1 to 30 letters');   // the refusal is shown on the page, under the tag box
         for ($i = 1; $i <= Tag::MAX_PER_LEAD; $i++) {
             $this->actingAs($this->manager)->post("/{$base}/{$r->uuid}/tags", ['name' => "T{$i}"])->assertSessionHasNoErrors();
         }

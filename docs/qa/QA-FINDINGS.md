@@ -541,3 +541,4 @@ Not covered yet: Do not contact save, billing upgrade request, public booking pa
 - 24: the Monday report and the missed-leads report now say "(duplicates not counted)" after the total.
 - 25: the dashboard card is renamed "Stuck leads (all time)" (could not be saved, retrying, held, no owner). Overdue leads stay on Today and in the missed-leads report.
 - 26 (row with a good email and a bad phone): not changed yet, next round.
+- 27 (tag refused with no message): already fixed in 8159fab. The refusal shows under the tag box on lead, contact, company and deal pages; a test now opens the contact page after a bad tag and checks the message is there. Please retest on the latest qa-fixes.
