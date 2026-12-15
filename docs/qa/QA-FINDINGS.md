@@ -302,3 +302,19 @@ No open bugs. Not tested: Zoom webhook, the Today page listing emergency leads.
 - A missing form makes the source "broken" (Lead sources, Today, and the hourly admin email "Lead source needs attention", once per 3 days).
 - Quiet rule is now per source: three times its usual gap between leads, at least 24 hours and at most 72 (a source with 4 a day is flagged after 24 h silence; a slow one after 72 h as before).
 - Test ideas: save "http://localhost/x" or "http://10.0.0.1" (error under the field), a page without the form, a redirect to 127.0.0.1, the Check now button as admin and as member (no button).
+
+## Round 14: Feature 3, lead-capture monitor (309fe44)
+
+Result: PASS, no bugs. Full suite 1545 tests passed (run on 309fe44).
+
+Address checks (Page with the form, on the source's Connect page). Refused with "That address is not a public web page HizFlow can open." under the field: localhost, 127.0.0.1, 10.0.0.1, 192.168.1.5, 169.254.169.254 (cloud metadata), user:pass@ addresses, [::1], 0x7f000001, 2130706433 (decimal 127.0.0.1), localhost.localdomain. ftp:// and javascript: get the "start with https://" message. No console errors.
+
+Page check (Check the page now): a public page that answers 404 shows "Not found ... The page answered 404 instead of showing the form."; a public page that opens without the form shows "The page opens, but your HizFlow form is no longer on it." Checked "0 seconds ago" is shown right after.
+
+Broken source: Lead sources shows "Website form not found" with the reason and time; Today shows the "A lead source needs attention" banner; `sources:check-pages` ran ("1 form page(s) checked") and `sources:watch` queued the admin email "Lead source needs attention: <name>" (2 queued).
+
+Permissions: a member sees the field disabled and no Check button; a direct POST by a member is 403.
+
+Quiet rule (per source): a source with about 11 leads a week is not flagged at 20 h or 26 h and is flagged "quiet" at 100 h (its own limit works out to about 46 h). A source with fewer than 6 leads in 4 weeks is never flagged quiet, same as before this change.
+
+Not tested live: the "Form found on the page" green result (needs a public page that contains this source's form address) and a redirect from a public page to a private address (the test network blocks the redirect sites). The unit tests in CaptureMonitorTest cover both.
