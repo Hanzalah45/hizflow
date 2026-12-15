@@ -1,0 +1,35 @@
+# HizFlow QA findings for the fixing chat (15 Dec 2026, 13:10 Karachi)
+
+Repo: routewise-lead-automation, branch main. 6 local commits NOT pushed (25c7773 .. 6e42289). Tests 1531/1531. Do not push without Hanzalah's yes. Commit as Hanzalah Sohail, no AI tool lines. Run `npm run build` then `php artisan test` before any push.
+
+## Already fixed (do not redo)
+- sitemap.xml 500, robots Sitemap line
+- red banner removed: contact, automations, scoring, booking
+- booking phone rule, sign-up name rule
+- superadmin overview: trials, paying, monthly income, recent payments
+- sign-in pages: alignment, clipped panel, success modal, dark-mode key
+- Excel export, Next line
+
+## TO FIX (you)
+1. MINOR Meta descriptions too short: /platform 88, /about 86, /privacy 73, /terms 93, /contact 82, /docs 49 chars. Aim 120-160. Source: app/Site/PageCatalog.php (descriptions go through __(), so update lang/_source.json and all 7 language files, LanguagesTest must pass). Titles on inner pages are also short (15-26 chars).
+2. MINOR /docs: no canonical link, no og:image, one input without a label.
+3. MINOR Mobile 390 touch targets under 24px: breadcrumb "Home" (35x17), footer links and inline links (17-22px high).
+4. MINOR Viewer role: Response time page shows enabled inputs but no Save button. Disable them (member and viewer).
+5. MINOR Success messages inside the app are still top strips. Hanzalah wants a modal (see layouts/guest.blade.php for the pattern). Keep Undo for deletes.
+6. MINOR Home page is about 20,700px tall at 390 wide, very long on mobile. Consider shortening.
+7. MINOR Contact hero band is tall with empty right side and a one-word line ("anything").
+8. MINOR Console showed "CSP Parser Error: Unexpected token )" twice on the password-reset page (local, headers look fine). Needs a look.
+9. MEDIUM Account > Security > "Set up two-step sign-in" with an empty password says "Begin password is required." (the field key shows as "Begin password"). Should read "Password is required." Same check the other forms on that page (Download my data, Change password, change email) for odd field names.
+10. NEW FEATURES after fixes: ~/feature-ideas.md, ranked list.
+
+## Tested OK (no action)
+- 5 roles x 57 pages: access correct (viewer no Add buttons; member no team, billing, audit log, API tokens, settings pages).
+- Every form submitted empty: errors under each field. Good/bad input on lead, contact, company, deal, owner, invitation, register, login, forgot, reset.
+- Password reset: single-use link. Invitation: link, plan limit message, accept page.
+- Live site 13 pages x light/dark x 390/1440: no hidden sections, no overflow, no console errors.
+- App: 58 screens, 22 modules with seeded data, 0 errors.
+
+- Two-factor live: setup with wrong code shows error, right code turns it on, sign-in shows the challenge, wrong code shows error, right code signs in.
+
+## Still being tested by the QA chat (will send more)
+- Two-factor login live flow, every module deep (leads, deals, automations, reports, billing, API tokens, privacy requests, audit log), page speed, tablet 820.
