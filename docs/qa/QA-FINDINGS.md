@@ -347,3 +347,16 @@ Ten test enquiries, each checked for the four steps (automatic reply, a person m
 Lead page shows the four steps under the name with times, or "not yet" (readable by screen readers). Monday report "What happened next" counts matched the test data exactly (3 automatic, 1 person, 5 answered, 1 booked out of the workspace's enquiries) and shows percentages. No console errors.
 
 Not tested: the by-source table with more than one source on live data, and a real manual WhatsApp or email send marking "A person made contact" (my test rows were inserted directly, so that step only showed for the lead whose first_response_at I set).
+
+## Round 16: Feature 5, morning list (9782cef)
+
+Result: PASS, one low note. Full suite 1554/1554 passed.
+
+- Content: subject "Your morning list: 7 waiting (1 overdue), 2 follow-ups, 1 meeting". Waiting enquiries are listed overdue first with "[EMERGENCY]" on emergencies ("overdue since ..." or "reply by ..."). Follow-ups due today and late ones show ("late since 13 Dec", "1 of these is already late"). Future follow-ups are left out. Today's meetings show time, title, person and place. Link goes to the Today page.
+- Rules: one email per person per day (second run sends nothing). A person who is away gets nothing, a paused person gets nothing, a person with nothing due gets nothing. Switch off under Alerts sends nothing. A read-only workspace sends nothing.
+- Time window (workspace time): 06:30 sends nothing, 07:05 and 10:55 send, 11:05 sends nothing. `--force` ignores the window.
+- Alerts page: "Morning list" section with a checkbox. Saving off and on both persist. A member sees it disabled. No console errors.
+
+LOW: the email is sent on Saturdays and Sundays too, but its footer says "You get this email on working mornings". Either skip weekends, make the days a setting (many trades work weekends), or change the footer to "on mornings when something needs you".
+
+Not tested: the translations of the new text, and delivery of the email itself (only queueing in the outbox was checked).
