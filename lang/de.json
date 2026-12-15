@@ -3654,7 +3654,6 @@
  "Gets every emergency first, if they are active and not away. Otherwise the normal routing rules pick someone.": "Bekommt jeden Notfall zuerst, wenn sie aktiv und nicht abwesend ist. Sonst wählen die normalen Verteilregeln jemanden.",
  "Nobody, use the normal routing rules": "Niemand, normale Verteilregeln nutzen",
  "Emergency words": "Notfall-Wörter",
- "One word or short phrase per line. Whole words only, so “burst” does not match “bursting”.": "Ein Wort oder eine kurze Wendung pro Zeile. Nur ganze Wörter, „burst“ passt also nicht auf „bursting“.",
  "Emergency": "Notfall",
  "The message says “:word”": "Die Nachricht sagt „:word“",
  "Emergency: the message says “:word”. It gets the emergency deadline, counted around the clock.": "Notfall: Die Nachricht sagt „:word“. Sie bekommt die Notfall-Frist, rund um die Uhr gezählt.",
@@ -3673,5 +3672,7 @@
  "Postcode": "Postleitzahl",
  "A lead owner is a person new leads are given to. HizFlow checks the postcode area, then the country, then the customer type, then who has the fewest leads today.": "Eine zuständige Person bekommt neue Leads. HizFlow prüft das Postleitzahlgebiet, dann das Land, dann den Kundentyp, dann wer heute die wenigsten Leads hat.",
  "Areas": "Gebiete",
- "Give each person the postcode areas they cover, and give an area a shorter deadline. The postcode comes from the form, or from a UK postcode in the message.": "Geben Sie jeder Person die Postleitzahlgebiete, die sie abdeckt, und einem Gebiet eine kürzere Frist. Die Postleitzahl kommt aus dem Formular oder aus einer britischen Postleitzahl in der Nachricht."
+ "Give each person the postcode areas they cover, and give an area a shorter deadline. The postcode comes from the form, or from a UK postcode in the message.": "Geben Sie jeder Person die Postleitzahlgebiete, die sie abdeckt, und einem Gebiet eine kürzere Frist. Die Postleitzahl kommt aus dem Formular oder aus einer britischen Postleitzahl in der Nachricht.",
+ "One word or short phrase per line. Whole words only, so “burst” does not match “bursting”. Not counted after “not” or “no” (“not a burst pipe”), or when the message says “not urgent”, “no rush” or “just a quote”.": "Ein Wort oder eine kurze Wendung pro Zeile. Nur ganze Wörter, „burst“ passt also nicht auf „bursting“. Nicht gezählt nach „not“ oder „no“ („not a burst pipe“), oder wenn die Nachricht „not urgent“, „no rush“ oder „just a quote“ sagt.",
+ "Deadline (minutes)": "Frist (Minuten)"
 }

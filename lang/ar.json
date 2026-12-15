@@ -3654,7 +3654,6 @@
  "Gets every emergency first, if they are active and not away. Otherwise the normal routing rules pick someone.": "يستلم كل حالة طوارئ أولًا، إذا كان نشطًا وغير غائب. وإلا تختار قواعد التوزيع العادية شخصًا ما.",
  "Nobody, use the normal routing rules": "لا أحد، استخدم قواعد التوزيع العادية",
  "Emergency words": "كلمات الطوارئ",
- "One word or short phrase per line. Whole words only, so “burst” does not match “bursting”.": "كلمة أو عبارة قصيرة في كل سطر. كلمات كاملة فقط، لذا “burst” لا تطابق “bursting”.",
  "Emergency": "طوارئ",
  "The message says “:word”": "تقول الرسالة “:word”",
  "Emergency: the message says “:word”. It gets the emergency deadline, counted around the clock.": "طوارئ: تقول الرسالة “:word”. يحصل على موعد الطوارئ المحسوب على مدار الساعة.",
@@ -3673,5 +3672,7 @@
  "Postcode": "الرمز البريدي",
  "A lead owner is a person new leads are given to. HizFlow checks the postcode area, then the country, then the customer type, then who has the fewest leads today.": "المسؤول هو الشخص الذي تُسند إليه الاستفسارات الجديدة. يتحقق HizFlow من منطقة الرمز البريدي، ثم البلد، ثم نوع العميل، ثم من لديه أقل عدد من الاستفسارات اليوم.",
  "Areas": "المناطق",
- "Give each person the postcode areas they cover, and give an area a shorter deadline. The postcode comes from the form, or from a UK postcode in the message.": "أعطِ كل شخص مناطق الرموز البريدية التي يغطيها، وامنح منطقة ما موعدًا أقصر. يأتي الرمز البريدي من النموذج، أو من رمز بريدي بريطاني في الرسالة."
+ "Give each person the postcode areas they cover, and give an area a shorter deadline. The postcode comes from the form, or from a UK postcode in the message.": "أعطِ كل شخص مناطق الرموز البريدية التي يغطيها، وامنح منطقة ما موعدًا أقصر. يأتي الرمز البريدي من النموذج، أو من رمز بريدي بريطاني في الرسالة.",
+ "One word or short phrase per line. Whole words only, so “burst” does not match “bursting”. Not counted after “not” or “no” (“not a burst pipe”), or when the message says “not urgent”, “no rush” or “just a quote”.": "كلمة أو عبارة قصيرة في كل سطر. كلمات كاملة فقط، لذا “burst” لا تطابق “bursting”. لا تُحتسب بعد “not” أو “no” (“not a burst pipe”)، ولا عندما تقول الرسالة “not urgent” أو “no rush” أو “just a quote”.",
+ "Deadline (minutes)": "الموعد (بالدقائق)"
 }

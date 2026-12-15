@@ -53,6 +53,9 @@ class EmergencyLaneTest extends TestCase
         $this->assertNull($d->detect('We are bursting with ideas for a new bathroom'));
         $this->assertNull($d->detect('Quote for a new kitchen please'));
         $this->assertNull($d->detect(null));
+        $this->assertNull($d->detect('No heating problem, just a quote for a new boiler'));
+        $this->assertNull($d->detect('It is not a burst pipe, only a slow drain'));
+        $this->assertSame('no heating', $d->detect('We have had no heating since last night'));
 
         Setting::put('emergency.enabled', '0');
         $this->assertNull($d->detect('burst pipe'));
@@ -109,6 +112,9 @@ class EmergencyLaneTest extends TestCase
         $this->actingAs($admin)->put('/response-sla', $this->form(['emergency_enabled' => '1', 'emergency_minutes' => '0', 'emergency_words' => 'leak']))->assertSessionHasErrors('emergency_minutes');
         $this->actingAs($admin)->put('/response-sla', $this->form(['emergency_enabled' => '1', 'emergency_minutes' => '5', 'emergency_words' => '']))->assertSessionHasErrors('emergency_words');
         $this->actingAs($admin)->put('/response-sla', $this->form(['emergency_minutes' => '5', 'on_duty_owner_id' => '999999', 'emergency_words' => 'leak']))->assertSessionHasErrors('on_duty_owner_id');
+
+        // Two mistakes at once are both shown, each under its own field.
+        $this->actingAs($admin)->put('/response-sla', $this->form(['emergency_enabled' => '1', 'emergency_minutes' => '0', 'emergency_words' => '<script>']))->assertSessionHasErrors(['emergency_minutes', 'emergency_words']);
 
         // A client that does not send the emergency fields leaves them alone.
         $this->actingAs($admin)->put('/response-sla', $this->form())->assertRedirect('/response-sla');

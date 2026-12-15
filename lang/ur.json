@@ -3654,7 +3654,6 @@
  "Gets every emergency first, if they are active and not away. Otherwise the normal routing rules pick someone.": "ہر ایمرجنسی پہلے اسے ملتی ہے، اگر وہ فعال ہو اور غیر حاضر نہ ہو۔ ورنہ عام روٹنگ اصول کسی کو چنتے ہیں۔",
  "Nobody, use the normal routing rules": "کوئی نہیں، عام روٹنگ اصول استعمال کریں",
  "Emergency words": "ایمرجنسی الفاظ",
- "One word or short phrase per line. Whole words only, so “burst” does not match “bursting”.": "ہر لائن میں ایک لفظ یا مختصر جملہ۔ صرف پورے الفاظ، اس لیے “burst” سے “bursting” نہیں ملتا۔",
  "Emergency": "ایمرجنسی",
  "The message says “:word”": "پیغام میں لکھا ہے “:word”",
  "Emergency: the message says “:word”. It gets the emergency deadline, counted around the clock.": "ایمرجنسی: پیغام میں لکھا ہے “:word”۔ اسے ایمرجنسی کی آخری حد ملتی ہے، جو دن رات گنی جاتی ہے۔",
@@ -3673,5 +3672,7 @@
  "Postcode": "پوسٹ کوڈ",
  "A lead owner is a person new leads are given to. HizFlow checks the postcode area, then the country, then the customer type, then who has the fewest leads today.": "لیڈ کا ذمہ دار وہ شخص ہے جسے نئی لیڈز دی جاتی ہیں۔ HizFlow پہلے پوسٹ کوڈ علاقہ، پھر ملک، پھر گاہک کی قسم، پھر یہ دیکھتا ہے کہ آج کس کے پاس سب سے کم لیڈز ہیں۔",
  "Areas": "علاقے",
- "Give each person the postcode areas they cover, and give an area a shorter deadline. The postcode comes from the form, or from a UK postcode in the message.": "ہر شخص کو وہ پوسٹ کوڈ علاقے دیں جو وہ کور کرتا ہے، اور کسی علاقے کو کم وقت دیں۔ پوسٹ کوڈ فارم سے آتا ہے، یا پیغام میں لکھے برطانوی پوسٹ کوڈ سے۔"
+ "Give each person the postcode areas they cover, and give an area a shorter deadline. The postcode comes from the form, or from a UK postcode in the message.": "ہر شخص کو وہ پوسٹ کوڈ علاقے دیں جو وہ کور کرتا ہے، اور کسی علاقے کو کم وقت دیں۔ پوسٹ کوڈ فارم سے آتا ہے، یا پیغام میں لکھے برطانوی پوسٹ کوڈ سے۔",
+ "One word or short phrase per line. Whole words only, so “burst” does not match “bursting”. Not counted after “not” or “no” (“not a burst pipe”), or when the message says “not urgent”, “no rush” or “just a quote”.": "ہر لائن میں ایک لفظ یا مختصر جملہ۔ صرف پورے الفاظ، اس لیے “burst” سے “bursting” نہیں ملتا۔ “not” یا “no” کے بعد نہیں گنا جاتا (“not a burst pipe”)، نہ ہی جب پیغام میں “not urgent”، “no rush” یا “just a quote” لکھا ہو۔",
+ "Deadline (minutes)": "آخری حد (منٹ)"
 }

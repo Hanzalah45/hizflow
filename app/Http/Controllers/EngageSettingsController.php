@@ -34,7 +34,76 @@ class EngageSettingsController extends Controller
     public function update(Request $request, EngageSettings $settings): RedirectResponse
     {
 
-        $data = $request->validate([
+        $extra = [];   // errors found by the checks below, shown together with the field rules, each under its own field
+
+        if ($request->boolean('hours_enabled') && empty($request->input('hours_days'))) {
+            $extra['hours_days'] ??= 'Pick at least one working day, or switch business hours off.';
+        }
+
+        // Closed days: one date per line (commas and spaces also work), each as YYYY-MM-DD and a real calendar day.
+        $closed = [];
+        foreach (preg_split('/[\s,;]+/', trim((string) $request->input('closed_dates', '')), -1, PREG_SPLIT_NO_EMPTY) as $day) {
+            if (! preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $day, $m) || ! checkdate((int) $m[2], (int) $m[3], (int) $m[1])) {
+                $extra['closed_dates'] ??= "“{$day}” is not a date. Write each closed day as YYYY-MM-DD, for example 2026-12-25.";
+                continue;
+            }
+            $closed[$day] = $day;
+        }
+        if (count($closed) > 120) {
+            $extra['closed_dates'] ??= 'That is more than 120 closed days. Keep this list to the days that matter this year.';
+        }
+        ksort($closed);
+
+        // Emergency words: one word or short phrase per line, letters, numbers, spaces, hyphens and apostrophes, 2 to 40 characters each.
+        $words = [];
+        foreach (preg_split('/\R/u', (string) $request->input('emergency_words', '')) as $line) {
+            $word = mb_strtolower(trim(preg_replace('/\s+/u', ' ', $line)));
+            if ($word === '') {
+                continue;
+            }
+            if (mb_strlen($word) < 2 || mb_strlen($word) > 40 || ! preg_match("/^[\\p{L}\\p{N}][\\p{L}\\p{N} '’-]*$/u", $word)) {
+                $extra['emergency_words'] ??= "“{$word}” cannot be used. Write one word or short phrase per line, 2 to 40 letters, numbers, spaces, hyphens or apostrophes.";
+                continue;
+            }
+            $words[$word] = $word;
+        }
+        if (count($words) > 100) {
+            $extra['emergency_words'] ??= 'Keep the list to 100 words or phrases.';
+        }
+        // Area deadlines: one rule per line, "M, SK4 = 10". Areas are postcode areas or districts (letters and digits, up to 8), minutes 1 to 10,080.
+        $areaRules = [];
+        foreach (preg_split('/\R/u', (string) $request->input('area_deadlines', '')) as $n => $line) {
+            if (trim($line) === '') {
+                continue;
+            }
+            if (! preg_match('/^\s*([A-Za-z0-9 ,]+?)\s*=\s*(\d{1,5})\s*$/', $line, $m)) {
+                $extra['area_deadlines'] ??= 'Line '.($n + 1).' is not a rule. Write areas, then = and the minutes, for example: M, SK4 = 10';
+                continue;
+            }
+            $areas = array_values(array_filter(array_map(fn ($a) => strtoupper(preg_replace('/\s+/', '', $a)), explode(',', $m[1]))));
+            foreach ($areas as $a) {
+                if (! preg_match('/^[A-Z0-9]{1,8}$/', $a)) {
+                    $extra['area_deadlines'] ??= "“{$a}” on line ".($n + 1).' is not a postcode area. Use letters and digits only, up to 8, for example M or SK4.';
+                    continue 2;
+                }
+            }
+            $minutes = (int) $m[2];
+            if ($areas === [] || $minutes < 1 || $minutes > 10080) {
+                $extra['area_deadlines'] ??= 'Line '.($n + 1).' needs at least one area and 1 to 10,080 minutes.';
+                continue;
+            }
+            $areaRules[] = implode(', ', $areas).' = '.$minutes;
+        }
+        if (count($areaRules) > 50) {
+            $extra['area_deadlines'] ??= 'Keep the list to 50 rules.';
+        }
+
+        $withEmergency = $request->has('emergency_minutes');   // the form always sends it; an older client that does not leaves emergencies as they are
+        if ($withEmergency && $request->boolean('emergency_enabled') && $words === []) {
+            $extra['emergency_words'] ??= 'Add at least one word, or switch emergencies off.';
+        }
+
+        $validator = \Illuminate\Support\Facades\Validator::make($request->all(), [
             'minutes_hot' => ['required', 'integer', 'min:1', 'max:1440'], 'minutes_warm' => ['required', 'integer', 'min:1', 'max:2880', 'gte:minutes_hot'],
             'minutes_cold' => ['required', 'integer', 'min:1', 'max:10080', 'gte:minutes_warm'], 'fast_track_minutes' => ['required', 'integer', 'min:1', 'max:240', 'lte:minutes_hot'],
             'second_level_minutes' => ['required', 'integer', 'min:1', 'max:1440'], 'manager_email' => ['required', 'email', 'max:190'],
@@ -58,68 +127,14 @@ class EngageSettingsController extends Controller
             'hours_start' => 'start of the working day', 'hours_end' => 'end of the working day', 'hours_timezone' => 'working hours time zone', 'brand' => 'name used in messages', 'closed_dates' => 'closed days',
             'emergency_minutes' => 'emergency deadline (minutes)', 'emergency_words' => 'emergency words', 'on_duty_owner_id' => 'on-duty person', 'area_deadlines' => 'area deadlines',
         ]);
-
-        if ($request->boolean('hours_enabled') && empty($data['hours_days'])) {
-            return back()->withInput()->withErrors(['hours_days' => 'Pick at least one working day, or switch business hours off.']);
-        }
-
-        // Closed days: one date per line (commas and spaces also work), each as YYYY-MM-DD and a real calendar day.
-        $closed = [];
-        foreach (preg_split('/[\s,;]+/', trim((string) $request->input('closed_dates', '')), -1, PREG_SPLIT_NO_EMPTY) as $day) {
-            if (! preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $day, $m) || ! checkdate((int) $m[2], (int) $m[3], (int) $m[1])) {
-                return back()->withInput()->withErrors(['closed_dates' => "“{$day}” is not a date. Write each closed day as YYYY-MM-DD, for example 2026-12-25."]);
-            }
-            $closed[$day] = $day;
-        }
-        if (count($closed) > 120) {
-            return back()->withInput()->withErrors(['closed_dates' => 'That is more than 120 closed days. Keep this list to the days that matter this year.']);
-        }
-        ksort($closed);
-
-        // Emergency words: one word or short phrase per line, letters, numbers, spaces, hyphens and apostrophes, 2 to 40 characters each.
-        $words = [];
-        foreach (preg_split('/\R/u', (string) $request->input('emergency_words', '')) as $line) {
-            $word = mb_strtolower(trim(preg_replace('/\s+/u', ' ', $line)));
-            if ($word === '') {
-                continue;
-            }
-            if (mb_strlen($word) < 2 || mb_strlen($word) > 40 || ! preg_match("/^[\\p{L}\\p{N}][\\p{L}\\p{N} '’-]*$/u", $word)) {
-                return back()->withInput()->withErrors(['emergency_words' => "“{$word}” cannot be used. Write one word or short phrase per line, 2 to 40 letters, numbers, spaces, hyphens or apostrophes."]);
-            }
-            $words[$word] = $word;
-        }
-        if (count($words) > 100) {
-            return back()->withInput()->withErrors(['emergency_words' => 'Keep the list to 100 words or phrases.']);
-        }
-        // Area deadlines: one rule per line, "M, SK4 = 10". Areas are postcode areas or districts (letters and digits, up to 8), minutes 1 to 10,080.
-        $areaRules = [];
-        foreach (preg_split('/\R/u', (string) $request->input('area_deadlines', '')) as $n => $line) {
-            if (trim($line) === '') {
-                continue;
-            }
-            if (! preg_match('/^\s*([A-Za-z0-9 ,]+?)\s*=\s*(\d{1,5})\s*$/', $line, $m)) {
-                return back()->withInput()->withErrors(['area_deadlines' => 'Line '.($n + 1).' is not a rule. Write areas, then = and the minutes, for example: M, SK4 = 10']);
-            }
-            $areas = array_values(array_filter(array_map(fn ($a) => strtoupper(preg_replace('/\s+/', '', $a)), explode(',', $m[1]))));
-            foreach ($areas as $a) {
-                if (! preg_match('/^[A-Z0-9]{1,8}$/', $a)) {
-                    return back()->withInput()->withErrors(['area_deadlines' => "“{$a}” on line ".($n + 1).' is not a postcode area. Use letters and digits only, up to 8, for example M or SK4.']);
+        $validator->after(function ($v) use (&$extra) {
+            foreach ($extra as $field => $message) {
+                if (! $v->errors()->has($field)) {
+                    $v->errors()->add($field, $message);
                 }
             }
-            $minutes = (int) $m[2];
-            if ($areas === [] || $minutes < 1 || $minutes > 10080) {
-                return back()->withInput()->withErrors(['area_deadlines' => 'Line '.($n + 1).' needs at least one area and 1 to 10,080 minutes.']);
-            }
-            $areaRules[] = implode(', ', $areas).' = '.$minutes;
-        }
-        if (count($areaRules) > 50) {
-            return back()->withInput()->withErrors(['area_deadlines' => 'Keep the list to 50 rules.']);
-        }
-
-        $withEmergency = $request->has('emergency_minutes');   // the form always sends it; an older client that does not leaves emergencies as they are
-        if ($withEmergency && $request->boolean('emergency_enabled') && $words === []) {
-            return back()->withInput()->withErrors(['emergency_words' => 'Add at least one word, or switch emergencies off.']);
-        }
+        });
+        $data = $validator->validate();
 
         $settings->save([
             'sla.minutes.hot' => $data['minutes_hot'], 'sla.minutes.warm' => $data['minutes_warm'], 'sla.minutes.cold' => $data['minutes_cold'],

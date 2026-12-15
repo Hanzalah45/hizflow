@@ -3654,7 +3654,6 @@
  "Gets every emergency first, if they are active and not away. Otherwise the normal routing rules pick someone.": "Gets every emergency first, if they are active and not away. Otherwise the normal routing rules pick someone.",
  "Nobody, use the normal routing rules": "Nobody, use the normal routing rules",
  "Emergency words": "Emergency words",
- "One word or short phrase per line. Whole words only, so “burst” does not match “bursting”.": "One word or short phrase per line. Whole words only, so “burst” does not match “bursting”.",
  "Emergency": "Emergency",
  "The message says “:word”": "The message says “:word”",
  "Emergency: the message says “:word”. It gets the emergency deadline, counted around the clock.": "Emergency: the message says “:word”. It gets the emergency deadline, counted around the clock.",
@@ -3673,5 +3672,7 @@
  "Postcode": "Postcode",
  "A lead owner is a person new leads are given to. HizFlow checks the postcode area, then the country, then the customer type, then who has the fewest leads today.": "A lead owner is a person new leads are given to. HizFlow checks the postcode area, then the country, then the customer type, then who has the fewest leads today.",
  "Areas": "Areas",
- "Give each person the postcode areas they cover, and give an area a shorter deadline. The postcode comes from the form, or from a UK postcode in the message.": "Give each person the postcode areas they cover, and give an area a shorter deadline. The postcode comes from the form, or from a UK postcode in the message."
+ "Give each person the postcode areas they cover, and give an area a shorter deadline. The postcode comes from the form, or from a UK postcode in the message.": "Give each person the postcode areas they cover, and give an area a shorter deadline. The postcode comes from the form, or from a UK postcode in the message.",
+ "One word or short phrase per line. Whole words only, so “burst” does not match “bursting”. Not counted after “not” or “no” (“not a burst pipe”), or when the message says “not urgent”, “no rush” or “just a quote”.": "One word or short phrase per line. Whole words only, so “burst” does not match “bursting”. Not counted after “not” or “no” (“not a burst pipe”), or when the message says “not urgent”, “no rush” or “just a quote”.",
+ "Deadline (minutes)": "Deadline (minutes)"
 }

@@ -3654,7 +3654,6 @@
  "Gets every emergency first, if they are active and not away. Otherwise the normal routing rules pick someone.": "हर इमरजेंसी पहले इसे मिलती है, अगर वह सक्रिय है और छुट्टी पर नहीं। वरना सामान्य रूटिंग नियम किसी को चुनते हैं।",
  "Nobody, use the normal routing rules": "कोई नहीं, सामान्य रूटिंग नियम इस्तेमाल करें",
  "Emergency words": "इमरजेंसी शब्द",
- "One word or short phrase per line. Whole words only, so “burst” does not match “bursting”.": "हर लाइन में एक शब्द या छोटा वाक्यांश। सिर्फ़ पूरे शब्द, इसलिए “burst” से “bursting” मेल नहीं खाता।",
  "Emergency": "इमरजेंसी",
  "The message says “:word”": "संदेश में लिखा है “:word”",
  "Emergency: the message says “:word”. It gets the emergency deadline, counted around the clock.": "इमरजेंसी: संदेश में लिखा है “:word”। इसे इमरजेंसी की समय सीमा मिलती है, जो दिन-रात गिनी जाती है।",
@@ -3673,5 +3672,7 @@
  "Postcode": "पोस्टकोड",
  "A lead owner is a person new leads are given to. HizFlow checks the postcode area, then the country, then the customer type, then who has the fewest leads today.": "लीड का ज़िम्मेदार वह व्यक्ति है जिसे नई लीड दी जाती हैं। HizFlow पहले पोस्टकोड इलाका, फिर देश, फिर ग्राहक का प्रकार, फिर देखता है कि आज किसके पास सबसे कम लीड हैं।",
  "Areas": "इलाके",
- "Give each person the postcode areas they cover, and give an area a shorter deadline. The postcode comes from the form, or from a UK postcode in the message.": "हर व्यक्ति को वे पोस्टकोड इलाके दें जो वह कवर करता है, और किसी इलाके को कम समय सीमा दें। पोस्टकोड फ़ॉर्म से आता है, या संदेश में लिखे UK पोस्टकोड से।"
+ "Give each person the postcode areas they cover, and give an area a shorter deadline. The postcode comes from the form, or from a UK postcode in the message.": "हर व्यक्ति को वे पोस्टकोड इलाके दें जो वह कवर करता है, और किसी इलाके को कम समय सीमा दें। पोस्टकोड फ़ॉर्म से आता है, या संदेश में लिखे UK पोस्टकोड से।",
+ "One word or short phrase per line. Whole words only, so “burst” does not match “bursting”. Not counted after “not” or “no” (“not a burst pipe”), or when the message says “not urgent”, “no rush” or “just a quote”.": "हर लाइन में एक शब्द या छोटा वाक्यांश। सिर्फ़ पूरे शब्द, इसलिए “burst” से “bursting” मेल नहीं खाता। “not” या “no” के बाद नहीं गिना जाता (“not a burst pipe”), न ही जब संदेश में “not urgent”, “no rush” या “just a quote” लिखा हो।",
+ "Deadline (minutes)": "समय सीमा (मिनट)"
 }

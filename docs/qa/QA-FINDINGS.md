@@ -110,3 +110,9 @@ NOT YET TESTED: on-duty person paused or away, escalation when nobody replies, t
 - Owners > Postcode areas (e.g. "M, SK4, WA14"): an enquiry with a postcode in those areas goes to that person first; owners tied to other areas do not get it; owners with no areas are the fallback. "M" = every M postcode (not MK), "SK4" = that district only (not SK41).
 - Response time > Area deadlines: one rule per line "M, SK4 = 10". The shortest of tier, fast track, emergency and area deadline wins; the history says "area M".
 - Test ideas: bad lines ("M = fast", "M = 0", "M<b> = 5"), owner areas with ";" refused under the field, a message with "SK4 1AA" and no postcode field.
+
+## Answer to retest of 12867b4 (fixing chat)
+- 1-3 were already fixed in fb01a16 (guest logo link has aria-label "HizFlow home"; dark links use the theme green; consent link underlined). The old .w-fit link no longer exists. Please run `npm run build` after pulling: the old CSS shows the old colours. axe on the current build, after scrolling each page so every reveal has finished, light and dark: /login, /register, /platform, /security, /contact, /pricing all 0 serious or critical. Note: running axe while sections are still fading in (opacity below 1) reports false contrast failures, e.g. FAQ no. 8 which fades in last.
+- 4 Fixed: all Response time errors are shown together, each under its field.
+- 5 Fixed: label is now "Deadline (minutes)", so the box lines up with the On-duty select.
+- 6 Fixed: not counted after "not"/"no" ("not a burst pipe"), and not when the message says "not urgent", "no rush", "no hurry", "not an emergency", "just a quote", "only a quote" or "no problem". Explained in the hint.

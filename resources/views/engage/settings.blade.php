@@ -39,7 +39,7 @@
                     <p class="mt-1 max-w-2xl text-[12.5px] text-ink-3">{{ __('When a message uses one of these words, like “burst pipe” or “locked out”, the enquiry gets the emergency deadline, counted around the clock, and goes to the on-duty person. The manager is always told.') }}</p>
                     <label class="{{ $box }} mt-4"><input type="checkbox" id="emergency_enabled" name="emergency_enabled" value="1" class="{{ $chk }}" @checked(session()->hasOldInput() ? old('emergency_enabled') : $emergency['enabled'])>{{ __('Treat these words as emergencies') }}</label>
                     <div class="mt-4 grid max-w-3xl gap-5 sm:grid-cols-3">
-                        <x-ui.f-input name="emergency_minutes" label="{{ __('Emergency deadline (minutes)') }}" type="number" required min="1" max="60" step="1" inputmode="numeric" :value="$emergency['minutes']" hint="{{ __('1 to 60. Night and weekend minutes count too.') }}"/>
+                        <x-ui.f-input name="emergency_minutes" label="{{ __('Deadline (minutes)') }}" type="number" required min="1" max="60" step="1" inputmode="numeric" :value="$emergency['minutes']" hint="{{ __('1 to 60. Night and weekend minutes count too.') }}"/>
                         <div class="sm:col-span-2">
                             <x-ui.f-select name="on_duty_owner_id" label="{{ __('On-duty person') }}" hint="{{ __('Gets every emergency first, if they are active and not away. Otherwise the normal routing rules pick someone.') }}">
                                 <option value="">{{ __('Nobody, use the normal routing rules') }}</option>
@@ -48,7 +48,7 @@
                                 @endforeach
                             </x-ui.f-select>
                         </div>
-                        <div class="sm:col-span-3"><x-ui.f-area name="emergency_words" label="{{ __('Emergency words') }}" :value="$emergency['words']" rows="5" maxlength="3000" hint="{{ __('One word or short phrase per line. Whole words only, so “burst” does not match “bursting”.') }}"/></div>
+                        <div class="sm:col-span-3"><x-ui.f-area name="emergency_words" label="{{ __('Emergency words') }}" :value="$emergency['words']" rows="5" maxlength="3000" hint="{{ __('One word or short phrase per line. Whole words only, so “burst” does not match “bursting”. Not counted after “not” or “no” (“not a burst pipe”), or when the message says “not urgent”, “no rush” or “just a quote”.') }}"/></div>
                     </div>
                 </section>
 
