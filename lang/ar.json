@@ -3681,5 +3681,18 @@
  "One rule per line: postcode areas, then = and the minutes. Letters alone cover the whole area (“M” is every postcode starting M, but not MK); “SK4” is one district. Each area in one rule only. The shortest deadline that applies wins.": "قاعدة واحدة في كل سطر: مناطق الرموز البريدية، ثم = والدقائق. الحروف وحدها تغطي المنطقة كلها (“M” تعني كل رمز يبدأ بـ M، وليس MK)؛ و“SK4” منطقة واحدة. كل منطقة في قاعدة واحدة فقط. يُطبَّق أقصر موعد منطبق.",
  "Optional. Enquiries with a postcode in these areas go to this person first; enquiries from other areas do not. Letters alone cover the whole area (“M” is every postcode starting M, but not MK); “SK4” is one district. Leave empty to take any area.": "اختياري. الاستفسارات ذات الرمز البريدي في هذه المناطق تذهب إلى هذا الشخص أولًا، أما المناطق الأخرى فلا. الحروف وحدها تغطي المنطقة كلها (“M” تعني كل رمز يبدأ بـ M، وليس MK)؛ و“SK4” منطقة واحدة. اتركه فارغًا لتولي أي منطقة.",
  "Optional. Used for area rules.": "اختياري. يُستخدم لقواعد المناطق.",
- "Use letters, numbers, spaces and hyphens only, for example M14 5RT.": "أحرف وأرقام ومسافات وشرطات فقط، مثل M14 5RT."
+ "Use letters, numbers, spaces and hyphens only, for example M14 5RT.": "أحرف وأرقام ومسافات وشرطات فقط، مثل M14 5RT.",
+ "Enter the full address of the page, starting with https://, for example https://www.your-website.com/contact.": "أدخل العنوان الكامل للصفحة، بدءًا بـ https://، مثل https://www.your-website.com/contact.",
+ "The page address can be at most 300 characters.": "يمكن أن يكون عنوان الصفحة 300 حرف على الأكثر.",
+ "That address is not a public web page HizFlow can open.": "هذا العنوان ليس صفحة ويب عامة يمكن لـ HizFlow فتحها.",
+ "Your form was found on the page.": "تم العثور على نموذجك في الصفحة.",
+ "Not found: :reason": "غير موجود: :reason",
+ "Page with the form (optional)": "الصفحة التي بها النموذج (اختياري)",
+ "HizFlow opens this page every six hours and checks your form is still on it. If a website change removes it, the admins get an email the same day.": "يفتح HizFlow هذه الصفحة كل ست ساعات ويتحقق من أن نموذجك ما زال عليها. إذا أزاله تغيير في الموقع، يتلقى المسؤولون بريدًا في اليوم نفسه.",
+ "Form found on the page, checked :when.": "تم العثور على النموذج في الصفحة، تم التحقق :when.",
+ "Not found, checked :when: :reason": "غير موجود، تم التحقق :when: :reason",
+ "Check the page now": "تحقق من الصفحة الآن",
+ "Checking…": "جارٍ التحقق…",
+ "Source watch": "مراقبة المصادر",
+ "A source that goes quiet for longer than usual, starts refusing enquiries, or whose website form disappears from its page is flagged, and the admins are emailed.": "المصدر الذي يصمت أطول من المعتاد، أو يبدأ برفض الاستفسارات، أو يختفي نموذج موقعه من صفحته، يتم تمييزه ويتلقى المسؤولون بريدًا."
 }

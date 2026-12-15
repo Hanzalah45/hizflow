@@ -98,6 +98,7 @@
                 <h2>{{ __('See where enquiries wait') }}</h2>
                 <ul class="checks">
                     <li><b>{{ __('Speed to lead') }}.</b> {{ __('Median time to first contact and the share answered within the deadline.') }}</li>
+                    <li><b>{{ __('Source watch') }}.</b> {{ __('A source that goes quiet for longer than usual, starts refusing enquiries, or whose website form disappears from its page is flagged, and the admins are emailed.') }}</li>
                     <li><b>{{ __('Needs attention') }}.</b> {{ __('Enquiries that failed to sync, are retrying or are held, in one count.') }}</li>
                     <li><b>{{ __('The funnel') }}.</b> {{ __('Received, qualified, routed and saved in the CRM, so a drop is visible where it happens.') }}</li>
                 </ul>

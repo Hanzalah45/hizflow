@@ -3681,5 +3681,18 @@
  "One rule per line: postcode areas, then = and the minutes. Letters alone cover the whole area (“M” is every postcode starting M, but not MK); “SK4” is one district. Each area in one rule only. The shortest deadline that applies wins.": "Eine Regel pro Zeile: Postleitzahlgebiete, dann = und die Minuten. Nur Buchstaben decken das ganze Gebiet ab („M“ ist jede Postleitzahl mit M, aber nicht MK); „SK4“ ist ein Bezirk. Jedes Gebiet nur in einer Regel. Die kürzeste passende Frist gilt.",
  "Optional. Enquiries with a postcode in these areas go to this person first; enquiries from other areas do not. Letters alone cover the whole area (“M” is every postcode starting M, but not MK); “SK4” is one district. Leave empty to take any area.": "Optional. Anfragen mit einer Postleitzahl in diesen Gebieten gehen zuerst an diese Person, Anfragen aus anderen Gebieten nicht. Nur Buchstaben decken das ganze Gebiet ab („M“ ist jede Postleitzahl mit M, aber nicht MK); „SK4“ ist ein Bezirk. Leer lassen, um jedes Gebiet zu übernehmen.",
  "Optional. Used for area rules.": "Optional. Wird für Gebietsregeln genutzt.",
- "Use letters, numbers, spaces and hyphens only, for example M14 5RT.": "Nur Buchstaben, Ziffern, Leerzeichen und Bindestriche, zum Beispiel M14 5RT."
+ "Use letters, numbers, spaces and hyphens only, for example M14 5RT.": "Nur Buchstaben, Ziffern, Leerzeichen und Bindestriche, zum Beispiel M14 5RT.",
+ "Enter the full address of the page, starting with https://, for example https://www.your-website.com/contact.": "Geben Sie die vollständige Adresse der Seite ein, beginnend mit https://, zum Beispiel https://www.your-website.com/contact.",
+ "The page address can be at most 300 characters.": "Die Seitenadresse darf höchstens 300 Zeichen lang sein.",
+ "That address is not a public web page HizFlow can open.": "Diese Adresse ist keine öffentliche Webseite, die HizFlow öffnen kann.",
+ "Your form was found on the page.": "Ihr Formular wurde auf der Seite gefunden.",
+ "Not found: :reason": "Nicht gefunden: :reason",
+ "Page with the form (optional)": "Seite mit dem Formular (optional)",
+ "HizFlow opens this page every six hours and checks your form is still on it. If a website change removes it, the admins get an email the same day.": "HizFlow öffnet diese Seite alle sechs Stunden und prüft, ob Ihr Formular noch darauf ist. Entfernt eine Website-Änderung es, bekommen die Admins am selben Tag eine E-Mail.",
+ "Form found on the page, checked :when.": "Formular auf der Seite gefunden, geprüft :when.",
+ "Not found, checked :when: :reason": "Nicht gefunden, geprüft :when: :reason",
+ "Check the page now": "Seite jetzt prüfen",
+ "Checking…": "Wird geprüft…",
+ "Source watch": "Quellen-Überwachung",
+ "A source that goes quiet for longer than usual, starts refusing enquiries, or whose website form disappears from its page is flagged, and the admins are emailed.": "Eine Quelle, die länger als üblich still ist, Anfragen ablehnt oder deren Website-Formular von der Seite verschwindet, wird markiert, und die Admins bekommen eine E-Mail."
 }

@@ -3681,5 +3681,18 @@
  "One rule per line: postcode areas, then = and the minutes. Letters alone cover the whole area (“M” is every postcode starting M, but not MK); “SK4” is one district. Each area in one rule only. The shortest deadline that applies wins.": "One rule per line: postcode areas, then = and the minutes. Letters alone cover the whole area (“M” is every postcode starting M, but not MK); “SK4” is one district. Each area in one rule only. The shortest deadline that applies wins.",
  "Optional. Enquiries with a postcode in these areas go to this person first; enquiries from other areas do not. Letters alone cover the whole area (“M” is every postcode starting M, but not MK); “SK4” is one district. Leave empty to take any area.": "Optional. Enquiries with a postcode in these areas go to this person first; enquiries from other areas do not. Letters alone cover the whole area (“M” is every postcode starting M, but not MK); “SK4” is one district. Leave empty to take any area.",
  "Optional. Used for area rules.": "Optional. Used for area rules.",
- "Use letters, numbers, spaces and hyphens only, for example M14 5RT.": "Use letters, numbers, spaces and hyphens only, for example M14 5RT."
+ "Use letters, numbers, spaces and hyphens only, for example M14 5RT.": "Use letters, numbers, spaces and hyphens only, for example M14 5RT.",
+ "Enter the full address of the page, starting with https://, for example https://www.your-website.com/contact.": "Enter the full address of the page, starting with https://, for example https://www.your-website.com/contact.",
+ "The page address can be at most 300 characters.": "The page address can be at most 300 characters.",
+ "That address is not a public web page HizFlow can open.": "That address is not a public web page HizFlow can open.",
+ "Your form was found on the page.": "Your form was found on the page.",
+ "Not found: :reason": "Not found: :reason",
+ "Page with the form (optional)": "Page with the form (optional)",
+ "HizFlow opens this page every six hours and checks your form is still on it. If a website change removes it, the admins get an email the same day.": "HizFlow opens this page every six hours and checks your form is still on it. If a website change removes it, the admins get an email the same day.",
+ "Form found on the page, checked :when.": "Form found on the page, checked :when.",
+ "Not found, checked :when: :reason": "Not found, checked :when: :reason",
+ "Check the page now": "Check the page now",
+ "Checking…": "Checking…",
+ "Source watch": "Source watch",
+ "A source that goes quiet for longer than usual, starts refusing enquiries, or whose website form disappears from its page is flagged, and the admins are emailed.": "A source that goes quiet for longer than usual, starts refusing enquiries, or whose website form disappears from its page is flagged, and the admins are emailed."
 }

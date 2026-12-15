@@ -3681,5 +3681,18 @@
  "One rule per line: postcode areas, then = and the minutes. Letters alone cover the whole area (“M” is every postcode starting M, but not MK); “SK4” is one district. Each area in one rule only. The shortest deadline that applies wins.": "हर लाइन में एक नियम: पोस्टकोड इलाके, फिर = और मिनट। सिर्फ़ अक्षर पूरे इलाके को कवर करते हैं (“M” यानी M से शुरू होने वाला हर पोस्टकोड, पर MK नहीं); “SK4” एक डिस्ट्रिक्ट है। हर इलाका सिर्फ़ एक नियम में। जो सबसे कम समय लागू हो, वही माना जाता है।",
  "Optional. Enquiries with a postcode in these areas go to this person first; enquiries from other areas do not. Letters alone cover the whole area (“M” is every postcode starting M, but not MK); “SK4” is one district. Leave empty to take any area.": "वैकल्पिक। इन इलाकों के पोस्टकोड वाली पूछताछ पहले इस व्यक्ति को जाती है; दूसरे इलाकों की नहीं। सिर्फ़ अक्षर पूरे इलाके को कवर करते हैं (“M” यानी M से शुरू होने वाला हर पोस्टकोड, पर MK नहीं); “SK4” एक डिस्ट्रिक्ट है। हर इलाका लेने के लिए खाली छोड़ें।",
  "Optional. Used for area rules.": "वैकल्पिक। इलाके के नियमों के लिए इस्तेमाल होता है।",
- "Use letters, numbers, spaces and hyphens only, for example M14 5RT.": "सिर्फ़ अक्षर, अंक, स्पेस और हाइफ़न, जैसे M14 5RT।"
+ "Use letters, numbers, spaces and hyphens only, for example M14 5RT.": "सिर्फ़ अक्षर, अंक, स्पेस और हाइफ़न, जैसे M14 5RT।",
+ "Enter the full address of the page, starting with https://, for example https://www.your-website.com/contact.": "पेज का पूरा पता लिखें, https:// से शुरू, जैसे https://www.your-website.com/contact।",
+ "The page address can be at most 300 characters.": "पेज का पता अधिकतम 300 अक्षर का हो सकता है।",
+ "That address is not a public web page HizFlow can open.": "यह पता कोई सार्वजनिक वेब पेज नहीं है जिसे HizFlow खोल सके।",
+ "Your form was found on the page.": "आपका फ़ॉर्म पेज पर मिल गया।",
+ "Not found: :reason": "नहीं मिला: :reason",
+ "Page with the form (optional)": "फ़ॉर्म वाला पेज (वैकल्पिक)",
+ "HizFlow opens this page every six hours and checks your form is still on it. If a website change removes it, the admins get an email the same day.": "HizFlow हर छह घंटे यह पेज खोलकर देखता है कि आपका फ़ॉर्म अब भी उस पर है। अगर वेबसाइट में बदलाव से वह हट जाए, तो एडमिन को उसी दिन ईमेल मिलता है।",
+ "Form found on the page, checked :when.": "फ़ॉर्म पेज पर मिला, :when जाँचा गया।",
+ "Not found, checked :when: :reason": "नहीं मिला, :when जाँचा गया: :reason",
+ "Check the page now": "पेज अभी जाँचें",
+ "Checking…": "जाँच हो रही है…",
+ "Source watch": "सोर्स की निगरानी",
+ "A source that goes quiet for longer than usual, starts refusing enquiries, or whose website form disappears from its page is flagged, and the admins are emailed.": "जो सोर्स सामान्य से ज़्यादा देर चुप रहे, पूछताछ ठुकराने लगे, या जिसका वेबसाइट फ़ॉर्म पेज से गायब हो जाए, उस पर निशान लगता है और एडमिन को ईमेल जाता है।"
 }

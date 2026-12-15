@@ -294,3 +294,11 @@ Full suite at 40a6714: 1544/1544 passed. Front-end build passes.
 - Deploy note: the branch adds 2 migrations (emergency columns on leads, postcode and owner areas). Both are additive. Run them on the live database when this goes to main.
 
 No open bugs. Not tested: Zoom webhook, the Today page listing emergency leads.
+
+## Feature 3 built: lead-capture monitor (branch qa-fixes) - please test
+- Sources > Connect > Website form: new "Page with the form (optional)". HizFlow opens it every six hours (sources:check-pages) and checks the page still contains this source's form address (/api/v1/forms/<slug>). Result under the field ("Form found on the page, checked 2 hours ago" / "Not found, checked ...: <reason>") and a "Check the page now" button (admins).
+- Reasons: the page answers 404/500, the page opens but the form is gone, no answer, too many redirects, not a public page.
+- Safety: only http/https public addresses; localhost, private networks, link-local (169.254.x) and user:password URLs are refused when saving and when following a redirect; 10 s timeout, 2 redirects, 2 MB read.
+- A missing form makes the source "broken" (Lead sources, Today, and the hourly admin email "Lead source needs attention", once per 3 days).
+- Quiet rule is now per source: three times its usual gap between leads, at least 24 hours and at most 72 (a source with 4 a day is flagged after 24 h silence; a slow one after 72 h as before).
+- Test ideas: save "http://localhost/x" or "http://10.0.0.1" (error under the field), a page without the form, a redirect to 127.0.0.1, the Check now button as admin and as member (no button).

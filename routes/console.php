@@ -13,6 +13,7 @@ Schedule::command('leads:sync-pending')->everyMinute()->withoutOverlapping(10);
 // Speed to lead: escalate leads whose first-response deadline passed.
 Schedule::command('sla:check')->everyMinute()->withoutOverlapping(10);
 // Connection watch: tell admins when a lead source is broken or has gone quiet (a silent failure would make the missed-lead report lie).
+Schedule::command('sources:check-pages')->everySixHours()->withoutOverlapping(30);   // before the watch, so a missing form is reported in the same hour
 Schedule::command('sources:watch')->hourly()->withoutOverlapping(10);
 // The Monday report: runs every hour and sends only on Monday morning in each workspace's own time, once a week.
 Schedule::command('report:monday')->hourly()->withoutOverlapping(10);

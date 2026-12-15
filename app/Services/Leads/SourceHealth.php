@@ -49,6 +49,11 @@ class SourceHealth
             return ['state' => 'broken', 'text' => $this->failureText($s), 'problem' => true];
         }
 
+        // The website form's own page no longer shows the form (checked every six hours when the page is set): no lead can arrive from it.
+        if ($s->form_enabled && $s->form_page_url && $s->page_check_ok === false && $s->page_checked_at?->gt(now()->subDays(2))) {
+            return ['state' => 'broken', 'text' => 'Website form not found: '.$s->page_check_error.' Checked '.$s->page_checked_at->diffForHumans().'.', 'problem' => true];
+        }
+
         // Refused by the sender's own mistake or by a stranger (wrong key, wrong website): shown as a notice, never as an alarm, because anyone can cause it.
         $refused = WebhookDelivery::where('lead_source_id', $s->id)->where('created_at', '>=', now()->subDay())->where(fn ($q) => $q->where('outcome', 'like', '%wrong_key')->orWhere('outcome', 'like', '%wrong_site'))->count();
         if ($refused > 0) {
@@ -61,11 +66,16 @@ class SourceHealth
                 : ['state' => 'waiting', 'text' => 'Ready. Waiting for the first lead.', 'problem' => false];
         }
 
-        $quietFrom = now()->subHours(self::QUIET_HOURS);
-        if ($lastLead->lt($quietFrom)) {
-            $before = Lead::where('lead_source_id', $s->id)->where('received_at', '>=', $quietFrom->copy()->subDays(28))->where('received_at', '<', $quietFrom)->count();
-            if ($before >= self::BUSY_LEADS) {
-                $perWeek = max(1, (int) round($before / 4));
+        // Quiet for longer than this source's own rhythm: a busy source (several a day) is flagged after 24 hours, a slower one after up to
+        // 72 hours. "Usual" is three times the average gap between leads over the four weeks before.
+        $usual = Lead::where('lead_source_id', $s->id)->where('received_at', '>=', $lastLead->copy()->subDays(28))->where('received_at', '<=', $lastLead)->count();
+        if ($usual >= self::BUSY_LEADS) {
+            // the span the leads really cover (at least a week), so a source that started two weeks ago is not read as half as busy
+            $first = \Illuminate\Support\Carbon::parse(Lead::where('lead_source_id', $s->id)->where('received_at', '>=', $lastLead->copy()->subDays(28))->min('received_at'));
+            $gapHours = max(7 * 24, $first->diffInHours($lastLead)) / $usual;
+            $quietHours = (int) min(self::QUIET_HOURS, max(24, ceil($gapHours * 3)));
+            if ($lastLead->lt(now()->subHours($quietHours))) {
+                $perWeek = max(1, (int) round($usual / 4));
 
                 return ['state' => 'quiet', 'text' => 'No lead for '.$this->days($lastLead).'. It usually brings about '.$perWeek.' a week.', 'problem' => true];
             }

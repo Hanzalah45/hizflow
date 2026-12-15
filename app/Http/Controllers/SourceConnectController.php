@@ -40,17 +40,32 @@ class SourceConnectController extends Controller
                 }
             }],
             'thanks_message' => ['nullable', 'string', 'max:200'],
-        ], ['allowed_origins.max' => __('The list of websites is too long.'), 'thanks_message.max' => __('The thank-you message can be at most 200 characters.')]);
+            'form_page_url' => ['nullable', 'string', 'max:300', 'url:http,https'],
+        ], ['allowed_origins.max' => __('The list of websites is too long.'), 'thanks_message.max' => __('The thank-you message can be at most 200 characters.'), 'form_page_url.url' => __('Enter the full address of the page, starting with https://, for example https://www.your-website.com/contact.'), 'form_page_url.max' => __('The page address can be at most 300 characters.')]);
+        if (filled($data['form_page_url'] ?? null) && ! \App\Services\Leads\FormPageCheck::isPublicUrl(trim($data['form_page_url']))) {
+            return back()->withInput()->withErrors(['form_page_url' => __('That address is not a public web page HizFlow can open.')]);
+        }
 
         $enabled = $request->boolean('form_enabled');
         $source->update([
             'form_enabled' => $enabled,
             'allowed_origins' => filled($data['allowed_origins'] ?? null) ? trim($data['allowed_origins']) : null,
             'thanks_message' => filled($data['thanks_message'] ?? null) ? trim($data['thanks_message']) : null,
-        ]);
+        ] + ($request->has('form_page_url') ? [
+            'form_page_url' => filled($data['form_page_url'] ?? null) ? trim($data['form_page_url']) : null,
+        ] + ($source->form_page_url !== (filled($data['form_page_url'] ?? null) ? trim($data['form_page_url']) : null) ? ['page_checked_at' => null, 'page_check_ok' => null, 'page_check_error' => null] : []) : []));
         AuditLog::record('source.form_changed', $request->user(), $source, ['enabled' => $enabled]);
 
         return redirect()->route('sources.connect', $source)->with('status', $enabled ? __('The website form is on. Copy the code below into your website.') : __('The website form is off. Visitors cannot send messages through it.'));
+    }
+
+    /** "Check now": opens the form's page straight away and shows what was found. */
+    public function checkPage(LeadSource $source, \App\Services\Leads\FormPageCheck $check): RedirectResponse
+    {
+        abort_unless($source->isWebhook() && $source->form_page_url, 404);
+        $r = $check->check($source);
+
+        return redirect()->route('sources.connect', $source)->with($r['ok'] ? 'status' : 'error', $r['ok'] ? __('Your form was found on the page.') : __('Not found: :reason', ['reason' => $r['error']]));
     }
 
     /** Saves a Facebook Page's access token after checking it with Facebook, and asks Facebook to send that Page's new leads here. */

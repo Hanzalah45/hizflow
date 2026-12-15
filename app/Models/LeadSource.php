@@ -14,7 +14,7 @@ class LeadSource extends Model
 
     protected function casts(): array
     {
-        return ['active' => 'boolean', 'form_enabled' => 'boolean', 'last_used_at' => 'datetime', 'last_failed_at' => 'datetime'];
+        return ['active' => 'boolean', 'form_enabled' => 'boolean', 'last_used_at' => 'datetime', 'last_failed_at' => 'datetime', 'page_checked_at' => 'datetime', 'page_check_ok' => 'boolean'];
     }
 
     /** Website hosts the public form may be posted from (one per line in the settings), lower case, without "www.". Empty means any website. */

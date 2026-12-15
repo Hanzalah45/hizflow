@@ -41,6 +41,16 @@
             </div>
 
             <div>
+                <label class="{{ $label }}" for="form_page_url">{{ __('Page with the form (optional)') }}</label>
+                <input id="form_page_url" name="form_page_url" type="url" maxlength="300" inputmode="url" value="{{ old('form_page_url', $source->form_page_url) }}" placeholder="https://www.your-website.com/contact" @disabled(! $admin) @error('form_page_url') aria-invalid="true" aria-describedby="form_page_url-err" @enderror class="{{ $field }} @error('form_page_url') border-err @enderror">
+                @error('form_page_url')<p id="form_page_url-err" class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror
+                <p class="mt-1 text-[12.5px] text-ink-3">{{ __('HizFlow opens this page every six hours and checks your form is still on it. If a website change removes it, the admins get an email the same day.') }}</p>
+                @if ($source->form_page_url && $source->page_checked_at)
+                    <p class="mt-1.5 text-[12.5px] {{ $source->page_check_ok ? 'text-ok' : 'text-late' }}" role="status">{{ $source->page_check_ok ? __('Form found on the page, checked :when.', ['when' => $source->page_checked_at->diffForHumans()]) : __('Not found, checked :when: :reason', ['when' => $source->page_checked_at->diffForHumans(), 'reason' => $source->page_check_error]) }}</p>
+                @endif
+            </div>
+
+            <div>
                 <label class="{{ $label }}" for="thanks_message">{{ __('Message the visitor sees after sending') }}</label>
                 <input id="thanks_message" name="thanks_message" maxlength="200" value="{{ old('thanks_message', $source->thanks_message) }}" placeholder="Thank you. We have your message and will reply soon." @disabled(! $admin) @error('thanks_message') aria-invalid="true" @enderror class="{{ $field }} h-10 @error('thanks_message') border-err @enderror">
                 @error('thanks_message')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror
@@ -53,6 +63,9 @@
                 </div>
             @endif
         </form>
+        @if ($admin && $source->form_enabled && $source->form_page_url)
+            <form method="post" action="{{ route('sources.form.page-check', $source) }}" class="mt-3" x-data="busyForm" @submit="start" data-busy="{{ __('Checking…') }}">@csrf<button type="submit" class="{{ $btn }}">{{ __('Check the page now') }}</button></form>
+        @endif
 
         @if ($source->form_enabled)
             <div class="mt-6 max-w-3xl">
