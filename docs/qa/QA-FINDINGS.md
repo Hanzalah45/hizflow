@@ -38,3 +38,9 @@ Repo: routewise-lead-automation, branch main. 6 local commits NOT pushed (25c777
 - Live https://hizflow.tech/sitemap.xml returned HTTP 500. Cause (inferred, to confirm after deploy): the view started with a literal XML declaration, which the server PHP parses as a short tag. Fix: SeoController::sitemap() now builds the declaration in code; the view no longer starts with it.
 - Also robots.txt: a static public/robots.txt shadowed the dynamic route, so live robots had no Sitemap line. Removed the static file.
 - After deploy, check live: /sitemap.xml returns 200 and robots.txt has a Sitemap line.
+
+## Speed and headers on live (13:20 Karachi, from the QA chat)
+- Live sitemap.xml still 500 (not deployed yet, expected). Live robots.txt still has an empty "Disallow:" and no Sitemap line.
+- MEDIUM Hashed files under /build/assets (site-*.css, site-*.js) come with NO Cache-Control header and Cloudflare says cf-cache-status DYNAMIC, so browsers and Cloudflare do not cache them. Add `Cache-Control: public, max-age=31536000, immutable` for /build/assets/* (public/.htaccess or the Render/Cloudflare rule).
+- MINOR Every public page answers `Cache-Control: no-cache, private` and sets XSRF-TOKEN and hizflow-session cookies on first visit, so Cloudflare cannot cache marketing pages. Consider no session cookie on static marketing pages.
+- Numbers (from a cloud machine, so only a guide): TTFB about 0.5 s, HTML 18-25 KB, FCP about 1.0 s on mobile for the home page, full load about 1.5 s. Fine.
