@@ -542,3 +542,18 @@ Not covered yet: Do not contact save, billing upgrade request, public booking pa
 - 25: the dashboard card is renamed "Stuck leads (all time)" (could not be saved, retrying, held, no owner). Overdue leads stay on Today and in the missed-leads report.
 - 26 (row with a good email and a bad phone): not changed yet, next round.
 - 27 (tag refused with no message): already fixed in 8159fab. The refusal shows under the tag box on lead, contact, company and deal pages; a test now opens the contact page after a bad tag and checks the message is there. Please retest on the latest qa-fixes.
+
+## Round 19 part 8: Do not contact, custom fields, lead parties and property, public pages (local copy)
+
+**Passed, with a clear message under or near the field:**
+- Settings > Do not contact: empty, not an email or phone ("Phone numbers need the country code"), over 254 characters, duplicate ("That email is already on the list.").
+- Settings > Custom fields: empty name, name over 40, choice field with no or one option ("Give at least two options, one per line."), duplicate name. Duplicate option lines are quietly merged (A, A, B is saved as A, B), which is fine.
+- Lead page > property address over 200 characters; saved message "Property details saved."
+- Lead page > add person: empty name, bad email; saved message "QA Party added to this job."
+- Public pages at 390 px: login, register, forgot password, privacy, terms, about, contact, thanks page and the "booking not available" page show no sideways scroll. The public lead form API refuses a bad email with a clear message (the old `a@b` hole is closed).
+
+28. **Low: add person, bad email.** With a valid name and an invalid email the form shows two messages: "Enter a valid email address" and "A phone number or an email address is needed". The second one is wrong because an email was given. Show only the first.
+29. **Low: public 404 says "Go to Today".** A visitor who opens a wrong form link (/f/anything) sees an app button that leads to the sign-in page. Show "Go to the home page" when nobody is signed in.
+30. **Info: legal pages are marked "(draft)".** Privacy policy and Terms of service say draft in the title and the first line. Replace before real customers sign up.
+
+Not tested: Stripe checkout and the billing portal (they leave the app), the public booking page with real slots (the booking page is switched off in the seeded copy), and the 7 mails that need real data.
