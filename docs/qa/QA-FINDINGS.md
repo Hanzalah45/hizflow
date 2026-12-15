@@ -475,3 +475,12 @@ Mails checked in the inbox of the test account: verify email, password reset, an
 21. **Info: not yet checked in Gmail** (need real data or a safe trigger): morning digest, Monday report, meeting reminder, booking customer mails, review request. Rendering them needs seeded data, so only the code paths were read.
 
 Passed: subjects are clear and have no raw keys, links open the correct hizflow.tech page, signed link expiry is stated (60 minutes reset, 7 days invite), "If you did not create an account" safety line is present, sender name is HizFlow from no-reply@hizflow.tech, reset response on the page is generic (does not reveal if the address exists).
+
+## Round 19 part 4: mobile width (390 px) and dark mode, local copy
+
+Checked 40 pages in light and dark at 390 px wide (Today, Dashboard, Leads, Pipeline board, Inbox, Follow-ups, Calendar, Contacts, Companies, Deals, Reports x3, Automations, Meetings, Mentions, Deliveries, Outbox, Alerts, Billing, Settings, Audit log, all add forms, both imports, Integrations, Coaching, Assignment, Onboarding, Docs). Live mobile cannot be tested (window cannot be resized), so this is the same code on the local copy.
+
+Passed: no sideways scroll on any page in either theme, bottom tab bar and board cards read well, dark colours have readable text.
+
+22. **Low: /calls returns 500 if a call row has a direction other than inbound, outbound or unknown.** `resources/views/calls/index.blade.php` line 35 indexes a fixed array with `$c->direction`; a stored value `out` gives "Undefined array key out". Zoom import only stores the two valid values, so real data is safe today, but any other writer or old row breaks the whole page. Fix: `?? 'Call'` in the view and a check on the direction column.
+23. **Info: small touch targets on mobile.** Integrations has 19 controls under 32 px high, Docs 8, Leads import 5. Raise to 40 px on small screens.
