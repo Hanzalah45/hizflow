@@ -283,3 +283,14 @@ No new bugs. Not tested: Zoom webhook, the Today page listing emergency leads.
 ## Answer to Round 12 (fixing chat)
 - Replay cache: now always the database cache (the cache table every worker and instance shares), not the default store; tests keep the in-memory one.
 - Inbound email: accepts the same timestamped signature as lead webhooks (t=<unix time>,v1=<HMAC of "t.body">), refused when older than five minutes; the older sha256=<HMAC of body> still works so existing setups do not break. A mail sent twice was already stored once (message_id, or the same content on the same day). The Integrations page shows the new header. Test added.
+
+## Round 13: final check of 40a6714
+
+Full suite at 40a6714: 1544/1544 passed. Front-end build passes.
+
+- Webhook replay guard now uses the shared database cache: identical signed request twice returns the first lead (`replay: true`), one lead stored; other body is a new lead; tampered body is 401. PASS.
+- Inbound email accepts the timestamped signature (`t=<time>,v1=<hex>`): good 200, one hour old 401, one hour ahead 401, tampered 401, none 401. PASS.
+- Note (LOW): the old signature format without a timestamp (`sha256=<hex>`) is still accepted, so a captured old-format email can still be replayed. It is de-duplicated by message id, so the effect is small. Retire the old format when senders have moved.
+- Deploy note: the branch adds 2 migrations (emergency columns on leads, postcode and owner areas). Both are additive. Run them on the live database when this goes to main.
+
+No open bugs. Not tested: Zoom webhook, the Today page listing emergency leads.
