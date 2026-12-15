@@ -3628,5 +3628,16 @@
  "Follow-up overdue: :kind was due :when.": "متابعة متأخرة: كان :kind مستحقًا :when.",
  "Next: :kind :when.": "التالي: :kind :when.",
  "Nothing is scheduled. Add a follow-up so this enquiry does not go quiet.": "لا شيء مجدول. أضف متابعة حتى لا يخمد هذا الاستفسار.",
- "OK": "حسنًا"
+ "OK": "حسنًا",
+ "How HizFlow captures, scores, routes and times every enquiry: rules you can read, an owner and a reply deadline, escalation, a built-in CRM and reports.": "كيف يستقبل HizFlow كل استفسار ويقيّمه ويوزّعه ويضبط وقته: قواعد يمكن قراءتها، ومسؤول وموعد للرد، وتصعيد، ونظام CRM مدمج وتقارير.",
+ "How trades, clinics, salons and property teams use HizFlow, and what the person who replies, the manager and the person setting it up each get.": "كيف تستخدم فرق الحرف والعيادات والصالونات والعقارات HizFlow، وما الذي يحصل عليه من يرد والمدير ومن يقوم بالإعداد.",
+ "Connect website forms, Meta and Google lead ads, WhatsApp, Slack, Zoom Phone, n8n and your calendar to HizFlow, so every enquiry gets an owner and a deadline.": "اربط نماذج موقعك وإعلانات العملاء المحتملين من Meta وGoogle وWhatsApp وSlack وZoom Phone وn8n وتقويمك بـ HizFlow، ليحصل كل استفسار على مسؤول وموعد.",
+ "Plans priced per workspace, not per seat, from Starter to Growth and a custom plan for larger teams. Every plan starts with a 14-day free trial, no card needed.": "أسعار لكل مساحة عمل لا لكل مستخدم، من Starter إلى Growth وخطة مخصصة للفرق الأكبر. كل خطة تبدأ بتجربة مجانية لمدة 14 يومًا دون بطاقة.",
+ "How HizFlow keeps your data safe: separate workspaces, signed requests, encrypted secrets, two-factor sign-in, an audit log and hosting in Frankfurt.": "كيف يحمي HizFlow بياناتك: مساحات عمل منفصلة، وطلبات موقّعة، وأسرار مشفّرة، وتسجيل دخول بخطوتين، وسجل تدقيق، واستضافة في فرانكفورت.",
+ "Why HizFlow exists, the five principles behind the product, and the founder who designs and builds it. Lead response software for service businesses.": "لماذا وُجد HizFlow، والمبادئ الخمسة وراء المنتج، والمؤسس الذي يصممه ويبنيه. برنامج للرد السريع على الاستفسارات لشركات الخدمات.",
+ "Terms of service for HizFlow: what the service does and does not do, trials and plans, your data, acceptable use, support, liability and how either side can end it.": "شروط خدمة HizFlow: ما تفعله الخدمة وما لا تفعله، والتجربة والخطط، وبياناتك، والاستخدام المقبول، والدعم، والمسؤولية، وكيف يمكن لأي طرف إنهاؤها.",
+ "Privacy policy for HizFlow: what personal data we collect, why, who helps us process it, where it is stored, how long we keep it and your rights.": "سياسة خصوصية HizFlow: ما البيانات الشخصية التي نجمعها، ولماذا، ومن يساعدنا في معالجتها، وأين تُخزَّن، وكم نحتفظ بها، وما حقوقك.",
+ "Data processing terms for HizFlow: what the service does with the personal data of a business's own customers, and what it promises.": "شروط معالجة البيانات في HizFlow: ما تفعله الخدمة بالبيانات الشخصية لعملاء الشركة، وما تتعهد به.",
+ "The companies HizFlow uses to run the service, what each does with customers' data, and where. Changes are announced 30 days ahead.": "الشركات التي يستخدمها HizFlow لتشغيل الخدمة، وما تفعله كل منها ببيانات العملاء وأين. يُعلن عن أي تغيير قبل 30 يومًا.",
+ "HizFlow sets only the cookies it needs to keep you signed in and safe. No advertising, analytics or tracking cookies, so there is no cookie banner.": "يستخدم HizFlow فقط ملفات تعريف الارتباط اللازمة لإبقائك مسجلًا وآمنًا. لا ملفات إعلانية أو تحليلية أو تتبع، لذلك لا توجد لافتة ملفات تعريف الارتباط."
 }

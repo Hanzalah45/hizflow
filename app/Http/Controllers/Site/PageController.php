@@ -15,6 +15,7 @@ class PageController extends Controller
     {
         $meta = PageCatalog::find($page);
         abort_unless($meta, 404);
+        $meta['description'] = __($meta['description']);   // the search-engine text in the visitor's language, like the page itself
 
         return view($meta['view'], ['meta' => $meta, 'slug' => $page]);
     }
