@@ -514,3 +514,14 @@ What they lead with, and where HizFlow stands:
 - **Setup and trust:** Pipedrive and Close show a guided setup. HizFlow has onboarding; the first screen after sign-up should end on a real action (first lead).
 
 Suggested small wins, in order: overdue marker on board cards, deal list view with bulk edit, shareable saved views, open tracking for emails sent from the lead page.
+
+## Round 19 part 6: report numbers and lead import steps 1 to 4 (local copy, seeded data)
+
+**Report numbers checked against the database (workspace with 72 leads, 74 deals):** Dashboard "Leads received, 14 days" 72 = database; "Qualified" 65 = 72 minus 7 duplicates; "Open deals" 74 = database; Monday report 65 enquiries = same 72 minus duplicates; "58 waiting past the deadline" equals "Overdue now 58" and "Escalated 58". All consistent.
+
+24. **Info: two different "enquiries" totals.** Dashboard says 72 received, the Monday report says 65 enquiries for 7 days (duplicates removed). Add "duplicates not counted" under the Monday report total.
+25. **Low: Dashboard "Needs attention (all time) 0" while 58 leads are past the deadline.** The card counts only could-not-be-saved, retrying, held and unowned leads, but the name suggests everything that needs a person. Rename it or include overdue leads.
+
+**Import flow (upload, map columns, review, result) passed:** blank line skipped and line numbers match the file, bad email and bad phone are named per line with the fix ("include the country code"), counts add up (3 rows = 1 created + 2 not imported), the failed-rows download is offered, nothing is saved before the last step.
+
+26. **Low: a row with a valid email but an invalid phone is rejected whole.** "Imp Four" had a good email and a bad phone and was not imported. Offer "import without the phone" or say clearly that one bad field rejects the row.
