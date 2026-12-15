@@ -116,3 +116,17 @@ NOT YET TESTED: on-duty person paused or away, escalation when nobody replies, t
 - 4 Fixed: all Response time errors are shown together, each under its field.
 - 5 Fixed: label is now "Deadline (minutes)", so the box lines up with the On-duty select.
 - 6 Fixed: not counted after "not"/"no" ("not a burst pipe"), and not when the message says "not urgent", "no rush", "no hurry", "not an emergency", "just a quote", "only a quote" or "no problem". Explained in the hint.
+
+## Round 6 - emergency lane, second pass (tested on 55359b2, local, no code changed)
+PASSED:
+- On-duty person set to Olivia (active): "Burst pipe" goes to her, history says "Emergency, so it went to the on-duty person", 5 minute deadline, emails to her and to the manager plus Slack #sales-hot-leads ("Emergency enquiry: ...", body names the word and the deadline).
+- On-duty person paused: the enquiry goes to the normal routing pick (QA Person), still Emergency with a 5 minute deadline.
+- Nobody replies (deadline aged by hand, `php artisan sla:check`): history shows "did not make first contact within 5 minutes", "Reassigned ... with 5 minutes to respond" (window = min(second window, emergency minutes)), CRM owner updated, Slack #sales-escalations and an email to the new owner queued.
+- Dark mode: red "Emergency" badge on the lead list is readable; Response time page, Emergencies section and labels are aligned (earlier wrapped-label finding is fixed); countdown on the lead page works.
+FINDINGS:
+- MEDIUM lead page header shows no "Emergency" badge or the matched word (only Cold, source, owner). The list has the badge, the page does not; the word is visible only in the Activity list further down.
+- MINOR the escalation email for an emergency says "Escalated lead for you: <name>" with no "Emergency" in the subject, so it looks like a normal escalation.
+- MINOR the "How escalation works" box on Response time does not mention the emergency rule.
+- MINOR after escalation the list shows "Missed deadline" next to "Emergency" even though the new owner has 4 minutes left. This follows the existing rule that a missed lead keeps its mark; consider a small hint "reassigned" so it is not read as still overdue.
+- NOTE the manager and the on-duty person get separate emails; when they are the same address only one email is sent (correct).
+NOT TESTED: the real Slack and email delivery (no connection in local), Away status of the on-duty person, a very long message with an emergency word at the end, and non-English word lists.
