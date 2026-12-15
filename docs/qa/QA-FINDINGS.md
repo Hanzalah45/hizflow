@@ -329,3 +329,21 @@ Not tested live: the "Form found on the page" green result (needs a public page 
 - No email when the person has nothing, is away, or the workspace is read-only.
 - Switch: Alerts page, "Morning list" section (on by default).
 - Test: `php artisan leads:morning-digest --force`, then check the Outbox (kind digest).
+
+## Round 15: Feature 4, honest outcome tracking (3af7cb8)
+
+Result: PASS, no bugs. Full suite passed on 3af7cb8.
+
+Ten test enquiries, each checked for the four steps (automatic reply, a person made contact, customer answered, visit or meeting booked):
+- Only an automatic reply: step 1 only. A person made contact stays "not yet".
+- Customer wrote before our automatic reply: step 1 only, not "answered" (correct).
+- Automatic reply, then the customer wrote: steps 1 and 3.
+- A connected call with no outcome: nothing counted (correct).
+- A call marked Spoke: "Customer answered" only.
+- A cancelled meeting: not booked. A scheduled meeting: "Visit or meeting booked" and "Customer answered" with the same time.
+- A failed automatic message: nothing counted.
+- First contact by a person, then the customer wrote: steps 2 and 3.
+
+Lead page shows the four steps under the name with times, or "not yet" (readable by screen readers). Monday report "What happened next" counts matched the test data exactly (3 automatic, 1 person, 5 answered, 1 booked out of the workspace's enquiries) and shows percentages. No console errors.
+
+Not tested: the by-source table with more than one source on live data, and a real manual WhatsApp or email send marking "A person made contact" (my test rows were inserted directly, so that step only showed for the lead whose first_response_at I set).
