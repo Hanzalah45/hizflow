@@ -4,6 +4,7 @@
 @section('content')
     <h1 class="text-[22px] leading-7 font-semibold tracking-[-0.015em]">{{ __('Create your account') }}</h1>
     <p class="mt-1 mb-6 text-[14px] text-ink-2">Start a {{ config('hizflow.trial_days') }}-day free trial. No card is asked for.</p>
+    @include('auth.partials.google', ['intent' => 'signup'])
     <form method="post" action="{{ route('register.store') }}" novalidate class="grid gap-4" x-data="busyForm" @submit="start" data-busy="Creating your account…">
         @csrf
         <x-ui.field name="name" label="{{ __('Your name') }}" :value="old('name')" autocomplete="name" :autofocus="true" minlength="2" maxlength="120"/>

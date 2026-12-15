@@ -3837,5 +3837,13 @@
  "Services a customer connects themselves (WhatsApp, Zoom, Slack, a CRM, a calendar, their own AI key) are the customer's own providers, not ours, and are not listed here. Stripe will be added here before paid plans are switched on.": "Los servicios que un cliente conecta por su cuenta (WhatsApp, Zoom, Slack, un CRM, un calendario, su propia clave de IA) son proveedores del cliente, no nuestros, y no se listan aquí. Stripe se añadirá aquí antes de activar los planes de pago.",
  "Short videos of each job in HizFlow. No sound needed: every step is captioned.": "Vídeos cortos de cada tarea en HizFlow. No hace falta sonido: cada paso tiene subtítulo.",
  "Agreed with you": "Acordado con usted",
- "Comparison of the Starter, Growth and Larger teams plans": "Comparación de los planes Starter, Growth y Larger teams"
+ "Comparison of the Starter, Growth and Larger teams plans": "Comparación de los planes Starter, Growth y Larger teams",
+ "Sign up with Google": "Registrarse con Google",
+ "Continue with Google": "Continuar con Google",
+ "By signing up with Google you agree to the": "Al registrarte con Google aceptas los",
+ "or use your email": "o usa tu correo",
+ "Google sign-in was cancelled. Try again, or use your email and password.": "Se canceló el inicio de sesión con Google. Inténtalo de nuevo o usa tu correo y contraseña.",
+ "We could not sign you in with Google. Please try again.": "No pudimos iniciar tu sesión con Google. Inténtalo de nuevo.",
+ "Your Google account has no confirmed email address, so it cannot be used here.": "Tu cuenta de Google no tiene un correo confirmado, así que no se puede usar aquí.",
+ "No account uses this Google address. Ask your admin for an invitation.": "Ninguna cuenta usa esta dirección de Google. Pide una invitación a tu administrador."
 }

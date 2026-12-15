@@ -3837,5 +3837,13 @@
  "Services a customer connects themselves (WhatsApp, Zoom, Slack, a CRM, a calendar, their own AI key) are the customer's own providers, not ours, and are not listed here. Stripe will be added here before paid plans are switched on.": "जो सेवाएँ ग्राहक खुद जोड़ता है (WhatsApp, Zoom, Slack, कोई CRM, कैलेंडर, अपनी AI कुंजी) वे ग्राहक के अपने प्रदाता हैं, हमारे नहीं, और यहाँ नहीं दी गई हैं। भुगतान वाले प्लान शुरू होने से पहले Stripe यहाँ जोड़ा जाएगा।",
  "Short videos of each job in HizFlow. No sound needed: every step is captioned.": "HizFlow के हर काम के छोटे वीडियो। आवाज़ की ज़रूरत नहीं: हर कदम पर कैप्शन है।",
  "Agreed with you": "आपके साथ तय",
- "Comparison of the Starter, Growth and Larger teams plans": "Starter, Growth और Larger teams प्लान की तुलना"
+ "Comparison of the Starter, Growth and Larger teams plans": "Starter, Growth और Larger teams प्लान की तुलना",
+ "Sign up with Google": "Google से साइन अप करें",
+ "Continue with Google": "Google के साथ जारी रखें",
+ "By signing up with Google you agree to the": "Google से साइन अप करके आप सहमत हैं",
+ "or use your email": "या अपना ईमेल इस्तेमाल करें",
+ "Google sign-in was cancelled. Try again, or use your email and password.": "Google साइन इन रद्द हो गया। फिर कोशिश करें, या अपना ईमेल और पासवर्ड इस्तेमाल करें।",
+ "We could not sign you in with Google. Please try again.": "हम आपको Google से साइन इन नहीं कर सके। कृपया फिर कोशिश करें।",
+ "Your Google account has no confirmed email address, so it cannot be used here.": "आपके Google खाते में पुष्ट ईमेल नहीं है, इसलिए यहाँ इस्तेमाल नहीं हो सकता।",
+ "No account uses this Google address. Ask your admin for an invitation.": "कोई खाता यह Google पता इस्तेमाल नहीं करता। अपने एडमिन से निमंत्रण माँगें।"
 }

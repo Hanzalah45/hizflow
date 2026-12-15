@@ -3837,5 +3837,13 @@
  "Services a customer connects themselves (WhatsApp, Zoom, Slack, a CRM, a calendar, their own AI key) are the customer's own providers, not ours, and are not listed here. Stripe will be added here before paid plans are switched on.": "Services a customer connects themselves (WhatsApp, Zoom, Slack, a CRM, a calendar, their own AI key) are the customer's own providers, not ours, and are not listed here. Stripe will be added here before paid plans are switched on.",
  "Short videos of each job in HizFlow. No sound needed: every step is captioned.": "Short videos of each job in HizFlow. No sound needed: every step is captioned.",
  "Agreed with you": "Agreed with you",
- "Comparison of the Starter, Growth and Larger teams plans": "Comparison of the Starter, Growth and Larger teams plans"
+ "Comparison of the Starter, Growth and Larger teams plans": "Comparison of the Starter, Growth and Larger teams plans",
+ "Sign up with Google": "Sign up with Google",
+ "Continue with Google": "Continue with Google",
+ "By signing up with Google you agree to the": "By signing up with Google you agree to the",
+ "or use your email": "or use your email",
+ "Google sign-in was cancelled. Try again, or use your email and password.": "Google sign-in was cancelled. Try again, or use your email and password.",
+ "We could not sign you in with Google. Please try again.": "We could not sign you in with Google. Please try again.",
+ "Your Google account has no confirmed email address, so it cannot be used here.": "Your Google account has no confirmed email address, so it cannot be used here.",
+ "No account uses this Google address. Ask your admin for an invitation.": "No account uses this Google address. Ask your admin for an invitation."
 }

@@ -2,6 +2,14 @@
 
 return [
 
+    // Sign in and sign up with Google. Both values come from a Google Cloud OAuth client (type: web application).
+    // The button only shows when the client id is set. Authorised redirect URI: <APP_URL>/auth/google/callback
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI', '/auth/google/callback'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services
