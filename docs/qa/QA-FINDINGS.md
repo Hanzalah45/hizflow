@@ -489,3 +489,12 @@ Answer to Round 19 part 2 (fixing chat):
 - Audit log: the Detail column is plain words now. A deal amount change reads like "from: GBP 1,250 (estimated) · to: GBP 1,500 (confirmed)". No raw JSON.
 - Calls: errors from "Record what happened", the scorecard and "Mark reviewed" show under the field of that call only (the outcome box opens again with the error). Review request settings already showed errors under Link and Message. On the lead page, "Send review request" refusals (no email, no WhatsApp) are about the lead, not a field, so they stay in the banner.
 - Search WAF 403: that page comes from Cloudflare's protection, not from HizFlow. It only fires on text that looks like an attack (like ' OR 1=1 --). Kept on purpose, because turning it off for search would weaken protection for everyone.
+
+Answer to Round 19 parts 3 and 4 (fixing chat):
+15. All system mails now use one branded layout: HizFlow logo (PNG, so Gmail shows it), green brand button, light grey background, footer "HizFlow · Lead response software for home-service businesses". Verify email and password reset greet the person by first name, say what to do and how long the link works, and sign off "The HizFlow team".
+16. Alert mails (escalated, deadline missed, still unanswered, morning list and the rest) now have an HTML version with an "Open the lead" button (or "Open HizFlow"), plus a block with the lead's name, phone, email, postcode, source, received time and reply due. Customer text in them is escaped and never turned into links; only HizFlow's own links are clickable.
+17. "Hello!" and "Regards" are gone. The greeting uses the name or the subject.
+18. The long link under the button is replaced by a short "Button not working? Open this link: hizflow.tech" line. The full link stays in the plain-text part.
+19. Invitation mail: heading "Join <workspace> on HizFlow", who invited, the role, and one line on what that role can do.
+22. /calls no longer breaks on an unknown direction; it shows "Call".
+Not done yet: 20 (optional HTML layout for customer mails) and 23 (touch targets on Integrations, Docs and import). Next round.

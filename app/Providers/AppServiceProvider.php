@@ -21,8 +21,11 @@ use App\Support\CurrentWorkspace;
 use App\Support\Permissions;
 use App\Support\RecordVisibility;
 use App\Support\Validation\SafeValidator;
+use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
@@ -32,6 +35,7 @@ use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -80,6 +84,20 @@ class AppServiceProvider extends ServiceProvider
                 URL::forceScheme('https');
             }
         }
+
+        // Sign-up and password mails: the person's name, what to do, and how long the link works. Branded layout in resources/views/vendor/mail.
+        VerifyEmail::toMailUsing(fn ($user, string $url) => (new MailMessage)
+            ->subject(__('Confirm your email for HizFlow'))
+            ->greeting(__('Hello :name', ['name' => Str::before((string) $user->name, ' ') ?: $user->name]))
+            ->line(__('Please confirm this email address so your HizFlow account can send alerts and reset your password.'))
+            ->action(__('Confirm email'), $url)
+            ->line(__('The link works for 60 minutes. If you did not create an account, you can ignore this email.')));
+        ResetPassword::toMailUsing(fn ($user, string $token) => (new MailMessage)
+            ->subject(__('Reset your HizFlow password'))
+            ->greeting(__('Hello :name', ['name' => Str::before((string) $user->name, ' ') ?: $user->name]))
+            ->line(__('We got a request to reset the password for your HizFlow account.'))
+            ->action(__('Choose a new password'), url(route('password.reset', ['token' => $token, 'email' => $user->getEmailForPasswordReset()], false)))
+            ->line(__('The link works for 60 minutes. If you did not ask for this, ignore this email and your password stays the same.')));
 
         // Stricter email rule everywhere (see AppValidator).
         Validator::resolver(fn ($translator, $data, $rules, $messages, $attributes) => new AppValidator($translator, $data, $rules, $messages, $attributes));

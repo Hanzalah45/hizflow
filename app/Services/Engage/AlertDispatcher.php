@@ -8,7 +8,9 @@ use App\Models\Owner;
 use App\Services\Messaging\WhatsAppConnection;
 use App\Support\CurrentWorkspace;
 use App\Support\Locales;
+use App\Support\Postcode;
 use App\Support\Say;
+use App\Support\WorkspaceTime;
 use Illuminate\Support\Str;
 
 /**
@@ -317,12 +319,31 @@ class AlertDispatcher
         $locale = Say::localeForEmail($to);
         $subject = $this->markEmergency($lead, $locale, Say::inLocale($locale, $composeSubject));
         $body = Say::inLocale($locale, $composeBody);
+        $body = rtrim($body)."\n\n".Say::inLocale($locale, fn () => $this->facts($lead));
         if (isset($r['seen'][$key]) || $this->already($lead, 'email', $to, $subject)) {
             return;
         }
         $r['seen'][$key] = true;
         OutboxMessage::create(['lead_id' => $lead->id, 'channel' => 'email', 'kind' => $kind, 'recipient' => $to, 'subject' => $subject, 'body' => $body]);
         $r['told'][] = $label;
+    }
+
+    /** The lead at a glance, under every alert email: who, how to reach them, where it came from, and when a reply is due. */
+    private function facts(Lead $lead): string
+    {
+        $time = app(WorkspaceTime::class);
+        $rows = array_filter([
+            __('Lead').': '.$lead->fullName(),
+            $lead->phone ? __('Phone').': '.$lead->phone : null,
+            $lead->email ? __('Email').': '.$lead->email : null,
+            $lead->postcode ? __('Postcode').': '.Postcode::display($lead->postcode) : null,
+            $lead->source?->name ? __('Source').': '.$lead->source->name : null,
+            $lead->received_at ? __('Received').': '.$time->show($lead->received_at, 'j M, H:i') : null,
+            $lead->first_response_due_at && ! $lead->first_response_at ? __('Reply due').': '.$time->show($lead->first_response_due_at, 'j M, H:i') : null,
+            __('Open').': '.route('leads.focus', $lead->uuid),
+        ]);
+
+        return implode("\n", $rows);
     }
 
     /** Every alert about an emergency says so first in its subject ("Emergency: Escalated lead for you: ..."), so it stands out in an inbox. */
