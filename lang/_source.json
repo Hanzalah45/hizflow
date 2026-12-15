@@ -3640,5 +3640,8 @@
  "Data processing terms for HizFlow: what the service does with the personal data of a business's own customers, and what it promises.": "Data processing terms for HizFlow: what the service does with the personal data of a business's own customers, and what it promises.",
  "The companies HizFlow uses to run the service, what each does with customers' data, and where. Changes are announced 30 days ahead.": "The companies HizFlow uses to run the service, what each does with customers' data, and where. Changes are announced 30 days ahead.",
  "HizFlow sets only the cookies it needs to keep you signed in and safe. No advertising, analytics or tracking cookies, so there is no cookie banner.": "HizFlow sets only the cookies it needs to keep you signed in and safe. No advertising, analytics or tracking cookies, so there is no cookie banner.",
- "OK": "OK"
+ "password": "password",
+ "code": "code",
+ "current password": "current password",
+ "new password": "new password"
 }

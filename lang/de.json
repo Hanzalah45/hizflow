@@ -3640,5 +3640,8 @@
  "Data processing terms for HizFlow: what the service does with the personal data of a business's own customers, and what it promises.": "Bedingungen zur Auftragsverarbeitung für HizFlow: was der Dienst mit den personenbezogenen Daten der Kunden eines Unternehmens tut und was er zusagt.",
  "The companies HizFlow uses to run the service, what each does with customers' data, and where. Changes are announced 30 days ahead.": "Die Unternehmen, die HizFlow für den Betrieb nutzt, was jedes mit Kundendaten tut und wo. Änderungen werden 30 Tage vorher angekündigt.",
  "HizFlow sets only the cookies it needs to keep you signed in and safe. No advertising, analytics or tracking cookies, so there is no cookie banner.": "HizFlow setzt nur die Cookies, die nötig sind, damit Sie angemeldet und sicher bleiben. Keine Werbe-, Analyse- oder Tracking-Cookies, daher kein Cookie-Banner.",
- "OK": "OK"
+ "password": "Passwort",
+ "code": "Code",
+ "current password": "aktuelles Passwort",
+ "new password": "neues Passwort"
 }

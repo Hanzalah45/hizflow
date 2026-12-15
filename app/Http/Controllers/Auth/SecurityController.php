@@ -34,7 +34,7 @@ class SecurityController extends Controller
     public function begin(Request $request, TwoFactor $twoFactor): RedirectResponse
     {
         // Turning this on locks the real owner out if someone borrowed a signed-in browser, so the password is asked first.
-        $twoFactor->requirePassword($request->user(), (string) $request->validate(['begin_password' => ['required', 'string', 'max:200']])['begin_password'], 'begin_password');
+        $twoFactor->requirePassword($request->user(), (string) $request->validate(['begin_password' => ['required', 'string', 'max:200']], [], ['begin_password' => __('password')])['begin_password'], 'begin_password');
         $twoFactor->begin($request->user());
 
         return redirect()->route('security.show');
@@ -49,7 +49,7 @@ class SecurityController extends Controller
 
     public function regenerate(Request $request, TwoFactor $twoFactor): RedirectResponse
     {
-        $codes = $twoFactor->regenerate($request->user(), (string) $request->validate(['regen_password' => ['required', 'string', 'max:200']])['regen_password'], 'regen_password');
+        $codes = $twoFactor->regenerate($request->user(), (string) $request->validate(['regen_password' => ['required', 'string', 'max:200']], [], ['regen_password' => __('password')])['regen_password'], 'regen_password');
 
         return redirect()->route('security.show')->with('recovery_codes', $codes)->with('status', __('New recovery codes made. The old ones no longer work.'));
     }
@@ -57,7 +57,7 @@ class SecurityController extends Controller
     /** A download of the person's own data. Asks for the password again so a left-open browser cannot pull it. */
     public function export(Request $request, ExportAccountData $export): StreamedResponse
     {
-        $request->validate(['export_password' => ['required', 'string']]);
+        $request->validate(['export_password' => ['required', 'string', 'max:200']], [], ['export_password' => __('password')]);
         if (! Hash::check((string) $request->input('export_password'), $request->user()->password)) {
             throw RuleViolation::onField('export_password', 'That password is not right.');
         }
@@ -72,7 +72,7 @@ class SecurityController extends Controller
 
     public function disable(Request $request, TwoFactor $twoFactor): RedirectResponse
     {
-        $data = $request->validate(['off_password' => ['required', 'string', 'max:200'], 'code' => ['required', 'string', 'max:40']]);
+        $data = $request->validate(['off_password' => ['required', 'string', 'max:200'], 'code' => ['required', 'string', 'max:40']], [], ['off_password' => __('password'), 'code' => __('code')]);
         $twoFactor->disable($request->user(), $data['off_password'], $data['code'], 'off_password');
 
         return redirect()->route('security.show')->with('status', __('Two-step sign-in is off.'));
@@ -115,7 +115,7 @@ class SecurityController extends Controller
         $data = $request->validate([
             'current_password' => ['required', 'string', 'max:200'],
             'new_password' => ['required', 'confirmed', \Illuminate\Validation\Rules\Password::min(10)->max(72)->letters()->numbers(), 'different:current_password'],
-        ], ['new_password.confirmed' => __('The two new passwords do not match.'), 'new_password.different' => 'The new password must be different from the current one.']);
+        ], ['new_password.confirmed' => __('The two new passwords do not match.'), 'new_password.different' => 'The new password must be different from the current one.'], ['current_password' => __('current password'), 'new_password' => __('new password')]);
         // The password hash only reads the first 72 bytes, so a password of accented or non-Latin letters must be counted in bytes.
         if (strlen($data['new_password']) > 72) {
             return back()->withErrors(['new_password' => 'That password is too long. Use at most 72 characters (fewer if it has accented or non-Latin letters).']);
