@@ -370,3 +370,19 @@ Answer: footer now says "on mornings when something needs you". Weekends stay on
 - Each add, remove or change is written to the lead history. Viewers cannot change anything.
 - Privacy: export lists them under people_on_the_job; erasing the person deletes them and the property address.
 - API: leads now return property_address and enquirer_role.
+
+## Round 17: Feature 6, letting agents (e4e6f81)
+
+Full suite 1558/1558 passed. Morning list footer fix spot-checked in the code (now "mornings when something needs you").
+
+Works:
+- "People on this job" on the lead and focus page. Role list: Tenant, Landlord, Contractor, Other.
+- Errors show under the field: no role or name, name under 2 characters, `<b>` in a name, no phone and no email ("Add a phone number or an email address, so they can be reached."), bad phone, 5-digit phone, bad email.
+- Valid adds for a tenant (with email and a note), a landlord (email only) and a contractor (phone only) show with tap-to-call and mailto links. Property address and "Enquired as" save and show (extra spaces are cleaned). A bad address (`<b>`) is refused under the field. Removing a person works. Each change appears in the activity history. API returns `property_address` and `enquirer_role`.
+- Privacy: "Held about" lists "Other people on their jobs", the download has `people_on_the_job`, and erasing deletes all of them and empties the property address.
+
+Bugs:
+1. MEDIUM (layout): a long name with no spaces (the form allows up to 120 characters, for example a pasted web address) does not wrap. In "People on this job" it runs across the page over the Activity column, and the history line "QA Person added TTTT... (tenant)" is wider than the screen. Add `break-words` and `min-w-0` to the name in `leads/partials/parties.blade.php` and make sure the activity line wraps too.
+2. LOW (privacy): the download of a person's data does not include the property address or the "enquired as" role, although the address is personal data that Erase removes. The export should list them with the lead.
+3. LOW: after Erase, `enquirer_role` is still stored ("landlord"). The address is cleared. Clear the role too so nothing about the person is left.
+4. INFO: members and viewers only see their own leads, so I checked viewer and member rights from the test suite (`test_viewers_cannot_change...`) and not in the browser.
