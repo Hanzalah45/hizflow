@@ -528,3 +528,13 @@ Suggested small wins, in order: overdue marker on board cards, deal list view wi
 Fixing chat, after Round 19 part 5:
 - 23 Touch targets: at 390 px, site header/footer links, breadcrumbs and logos are 40 px tall, docs copy buttons 36 px, and every "details" toggle (for example "Technical details" on Integrations) has more height. Measured again: no tappable control under 32 px on Integrations, Docs, the site pages and import (form labels are not counted).
 - Pipeline board (from the Close/Pipedrive comparison): open-stage cards show "Task overdue 3d" (red), "Task due today" (amber) or "No next step planned". Deals with an overdue task go to the top of their column, most overdue first.
+
+## Round 19 part 7: password change, alerts, tags (local copy)
+
+**Password change (/account/security) passed on all five cases**, each with a clear message and no page error: wrong current password ("That password is not right."), mismatch, shorter than 10, same as current, and the common password `password1234` is now refused.
+
+**Alerts page (/alerts):** only checkboxes and recipient pickers, so there is nothing to type wrongly. Renders without errors.
+
+27. **Low: tag form gives no message when the tag is refused.** On a contact page, a tag with a character outside the allowed set (`<b>t</b>`) or longer than 30 characters (when the browser limit is bypassed, for example by paste in some browsers or the API) reloads the page with no tag added and no error. The only help is the permanent hint line. Show "Not saved. A tag is 1 to 30 letters, numbers or simple signs." under the field (same for companies and deals, which use the same controller). A duplicate tag does give a clear message ("This contact already has the tag"), and a tag in different letter case counts as the same tag, which is right.
+
+Not covered yet: Do not contact save, billing upgrade request, public booking page and public lead form (need a real published slug), custom field with a select kind, lead page parties and property error display.
