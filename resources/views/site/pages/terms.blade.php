@@ -21,7 +21,7 @@
     <div class="legal-wrap">
         <nav aria-label="{{ __('On this page') }}"><ul class="legal-nav"><li class="h">{{ __('On this page') }}</li><li><a href="#part-1">{!! __('1. What :product does, and what it does not', ['product' => $product]) !!}</a></li><li><a href="#part-2">{{ __('2. Accounts and people in your workspace') }}</a></li><li><a href="#part-3">{{ __('3. Trial, plans and payment') }}</a></li><li><a href="#part-4">{{ __('4. Your data, and who is responsible for what') }}</a></li><li><a href="#part-5">{{ __('5. Acceptable use') }}</a></li><li><a href="#part-6">{{ __('6. Messages sent through the service') }}</a></li><li><a href="#part-7">{{ __('7. Outside tools you connect') }}</a></li><li><a href="#part-8">{{ __('8. Availability, support and changes') }}</a></li><li><a href="#part-9">{{ __('9. Confidentiality and feedback') }}</a></li><li><a href="#part-10">{{ __('10. Our rights in the service') }}</a></li><li><a href="#part-11">{{ __('11. Ending') }}</a></li><li><a href="#part-12">{{ __('12. Warranty and liability') }}</a></li><li><a href="#part-13">{{ __('13. Changes to these terms') }}</a></li><li><a href="#part-14">{{ __('14. Law and disputes') }}</a></li><li><a href="#part-15">{{ __('15. Contact') }}</a></li></ul></nav>
         <section class="legal-text"><div class="wrap prose">
-        <p>{!! __('These terms are an agreement between the business that uses :product (“you”) and :entity (“we”, “us”), registered at :address. They apply to the free trial and to every paid plan. By creating a workspace, or by accepting these terms when you are invited to one, you agree to them. If you accept for a company, you confirm you may bind it.', ['product' => $product, 'entity' => $L('entity'), 'address' => $L('address')]) !!}</p>
+        <p>{!! __('These terms are an agreement between the business that uses :product (“you”) and :entity (“we”, “us”), an individual trading as :product and based in :address. They apply to the free trial and to every paid plan. By creating a workspace, or by accepting these terms when you are invited to one, you agree to them. If you accept for a company, you confirm you may bind it.', ['product' => $product, 'entity' => $L('entity'), 'address' => $L('address')]) !!}</p>
         <p>{!! __(':product is for businesses. It is not for personal or household use.', ['product' => $product]) !!}</p>
 
         <h2 id="part-1">{!! __('1. What :product does, and what it does not', ['product' => $product]) !!}</h2>
@@ -43,7 +43,7 @@
             <li><strong>{{ __('Trial:') }}</strong> {{ __('free for 14 days, no card needed. When it ends the workspace becomes read-only; we do not delete it automatically. You can still read and export what is there.') }}</li>
             <li><strong>{{ __('Plans:') }}</strong> {!! __(':price', ['price' => $L('price')]) !!} {{ __('Plans are billed monthly or yearly in advance and renew automatically for the same period until cancelled. The plan, the price and how you pay are confirmed to you before anything is charged, and we never take a payment without your consent. Prices exclude VAT and other taxes, which are added where the law requires.') }}</li>
             <li><strong>{{ __('Failed payments:') }}</strong> {{ __('if a payment fails, your plan stays on until the end of the period already paid for. If it is still unpaid then, the workspace becomes read-only until payment is made.') }}</li>
-            <li><strong>{{ __('Cancelling and refunds:') }}</strong> {!! __('you can cancel at any time by writing to :email. :refund', ['email' => $L('email'), 'refund' => $L('refund')]) !!}</li>
+            <li><strong>{{ __('Cancelling and refunds:') }}</strong> {!! __('you can cancel at any time by writing to :email. :refund', ['email' => e(config('site.contact_email') ?: \App\Site\LegalFacts::get('email') ?? ''), 'refund' => $L('refund')]) !!}</li>
             <li>{{ __('We may change prices for future periods with at least 30 days\' written notice, and you may cancel before the change applies.') }}</li>
         </ul>
 
@@ -58,7 +58,7 @@
 
         <h2 id="part-5">{{ __('5. Acceptable use') }}</h2>
         <ul>
-            <li>{!! __('Do not use :product to send unsolicited or bulk messages, to contact people who have not agreed to hear from you, or to break marketing, messaging or privacy laws that apply to you (for example CAN-SPAM, TCPA, PECR, GDPR and the rules of the country you operate in).', ['product' => $product]) !!}</li>
+            <li>{!! __('Make sure every message you send through :product follows the privacy, electronic communications and marketing laws that apply to you (for example UK GDPR, EU GDPR, PECR, CAN-SPAM and TCPA). You decide whether a message is a reply, a service message or marketing, and you get consent where it is needed, respect opt-outs and keep records of consent. Do not send bulk or unsolicited marketing. Note that in the UK sole traders and partnerships count as individuals for email marketing.', ['product' => $product]) !!}</li>
             <li>{{ __('Do not put in data you have no right to hold, or special categories of data (for example health records or payment card numbers) unless you have the right to and the service has been agreed in writing as suitable for it.') }}</li>
             <li>{{ __('Do not try to reach another customer\'s data, probe or overload the service, or work around its limits and security.') }}</li>
             <li>{{ __('Follow the rules of the services you connect, such as WhatsApp Business, Zoom, HubSpot or Pipedrive.') }}</li>
@@ -98,7 +98,7 @@
         <h2 id="part-12">{{ __('12. Warranty and liability') }}</h2>
         <ul>
             <li>{{ __('The service is provided “as is” and “as available”. To the extent the law allows, we do not make promises beyond those written here.') }}</li>
-            <li>{{ __('To the extent the law allows, we are not liable for indirect or consequential loss, or for lost sales, profit or goodwill. Our total liability for anything arising from the service in any 12 months is limited to the amount you paid us in that period, or USD 100 if you paid nothing.') }}</li>
+            <li>{{ __('To the extent the law allows, neither side is liable for indirect or consequential loss, or for lost sales, profit or goodwill. Our total liability for anything arising from the service is limited to the greater of the fees you paid or owed us in the 12 months before the event, or GBP 100.') }}</li>
             <li>{{ __('You are responsible for claims that arise from your data or from your messages to your customers, including contacting people without a valid basis, and you will cover our reasonable costs from such claims.') }}</li>
             <li>{{ __('Nothing here limits liability that the law does not allow to be limited, such as for fraud or for death or personal injury caused by negligence.') }}</li>
         </ul>
@@ -110,7 +110,7 @@
         <p>{!! $L('law') !!}</p>
 
         <h2 id="part-15">{{ __('15. Contact') }}</h2>
-        <p>{!! __('Write to :email, or use the', ['email' => $L('email')]) !!} <a href="{{ route('site.contact') }}">{{ __('contact form') }}</a>.</p>
+        <p>{!! __('Write to :email, or use the', ['email' => e(config('site.contact_email') ?: \App\Site\LegalFacts::get('email') ?? '')]) !!} <a href="{{ route('site.contact') }}">{{ __('contact form') }}</a>.</p>
     
         </div></section>
     </div>

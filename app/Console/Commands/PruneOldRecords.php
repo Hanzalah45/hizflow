@@ -28,6 +28,8 @@ class PruneOldRecords extends Command
         $report['finished alerts (90 days)'] = DB::table('outbox_messages')->whereIn('status', ['sent', 'skipped', 'failed'])->where('created_at', '<', now()->subDays(90))->delete();
 
         $report['trash (30 days)'] = app(Trash::class)->purgeExpired();
+        // Website contact messages: kept 24 months after they came in (privacy policy, section 6).
+        $report['website contact messages (24 months)'] = DB::table('contact_requests')->where('created_at', '<', now()->subMonths(24))->delete();
         $report['lead merge undo copies (30 days)'] = DB::table('lead_merges')->where('created_at', '<', now()->subDays(LeadMerge::DAYS))->delete();
 
         // A file that was uploaded but never confirmed, or one that failed, is not needed after a day (finished imports keep their result, not the file).

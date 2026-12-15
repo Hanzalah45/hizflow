@@ -21,7 +21,7 @@ return [
         'hosting' => env('SITE_HOSTING_PROVIDER', 'Render'),
         'hosting_country' => env('SITE_HOSTING_COUNTRY', 'Germany (Frankfurt)'),
         'mail_provider' => env('SITE_MAIL_PROVIDER'),
-        'law' => env('SITE_GOVERNING_LAW', 'These terms are governed by the laws of Pakistan. The courts of Karachi, Pakistan have exclusive jurisdiction over disputes arising from or relating to these terms, subject to any mandatory rights or protections that cannot legally be excluded.'),
+        'law' => env('SITE_GOVERNING_LAW', 'These terms are governed by the laws of Pakistan. The courts of Karachi, Pakistan have exclusive jurisdiction over disputes arising from or relating to these terms, subject to any mandatory rights, protections or regulatory powers under UK or EU law that cannot legally be excluded.'),
         'price' => env('SITE_PLAN_PRICES', 'The current plans and prices are listed on our pricing page: Starter at GBP 39 a month or GBP 390 a year, and Growth at GBP 99 a month or GBP 990 a year, per workspace. Larger teams may agree a price with us in writing.'),
         'refund' => env('SITE_REFUND_RULE', 'Cancelling stops the next renewal; the plan stays on until the end of the period you have paid for. Payments for a period that has started are not refunded, except where the law requires it. If we end your plan without cause, or fail to provide the service and do not fix a material failure within a reasonable time after you tell us in writing, you receive a pro-rata refund for the unused part of the period.'),
         'final' => (bool) env('SITE_LEGAL_FINAL', false),

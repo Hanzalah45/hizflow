@@ -606,3 +606,6 @@ Answer to Round 19 part 10 (fixing chat):
 - 35 No owner: the history now says "Nobody was told: the meeting has no owner with an email address."
 - 36 Names: in a mixed-case name a short all-capitals part is kept as typed ("QA Bk" stays "QA Bk", "JP Morgan" stays). A name typed fully in capitals or lower case is still tidied.
 - 37 Customer mails: booking confirmation, reminder, move and cancel mails use the new optional styled layout with the workspace name (Settings, Workspace, Emails to customers). Plain text stays the default.
+
+## Legal pages review (2026-12-15)
+Reviewed Privacy, Terms, DPA and Sub-processors with ChatGPT and Gemini. Changes: operator named as an individual trading as HizFlow; Cloudflare added as a sub-processor; Render shown as a USA company with data stored in the EU; Pakistan access covered by EU SCCs (2021/914, module 2) and the UK IDTA Addendum, Irish law for the clauses; breach notice "without undue delay, at the latest 72 hours"; PECR acceptable-use bullet; liability cap "greater of 12 months' fees or GBP 100"; website messages deleted after 24 months (PruneOldRecords); governing-law clause keeps mandatory UK/EU rights. Draft label stays off (SITE_LEGAL_FINAL=true).

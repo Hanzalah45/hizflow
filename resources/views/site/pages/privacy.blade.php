@@ -21,7 +21,7 @@
     <div class="legal-wrap">
         <nav aria-label="{{ __('On this page') }}"><ul class="legal-nav"><li class="h">{{ __('On this page') }}</li><li><a href="#part-1">{{ __('1. Two roles, and why they matter') }}</a></li><li><a href="#part-2">{{ __('2. What we handle') }}</a></li><li><a href="#part-3">{{ __('3. Our legal bases (UK and EU)') }}</a></li><li><a href="#part-4">{{ __('4. Who else sees the data (our service providers)') }}</a></li><li><a href="#part-5">{{ __('5. Where the data is stored, and transfers') }}</a></li><li><a href="#part-6">{{ __('6. How long we keep it') }}</a></li><li><a href="#part-7">{{ __('7. How we protect it') }}</a></li><li><a href="#part-8">{{ __('8. Your rights, and how to use them') }}</a></li><li><a href="#part-9">{{ __('9. Automated decisions') }}</a></li><li><a href="#part-10">{{ __('10. Changes') }}</a></li></ul></nav>
         <section class="legal-text"><div class="wrap prose">
-        <p>{!! __('This policy explains what personal data :product handles, why, who sees it, how long it is kept and how to use your rights. It is run by :entity, :address. Privacy questions and requests: :email.', ['product' => $product, 'entity' => $L('entity'), 'address' => $L('address'), 'email' => $L('email')]) !!}</p>
+        <p>{!! __('This policy explains what personal data :product handles, why, who sees it, how long it is kept and how to use your rights. It is run by :entity, an individual trading as :product and based in :address. Privacy questions and requests: :email.', ['product' => $product, 'entity' => $L('entity'), 'address' => $L('address'), 'email' => $L('email')]) !!}</p>
 
         <h2 id="part-1">{{ __('1. Two roles, and why they matter') }}</h2>
         <ul>
@@ -50,18 +50,19 @@
         <table class="tbl">
             <thead><tr><th scope="col">{{ __('Who') }}</th><th scope="col">{{ __('For what') }}</th><th scope="col">{{ __('When') }}</th></tr></thead>
             <tbody>
-                <tr><td>{!! $L('hosting') !!}</td><td>{!! __('Hosting and storing the data, in :hosting_country.', ['hosting_country' => $L('hosting_country')]) !!}</td><td>{{ __('Always.') }}</td></tr>
+                <tr><td>{!! $L('hosting') !!}</td><td>{!! __('Hosting and storing the data. The company is in the USA; the data is stored in :hosting_country.', ['hosting_country' => $L('hosting_country')]) !!}</td><td>{{ __('Always.') }}</td></tr>
                 <tr><td>{!! $L('mail_provider') !!}</td><td>{{ __('Sending emails: sign-up and security messages, alerts, and emails written by a business\'s team or sent for a booking.') }}</td><td>{{ __('Always.') }}</td></tr>
+                <tr><td>Cloudflare, Inc. ({{ __('USA') }})</td><td>{{ __('Domain name, secure connection and protection against attacks for our website and app. It sees the traffic that passes through, such as IP addresses and the pages requested.') }}</td><td>{{ __('Always.') }}</td></tr>
                 <tr><td>{{ __('A payment provider (for example Stripe)') }}</td><td>{{ __('Taking payment and issuing invoices. We do not see full card numbers.') }}</td><td>{{ __('Only once paid plans are switched on for you.') }}</td></tr>
                 <tr><td>{{ __('WhatsApp Business (Meta), Zoom, Slack') }}</td><td>{{ __('Messages, calls or alerts, using the business\'s own account with that service.') }}</td><td>{{ __('Only if the business connects them.') }}</td></tr>
-                <tr><td>{{ __('An AI reader (OpenAI or Anthropic)') }}</td><td>{{ __('Reading the text of an enquiry to suggest a category or a reply draft.') }}</td><td>{{ __('Off by default. Only if we switch it on for your workspace, and we will say so first. Drafts are never sent without a person pressing Send.') }}</td></tr>
+                <tr><td>{{ __('An AI reader (OpenAI or Anthropic)') }}</td><td>{{ __('Reading the text of an enquiry to suggest a category or a reply draft.') }}</td><td>{{ __('Off by default. If a workspace uses our AI account, the AI company is our sub-processor and we tell you first. If a business connects its own AI key, that company is the business\'s own provider. Drafts are never sent without a person pressing Send.') }}</td></tr>
                 <tr><td>{{ __('A business\'s own tools: HubSpot, Pipedrive, a spreadsheet or web address, a calendar app') }}</td><td>{{ __('Receiving a copy of enquiries or meetings, using keys the business supplied.') }}</td><td>{{ __('Only if the business connects them. Once there, that tool\'s rules apply.') }}</td></tr>
             </tbody>
         </table>
         <p>{{ __('We may also disclose data when the law requires it, or to protect people from serious harm; where allowed we tell the business first.') }}</p>
 
         <h2 id="part-5">{{ __('5. Where the data is stored, and transfers') }}</h2>
-        <p>{!! __('Data is stored in :hosting_country. If a provider or a business\'s connected tool processes data outside the UK, the EEA or your own country, we rely on the safeguards the law provides for that, such as approved standard contractual clauses, and we choose providers that offer them.', ['hosting_country' => $L('hosting_country')]) !!}</p>
+        <p>{!! __('The data is stored in :hosting_country. :product is run from Pakistan, which has no UK or EU adequacy decision, so when we reach the data from there to support or maintain the service, that is an international transfer. For it we use the EU standard contractual clauses and the UK addendum to them, which are part of our data processing terms. Some providers are companies in the USA (Render and Cloudflare) and rely on the EU-US Data Privacy Framework, its UK extension or standard contractual clauses. A tool a business connects itself follows that tool\'s own terms.', ['hosting_country' => $L('hosting_country'), 'product' => $product]) !!}</p>
 
         <h2 id="part-6">{{ __('6. How long we keep it') }}</h2>
         <ul>
@@ -70,7 +71,7 @@
             <li><strong>{{ __('When a person asks to be erased:') }}</strong> {{ __('their personal details are removed from the enquiry and its messages, calls and notes, and what is held about them in custom fields. The enquiry stays in the business\'s reports as “Erased person” with no way back to who it was, so counts and response times remain true.') }}</li>
             <li><strong>{{ __('Technical logs:') }}</strong> {{ __('intake delivery logs 30 days; CRM and outside-tool sync logs 90 days; finished alert records 90 days.') }}</li>
             <li><strong>{{ __('After the account ends:') }}</strong> {{ __('30 days to export, then deleted. Encrypted backup copies expire within about 7 days after that.') }}</li>
-            <li><strong>{{ __('Website messages:') }}</strong> {{ __('until we have answered them, then removed on request.') }}</li>
+            <li><strong>{{ __('Website messages:') }}</strong> {{ __('kept for 24 months after the message came in, then deleted.') }}</li>
         </ul>
 
         <h2 id="part-7">{{ __('7. How we protect it') }}</h2>

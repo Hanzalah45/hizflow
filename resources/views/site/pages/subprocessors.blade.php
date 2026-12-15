@@ -32,13 +32,25 @@
                         <td>{!! $L('hosting') !!}</td>
                         <td>{{ __('Runs the application and stores the data') }}</td>
                         <td>{{ __('Everything a workspace stores, encrypted in transit') }}</td>
-                        <td>{!! $L('hosting_country') !!}</td>
+                        <td>{!! __('Company in the USA; data stored in :hosting_country', ['hosting_country' => $L('hosting_country')]) !!}</td>
                     </tr>
                     <tr>
                         <td>{!! $L('mail_provider') !!}</td>
                         <td>{{ __('Sends sign-in, alert and booking emails') }}</td>
                         <td>{{ __('Recipient address and the text of the email') }}</td>
-                        <td>{{ __('See their own page') }}</td>
+                        <td>{{ __('France (EU)') }}</td>
+                    </tr>
+                    <tr>
+                        <td>Cloudflare, Inc.</td>
+                        <td>{{ __('Domain name, secure connection and protection against attacks') }}</td>
+                        <td>{{ __('IP addresses, request details and the traffic that passes through') }}</td>
+                        <td>{{ __('Company in the USA; global network') }}</td>
+                    </tr>
+                    <tr>
+                        <td>OpenAI or Anthropic</td>
+                        <td>{{ __('Suggests a category or a reply draft (optional AI features)') }}</td>
+                        <td>{{ __('The text of an enquiry') }}</td>
+                        <td>{{ __('USA. Only for a workspace that uses our AI account, after we tell you') }}</td>
                     </tr>
                     @foreach ($extra as $p)
                         <tr>
@@ -49,7 +61,7 @@
             </table>
         </div>
 
-        <p>{{ __('Services a customer connects themselves (WhatsApp, Zoom, Slack, a CRM, a calendar, their own AI key) are the customer\'s own providers, not ours, and are not listed here.') }}</p>
+        <p>{{ __('Services a customer connects themselves (WhatsApp, Zoom, Slack, a CRM, a calendar, their own AI key) are the customer\'s own providers, not ours, and are not listed here. Stripe will be added here before paid plans are switched on.') }}</p>
         <p>{{ __('List last updated') }}: {{ config('site.legal_updated') }}. <a href="{{ route('site.dpa.download') }}">{{ __('Download the data processing terms') }}</a>.</p>
     
         </div></section>
