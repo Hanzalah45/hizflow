@@ -78,3 +78,8 @@ Repo: routewise-lead-automation, branch main. 6 local commits NOT pushed (25c777
 - Speed: the container now runs PHP's built-in server with 3 workers and docker/router.php, which sends /build/assets/* with "public, max-age=31536000, immutable" and other static files with a one-day cache (ETag and 304 supported).
 - Billing: plans are cards with the Choose button always visible; Usage aligned with the other sections at 820.
 Open: home page length on mobile (6), session cookie on marketing pages, short inner-page titles.
+
+## Feature 1 built: emergency fast lane (branch qa-fixes, 116b6ed) - please test
+- Response time > Emergencies: on/off, emergency deadline 1-60 min, on-duty person, emergency words (one per line, whole words).
+- A routed enquiry whose message has an emergency word: "Emergency" badge on the list and lead page, history line with the word, deadline = min(tier, emergency minutes) counted around the clock (business hours ignored), goes to the on-duty person if active and not away, the owner and the manager get an "Emergency enquiry" email (one each), Slack hot channel; if missed, the normal escalation picks the next person with a window of min(second window, emergency minutes).
+- Test ideas: "burst pipe" at night with business hours on; on-duty person paused; word list with bad characters; viewer sees the section locked.
