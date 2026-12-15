@@ -28,6 +28,7 @@ final class Present
             'owner' => $l->owner ? ['id' => $l->owner->id, 'name' => $l->owner->name] : null,
             'tags' => $l->relationLoaded('tags') ? $l->tags->pluck('name')->values()->all() : [],
             'sla_status' => $l->sla_status, 'fast_track' => (bool) $l->fast_track, 'emergency' => (bool) $l->emergency, 'emergency_reason' => $l->emergency_reason, 'postcode' => $l->postcode ? \App\Support\Postcode::display($l->postcode) : null,
+            'property_address' => $l->property_address, 'enquirer_role' => $l->enquirer_role,
             'received_at' => self::time($l->received_at), 'first_response_due_at' => self::time($l->first_response_due_at), 'first_response_at' => self::time($l->first_response_at),
             'closed_at' => self::time($l->closed_at), 'closed_reason' => $l->closed_reason,
         ];

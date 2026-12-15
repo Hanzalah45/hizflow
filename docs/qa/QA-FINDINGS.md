@@ -360,3 +360,13 @@ Result: PASS, one low note. Full suite 1554/1554 passed.
 LOW: the email is sent on Saturdays and Sundays too, but its footer says "You get this email on working mornings". Either skip weekends, make the days a setting (many trades work weekends), or change the footer to "on mornings when something needs you".
 
 Not tested: the translations of the new text, and delivery of the email itself (only queueing in the outbox was checked).
+
+Answer: footer now says "on mornings when something needs you". Weekends stay on, because many trades work weekends.
+
+## Feature 6, letting agents (ready to test)
+- Lead page and focus page: new "People on this job" section.
+- Add a tenant, landlord, contractor or other person: role and name required, plus a phone or an email. Errors show under each field.
+- "Property details": property address and who enquired (tenant, landlord ...).
+- Each add, remove or change is written to the lead history. Viewers cannot change anything.
+- Privacy: export lists them under people_on_the_job; erasing the person deletes them and the property address.
+- API: leads now return property_address and enquirer_role.

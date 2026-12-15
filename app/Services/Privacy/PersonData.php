@@ -87,7 +87,7 @@ class PersonData
             'counts' => [
                 'leads' => $leads->count(), 'contacts' => $contacts->count(),
                 'messages' => $count('messages', 'lead_id', $leadIds), 'files' => $count('lead_attachments', 'lead_id', $leadIds), 'events' => $count('lead_events', 'lead_id', $leadIds),
-                'follow_ups' => $count('follow_ups', 'lead_id', $leadIds), 'meetings' => $count('meetings', 'lead_id', $leadIds),
+                'follow_ups' => $count('follow_ups', 'lead_id', $leadIds), 'parties' => $count('lead_parties', 'lead_id', $leadIds), 'meetings' => $count('meetings', 'lead_id', $leadIds),
                 'calls' => $count('call_records', 'lead_id', $leadIds), 'notes' => $count('activities', 'contact_id', $contactIds),
                 'deals' => count($dealIds), 'unmatched' => $unmatched->count(), 'in_trash' => $trash->count(), 'merge_copies' => $merges->count(), 'demo_crm' => $mock->count(),
             ],
@@ -115,6 +115,7 @@ class PersonData
             'messages' => $rows('messages', 'lead_id', $leadIds, ['direction', 'channel', 'subject', 'body', 'status', 'sender', 'created_at']),
             'follow_ups' => $rows('follow_ups', 'lead_id', $leadIds, ['kind', 'due_at', 'note', 'status', 'completed_at']),
             'meetings' => $rows('meetings', 'lead_id', $leadIds, ['title', 'starts_at', 'ends_at', 'location', 'notes', 'status']),
+            'people_on_the_job' => $rows('lead_parties', 'lead_id', $leadIds, ['role', 'name', 'email', 'phone', 'note', 'created_at']),
             'calls' => $rows('call_records', 'lead_id', $leadIds, ['direction', 'from_number', 'to_number', 'started_at', 'talk_seconds', 'transcript', 'summary']),
             'contacts' => $found['contacts']->map(fn (Contact $c) => ['name' => $c->fullName(), 'email' => $c->email, 'phone' => $c->phone, 'job_title' => $c->job_title, 'country' => $c->country, 'details' => $fields->mapWithKeys(fn ($f) => [$f->name => $f->show(($c->custom ?? [])[(string) $f->id] ?? null)])->filter(fn ($v) => $v !== '')->all(), 'created_at' => optional($c->created_at)->toIso8601String()])->all(),
             'notes_on_contacts' => $rows('activities', 'contact_id', $found['contacts']->pluck('id')->all(), ['kind', 'body', 'due_at', 'completed_at', 'created_at']),
@@ -155,7 +156,7 @@ class PersonData
                     'email_normalized' => null, 'phone_e164' => null, 'company_domain' => null, 'is_free_email' => false, 'ai' => null, 'last_error' => null,
                     'attribution' => $keep ? json_encode($keep) : null, 'custom' => null, 'erased_at' => $now,
                     // The score's explanation keeps the phone number, company and domain that earned the points; staff-typed reasons and the sender's own id can name the person too.
-                    'score_breakdown' => null, 'temperature_reason' => null, 'external_id' => null,
+                    'score_breakdown' => null, 'temperature_reason' => null, 'external_id' => null, 'property_address' => null,
                 ]);
             }
             $done['leads'] = count($leadIds);
@@ -167,6 +168,7 @@ class PersonData
                 $done['history'] = DB::table('lead_events')->whereIn('lead_id', $leadIds)->update(['message' => 'Details erased.', 'meta' => null]);
                 $done['messages'] = DB::table('messages')->whereIn('lead_id', $leadIds)->update(['body' => '[erased]', 'subject' => null, 'reply_to' => null, 'error' => null]);
                 DB::table('messages')->whereIn('lead_id', $leadIds)->where('direction', 'in')->update(['sender' => 'Erased person']);   // the sender of what they wrote is them
+                $done['people_on_the_job'] = DB::table('lead_parties')->whereIn('lead_id', $leadIds)->delete();   // the address and the other people on their job go with them
                 $done['follow_ups'] = DB::table('follow_ups')->whereIn('lead_id', $leadIds)->update(['note' => null]);
                 DB::table('follow_ups')->whereIn('lead_id', $leadIds)->whereNotIn('status', ['open'])->update(['outcome' => 'Personal data erased on request.']);   // what staff typed when finishing one
                 $done['meetings'] = DB::table('meetings')->whereIn('lead_id', $leadIds)->update(['title' => 'Meeting', 'notes' => null, 'location' => null, 'outcome' => null]);

@@ -120,6 +120,9 @@ Route::middleware(['auth', 'verified', 'workspace.required'])->group(function ()
         Route::post('/saved-reply', [\App\Http\Controllers\SavedReplyController::class, 'use'])->middleware('throttle:60,1')->name('saved-reply');
         Route::post('/rebook-draft', [\App\Http\Controllers\RebookDraftController::class, 'draft'])->middleware('throttle:30,1')->name('rebook-draft');
         Route::post('/review-draft', [\App\Http\Controllers\ReviewRequestController::class, 'draft'])->middleware('throttle:30,1')->name('review-draft');
+        Route::post('/parties', [\App\Http\Controllers\LeadPartyController::class, 'store'])->middleware('throttle:60,1')->name('parties.store');
+        Route::post('/property', [\App\Http\Controllers\LeadPartyController::class, 'property'])->middleware('throttle:60,1')->name('property');
+        Route::delete('/parties/{party}', [\App\Http\Controllers\LeadPartyController::class, 'destroy'])->middleware('throttle:60,1')->name('parties.destroy');
         Route::post('/tags', [\App\Http\Controllers\LeadTagController::class, 'store'])->middleware('throttle:60,1')->name('tags.store');
         Route::delete('/tags/{tag}', [\App\Http\Controllers\LeadTagController::class, 'destroy'])->whereNumber('tag')->middleware('throttle:60,1')->name('tags.destroy');
     });

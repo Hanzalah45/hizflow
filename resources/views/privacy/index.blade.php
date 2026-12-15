@@ -5,7 +5,7 @@
     $h = 'text-[13px] font-semibold text-ink';
     $btn = 'inline-flex h-10 items-center justify-center rounded-xl border border-line-strong px-4 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3';
     $c = $found['counts'] ?? [];
-    $labels = ['leads' => 'Leads', 'contacts' => 'Contacts', 'messages' => 'Messages', 'files' => 'Files on their leads', 'events' => 'History lines', 'follow_ups' => 'Follow-ups', 'meetings' => 'Meetings', 'calls' => 'Calls',
+    $labels = ['leads' => 'Leads', 'contacts' => 'Contacts', 'messages' => 'Messages', 'files' => 'Files on their leads', 'events' => 'History lines', 'follow_ups' => 'Follow-ups', 'parties' => 'Other people on their jobs', 'meetings' => 'Meetings', 'calls' => 'Calls',
         'notes' => 'Notes on contacts', 'deals' => 'Deals linked to them', 'unmatched' => 'Unmatched messages', 'in_trash' => 'Copies in the trash', 'merge_copies' => 'Saved copies of merged leads', 'demo_crm' => 'Demo CRM contacts'];
 @endphp
 

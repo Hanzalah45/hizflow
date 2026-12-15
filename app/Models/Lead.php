@@ -130,6 +130,12 @@ class Lead extends Model
         return $this->hasMany(LeadEvent::class)->orderBy('id');
     }
 
+    /** Other people on the same job (tenant, landlord, contractor). */
+    public function parties(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(LeadParty::class)->orderBy('id');
+    }
+
     public function tags(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
         return $this->belongsToMany(Tag::class, 'lead_tag')->orderBy('tags.name');

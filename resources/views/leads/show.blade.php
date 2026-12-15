@@ -209,6 +209,7 @@
             </section>
 
             @unless (in_array($lead->status, ['spam', 'duplicate'], true))
+                @include('leads.partials.parties')
                 @include('leads.partials.meetings')
                 @include('leads.partials.calls')
                 @include('leads.partials.email')

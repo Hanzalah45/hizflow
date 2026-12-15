@@ -159,6 +159,7 @@
             @include('leads.partials.review')
             @include('leads.partials.rebook')
             @include('leads.partials.tags')
+            @include('leads.partials.parties')
             @include('leads.partials.attachments')
             @include('leads.partials.details')
             @if ($lead->isClosed())

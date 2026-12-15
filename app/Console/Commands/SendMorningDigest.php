@@ -98,7 +98,7 @@ class SendMorningDigest extends Command
                         }
                     }
                     $body[] = "\nOpen your list: ".route('today');
-                    $body[] = 'You get this email on working mornings when something needs you. An admin can switch it off under Alerts.';
+                    $body[] = 'You get this email on mornings when something needs you. An admin can switch it off under Alerts.';
 
                     OutboxMessage::create(['channel' => 'email', 'kind' => 'digest', 'recipient' => $owner->email, 'subject' => $subject, 'body' => implode("\n", $body), 'created_at' => now()]);
                     $sent++;
