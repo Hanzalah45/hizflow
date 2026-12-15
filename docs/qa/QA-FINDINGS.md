@@ -49,3 +49,20 @@ Repo: routewise-lead-automation, branch main. 6 local commits NOT pushed (25c777
 - 0 console errors, no page overflow. Deals board scrolls sideways by design.
 - MEDIUM /billing at 820 wide: the plans table scrolls sideways and the "Choose" buttons (the main action) are off screen with no hint that it scrolls. Show Choose under each plan name, or stack the plans as cards below 1024px.
 - MINOR /billing alignment: "Usage" rows start 12px left of the other headings and text (x=253 vs x=265). Same left edge everywhere.
+
+## Round 4 - security and accessibility (15 Dec, tested locally, no code changed)
+
+### Security checks that PASSED
+- IDOR: opening another workspace's lead (and /edit, /message, /export) as a different owner returns 404.
+- Anonymous access: /today, /leads/list, /settings, /billing, /superadmin, /team redirect to /login; /api/v1/leads returns 401.
+- CSRF: POST /logout without a token returns 419.
+- Open redirect: login with ?redirect=https://evil.example lands on /team (external URL ignored).
+- Login throttle: blocks from the 8th wrong attempt in a row.
+- XSS payloads in lead fields are escaped; CSV export guards formula injection.
+
+### Accessibility (axe-core, WCAG 2 A/AA, light + dark, 8 public pages and 13 app pages)
+- SERIOUS link-name: the logo link on every app page (`.ps-2 > a[href$="today"]`, 15 pages) and on /login and /register (`.w-fit`) has no accessible name. Fix: add aria-label="HizFlow home" (translated).
+- SERIOUS color-contrast: /security (21 nodes, anchors `a[href$="#in-place"]` in dark), /platform (9 nodes, `a[href$="#intake"]` dark), /pricing FAQ summary no. 8 (light and dark), /contact privacy link in the consent label (dark). Fix: raise the text colour to at least 4.5:1.
+- SERIOUS link-in-text-block: /contact consent "privacy" link and the dashboard "today" link are told apart from text only by colour. Fix: underline them.
+- SERIOUS nested-interactive: /today, `div[data-due]` rows (4) hold interactive controls inside an interactive element. Fix: do not put buttons or links inside a clickable row div.
+- CRITICAL aria-required-parent / aria-required-children: /calendar uses role="columnheader" (42 nodes) without a role="row"/grid parent on `.grid-cols-7`. Fix: add role="grid" and role="row" wrappers, or drop the roles.
