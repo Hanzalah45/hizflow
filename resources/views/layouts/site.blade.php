@@ -37,7 +37,7 @@
     @if($crumbs)<script type="application/ld+json">{!! \App\Site\StructuredData::breadcrumbs($crumbs) !!}</script>@endif
     <meta name="color-scheme" content="light dark">
     {{-- The person's own choice (the button in the header) is applied before the page paints, so there is no flash of the other theme. --}}
-    <script nonce="{{ $cspNonce ?? '' }}">try { var t = localStorage.getItem('hz-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+    <script nonce="{{ $cspNonce ?? '' }}">try { var t = localStorage.getItem('hz-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {} document.documentElement.classList.add('js'); setTimeout(function () { if (!window.hzReveal) document.documentElement.classList.remove('js'); }, 4000);</script>
     @vite(['resources/css/site.scss', 'resources/js/site.js'])
 </head>
 <body>

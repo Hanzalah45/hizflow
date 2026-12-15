@@ -7,13 +7,33 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 document.documentElement.classList.add('js');
 
-// 1. Reveal sections as they scroll into view
+// 1. Reveal sections as they scroll into view. Blocks that were not marked by hand are marked here, so every section on every page
+// rises in, and the items of a grid or list come in one after another (a 70 ms step, capped so a long list never drags).
+const STAGGER = '.cards > li, .steps > li, .blog-grid > li, .integ > li, .values > li, .ruled > li, .rev-stats > li, .clock-path > li, .plans > .plan, .faq > details, .roles > *, .quotes > *, .article-grid > *, .contact-grid > *';
+const stagger = (kids) => kids.forEach((k, i) => { k.classList.add('pv-reveal'); k.style.setProperty('--d', Math.min(i, 8) * 70 + 'ms'); });
+// Lists marked by hand as one block: let their items come in one by one instead.
+$$('.cards.pv-reveal, .steps.pv-reveal, .blog-grid.pv-reveal, .rev-stats.pv-reveal, .article-grid.pv-reveal').forEach((list) => {
+    list.classList.remove('pv-reveal');
+    stagger(Array.from(list.children));
+});
+$$('main section:not(.hz-hero):not(.hz-sources):not(.pg-hero):not(.page-hero) .wrap > *, main > .wrap > *').forEach((el) => {
+    if (el.offsetHeight > innerHeight * 1.2) return;
+    if (el.matches('.pv-reveal, .crumbs, script, style, dialog, .cv-panel:not(.is-current)') || el.querySelector('.pv-reveal, [data-mini], [data-demo]')) return;
+    const kids = $$(STAGGER, el);
+    if (kids.length > 1) {
+        stagger(kids);
+        Array.from(el.children).forEach((c) => { if (!c.classList.contains('pv-reveal') && !kids.some((k) => c.contains(k))) c.classList.add('pv-reveal'); });
+    } else {
+        el.classList.add('pv-reveal');
+    }
+});
+window.hzReveal = true;
 const revealables = $$('.pv-reveal, .pv-assign, .pv-clock');
 if ('IntersectionObserver' in window && !reduce) {
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
         // Also reveal anything already scrolled past (a jump to an anchor, a restored scroll position), so nothing stays blank.
         if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+    }), { threshold: 0, rootMargin: '0px 0px -10% 0px' });
     revealables.forEach((el) => io.observe(el));
 } else {
     revealables.forEach((el) => el.classList.add('in'));

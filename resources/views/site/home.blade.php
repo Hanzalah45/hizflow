@@ -16,8 +16,14 @@
             <span class="chip-note">{{ __('Lead response software with a built-in CRM') }}</span>
             <h1>{{ __('Every enquiry gets an owner and a deadline') }}</h1>
             <p class="lede">{{ __('HizFlow gives each new enquiry to the right person with a time to reply. If nobody replies in time, it moves to the next person and your manager is told. The reason for every step is kept.') }}</p>
-            <div class="cta-row">
-                @if($signup)<a class="btn btn-primary btn-lg" href="{{ route('register') }}">{{ __('Start free trial') }}</a>@endif
+            @if($signup)
+            <form class="hero-signup" method="get" action="{{ route('register') }}">
+                <label class="visually-hidden" for="hero-email">{{ __('Work email') }}</label>
+                <input id="hero-email" type="email" name="email" placeholder="{{ __('Work email') }}" autocomplete="email" required>
+                <button class="btn btn-primary btn-lg" type="submit">{{ __('Start free trial') }}</button>
+            </form>
+            @endif
+            <div class="cta-row{{ $signup ? ' is-secondary' : '' }}">
                 <a class="btn {{ $signup ? 'btn-line' : 'btn-primary' }} btn-lg" href="{{ route('site.contact', ['interest' => 'demo']) }}">{{ __('Book a walkthrough') }}</a>
                 @if($hasTour)<button type="button" class="play-link" data-video-open><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13"/><path d="M11.5 9.5l7 4.5-7 4.5z"/></svg>{{ __('Watch the 2-minute tour') }}</button>@endif
             </div>
@@ -345,6 +351,7 @@
             <h2>{{ __('What people ask before they start') }}</h2>
         </div>
         <div class="faq">
+            <details><summary>{{ __('What is HizFlow?') }}</summary><p>{{ __('HizFlow is lead response software with a built-in CRM for service businesses. Every new enquiry from your website, lead ads or WhatsApp gets one owner and a time to reply. If the time runs out, it moves to the next person and a manager is told, and every step is kept on the record.') }}</p></details>
             <details><summary>{{ __('Does it replace my CRM?') }}</summary><p>{{ __('It can. Every enquiry becomes a contact and a deal in the built-in CRM, with notes, calls, meetings, tasks and a pipeline report. If you already use another CRM, enquiries can still be sent to it.') }}</p></details>
             <details><summary>{{ __('What happens when nobody answers in time?') }}</summary><p>{{ __('The enquiry moves to the next best owner who has room, a fresh deadline starts, and the miss stays on the record. The people you chose are alerted by email, and by Slack or WhatsApp where you have connected them.') }}</p></details>
             <details><summary>{{ __('Where can enquiries come from?') }}</summary><p>{{ __('Website forms, Meta and Google lead ads, WhatsApp, and any other tool through the API. Duplicates are linked and spam is flagged.') }}</p></details>

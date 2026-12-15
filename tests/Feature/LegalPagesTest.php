@@ -84,7 +84,7 @@ class LegalPagesTest extends TestCase
     {
         $this->fill();
         $this->get('/terms')->assertSee('/dpa', false)->assertSee('/privacy', false)->assertSee('An automatic message never counts as an answer')->assertSee('read-only')->assertSee('30 days');
-        $this->get('/privacy')->assertSee('Erased person')->assertSee('about 14 days')->assertSee('72 hours')->assertSee('/dpa', false)->assertSee('We do not sell personal data');
+        $this->get('/privacy')->assertSee('Erased person')->assertSee('about 7 days')->assertSee('72 hours')->assertSee('/dpa', false)->assertSee('We do not sell personal data');
         $this->get('/dpa')->assertSee('sub-processors')->assertSee('72 hours')->assertSee('/terms', false);
     }
 

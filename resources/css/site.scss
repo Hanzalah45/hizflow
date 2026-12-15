@@ -761,7 +761,7 @@ main > .crumbs { background: var(--tint); max-width: none; padding-inline: max(v
 @media (max-width: 575.98px) { .md-sla-grid { grid-template-columns: 1fr; } .md-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .md-col:nth-child(n+3) { display: none; } .md-body { min-height: 0; } }
 
 // reveal on scroll (home.js adds .in)
-.js .pv-reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); }
+.js .pv-reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s var(--ease) var(--d, 0ms), transform 0.6s var(--ease) var(--d, 0ms); }
 .js .pv-reveal.in { opacity: 1; transform: none; }
 
 // ================================================================ inner page components (platform, security, solutions, legal, resources)
@@ -1191,3 +1191,25 @@ h1 em, h2 em, .page-hero h1 em { color: inherit; }
 .tbl tr.grp th { padding-top: 1.5rem; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--primary); font-weight: 600; background: transparent; }
 .integ-group + .integ-group { margin-top: clamp(3rem, 6vw, 4.5rem); }
 .pc .plan .checks { flex: none; align-content: start; }
+
+// Page heroes come in on load, the heading first and the rest a moment later.
+@keyframes hz-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.js .page-hero .wrap > *, .js .pg-hero .intro > *, .js .pg-hero .wrap > div > * { animation: hz-rise 0.6s var(--ease) both; }
+.js .page-hero .wrap > :nth-child(2), .js .pg-hero .intro > :nth-child(2), .js .pg-hero .wrap > div > :nth-child(2) { animation-delay: 80ms; }
+.js .page-hero .wrap > :nth-child(3), .js .pg-hero .intro > :nth-child(3), .js .pg-hero .wrap > div > :nth-child(3) { animation-delay: 160ms; }
+.js .page-hero .wrap > :nth-child(n+4), .js .pg-hero .intro > :nth-child(n+4), .js .pg-hero .wrap > div > :nth-child(n+4) { animation-delay: 240ms; }
+@media (prefers-reduced-motion: reduce) {
+  .js .pv-reveal { opacity: 1; transform: none; transition: none; }
+  .js .page-hero .wrap > *, .js .pg-hero .intro > *, .js .pg-hero .wrap > div > * { animation: none; }
+}
+
+// Hero sign-up: one email field and the trial button, as on Close and Pipedrive. The address is carried to the sign-up form.
+.hero-signup { display: flex; gap: 0.5rem; max-width: 30rem; margin: 2rem auto 0; padding: 0.375rem; background: var(--bg); border: 1px solid var(--line-strong); border-radius: calc(var(--r-md) + 0.375rem); box-shadow: 0 6px 20px rgb(16 40 28 / 0.06); }
+.hero-signup input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 0 0.875rem; font: inherit; font-size: 1.0625rem; color: var(--ink); outline: none; }
+.hero-signup:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px rgb(21 115 71 / 0.18); }
+.hz-hero .cta-row.is-secondary { margin-top: 1rem; }
+@media (max-width: 520px) {
+  .hero-signup { flex-direction: column; padding: 0.5rem; }
+  .hero-signup input { height: 3rem; }
+  .hero-signup .btn { width: 100%; }
+}

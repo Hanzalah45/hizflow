@@ -102,13 +102,4 @@ document.querySelector('[data-error-summary]')?.focus();
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) close(); });
 })();
 
-// Scroll reveal for inner pages (the home page has its own in home.js): a 12 px rise and fade, once. Without the observer or with
-// reduced motion everything is simply shown.
-(() => {
-    const items = [...document.querySelectorAll('.pv-reveal:not(.in)')];
-    if (!items.length) return;
-    const show = (el) => el.classList.add('in');
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { items.forEach(show); return; }
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    items.forEach((el) => io.observe(el));
-})();
+
