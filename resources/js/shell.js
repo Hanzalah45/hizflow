@@ -238,9 +238,15 @@ Alpine.data('flash', () => ({
         this.$el.querySelectorAll('[data-validation="1"]').forEach((el) => { if (marked || saidBelow(el)) el.remove(); });
         if (!this.$el.querySelector('[role]')) { this.shown = false; return; }
         const ms = Number(this.$el.dataset.ms);
-        if (ms > 0) setTimeout(() => (this.shown = false), ms);
+        if (ms > 0) setTimeout(() => this.hide(), ms);
+        // A success dialog takes the focus, so Enter or Escape closes it, and gives it back to the page afterwards.
+        if (this.$refs.ok) { this.back = document.activeElement; this.$nextTick(() => this.$refs.ok.focus()); }
     },
-    hide() { this.shown = false; },
+    hide() {
+        if (!this.shown) return;
+        this.shown = false;
+        if (this.$refs.ok && this.back && this.back.focus) this.back.focus();
+    },
 }));
 
 /** A filter dropdown in our own style (see components/ui/pick). Native popups cannot be styled, so the list is ours. */

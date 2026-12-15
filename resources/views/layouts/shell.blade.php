@@ -158,18 +158,37 @@
             @include('partials.search-box', ['id' => 'search-top', 'class' => 'shrink-0 px-5 pt-3 md:hidden'])
             {{-- What just happened sits at the top of the page, in the flow, so it can never cover a title or a button. A message that only repeats
                  what the form already says under its fields is dropped by the page itself. --}}
-            @if ($flash->isNotEmpty())
-                <div class="shrink-0 grid gap-2 px-5 pt-3 md:px-8" x-data="flash" x-show="shown" data-ms="{{ $flash->has('error') || session('invite_link') ? 0 : (session('undo_item') ? 20000 : 6000) }}">
-                    @foreach ($flash as $key => [$tone, $role])
-                        <div role="{{ $role }}" @if ($key === 'error' && ! session('error') && $errors->any()) data-validation="1" @endif class="flex items-start gap-3 rounded-xl px-4 py-3 text-[13.5px] font-medium {{ $tone }}">
+            {{-- Errors sit at the top of the page, in the flow, so they never cover a title or a button. A message that only repeats what
+                 the form already says under its fields is dropped by the page itself. Success ("Saved", "Invitation sent") opens as a small
+                 dialog in the middle that closes itself after a few seconds, or with OK, Escape or a click outside. --}}
+            @php($flashError = $flash->only('error'))
+            @php($flashDone = $flash->except('error'))
+            @if ($flashError->isNotEmpty())
+                <div class="shrink-0 grid gap-2 px-5 pt-3 md:px-8" x-data="flash" x-show="shown" data-ms="0">
+                    @foreach ($flashError as $key => [$tone, $role])
+                        <div role="{{ $role }}" @if (! session('error') && $errors->any()) data-validation="1" @endif class="flex items-start gap-3 rounded-xl px-4 py-3 text-[13.5px] font-medium {{ $tone }}">
                             <span class="min-w-0 flex-1 break-words">{{ $flashText[$key] }}</span>
-                            @if ($key === 'status' && session('undo_item'))
-                                {{-- A delete moves the record to the trash for 30 days: this puts it straight back. --}}
-                                <form method="post" action="{{ route('trash.restore', session('undo_item')) }}" class="shrink-0">@csrf<button type="submit" class="-my-1 inline-flex h-8 items-center rounded-lg border border-current px-3 text-[13px] font-semibold hover:bg-surface/40">{{ __('Undo') }}</button></form>
-                            @endif
-                            <button type="button" @click="hide" class="-me-1 grid size-6 shrink-0 place-items-center rounded-md opacity-70 hover:opacity-100" aria-label="{{ __('Close this message') }}"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+                            <button type="button" @click="hide" class="-me-1 grid size-6 shrink-0 place-items-center rounded-md opacity-70 hover:opacity-100" aria-label="{{ __('Close this message') }}"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
                         </div>
                     @endforeach
+                </div>
+            @endif
+            @if ($flashDone->isNotEmpty())
+                <div x-data="flash" x-show="shown" x-transition.opacity data-ms="{{ session('invite_link') ? 0 : (session('undo_item') ? 20000 : 4000) }}" @keydown.escape.window="hide" @click.self="hide" class="fixed inset-0 z-50 grid place-items-center bg-ink/25 p-4 backdrop-blur-[2px]">
+                    <div role="dialog" aria-modal="true" aria-labelledby="flash-title" class="w-full max-w-sm rounded-2xl border border-line bg-surface p-6 text-center shadow-[0_24px_60px_-12px_rgb(0_0_0/.35)]" x-transition.scale.95>
+                        <span class="mx-auto grid size-11 place-items-center rounded-full bg-ok-soft text-ok" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                        <h2 id="flash-title" class="mt-3 text-[16px] font-semibold text-ink">{{ __('Done') }}</h2>
+                        @foreach ($flashDone as $key => [$tone, $role])
+                            <p role="status" class="mt-1 break-words text-[14px] text-ink-2">{{ $flashText[$key] }}</p>
+                        @endforeach
+                        <div class="mt-5 flex flex-col gap-2">
+                            @if (session('undo_item'))
+                                {{-- A delete moves the record to the trash for 30 days: this puts it straight back. --}}
+                                <form method="post" action="{{ route('trash.restore', session('undo_item')) }}">@csrf<button type="submit" class="h-10 w-full rounded-xl border border-line-strong text-[14px] font-medium text-ink hover:bg-surface-2">{{ __('Undo') }}</button></form>
+                            @endif
+                            <button type="button" x-ref="ok" @click="hide" class="h-10 w-full rounded-xl bg-accent text-[14px] font-medium text-accent-ink hover:bg-accent-hover">{{ __('OK') }}</button>
+                        </div>
+                    </div>
                 </div>
             @endif
             @yield('content')
