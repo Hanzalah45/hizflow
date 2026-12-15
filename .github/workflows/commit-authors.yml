@@ -1,0 +1,25 @@
+name: commit authors
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  authors:
+    runs-on: ubuntu-latest
+    name: Only Hanzalah Sohail in commits
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check new commits
+        run: |
+          base="${{ github.event.pull_request.base.sha || github.event.before }}"
+          if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$base" 2>/dev/null; then range="HEAD~1..HEAD"; else range="$base..HEAD"; fi
+          bad=$(git log --no-merges --format='%h %an <%ae> | %cn | %B' $range | grep -iE 'claude|anthropic|ishtiaq|co-authored-by' || true)
+          others=$(git log --no-merges --format='%h %an <%ae>' $range | grep -v 'Hanzalah Sohail <hanzalasohail8@gmail.com>' || true)
+          if [ -n "$bad$others" ]; then echo "Commits must be by Hanzalah Sohail only, with no assistant or other names:"; echo "$bad"; echo "$others"; exit 1; fi
+          echo "All commits OK"
