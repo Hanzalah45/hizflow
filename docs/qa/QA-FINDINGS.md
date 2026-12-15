@@ -557,3 +557,21 @@ Not covered yet: Do not contact save, billing upgrade request, public booking pa
 30. **Info: legal pages are marked "(draft)".** Privacy policy and Terms of service say draft in the title and the first line. Replace before real customers sign up.
 
 Not tested: Stripe checkout and the billing portal (they leave the app), the public booking page with real slots (the booking page is switched off in the seeded copy), and the 7 mails that need real data.
+
+## Round 19 part 9: public booking, queued mails, retest of the fixing chat's commits (local copy)
+
+**Retest after pulling qa-fixes (dab98a1):** `vendor/bin/pint --test` passes, `php artisan test` passes (1562 tests).
+- Finding 15 (stock mail theme): fixed. Verify, reset and invitation mails now show the hizflow logo, brand green button, workspace name, a role sentence and a footer, on desktop and at 380 px. Small point: the "Button not working?" line shows only the host name as link text ("localhost"), not the address.
+- Finding 16 (alert mails): improved. Hot-lead alert is branded with a button. The button says "Open HizFlow" and goes to the app, not to the lead. Open the lead directly.
+- Findings 24 and 25 (report wording, card name): reports now say duplicates are not counted, card renamed. Tag message (27): test added. Overdue markers on pipeline cards (comparison): present in the commit.
+- Finding 22 (/calls 500): **only half fixed.** The direction lookup is guarded, but line 50 of `calls/index.blade.php` still does `CallRecord::STATUSES[$c->status]`. A row with status `answered` (my seeded rows) gives "Undefined array key answered" and the whole page is 500. Guard it the same way (`?? $c->status`).
+- Finding 23 (touch targets): not visibly changed by my measure at 390 px (controls under 32 px high): Integrations 19, Docs 8, Leads import 8, Board 1. Check which controls the commit changed, or tell me the selector it used.
+
+**Public booking page (/book/{slug}) after switching it on and setting Mon to Fri 09:00 to 17:00:**
+Passed: closed page says "Booking is not available"; open page lists free times by day with counts; messages under the fields for empty name, bad email, bad phone ("Phone number is not in the right format."); "Please choose a time." shows; a real booking works and shows "You are booked in" with what, when and a cancel button; the confirmation mail has the visit, the date and time, and a signed cancel link; no sideways scroll at 390 px.
+
+31. **Medium: the public booking page hides the "Too many attempts" message.** The app answers a rate limit (10 bookings a minute per address) or an expired page with a redirect back carrying an `error` message, but `book/page.blade.php` only prints `status` and slot errors. The visitor presses "Book this time", the page reloads, nothing is booked and nothing is said. Print `session('error')` on the booking pages (and on the public form thanks and error pages) the same way the sign-in page does.
+32. **Info: booking page defaults.** Christmas Day (25 Dec) is offered as a free time because only weekdays are used; add a "days off" list. The page shows the workspace's time zone as "Africa/Abidjan" with no note for a visitor in another zone; show the zone name in plain words next to the times.
+33. **Low: queued summary mails (morning list, Monday report, next-step reminder) are branded now but the body is still the plain-text list.** Hyphen bullets, long raw links ("http://localhost:8000/leads/.../focus") that wrap over three lines on a phone, and a long lead name with no wrapping. Use real lists, one "Open" button per lead and truncate long names.
+
+Mails not triggered because nothing was due in the seeded data: booking reminder to the customer and meeting reminder to the owner.
