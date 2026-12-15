@@ -6,6 +6,8 @@ namespace App\Support;
 class JsStrings
 {
     public const KEYS = [
+        'Show password',
+        'Hide password',
         'Reply was due :time',
         'Reply is due :time',
         'Reply is overdue by',

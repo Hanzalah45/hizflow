@@ -633,3 +633,29 @@ document.addEventListener('keydown', (e) => {
         if (box && box.offsetParent !== null) { e.preventDefault(); box.focus(); box.select(); }
     }
 });
+
+// Every password or secret field gets an eye button that shows or hides what was typed. Built here so it covers each form, including ones added later.
+const EYE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="e-open" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle class="e-open" cx="12" cy="12" r="3"/><path class="e-shut" d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+const addEye = (input) => {
+    if (input.dataset.eye) return;
+    input.dataset.eye = '1';
+    const wrap = document.createElement('span');
+    wrap.className = 'pw-wrap';
+    input.parentNode.insertBefore(wrap, input);
+    wrap.appendChild(input);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pw-eye';
+    btn.innerHTML = EYE;
+    const label = () => { const shown = input.type === 'text'; btn.setAttribute('aria-label', shown ? t('Hide password') : t('Show password')); btn.setAttribute('aria-pressed', shown ? 'true' : 'false'); btn.title = btn.getAttribute('aria-label'); };
+    btn.addEventListener('click', () => { input.type = input.type === 'password' ? 'text' : 'password'; label(); input.focus(); });
+    wrap.appendChild(btn);
+    label();
+    // A form that is sent never leaves the value visible on screen.
+    input.form?.addEventListener('submit', () => { input.type = 'password'; label(); });
+};
+const eyeAll = (root) => root.querySelectorAll?.('input[type="password"]').forEach(addEye);
+document.addEventListener('DOMContentLoaded', () => {
+    eyeAll(document);
+    new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) { if (n.matches('input[type="password"]')) addEye(n); else eyeAll(n); } }))).observe(document.body, { childList: true, subtree: true });
+});

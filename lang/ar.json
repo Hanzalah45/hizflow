@@ -3845,5 +3845,7 @@
  "Google sign-in was cancelled. Try again, or use your email and password.": "أُلغي تسجيل الدخول باستخدام Google. حاول مرة أخرى أو استخدم بريدك وكلمة المرور.",
  "We could not sign you in with Google. Please try again.": "لم نتمكن من تسجيل دخولك باستخدام Google. حاول مرة أخرى.",
  "Your Google account has no confirmed email address, so it cannot be used here.": "حساب Google الخاص بك ليس فيه بريد مؤكد، لذا لا يمكن استخدامه هنا.",
- "No account uses this Google address. Ask your admin for an invitation.": "لا يوجد حساب يستخدم عنوان Google هذا. اطلب دعوة من المسؤول."
+ "No account uses this Google address. Ask your admin for an invitation.": "لا يوجد حساب يستخدم عنوان Google هذا. اطلب دعوة من المسؤول.",
+ "Show password": "إظهار كلمة المرور",
+ "Hide password": "إخفاء كلمة المرور"
 }

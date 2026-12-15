@@ -3845,5 +3845,7 @@
  "Google sign-in was cancelled. Try again, or use your email and password.": "Google سائن ان منسوخ ہو گیا۔ دوبارہ کوشش کریں، یا اپنی ای میل اور پاس ورڈ استعمال کریں۔",
  "We could not sign you in with Google. Please try again.": "ہم آپ کو Google کے ساتھ سائن ان نہیں کر سکے۔ براہ کرم دوبارہ کوشش کریں۔",
  "Your Google account has no confirmed email address, so it cannot be used here.": "آپ کے Google اکاؤنٹ میں تصدیق شدہ ای میل نہیں، اس لیے یہاں استعمال نہیں ہو سکتا۔",
- "No account uses this Google address. Ask your admin for an invitation.": "کوئی اکاؤنٹ یہ Google ایڈریس استعمال نہیں کرتا۔ اپنے ایڈمن سے دعوت مانگیں۔"
+ "No account uses this Google address. Ask your admin for an invitation.": "کوئی اکاؤنٹ یہ Google ایڈریس استعمال نہیں کرتا۔ اپنے ایڈمن سے دعوت مانگیں۔",
+ "Show password": "پاس ورڈ دکھائیں",
+ "Hide password": "پاس ورڈ چھپائیں"
 }

@@ -3845,5 +3845,7 @@
  "Google sign-in was cancelled. Try again, or use your email and password.": "Se canceló el inicio de sesión con Google. Inténtalo de nuevo o usa tu correo y contraseña.",
  "We could not sign you in with Google. Please try again.": "No pudimos iniciar tu sesión con Google. Inténtalo de nuevo.",
  "Your Google account has no confirmed email address, so it cannot be used here.": "Tu cuenta de Google no tiene un correo confirmado, así que no se puede usar aquí.",
- "No account uses this Google address. Ask your admin for an invitation.": "Ninguna cuenta usa esta dirección de Google. Pide una invitación a tu administrador."
+ "No account uses this Google address. Ask your admin for an invitation.": "Ninguna cuenta usa esta dirección de Google. Pide una invitación a tu administrador.",
+ "Show password": "Mostrar contraseña",
+ "Hide password": "Ocultar contraseña"
 }
