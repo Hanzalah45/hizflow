@@ -3767,5 +3767,8 @@
  "note": "note",
  "owner": "owner",
  "source": "source",
- "job title": "job title"
+ "job title": "job title",
+ "The file did not upload. It may be too large, so try a smaller file.": "The file did not upload. It may be too large, so try a smaller file.",
+ "Choose a .csv or .xlsx file to upload.": "Choose a .csv or .xlsx file to upload.",
+ "no amount": "no amount"
 }

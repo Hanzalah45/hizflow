@@ -118,6 +118,7 @@ class AppServiceProvider extends ServiceProvider
             'validation.date_format' => __('Enter a valid date and time for :attribute.'),
             'validation.regex' => __(':Attribute is not in the right format.'),
             'validation.attributes.owner_id' => __('owner'),
+            'validation.uploaded' => __('The file did not upload. It may be too large, so try a smaller file.'),
         ], 'en');
 
         Gate::define('manage', fn (User $user) => $user->isAdmin());                       // owner or admin

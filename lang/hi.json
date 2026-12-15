@@ -3767,5 +3767,8 @@
  "note": "नोट",
  "owner": "ज़िम्मेदार",
  "source": "स्रोत",
- "job title": "पद"
+ "job title": "पद",
+ "The file did not upload. It may be too large, so try a smaller file.": "फ़ाइल अपलोड नहीं हुई। शायद यह बहुत बड़ी है, छोटी फ़ाइल आज़माएँ।",
+ "Choose a .csv or .xlsx file to upload.": "अपलोड के लिए .csv या .xlsx फ़ाइल चुनें।",
+ "no amount": "कोई राशि नहीं"
 }

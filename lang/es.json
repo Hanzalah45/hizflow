@@ -3767,5 +3767,8 @@
  "note": "nota",
  "owner": "responsable",
  "source": "origen",
- "job title": "cargo"
+ "job title": "cargo",
+ "The file did not upload. It may be too large, so try a smaller file.": "El archivo no se subió. Puede ser demasiado grande, pruebe con uno más pequeño.",
+ "Choose a .csv or .xlsx file to upload.": "Elija un archivo .csv o .xlsx para subir.",
+ "no amount": "sin importe"
 }

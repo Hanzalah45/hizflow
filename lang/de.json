@@ -3767,5 +3767,8 @@
  "note": "Notiz",
  "owner": "Zuständiger",
  "source": "Quelle",
- "job title": "Position"
+ "job title": "Position",
+ "The file did not upload. It may be too large, so try a smaller file.": "Die Datei wurde nicht hochgeladen. Sie ist vielleicht zu groß, versuchen Sie eine kleinere Datei.",
+ "Choose a .csv or .xlsx file to upload.": "Wählen Sie eine .csv- oder .xlsx-Datei zum Hochladen.",
+ "no amount": "kein Betrag"
 }

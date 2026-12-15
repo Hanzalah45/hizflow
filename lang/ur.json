@@ -3767,5 +3767,8 @@
  "note": "نوٹ",
  "owner": "ذمہ دار",
  "source": "ذریعہ",
- "job title": "عہدہ"
+ "job title": "عہدہ",
+ "The file did not upload. It may be too large, so try a smaller file.": "فائل اپ لوڈ نہیں ہوئی۔ شاید یہ بہت بڑی ہے، چھوٹی فائل آزمائیں۔",
+ "Choose a .csv or .xlsx file to upload.": "اپ لوڈ کے لیے .csv یا .xlsx فائل منتخب کریں۔",
+ "no amount": "کوئی رقم نہیں"
 }

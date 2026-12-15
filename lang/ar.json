@@ -3767,5 +3767,8 @@
  "note": "ملاحظة",
  "owner": "المسؤول",
  "source": "المصدر",
- "job title": "المسمى الوظيفي"
+ "job title": "المسمى الوظيفي",
+ "The file did not upload. It may be too large, so try a smaller file.": "لم يتم رفع الملف. ربما يكون كبيرًا جدًا، جرّب ملفًا أصغر.",
+ "Choose a .csv or .xlsx file to upload.": "اختر ملف .csv أو .xlsx للرفع.",
+ "no amount": "لا يوجد مبلغ"
 }

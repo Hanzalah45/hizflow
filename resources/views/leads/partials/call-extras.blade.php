@@ -11,12 +11,12 @@
     @if ($c->outcome)
         <p class="mt-1.5"><span class="{{ $chip }} bg-surface-3 text-ink-2">{{ \App\Models\CallRecord::OUTCOMES[$c->outcome] }}</span> <span class="text-ink-3">recorded{{ $c->outcome_at ? ' '.$c->outcome_at->diffForHumans() : '' }}@if ($c->outcome_note): {{ $c->outcome_note }}@endif</span></p>
     @elseif (auth()->user()->canAct())
-        <details class="mt-2"><summary class="cursor-pointer text-[13px] font-medium text-accent">{{ __('Record what happened') }}</summary>
-            <form method="post" action="{{ route('calls.outcome', $c) }}" class="mt-2 grid gap-3 sm:grid-cols-2">@csrf
+        <details class="mt-2" @if ((string) old('_call') === (string) $c->id && $errors->any()) open @endif><summary class="cursor-pointer text-[13px] font-medium text-accent">{{ __('Record what happened') }}</summary>
+            <form method="post" action="{{ route('calls.outcome', $c) }}" class="mt-2 grid gap-3 sm:grid-cols-2">@csrf<input type="hidden" name="_call" value="{{ $c->id }}">
                 <div><label class="mb-1 block text-[12.5px] font-medium text-ink-2" for="oc-{{ $c->id }}">Outcome <span class="text-late" aria-hidden="true">*</span><span class="sr-only">{{ __('(required)') }}</span></label>
-                    <select class="{{ $in }}" id="oc-{{ $c->id }}" name="outcome" required><option value="">{{ __('Choose…') }}</option>@foreach (\App\Models\CallRecord::OUTCOMES as $k => $text)<option value="{{ $k }}">{{ $text }}</option>@endforeach</select></div>
-                <div><label class="mb-1 block text-[12.5px] font-medium text-ink-2" for="on-{{ $c->id }}">Note (optional)</label><input class="{{ $in }}" id="on-{{ $c->id }}" name="note" maxlength="500"></div>
-                <div><label class="mb-1 block text-[12.5px] font-medium text-ink-2" for="cb-{{ $c->id }}">Call back at ({{ $time->zone() }})</label><input class="{{ $in }}" type="datetime-local" id="cb-{{ $c->id }}" name="callback_at"><p class="mt-1 text-[12px] text-ink-3">{{ __('Only for "Asked for a callback". It becomes a follow-up.') }}</p></div>
+                    <select class="{{ $in }}" id="oc-{{ $c->id }}" name="outcome" required><option value="">{{ __('Choose…') }}</option>@foreach (\App\Models\CallRecord::OUTCOMES as $k => $text)<option value="{{ $k }}">{{ $text }}</option>@endforeach</select>@if ((string) old('_call') === (string) $c->id) @error('outcome')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror @endif</div>
+                <div><label class="mb-1 block text-[12.5px] font-medium text-ink-2" for="on-{{ $c->id }}">Note (optional)</label><input class="{{ $in }}" id="on-{{ $c->id }}" name="note" maxlength="500">@if ((string) old('_call') === (string) $c->id) @error('note')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror @endif</div>
+                <div><label class="mb-1 block text-[12.5px] font-medium text-ink-2" for="cb-{{ $c->id }}">Call back at ({{ $time->zone() }})</label><input class="{{ $in }}" type="datetime-local" id="cb-{{ $c->id }}" name="callback_at">@if ((string) old('_call') === (string) $c->id) @error('callback_at')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror @endif<p class="mt-1 text-[12px] text-ink-3">{{ __('Only for "Asked for a callback". It becomes a follow-up.') }}</p></div>
                 <div class="flex items-start"><button type="submit" class="{{ $btn }} sm:mt-6">{{ __('Save outcome') }}</button></div>
             </form></details>
     @endif
@@ -57,15 +57,15 @@
 
 @if ($review && $c->isFinal() && $c->wasAnswered())
     <details class="mt-2"><summary class="cursor-pointer text-[13px] font-medium text-accent">{{ $mineScore ? 'Change your scorecard' : 'Score this call' }}</summary>
-        <form method="post" action="{{ route('calls.score', $c) }}" class="mt-2">@csrf
+        <form method="post" action="{{ route('calls.score', $c) }}" class="mt-2">@csrf<input type="hidden" name="_call" value="{{ $c->id }}">@if ((string) old('_call') === (string) $c->id) @error('ratings')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror @endif
             @foreach (\App\Support\CallSettings::rubric() as $crit)
                 @php($was = collect($mineScore?->ratings ?? [])->firstWhere('label', $crit['label'])['rating'] ?? null)
                 <div class="mb-2 grid grid-cols-[1fr_88px] items-center gap-3"><label class="text-[13px]" for="sc-{{ $c->id }}-{{ $crit['key'] }}">{{ $crit['label'] }} <span class="text-ink-3">(weight {{ $crit['weight'] }})</span></label>
                     <select class="{{ $in }}" id="sc-{{ $c->id }}-{{ $crit['key'] }}" name="ratings[{{ $crit['key'] }}]" required><option value="">{{ __('Rate') }}</option>@for ($i = 1; $i <= 5; $i++)<option value="{{ $i }}" @selected($was === $i)>{{ $i }}</option>@endfor</select></div>
             @endforeach
             <div class="mt-3 grid gap-3 sm:grid-cols-2">
-                <div><label class="mb-1 block text-[12.5px] font-medium text-ink-2" for="sn-{{ $c->id }}">Note (optional)</label><input class="{{ $in }}" id="sn-{{ $c->id }}" name="note" maxlength="500" value="{{ $mineScore?->note }}"></div>
-                <div><label class="mb-1 block text-[12.5px] font-medium text-ink-2" for="sk-{{ $c->id }}">Coaching note for the lead's owner (optional)</label><input class="{{ $in }}" id="sk-{{ $c->id }}" name="coaching_note" maxlength="1000" value="{{ $mineScore?->coaching_note }}"></div>
+                <div><label class="mb-1 block text-[12.5px] font-medium text-ink-2" for="sn-{{ $c->id }}">Note (optional)</label><input class="{{ $in }}" id="sn-{{ $c->id }}" name="note" maxlength="500" value="{{ $mineScore?->note }}">@if ((string) old('_call') === (string) $c->id) @error('note')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror @endif</div>
+                <div><label class="mb-1 block text-[12.5px] font-medium text-ink-2" for="sk-{{ $c->id }}">Coaching note for the lead's owner (optional)</label><input class="{{ $in }}" id="sk-{{ $c->id }}" name="coaching_note" maxlength="1000" value="{{ $mineScore?->coaching_note }}">@if ((string) old('_call') === (string) $c->id) @error('coaching_note')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror @endif</div>
             </div>
             <button type="submit" class="{{ $btn }} mt-3">{{ __('Save scorecard') }}</button>
             <p class="mt-1.5 text-[12px] text-ink-3">{{ __('1 is poor, 5 is excellent. The score is your own judgement and is kept with the criteria as they are today.') }}</p>

@@ -484,3 +484,8 @@ Passed: no sideways scroll on any page in either theme, bottom tab bar and board
 
 22. **Low: /calls returns 500 if a call row has a direction other than inbound, outbound or unknown.** `resources/views/calls/index.blade.php` line 35 indexes a fixed array with `$c->direction`; a stored value `out` gives "Undefined array key out". Zoom import only stores the two valid values, so real data is safe today, but any other writer or old row breaks the whole page. Fix: `?? 'Call'` in the view and a check on the direction column.
 23. **Info: small touch targets on mobile.** Integrations has 19 controls under 32 px high, Docs 8, Leads import 5. Raise to 40 px on small screens.
+Answer to Round 19 part 2 (fixing chat):
+- CSV import: a file over 2 MB now says "The file is larger than 2 MB. Split it into smaller files." (no raw key; every rule also has a fallback message now). Only .csv and .xlsx are accepted (checked by file name too), so a .txt file is refused under the field.
+- Audit log: the Detail column is plain words now. A deal amount change reads like "from: GBP 1,250 (estimated) · to: GBP 1,500 (confirmed)". No raw JSON.
+- Calls: errors from "Record what happened", the scorecard and "Mark reviewed" show under the field of that call only (the outcome box opens again with the error). Review request settings already showed errors under Link and Message. On the lead page, "Send review request" refusals (no email, no WhatsApp) are about the lead, not a field, so they stay in the banner.
+- Search WAF 403: that page comes from Cloudflare's protection, not from HizFlow. It only fires on text that looks like an attack (like ' OR 1=1 --). Kept on purpose, because turning it off for search would weaken protection for everyone.

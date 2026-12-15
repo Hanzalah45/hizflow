@@ -73,4 +73,28 @@ class AuditLog extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    /** The detail column in plain words: amounts as money, lists as text, never raw JSON. */
+    public function detailText(): string
+    {
+        $show = function ($v) use (&$show): string {
+            if (is_array($v) && array_key_exists('amount_cents', $v)) {
+                if ($v['amount_cents'] === null) {
+                    return __('no amount');
+                }
+                $money = trim(($v['currency'] ?? '').' '.number_format($v['amount_cents'] / 100, $v['amount_cents'] % 100 === 0 ? 0 : 2));
+
+                return $money.(! empty($v['amount_status']) ? ' ('.__($v['amount_status']).')' : '');
+            }
+            if (is_array($v)) {
+                return array_is_list($v)
+                    ? implode(', ', array_map(fn ($x) => is_array($x) ? $show($x) : (string) $x, $v))
+                    : implode(', ', array_map(fn ($k, $x) => str_replace('_', ' ', (string) $k).' '.(is_array($x) ? $show($x) : (is_bool($x) ? ($x ? 'yes' : 'no') : (string) $x)), array_keys($v), $v));
+            }
+
+            return is_bool($v) ? ($v ? 'yes' : 'no') : (string) $v;
+        };
+
+        return collect($this->meta ?? [])->map(fn ($v, $k) => str_replace('_', ' ', (string) $k).': '.$show($v))->implode(' · ');
+    }
 }

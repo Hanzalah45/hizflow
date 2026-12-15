@@ -26,7 +26,7 @@
                 <span class="clock w-36 shrink-0 text-ink-3" title="{{ $e->created_at }}">{{ app(\App\Support\WorkspaceTime::class)->show($e->created_at, 'j M Y, H:i:s') }}</span>
                 <span class="w-44 shrink-0"><span class="block truncate font-medium">{{ $e->user?->name ?? 'System' }}</span><span class="clock block text-[12px] text-ink-3" title="{{ __('Network address the action came from') }}">{{ $e->ip }}</span></span>
                 <span class="w-52 shrink-0 text-[13px]" title="{{ $e->action }}">{{ \App\Models\AuditLog::label($e->action) }}</span>
-                <span class="min-w-0 flex-1 basis-56 break-words text-[13px] text-ink-2">{{ collect($e->meta ?? [])->map(fn ($v, $k) => $k.': '.(is_array($v) ? json_encode($v) : $v))->implode(' · ') }}</span>
+                <span class="min-w-0 flex-1 basis-56 break-words text-[13px] text-ink-2">{{ $e->detailText() }}</span>
             </li>
         @empty
             <li class="px-6 py-20 text-center"><p class="text-[15px] font-medium">Nothing recorded {{ $area ? 'in this area' : 'yet' }}.</p>@if ($area)<p class="mt-1 text-[13px] text-ink-3"><a href="{{ route('audit.index') }}" class="text-accent hover:underline">{{ __('Show all areas') }}</a></p>@endif</li>

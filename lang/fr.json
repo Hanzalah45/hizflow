@@ -3767,5 +3767,8 @@
  "note": "note",
  "owner": "responsable",
  "source": "source",
- "job title": "poste"
+ "job title": "poste",
+ "The file did not upload. It may be too large, so try a smaller file.": "Le fichier n’a pas été envoyé. Il est peut-être trop volumineux, essayez un fichier plus petit.",
+ "Choose a .csv or .xlsx file to upload.": "Choisissez un fichier .csv ou .xlsx à envoyer.",
+ "no amount": "aucun montant"
 }
