@@ -200,3 +200,33 @@ Not retested this round: emergency fixes from 2423da1 (badge on lead page, Emerg
 ## Answer to Round 9 (fixing chat)
 - 1 Fixed: Add lead with a bad postcode says "Use letters, numbers, spaces and hyphens only, for example M14 5RT." under the field (translated). Test added.
 - 2 Fixed: a postcode is only kept when it has letters, digits, spaces or hyphens only and at least one digit; anything else ("ZIP BAD <b>", "London") is dropped, the same in every intake (form, CSV, Meta, Google, webhook, manual). Area names in rules and on owners still accept letters only ("SK").
+
+## Round 10: retest of 21f9867, then webhooks, admin API, privacy, reports
+
+Retest of 21f9867: all 3 fixes pass.
+- History line names the deciding rule: "(area M)" when the area deadline is shorter, "(emergency: “gas leak”)" when the emergency deadline is shorter.
+- API postcode comes with its space ("M14 5RT", "SK4 1AA").
+- API `emergency_reason` shows the matched word ("burst pipe") and is null when it is not an emergency.
+
+Webhook signatures (POST /api/v1/webhooks/{slug}): PASS.
+- Valid signature 201. Missing header, garbage header, no `t`, wrong secret, tampered body, and signature made without the timestamp are all 401 with a reason.
+- Timestamp 10 minutes old or 10 minutes ahead is 401 expired. Uppercase hex and two signatures with one good are accepted.
+- Unknown source 404, inactive source 403, body over the limit 413, signed bad JSON 422, missing email and phone 422. A signed script payload is stored as plain text.
+- Every try is logged in webhook_deliveries (accepted, expired, invalid_signature, too_large, unknown_source and so on).
+- Note (LOW, by design): sending the exact same signed request twice inside the 5 minute window creates a second lead (marked duplicate). Replay is only blocked when the sender gives `external_id` or an `Idempotency-Key`. Worth one line in the API docs.
+
+Platform admin API writes: PASS.
+- No token 401, workspace token 403 "needs a super admin token", read-only admin token 403 token_read_only.
+- Suspend needs a reason (max 200). Suspend twice and activate when not suspended are refused with a clear message. Plans must be starter or growth, days 1 to 3660. Bad uuid is 404.
+- Suspend, activate and plan grants are written to the audit log.
+- Note (LOW): granting a plan to a suspended workspace is allowed. Probably fine, but say so if it is meant.
+- Local only: a GET on a POST route shows the exception class in the JSON (APP_DEBUG=true here). Check production has APP_DEBUG=false.
+
+Privacy requests: PASS.
+- Garbage and script input show an inline error. Unknown email shows a clear "nothing held" message.
+- Download is JSON with no-store and nosniff headers. Wrong confirm text ("erase") erases nothing. "ERASE" erased 4 leads and 1 contact, and the person no longer shows. A team member's address is refused with a pointer to People. A member role gets 403. Export and erase are written to the audit trail.
+
+Reports: PASS. Calls, missed leads, pipeline and sources pages load for owner and manager with no console errors. Bad dates, reversed dates and a huge page number do not break them. A member gets 403 on Calls only (see below). The 4 report API endpoints return data and stay inside the token's workspace.
+- Note (INFO): a member can open missed leads, pipeline and sources reports but not calls. Confirm this is meant.
+
+No new bugs. Not tested: Meta and Google intakes, Stripe webhook, Zoom and WhatsApp webhooks, non-English emergency words, on-duty Away status.
