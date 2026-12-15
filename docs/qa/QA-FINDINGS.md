@@ -406,3 +406,32 @@ Repository check:
 - composer.json says proprietary, matching LICENSE. The README website link hizflow.com redirects to hizflow.tech.
 
 Bug (LOW): the new CI step "Check code style" (`vendor/bin/pint --test`) fails on the current code. With the locked Pint 1.32.4 it reports 3 files: app/Models/Deal.php, Contact.php and Company.php (a fully qualified `\App\Models\Concerns\VisibleByOwner` in the `use` line, and import and trait order). Cause: those files were changed after the Pint commit (28cb061). Fix: run `vendor/bin/pint` and commit, then check the next CI run is green.
+
+## Round 19: live site (hizflow.tech), logged in, 15 Dec 2026
+
+Tested on the live trial account in Chrome. Server-side checks were sent with crafted values (empty, too short, too long, wrong format) to every form listed below.
+
+### Bugs
+
+1. **Lead page: the whole page scrolls past the end (medium).** On a lead page the document is 133 px (Lee Park) to 432 px (Sam Webster) taller than the window, so after the inner scroll ends the whole app slides up and a blank band shows. Cause: the scroller `flex min-h-0 flex-1 flex-col overflow-y-auto` has no `relative`, so the hidden `sr-only` labels (absolute) inside it count toward the page height. Checked live: setting `position: relative` on that scroller took the extra scroll from 432 px to 0. Fix: add `relative` to that scroller. Dashboard, board, inbox, tasks, calendar, reports, contact and deal pages do not have it.
+2. **Email check accepts `a@b` (medium).** The registration form accepted `a@b` and created an account that waits for email verification, and the contact form saves `a@b`. Require a dot and a real domain (for example `email:rfc,dns` plus a dot check). Test data left behind: see the list at the end.
+3. **Contact form wording and marks (low).** "* Required" shows under the form but no field has a star. The rule "a name, an email or a phone" is not said above the fields, and the error shows only under Last name. Show the legend only when a starred field exists, and put the rule in the page text.
+4. **Raw translation keys (low).** `validation.timezone` shows on Workspace and Response time when the timezone is wrong. `validation.date_format` shows for the owner "Away until" box and for a bad lead follow-up time.
+5. **Errors only in the top banner, not under the field (low).** Contact "Company" with 1 letter, Do not contact (all errors), deal notes and tags, lead side forms, Scoring rules ("Points must be between -100 and 100" does not say which rule).
+6. **Deal amount (low).** The browser allows 22 characters, the server stops at 16. The error text ends with a stray colon ("...12,500.50:").
+7. **Wording (low).** "Kind is required" and "Channel is required" while the labels say "What to do" and "How?". "That owner id was not found" should say owner.
+8. **Name mismatch (low).** The sidebar says Tasks, the page title says Follow-ups.
+9. **Registration (low).** A common password such as `password1234` is accepted. The duplicate email message says an account already exists (shows which emails are registered).
+10. **Layout (info).** Add forms use only the left third of a 1920 px screen; the right side is empty.
+
+### Passed (live)
+
+Min and max checks with a clear message under the field: Lead, Contact (names, email 190, phone 40, job title 120), Company (name, domain, industry, notes, country, owner), Deal (name, amount letters and negatives, currency, close date 2000 to 2099, stage, owner), Response time (every minute field and the cross rules), Workspace, Profile name, New email, Team invite, Lead sources, Saved replies, Custom fields (name, kind), API tokens, Roles, Teams, Pipeline stages (0 to 100), Lead owners (leads per day 1 to 500, country codes, postcode areas, WhatsApp number), Booking page, lead page forms (follow-up, temperature, first contact, assign, meeting, email), registration (name, email length, password 10 to 72, letters needed, match). Success shows in a modal on company and deal save. Script text in a contact name is shown as plain text (no script runs).
+
+### Not tested
+
+Mobile width on live (the site refuses iframes and the browser window cannot be resized from here), dark mode, CSV import, Reports pages, Integrations, Calls, Reviews, Tags settings, password change (the throttle stopped it), email delivery.
+
+### Test data left on live (to remove)
+
+Contacts "QAX" (a@b) and one with script text as the name, company "QA Test Company", deal "QA Test Deal", API token "QAT", and one unverified account for `a@b`.
