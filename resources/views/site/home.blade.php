@@ -197,7 +197,7 @@
 </section>
 
 
-{{-- 6. The journey videos: one real screen recording per job. A job whose file is missing is left out. --}}
+{{-- 6. The journey videos: one drawn product video per job (marketing-video/). A job whose file is missing is left out. --}}
 @php($journeys = collect(config('journeys'))->filter(fn ($j) => file_exists(public_path('videos/journey-'.$j['id'].'.mp4')))->values())
 @if($journeys->isNotEmpty())
 <section class="section on-tint cv" id="videos" data-cv>
@@ -205,7 +205,7 @@
         <div class="sec-intro pv-reveal">
             <p class="label">{{ __('Product tour') }}</p>
             <h2>{{ __('See the real product, one job at a time') }}</h2>
-            <p class="lede">{{ __('Short screen recordings of HizFlow itself. No sound needed: every step is captioned.') }}</p>
+            <p class="lede">{{ __('Short videos of each job in HizFlow. No sound needed: every step is captioned.') }}</p>
         </div>
         <div class="cv-tabs" role="tablist" aria-label="{{ __('Pick a job') }}">
             @foreach($journeys as $i => $j)
@@ -219,7 +219,7 @@
                 <div class="pv-win cv-win">
                     <div class="pv-win-bar"><i></i><i></i><i></i><span>{{ __('HizFlow') }} · {{ __($j['name']) }}</span></div>
                     <div class="cv-player">
-                        <video controls playsinline preload="none" poster="{{ asset('videos/journey-'.$j['id'].'.jpg') }}" aria-label="{{ __(':name video', ['name' => __($j['name'])]) }}"><source src="{{ asset('videos/journey-'.$j['id'].'.mp4') }}" type="video/mp4"></video>
+                        <video controls playsinline preload="none" poster="{{ asset('videos/journey-'.$j['id'].'.jpg').'?v='.@filemtime(public_path('videos/journey-'.$j['id'].'.jpg')) }}" aria-label="{{ __(':name video', ['name' => __($j['name'])]) }}"><source src="{{ asset('videos/journey-'.$j['id'].'.mp4').'?v='.@filemtime(public_path('videos/journey-'.$j['id'].'.mp4')) }}" type="video/mp4"></video>
                         <button type="button" class="cv-play" data-cv-play aria-label="{{ __('Play the :name video', ['name' => __($j['name'])]) }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>{{ __('Watch the video') }}</span></button>
                         <div class="cv-end" hidden>
                             @if($next)<button type="button" class="cv-next" data-cv-next="{{ $next['id'] }}">{{ __('Next video: :name', ['name' => __($next['name'])]) }}</button>@endif
@@ -386,7 +386,7 @@
 @if($hasTour)
 <dialog class="pv-dialog" data-video aria-label="{{ __('HizFlow product tour video') }}">
     <form method="dialog"><button class="pv-dialog-close" aria-label="{{ __('Close video') }}">&times;</button></form>
-    <video controls playsinline preload="none"@if(file_exists(public_path('videos/portal-tour.jpg'))) poster="{{ asset('videos/portal-tour.jpg') }}"@endif><source src="{{ asset('videos/portal-tour.mp4') }}" type="video/mp4"></video>
+    <video controls playsinline preload="none"@if(file_exists(public_path('videos/portal-tour.jpg'))) poster="{{ asset('videos/portal-tour.jpg').'?v='.@filemtime(public_path('videos/portal-tour.jpg')) }}"@endif><source src="{{ asset('videos/portal-tour.mp4').'?v='.@filemtime(public_path('videos/portal-tour.mp4')) }}" type="video/mp4"></video>
 </dialog>
 @endif
 @endsection

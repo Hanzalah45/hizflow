@@ -3834,5 +3834,6 @@
  "Suggests a category or a reply draft (optional AI features)": "يقترح فئة أو مسودة رد (ميزات ذكاء اصطناعي اختيارية)",
  "The text of an enquiry": "نص الاستفسار",
  "USA. Only for a workspace that uses our AI account, after we tell you": "الولايات المتحدة. فقط لمساحة عمل تستخدم حساب الذكاء الاصطناعي الخاص بنا، بعد إخبارك",
- "Services a customer connects themselves (WhatsApp, Zoom, Slack, a CRM, a calendar, their own AI key) are the customer's own providers, not ours, and are not listed here. Stripe will be added here before paid plans are switched on.": "الخدمات التي يربطها العميل بنفسه (WhatsApp وZoom وSlack ونظام CRM وتقويم ومفتاح ذكاء اصطناعي خاص به) هي مزوّدو العميل لا مزوّدونا، ولا تُدرج هنا. ستُضاف Stripe هنا قبل تفعيل الخطط المدفوعة."
+ "Services a customer connects themselves (WhatsApp, Zoom, Slack, a CRM, a calendar, their own AI key) are the customer's own providers, not ours, and are not listed here. Stripe will be added here before paid plans are switched on.": "الخدمات التي يربطها العميل بنفسه (WhatsApp وZoom وSlack ونظام CRM وتقويم ومفتاح ذكاء اصطناعي خاص به) هي مزوّدو العميل لا مزوّدونا، ولا تُدرج هنا. ستُضاف Stripe هنا قبل تفعيل الخطط المدفوعة.",
+ "Short videos of each job in HizFlow. No sound needed: every step is captioned.": "فيديوهات قصيرة لكل مهمة في HizFlow. لا حاجة للصوت: كل خطوة عليها تعليق."
 }

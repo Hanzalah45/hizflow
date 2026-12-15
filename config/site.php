@@ -18,7 +18,7 @@ return [
         'entity' => env('SITE_LEGAL_ENTITY', 'Hanzalah Sohail'),
         'address' => env('SITE_LEGAL_ADDRESS', 'Karachi, Pakistan'),
         'email' => env('SITE_LEGAL_EMAIL'),
-        'hosting' => env('SITE_HOSTING_PROVIDER', 'Render'),
+        'hosting' => env('SITE_HOSTING_PROVIDER', 'Render Services, Inc.'),
         'hosting_country' => env('SITE_HOSTING_COUNTRY', 'Germany (Frankfurt)'),
         'mail_provider' => env('SITE_MAIL_PROVIDER'),
         'law' => env('SITE_GOVERNING_LAW', 'These terms are governed by the laws of Pakistan. The courts of Karachi, Pakistan have exclusive jurisdiction over disputes arising from or relating to these terms, subject to any mandatory rights, protections or regulatory powers under UK or EU law that cannot legally be excluded.'),
