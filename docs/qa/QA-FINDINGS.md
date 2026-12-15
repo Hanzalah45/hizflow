@@ -137,3 +137,19 @@ NOT TESTED: the real Slack and email delivery (no connection in local), Away sta
 - 3 Fixed: "How escalation works" has an Emergencies line.
 - 4 Fixed: after a reassignment the list shows "Reassigned, reply due in 4 minutes" (amber) until the new window runs out; only then "Missed deadline" (red). Applies to every lead, not only emergencies.
 - Logo label and dark contrast: these ARE fixed on qa-fixes (since fb01a16). If you test https://hizflow.tech you see the old live build, because main has not been pushed. Test on your local copy of qa-fixes after `npm run build`, and run axe only after each page has been scrolled and the fade-ins have finished.
+
+## Round 7 - feature 2 area rules, retest of 2423da1 (local, no code changed)
+CORRECTION to Round 5: the accessibility failures I listed for /login, /register, /platform, /security, /contact and /pricing came from my script opening the LIVE site (hizflow.tech, old build) for the public pages, plus an axe run before the fade-in animations finished. Run on this branch locally with 2.5 s settle time: 0 violations on all 8 public pages and 13 app pages, light and dark. The fixing chat was right. Ignore those items.
+
+PASSED:
+- Postcode matching (24 cases): M covers M1, M14, M60, W1A for W, but not MK, WC or BA for B; SK4 covers SK4 1AA but not SK41 1AA; lower case and no-space input work; a 5-digit code like 10115 matches area 101.
+- Postcode from the message: "Please visit SK4 1AA tomorrow" is read, routed to the owner covering SK4, with an area deadline of 3 minutes ("area SK4" in history). A message with no postcode goes to the normal owner with the tier deadline.
+- Area deadline rules: "M = fast", "M<b> = 5", a line without "=" and "M = 0" are refused with "Line N is not a rule..." or "Line 1 needs at least one area and 1 to 10,080 minutes" under the field. Owner areas "M; SK4" and "M<b>" are refused under the field.
+FOUND:
+- MEDIUM the public form drops the postcode: `FormController::FIELDS` does not include postcode, post_code, postal_code, zip or zipcode, so a form that sends "postcode":"M14 5RT" or "zip" saves no postcode and the lead is not routed by area (tested: postcode M14 5RT, WA14 2AB and SK41 1AA sent as fields all came out with an empty postcode and the normal owner). Only a postcode written inside the message works. Add the five keys to FIELDS (and check the other intakes: webhook, Meta, Google Ads, email).
+- MEDIUM the lead page shows no "Postcode" row for a lead with postcode SK41AA (no dt "Postcode" found in the page). Check that the row appears on both lead page versions.
+- MINOR the postcode is stored without a space ("SK41AA") and the history prints it that way: "covers area SK4 (postcode SK41AA)" reads like district SK41. Print "SK4 1AA".
+- MINOR a loose message match: "flat 12 ab1 2cd" and "version V2 3AB pending" are read as postcodes (AB12CD, V23AB). Low risk because an owner only matches if the area exists, but a "Postcode" shown on the lead may be wrong.
+- MINOR duplicate rules "M = 5" and "M = 6" are accepted silently (first wins). Warn, or keep the shortest as the hint says ("the shortest deadline wins").
+- MINOR the hint says "M" covers every Manchester postcode; single letters like B (Birmingham), L (Liverpool) work the same way, so say "M covers every M postcode".
+NOT TESTED: area rules together with an emergency (shortest wins, history line), owner with several areas plus away status, area import via CSV, the API field.
