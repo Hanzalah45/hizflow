@@ -174,3 +174,10 @@ html[lang='ar'] *, html[lang='ur'] * { letter-spacing: 0 !important; }
 
 /* Status tags are small squares, not pills; avatars and dots keep their round shape (they carry no horizontal padding). */
 .rounded-full[class*="px-"] { border-radius: 5px; }
+
+/* Read-only forms (a fieldset disabled for people who may not change it): fields look locked, values stay easy to read, and the
+   "required" stars and pointer cursors are hidden, so nobody thinks they can type there. Outside any layer so it wins over utilities. */
+fieldset:disabled :is(input:not([type=checkbox]):not([type=radio]), select, textarea) { background-color: var(--disabled); color: var(--ink-2); border-color: var(--line); box-shadow: none; }
+fieldset:disabled :is(input, select, textarea)::placeholder { color: transparent; }
+fieldset:disabled label, fieldset:disabled input { cursor: not-allowed; }
+fieldset:disabled label .text-err { display: none; }

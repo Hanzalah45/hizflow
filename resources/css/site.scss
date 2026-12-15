@@ -1222,3 +1222,11 @@ h1 em, h2 em, .page-hero h1 em { color: inherit; }
   .tbl th, .tbl td { padding: 0.875rem 0.625rem; }
   .tbl tbody th { width: 56%; }
 }
+
+// Touch targets (WCAG 2.2, 24 px at least): footer links, breadcrumb links and the small links in notes get a taller hit area
+// without changing how the text looks.
+.site-footer li a, .site-footer .legal a, .crumbs a { display: inline-flex; align-items: center; min-height: 1.75rem; }
+.crumbs li { display: inline-flex; align-items: center; }
+@media (pointer: coarse) {
+  .fine a, .note a, .lede a, .faq p a, .hero-checks a { display: inline-block; padding-block: 0.25rem; margin-block: -0.25rem; }
+}

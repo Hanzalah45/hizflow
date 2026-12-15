@@ -9,7 +9,7 @@
     <button type="button" class="d-copy-page" data-copy-page>Copy page</button>
 </div>
 <p class="d-lead">{{ $summary }}</p>
-<textarea hidden data-page-source>{{ $markdown }}</textarea>
+<textarea hidden aria-hidden="true" aria-label="Page source in Markdown" data-page-source>{{ $markdown }}</textarea>
 <article class="d-prose">{!! $html !!}</article>
 
 <nav class="d-pager" aria-label="More pages">

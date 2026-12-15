@@ -5,7 +5,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') · {{ config('app.name') }} API docs</title>
-    <meta name="description" content="@yield('description')">
+    <meta name="description" content="@yield('description') Part of the {{ config('app.name') }} API documentation for connecting your forms, CRM and own tools.">
+    <link rel="canonical" href="{{ url()->current() }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ config('app.name') }}">
+    <meta property="og:title" content="@yield('title') · {{ config('app.name') }} API docs">
+    <meta property="og:description" content="@yield('description')">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('images/og-hizflow.png') }}">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="color-scheme" content="light dark">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <script nonce="{{ $cspNonce ?? '' }}">try { var t = localStorage.getItem('hz-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>

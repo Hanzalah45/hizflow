@@ -1,6 +1,6 @@
 @extends('layouts.site')
 @section('title', __('Contact and demo'))
-@section('description', __('Book a HizFlow demo, ask a question or ask about plans. A person replies by email.'))
+@section('description', __('Book a 15-minute HizFlow walkthrough, ask a question or ask about plans. Tell us about your team and a person replies by email. No mailing lists.'))
 
 @section('content')
 @php($sent = (bool) session('sent'))
