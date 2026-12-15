@@ -391,3 +391,18 @@ Answer to Round 17:
 1. Fixed: long names, notes and addresses wrap (`overflow-wrap: anywhere`) in "People on this job", and history lines wrap on the focus page and the lead page.
 2. Fixed: the person's data download now has `property_address` and `enquired_as` on each lead.
 3. Fixed: Erase clears `enquirer_role` too.
+
+## Round 18: Round 17 fixes and repository polish (b2c75fa)
+
+Full suite 1558/1558 passed.
+
+Round 17 fixes: PASS.
+- A 120-character name with no spaces now wraps inside "People on this job": the page has no sideways scroll and the row ends before the Activity column starts.
+- The privacy download now includes the property address and the enquired-as role.
+- Erase now clears the address and the role, and deletes the people on the job.
+
+Repository check:
+- All 378 commits are by Hanzalah Sohail only. No Co-Authored-By, no "Generated with", no Claude or Ishtiaq in any commit message. No secrets or env files are tracked. The other mentions of the word in code are the real Anthropic AI integration files.
+- composer.json says proprietary, matching LICENSE. The README website link hizflow.com redirects to hizflow.tech.
+
+Bug (LOW): the new CI step "Check code style" (`vendor/bin/pint --test`) fails on the current code. With the locked Pint 1.32.4 it reports 3 files: app/Models/Deal.php, Contact.php and Company.php (a fully qualified `\App\Models\Concerns\VisibleByOwner` in the `use` line, and import and trait order). Cause: those files were changed after the Pint commit (28cb061). Fix: run `vendor/bin/pint` and commit, then check the next CI run is green.
