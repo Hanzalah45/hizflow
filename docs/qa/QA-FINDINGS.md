@@ -259,3 +259,23 @@ Meta lead ads (tested against a local fake Graph server): PASS. Wrong signature 
 21f9867: retested in Round 10, pass.
 
 No new bugs. Still not tested: Stripe, Zoom and WhatsApp webhooks, inbound email, non-English emergency words, on-duty Away status, the Today page showing emergency leads.
+
+## Round 12: retest of 3b78bb8, WhatsApp, Stripe, inbound email, languages, Away
+
+3b78bb8 (same signed webhook sent twice): PASS.
+- First request 201. The identical request again returns 200 with the first lead and `replay: true`, and only one lead exists. It is logged as duplicate_delivery.
+- A different body gets its own lead. A changed body with an old signature is still 401.
+- Note (INFO): the guard is kept in the cache for 10 minutes. On a live setup with more than one server, the cache must be shared (not per-server file or array) or a retry that lands on the other server is stored twice.
+
+WhatsApp webhook: PASS. Good signature stored the message; the same message id sent again stores 0; bad or missing signature 401; unknown phone number id is dropped (stored 0); script text stored as plain text; verify handshake right token returns the challenge, wrong token 403.
+
+Stripe webhook: PASS. Good signature 200; wrong secret mismatch 401; timestamp one hour old expired 401; no header 401; tampered body 401; signed bad JSON 400. The route is 404 unless the provider is Stripe and a secret is set.
+
+Inbound email: PASS. Good signature 200; wrong or missing signature 401; wrong key 404; body over 256 KB 413; signed bad JSON 422.
+- Note (LOW): inbound email signatures have no timestamp, so a captured signed email can be replayed at any later time. The mail is de-duplicated by message id or by sender+subject+body per day, so the effect is small. Consider adding a timestamp like the lead webhook has.
+
+Emergency words in other languages: PASS. Urdu (پائپ پھٹ گیا), French, German (uppercase) and Spanish (with accents and capitals) are all flagged with the matched word. A normal Spanish message is not flagged.
+
+On-duty person Away: PASS. With the on-duty person away for 2 hours, an emergency lead goes to the normal owner, not to the away person.
+
+No new bugs. Not tested: Zoom webhook, the Today page listing emergency leads.
