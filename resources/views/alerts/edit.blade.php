@@ -115,6 +115,12 @@
                     </section>
                 @endforeach
 
+                <section class="border-t border-line px-5 py-6 md:px-8" aria-label="{{ __('Morning list') }}">
+                    <h2 class="text-[13px] font-semibold text-ink">{{ __('Morning list') }}</h2>
+                    <p class="mt-1 max-w-2xl text-[12.5px] text-ink-3">{{ __('Each person gets one short email between 7 and 11 in the morning with what needs them today: enquiries still waiting for first contact, follow-ups due or late, and today’s visits and meetings. Nobody gets an empty email, and people who are away get nothing.') }}</p>
+                    <label class="{{ $box }} mt-3"><input type="hidden" name="digest" value="0"><input type="checkbox" name="digest" value="1" class="{{ $chk }}" @checked($old ? old('digest') : $digest)><span>{{ __('Send each person their morning list') }}</span></label>
+                </section>
+
                 @if ($admin)
                     <div class="sticky bottom-14 z-10 flex flex-col gap-2 border-t border-line bg-surface/95 px-5 py-3 backdrop-blur sm:flex-row sm:items-center sm:gap-4 md:bottom-0 md:px-8">
                         <button type="submit" class="h-10 w-full whitespace-nowrap rounded-xl bg-accent px-6 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98] sm:w-auto">{{ __('Save alerts') }}</button>

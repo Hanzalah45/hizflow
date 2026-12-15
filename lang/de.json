@@ -3706,5 +3706,9 @@
  "Automatic reply": "Automatische Antwort",
  "Person": "Person",
  "Booked": "Gebucht",
- "not yet": "noch nicht"
+ "not yet": "noch nicht",
+ "Morning list": "Morgenliste",
+ "Each person gets one short email between 7 and 11 in the morning with what needs them today: enquiries still waiting for first contact, follow-ups due or late, and today’s visits and meetings. Nobody gets an empty email, and people who are away get nothing.": "Jede Person bekommt zwischen 7 und 11 Uhr eine kurze E-Mail mit dem, was heute ansteht: Anfragen ohne ersten Kontakt, fällige oder überfällige Nachfassaktionen und heutige Besuche und Termine. Niemand bekommt eine leere E-Mail, und wer abwesend ist, bekommt nichts.",
+ "Send each person their morning list": "Jeder Person ihre Morgenliste senden",
+ "Each person gets one short email each morning with the enquiries still waiting for them, follow-ups due and today’s visits.": "Jede Person bekommt jeden Morgen eine kurze E-Mail mit den Anfragen, die noch auf sie warten, fälligen Nachfassaktionen und heutigen Besuchen."
 }

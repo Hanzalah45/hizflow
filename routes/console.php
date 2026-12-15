@@ -19,6 +19,7 @@ Schedule::command('sources:watch')->hourly()->withoutOverlapping(10);
 Schedule::command('report:monday')->hourly()->withoutOverlapping(10);
 // Every morning in each workspace's own time: owners are told which leads they contacted but gave no next step.
 Schedule::command('leads:next-steps')->hourly()->withoutOverlapping(10);
+Schedule::command('leads:morning-digest')->hourly()->withoutOverlapping(10);   // each person's morning list, once a day between 07:00 and 11:00 workspace time
 // Planned follow-ups: remind the owner when one falls due, tell the manager when it is still open an hour later.
 Schedule::command('automations:no-reply')->hourly()->withoutOverlapping(10);
 

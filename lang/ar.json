@@ -3706,5 +3706,9 @@
  "Automatic reply": "رد تلقائي",
  "Person": "شخص",
  "Booked": "محجوز",
- "not yet": "ليس بعد"
+ "not yet": "ليس بعد",
+ "Morning list": "قائمة الصباح",
+ "Each person gets one short email between 7 and 11 in the morning with what needs them today: enquiries still waiting for first contact, follow-ups due or late, and today’s visits and meetings. Nobody gets an empty email, and people who are away get nothing.": "يتلقى كل شخص بريدًا قصيرًا بين 7 و11 صباحًا بما ينتظره اليوم: الاستفسارات التي لم يتم التواصل معها بعد، والمتابعات المستحقة أو المتأخرة، وزيارات واجتماعات اليوم. لا أحد يتلقى بريدًا فارغًا، والغائبون لا يتلقون شيئًا.",
+ "Send each person their morning list": "أرسل لكل شخص قائمة الصباح الخاصة به",
+ "Each person gets one short email each morning with the enquiries still waiting for them, follow-ups due and today’s visits.": "يتلقى كل شخص كل صباح بريدًا قصيرًا بالاستفسارات التي تنتظره والمتابعات المستحقة وزيارات اليوم."
 }

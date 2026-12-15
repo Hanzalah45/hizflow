@@ -3706,5 +3706,9 @@
  "Automatic reply": "ऑटोमैटिक जवाब",
  "Person": "व्यक्ति",
  "Booked": "बुक हुआ",
- "not yet": "अभी नहीं"
+ "not yet": "अभी नहीं",
+ "Morning list": "सुबह की सूची",
+ "Each person gets one short email between 7 and 11 in the morning with what needs them today: enquiries still waiting for first contact, follow-ups due or late, and today’s visits and meetings. Nobody gets an empty email, and people who are away get nothing.": "हर व्यक्ति को सुबह 7 से 11 के बीच एक छोटा ईमेल मिलता है कि आज उसके लिए क्या है: जिन पूछताछ से अभी संपर्क नहीं हुआ, बाकी या देर हो चुके फ़ॉलो-अप, और आज के विज़िट और मीटिंग। किसी को खाली ईमेल नहीं मिलता, और जो छुट्टी पर है उसे कुछ नहीं मिलता।",
+ "Send each person their morning list": "हर व्यक्ति को उसकी सुबह की सूची भेजें",
+ "Each person gets one short email each morning with the enquiries still waiting for them, follow-ups due and today’s visits.": "हर व्यक्ति को हर सुबह एक छोटा ईमेल मिलता है जिसमें उसकी इंतज़ार कर रही पूछताछ, बाकी फ़ॉलो-अप और आज के विज़िट होते हैं।"
 }

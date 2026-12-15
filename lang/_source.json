@@ -3706,5 +3706,9 @@
  "Automatic reply": "Automatic reply",
  "Person": "Person",
  "Booked": "Booked",
- "not yet": "not yet"
+ "not yet": "not yet",
+ "Morning list": "Morning list",
+ "Each person gets one short email between 7 and 11 in the morning with what needs them today: enquiries still waiting for first contact, follow-ups due or late, and today’s visits and meetings. Nobody gets an empty email, and people who are away get nothing.": "Each person gets one short email between 7 and 11 in the morning with what needs them today: enquiries still waiting for first contact, follow-ups due or late, and today’s visits and meetings. Nobody gets an empty email, and people who are away get nothing.",
+ "Send each person their morning list": "Send each person their morning list",
+ "Each person gets one short email each morning with the enquiries still waiting for them, follow-ups due and today’s visits.": "Each person gets one short email each morning with the enquiries still waiting for them, follow-ups due and today’s visits."
 }

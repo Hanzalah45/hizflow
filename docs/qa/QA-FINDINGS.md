@@ -322,3 +322,10 @@ Not tested live: the "Form found on the page" green result (needs a public page 
 - Four separate steps per enquiry, each with its time, from existing records: Automatic reply sent (an automatic out message, never contact), A person made contact (first_response_at), Customer answered (a message from them after our first message, or a call a person marked Spoke / Callback / Not interested / Meeting agreed; a "connected" call alone is not an answer), Visit or meeting booked (a meeting not cancelled, or call outcome Meeting agreed).
 - Shown under the name on the lead page and the focus page (ticks with times, "not yet" for screen readers), and on the Monday report as "What happened next": five counts with percentages, plus a by-source table when there is more than one source.
 - Test ideas: a lead with only the automatic WhatsApp reply (only step 1), a WhatsApp lead whose first message came in before anything was sent (not an answer), a connected call with no outcome (not an answer), a cancelled meeting (not booked).
+
+## Feature 5, morning list (ready to test)
+- Command `leads:morning-digest`, runs hourly, sends only between 07:00 and 11:00 workspace time, one email per person per day.
+- Content: enquiries waiting for first contact (overdue first, emergencies marked), follow-ups due today or late, today's meetings, link to Today.
+- No email when the person has nothing, is away, or the workspace is read-only.
+- Switch: Alerts page, "Morning list" section (on by default).
+- Test: `php artisan leads:morning-digest --force`, then check the Outbox (kind digest).

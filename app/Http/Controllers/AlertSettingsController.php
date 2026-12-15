@@ -31,7 +31,7 @@ class AlertSettingsController extends Controller
 
         return view('alerts.edit', [
             'events' => AlertPlan::TITLES, 'plans' => $plans, 'summaries' => $summaries, 'members' => $members, 'handlers' => $handlers,
-            'reassign' => $reassign, 'manager' => $settings->managerEmail(),
+            'reassign' => $reassign, 'manager' => $settings->managerEmail(), 'digest' => (bool) ((int) (\App\Models\Setting::get('digest.enabled') ?? 1)),
             'slackOn' => SlackConnection::isConnected(), 'emailOn' => SendLeadEmail::delivers(),
             'waReady' => \App\Services\Messaging\WhatsAppConnection::alertsReady(),
             'waPlan' => \App\Services\Messaging\WhatsAppConnection::planAllows(),
@@ -80,7 +80,7 @@ class AlertSettingsController extends Controller
         $members = $this->members();
         $ids = $members->pluck('id')->all();
         $ownerIds = $this->handlers($members)->pluck('id')->all();
-        $rules = ['reassign' => ['nullable', 'boolean']];
+        $rules = ['reassign' => ['nullable', 'boolean'], 'digest' => ['nullable', 'boolean']];
         $messages = [];
         foreach (AlertPlan::EVENTS as $event) {
             $title = strtolower(AlertPlan::TITLES[$event]);
@@ -114,7 +114,8 @@ class AlertSettingsController extends Controller
                     'slack' => (string) $request->input("{$event}.slack"), 'whatsapp' => $request->boolean("{$event}.whatsapp"),
                 ]);
             }
-            $settings->save(['sla.reassign_on_miss' => ($request->has('reassign') ? $request->boolean('reassign') : $settings->reassignOnMiss()) ? 1 : 0]);
+            $settings->save(['sla.reassign_on_miss' => ($request->has('reassign') ? $request->boolean('reassign') : $settings->reassignOnMiss()) ? 1 : 0]
+                + ($request->has('digest') ? ['digest.enabled' => $request->boolean('digest') ? 1 : 0] : []));
         });
 
         \App\Models\AuditLog::record('alerts.updated', $request->user(), null, ['reassign' => $settings->reassignOnMiss()]);
