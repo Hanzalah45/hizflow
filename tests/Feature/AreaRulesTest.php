@@ -84,6 +84,12 @@ class AreaRulesTest extends TestCase
         $this->assertSame('2026-12-16 10:02:00', $lead->first_response_due_at->format('Y-m-d H:i:s'));
         $this->assertTrue($lead->events()->where('message', 'like', '%area M%')->exists());
 
+        // An emergency whose area deadline is shorter: the history names the area, the rule that set the time.
+        Setting::put('emergency.minutes', '5');
+        $both = $this->lead(['postcode' => 'M2 3AB', 'message' => 'Burst pipe in the kitchen', 'email' => 'both@example.test', 'phone' => '+44 20 7946 0011']);
+        $this->assertSame(2, app(SlaService::class)->minutesFor($both));
+        $this->assertTrue($both->events()->where('type', 'sla_started')->where('message', 'like', '%area M%')->exists());
+
         $far = $this->lead(['postcode' => 'EH1 1AA', 'email' => 'far@example.test', 'phone' => '+44 20 7946 0009']);
         $this->assertSame(app(\App\Services\Engage\EngageSettings::class)->slaMinutes($far->tier), app(SlaService::class)->minutesFor($far));
     }

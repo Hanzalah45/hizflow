@@ -53,6 +53,23 @@ class SlaService
         return $minutes;
     }
 
+    /** Which rule gave the deadline: the one whose minutes are the deadline, checked emergency, area, fast track, then the tier. */
+    private function reason(Lead $lead, int $minutes): string
+    {
+        if ($lead->emergency && $this->settings->emergencyMinutes() === $minutes) {
+            return "emergency: “{$lead->emergency_reason}”";
+        }
+        $area = $this->settings->areaDeadlineFor($lead->postcode);
+        if ($area && $area['minutes'] === $minutes && $minutes < $this->settings->slaMinutes($lead->tier)) {
+            return "area {$area['area']}";
+        }
+        if ($lead->fast_track && $this->settings->fastTrackMinutes() === $minutes) {
+            return 'fast track: buying intent with high urgency';
+        }
+
+        return "{$lead->tier} lead";
+    }
+
     /** An emergency is timed around the clock: a burst pipe at night cannot wait for the office to open. */
     private function dueFor(Lead $lead, Carbon $from, int $minutes): Carbon
     {
@@ -84,12 +101,7 @@ class SlaService
             'sla_status' => 'pending', 'escalation_level' => 0, 'escalated_at' => null,
         ]);
 
-        $why = match (true) {
-            (bool) $lead->emergency => "emergency: “{$lead->emergency_reason}”",
-            (bool) $lead->fast_track => 'fast track: buying intent with high urgency',
-            ($area = $this->settings->areaDeadlineFor($lead->postcode)) !== null && $area['minutes'] < $this->settings->slaMinutes($lead->tier) => "area {$area['area']}",
-            default => "{$lead->tier} lead",
-        };
+        $why = $this->reason($lead, $minutes);
         $p = ['why' => $why, 'when' => $this->when($due)];
         $say = match (true) {
             $lead->owner !== null && $minutes === 1 => Say::t(':name has 1 minute to make first contact (:why), due :when.', $p + ['name' => $lead->owner->name], ['why']),

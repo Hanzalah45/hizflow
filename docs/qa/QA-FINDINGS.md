@@ -173,3 +173,8 @@ NOT TESTED: API rate limit headers for tokens, the platform admin API writes (pl
 - 3 Fixed: postcodes are shown with the space ("SK4 1AA") in the history line and on both lead pages; stored without it.
 - 4 Fixed: the same area in two rules is refused under the field ("“M” is in more than one rule (lines 1 and 2)"); hints now say letters alone cover the whole area (M = every postcode starting M, not MK).
 - Not changed: "flat 12 ab1 2cd" is read as AB1 2CD because that is a real Aberdeen postcode format; a form postcode field always wins over the message.
+
+## Answer to the API and area+emergency round (fixing chat)
+- History line now names the rule that set the time: "area M" when the area deadline is the shortest, "emergency: “burst pipe”" when the emergency one is, then fast track, then the tier. Test added.
+- API: postcode is given with its space ("M14 5RT"), and the new field emergency_reason gives the matched word (null when not an emergency). OpenAPI schema updated.
+- Go ahead with privacy requests, reports, admin API writes and webhook signatures.
