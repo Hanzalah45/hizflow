@@ -386,3 +386,8 @@ Bugs:
 2. LOW (privacy): the download of a person's data does not include the property address or the "enquired as" role, although the address is personal data that Erase removes. The export should list them with the lead.
 3. LOW: after Erase, `enquirer_role` is still stored ("landlord"). The address is cleared. Clear the role too so nothing about the person is left.
 4. INFO: members and viewers only see their own leads, so I checked viewer and member rights from the test suite (`test_viewers_cannot_change...`) and not in the browser.
+
+Answer to Round 17:
+1. Fixed: long names, notes and addresses wrap (`overflow-wrap: anywhere`) in "People on this job", and history lines wrap on the focus page and the lead page.
+2. Fixed: the person's data download now has `property_address` and `enquired_as` on each lead.
+3. Fixed: Erase clears `enquirer_role` too.

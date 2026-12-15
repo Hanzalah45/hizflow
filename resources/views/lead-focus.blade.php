@@ -137,7 +137,7 @@
                             <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $ic[$tone[2]] }}"/></svg>
                         </span>
                         <div class="min-w-0 flex-1">
-                            <p class="text-[14px] leading-relaxed {{ $item['kind'] === 'alert' ? 'font-medium text-ink' : 'text-ink-2' }}">{{ \Illuminate\Support\Str::limit($item['text'], 320) }}</p>
+                            <p class="min-w-0 text-[14px] leading-relaxed [overflow-wrap:anywhere] {{ $item['kind'] === 'alert' ? 'font-medium text-ink' : 'text-ink-2' }}">{{ \Illuminate\Support\Str::limit($item['text'], 320) }}</p>
                             <p class="mt-0.5 text-[12.5px] text-ink-3">{{ isset($item['meta']) ? $item['meta'].' · ' : '' }}{{ $item['at']->diffForHumans() }}</p>
                         </div>
                     </li>

@@ -18,7 +18,7 @@
         @if ($lead->property_address || $lead->enquirer_role)
             <dl class="mt-2 grid gap-1 text-[13px]">
                 @if ($lead->enquirer_role)<div class="flex gap-1.5"><dt class="text-ink-3">{{ __('Enquired as') }}:</dt><dd class="font-medium">{{ __($roles[$lead->enquirer_role] ?? 'Other') }}</dd></div>@endif
-                @if ($lead->property_address)<div class="flex gap-1.5"><dt class="text-ink-3">{{ __('Property') }}:</dt><dd class="min-w-0 break-words font-medium">{{ $lead->property_address }}</dd></div>@endif
+                @if ($lead->property_address)<div class="flex gap-1.5"><dt class="text-ink-3">{{ __('Property') }}:</dt><dd class="min-w-0 font-medium [overflow-wrap:anywhere]">{{ $lead->property_address }}</dd></div>@endif
             </dl>
         @endif
 
@@ -26,12 +26,12 @@
             @forelse ($parties as $p)
                 <li class="flex items-start gap-2 rounded-xl bg-surface-2 ps-3.5 pe-1.5 py-2">
                     <div class="min-w-0 flex-1">
-                        <p class="text-[13.5px]"><span class="me-1.5 inline-block rounded-full bg-surface px-2 py-0.5 text-[11.5px] font-medium text-ink-2">{{ $p->roleLabel() }}</span><span class="font-medium">{{ $p->name }}</span></p>
+                        <p class="text-[13.5px] [overflow-wrap:anywhere]"><span class="me-1.5 inline-block rounded-full bg-surface px-2 py-0.5 text-[11.5px] font-medium text-ink-2">{{ $p->roleLabel() }}</span><span class="font-medium">{{ $p->name }}</span></p>
                         <p class="mt-0.5 flex flex-wrap gap-x-3 text-[12.5px]">
                             @if ($p->phone)<a href="tel:{{ preg_replace('/[^0-9+]/', '', $p->phone) }}" class="underline">{{ $p->phone }}</a>@endif
                             @if ($p->email)<a href="mailto:{{ $p->email }}" class="break-all underline">{{ $p->email }}</a>@endif
                         </p>
-                        @if ($p->note)<p class="mt-0.5 text-[12.5px] text-ink-3">{{ $p->note }}</p>@endif
+                        @if ($p->note)<p class="mt-0.5 text-[12.5px] text-ink-3 [overflow-wrap:anywhere]">{{ $p->note }}</p>@endif
                     </div>
                     @if ($canParty)
                         <form method="post" action="{{ route('leads.parties.destroy', [$lead->uuid, $p->uuid]) }}">@csrf @method('DELETE')

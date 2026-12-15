@@ -110,7 +110,7 @@ class PersonData
             'about_this_file' => 'Everything this workspace holds about the person who uses '.$id['shown'].', produced on '.now()->toIso8601String().'. Internal ids are left out.',
             'leads' => $found['leads']->map(fn (Lead $l) => [
                 'name' => $l->fullName(), 'email' => $l->email, 'phone' => $l->phone, 'company' => $l->company, 'job_title' => $l->job_title, 'country' => $l->country,
-                'what_they_wrote' => $l->message, 'consent_to_be_contacted' => $l->consent, 'received_at' => optional($l->received_at)->toIso8601String(), 'attribution' => $l->attribution,
+                'what_they_wrote' => $l->message, 'property_address' => $l->property_address, 'enquired_as' => $l->enquirer_role, 'consent_to_be_contacted' => $l->consent, 'received_at' => optional($l->received_at)->toIso8601String(), 'attribution' => $l->attribution,
                 'first_reply_at' => optional($l->first_response_at)->toIso8601String(), 'first_reply_by' => $l->first_response_by,
                 'details' => $fields->mapWithKeys(fn ($f) => [$f->name => $f->show(($l->custom ?? [])[(string) $f->id] ?? null)])->filter(fn ($v) => $v !== '')->all(),
             ])->all(),
@@ -159,7 +159,7 @@ class PersonData
                     'email_normalized' => null, 'phone_e164' => null, 'company_domain' => null, 'is_free_email' => false, 'ai' => null, 'last_error' => null,
                     'attribution' => $keep ? json_encode($keep) : null, 'custom' => null, 'erased_at' => $now,
                     // The score's explanation keeps the phone number, company and domain that earned the points; staff-typed reasons and the sender's own id can name the person too.
-                    'score_breakdown' => null, 'temperature_reason' => null, 'external_id' => null, 'property_address' => null,
+                    'score_breakdown' => null, 'temperature_reason' => null, 'external_id' => null, 'property_address' => null, 'enquirer_role' => null,
                 ]);
             }
             $done['leads'] = count($leadIds);

@@ -81,16 +81,18 @@ class LeadPartiesTest extends TestCase
         $lead = $this->lead();
         $u = User::factory()->admin()->create();
         $this->actingAs($u)->post(route('leads.parties.store', $lead->uuid), ['role' => 'landlord', 'name' => 'Priya Shah', 'phone' => '07700 900456']);
-        $this->actingAs($u)->post(route('leads.property', $lead->uuid), ['property_address' => '14 Elm Road']);
+        $this->actingAs($u)->post(route('leads.property', $lead->uuid), ['property_address' => '14 Elm Road', 'enquirer_role' => 'landlord']);
 
         $svc = app(PersonData::class);
         $id = $svc->parse($lead->email);
         $found = $svc->find($id);
         $this->assertSame(1, $found['counts']['parties']);
         $this->assertSame('Priya Shah', $svc->export($id, $found)['people_on_the_job'][0]['name']);
+        $this->assertSame('14 Elm Road', $svc->export($id, $found)['leads'][0]['property_address']);
         $svc->erase($id, $found, $u);
 
         $this->assertSame(0, LeadParty::count());
         $this->assertNull($lead->fresh()->property_address);
+        $this->assertNull($lead->fresh()->enquirer_role);
     }
 }
