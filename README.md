@@ -1,104 +1,140 @@
-# HizFlow: lead-to-CRM automation
+<p align="center">
+  <img src="public/brand/hizflow-logo-clear.svg" alt="HizFlow" width="220">
+</p>
 
-![HizFlow](public/brand/hizflow-logo.png)
+<p align="center">
+  <strong>Lead response software with a built-in CRM for home-service businesses.</strong><br>
+  Every enquiry gets an owner and a reply deadline.
+</p>
 
-Leads from forms and ads need to be trusted, de-duplicated, given to the right owner, and saved to a CRM even when that CRM is down.
+<p align="center">
+  <a href="https://github.com/Hanzalah45/hizflow/actions/workflows/tests.yml"><img src="https://github.com/Hanzalah45/hizflow/actions/workflows/tests.yml/badge.svg?branch=main" alt="Tests"></a>
+  <img src="https://img.shields.io/badge/PHP-8.3-777BB4?logo=php&logoColor=white" alt="PHP 8.3">
+  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white" alt="Laravel 13">
+  <img src="https://img.shields.io/badge/code%20style-Pint-orange" alt="Code style: Pint">
+  <img src="https://img.shields.io/badge/license-proprietary-lightgrey" alt="License: proprietary">
+</p>
 
-HizFlow receives leads from forms, ad platforms and automation tools through **signed webhooks**, cleans and de-duplicates them, **scores** them with explainable rules, **routes** each one to the right owner, and **saves it to a CRM** with retries when the CRM is down. Every step is logged and visible in an operations dashboard.
+<p align="center">
+  <a href="https://hizflow.com">Website</a> ·
+  <a href="docs/USER-MANUAL.md">User manual</a> ·
+  <a href="docs/API.md">API</a> ·
+  <a href="docs/OPERATIONS.md">Operations</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
 
-A solo project by Hanzalah Sohail. All people, companies and leads in the demo data are invented. The CRM is a bundled mock and notifications are only recorded: **nothing leaves the application.**
+---
 
-## Run it locally (Laragon / Windows)
+## Why HizFlow
 
-```bash
-composer install
-npm install && npm run build
-copy .env.example .env        # then: php artisan key:generate
-php artisan migrate --seed    # 34 demo leads, 7 owners, 3 sources
-php artisan serve             # http://127.0.0.1:8000
-php artisan schedule:work     # runs CRM retries every minute (or: php artisan leads:sync-pending --loop)
-```
+Small trades and service businesses lose work when an enquiry sits unanswered. HizFlow takes enquiries from every channel, gives each one an owner and a reply deadline, and escalates when nobody replies in time. It also keeps the contacts, deals and history in its own CRM, so a team does not need a second tool.
 
-**Retries and the scheduler.** Overdue CRM retries are processed by whichever of these runs first: the Laravel scheduler (`schedule:work` or a cron line `* * * * * php artisan schedule:run`), the worker loop (`leads:sync-pending --loop --every=30`, handy on Windows where there is no cron), or a small sweep that runs after any page visit or incoming lead (at most every 20 seconds, 5 leads at a time). The dashboard's **Retry checker** badge shows when retries were last processed and turns amber after 3 idle minutes. If nothing runs and nobody uses the app, retries wait: that is the one case where a scheduler is required.
+Built for UK and EU businesses. Hosted in Frankfurt.
 
-Sign in with `admin@hizflow.test` or `agent@hizflow.test`, password `password` (local environment only).
+## Features
 
-Sending a lead from the command line (demo source secret from the seeder):
+**Capture**
+- Website forms, signed webhooks, Meta lead ads, Google Ads lead forms, inbound email, WhatsApp, CSV and Excel import, manual entry
+- Lead-capture monitor that warns when a form page or source stops delivering
+- Clean-up and duplicate detection on email and phone, with merge and undo
 
-```bash
-SECRET='whsec_demo_website_000000000000000000000000'
-BODY='{"name":"Ada Lovelace","email":"ada@analytical.example","company":"Analytical Engines","message":"Pricing please","consent":true}'
-TS=$(date +%s); SIG=$(printf '%s.%s' "$TS" "$BODY" | openssl dgst -sha256 -hmac "$SECRET" -hex | sed 's/^.* //')
-curl -X POST http://127.0.0.1:8000/api/v1/webhooks/website -H "Content-Type: application/json" -H "X-HizFlow-Signature: t=$TS,v1=$SIG" -d "$BODY"
-```
+**Respond**
+- One owner and a reply deadline per enquiry, set by business hours, lead tier, fast-track rules and postcode areas
+- Emergency fast lane (burst pipe, no heating) with an on-duty owner and a 24/7 deadline
+- Escalation in steps when a deadline is missed: alert, manager, reassign
+- Today view, focus mode, inbox, saved replies, AI reply drafts (optional, with the workspace's own key)
+- Morning list email per person: waiting enquiries, follow-ups due, today's visits
 
-Production sources get random secrets (`whsec_` + 40 characters) shown once in the UI. The `whsec_demo_*` secrets exist only in seeded demo data.
+**Work the job**
+- Contacts, companies, deals and pipelines
+- Follow-ups, meetings, public booking page, calendar feed
+- People on this job: tenant, landlord and contractor on one enquiry, with the property address
+- Calls from Zoom Phone with outcomes, notes and coaching
+- Files, tags, custom fields, mentions, saved views, bulk actions
 
-## What it does
+**Measure**
+- Missed-lead report, honest outcome tracking (automatic reply, person contacted, customer answered, booked)
+- Source, pipeline, call and team reports, Monday summary email
 
-| Step | Behaviour |
+**Run a business on it**
+- Workspaces with owner, admin, member and viewer roles plus custom roles
+- Two-factor sign-in, audit log, trash with restore
+- GDPR tools: per-person export and erase, consent log, retention
+- REST API with OpenAPI spec, outgoing webhooks, Slack, n8n workflows
+- Stripe billing per workspace
+- Interface in English, German, French, Spanish, Urdu, Arabic (right to left) and Hindi
+
+## Tech stack
+
+| Layer | Choice |
 |---|---|
-| **Receive** | `POST /api/v1/webhooks/{source}`. Each source has its own endpoint and secret. HMAC-SHA256 signature over `"<timestamp>.<raw body>"`, 5 minute replay window, 64 KB limit, rate limit. Every request, including refused ones, is logged (payload content is not). |
-| **Clean** | Names split and tidied, email validated, plus-tags and Gmail dots collapsed for matching, phone to E.164 only when it can be trusted, country from code or name, consent, honeypot field. |
-| **De-duplicate** | Same email or same phone is marked duplicate and linked to the original. Same `external_id` / `Idempotency-Key` returns the original lead (safe retries). |
-| **Score** | 11 editable rules (points and on/off in the UI). Every point is listed on the lead. Hot from 70, warm from 35. Spam signals override the tier. Rules, not machine learning. |
-| **Route** | Active owner with capacity left, covering the lead's country, handling the segment (enterprise or smb), lightest load today. Falls back step by step and says why. |
-| **Sync** | Contact upsert then deal, each with an idempotency key. Progress is saved between the two calls. Transient failures (429, 5xx, timeout) retry after 30 s, 2 min, 10 min, 30 min (honouring `Retry-After`); rejected data or bad credentials go straight to *Needs attention*; so does a lead that used all 5 attempts. A person can press **Retry CRM sync**. |
-| **Notify** | Slack and email messages are written to an outbox, not sent. |
+| Backend | PHP 8.3, Laravel 13 |
+| Frontend | Blade, Alpine.js (CSP build), Tailwind CSS (app), SCSS (site), Vite |
+| Database | PostgreSQL in production, SQLite for local work and tests |
+| Jobs | Laravel scheduler and database queue |
+| Hosting | Docker on Render (Frankfurt), Cloudflare in front |
+| Quality | PHPUnit (1,500+ tests), Laravel Pint, Playwright and axe-core checks, GitHub Actions |
 
-Other screens: dashboard (14-day flow, funnel, sources, CRM health), lead detail (score breakdown, timeline, CRM attempts, original payload, reassign, re-score, mark spam), owners, scoring rules with a live **"try a lead"** simulator, sources & webhooks (secret shown once, rotate, pause, signing snippets, **Send test lead**), deliveries log, outbox, and a **Mock CRM** page with a failure simulator (answer 429 / 503 / 422 for the next N requests) so retries can be demonstrated on demand.
+## Getting started
 
-Roles: **admin** (everything) and **agent** (view, retry, reassign, re-score, mark spam; no owner, rule or secret changes).
-
-## n8n
-
-Two importable workflows are in [`n8n/`](n8n): a generic website form and a Typeform response, each mapping fields, signing with HMAC-SHA256, posting to HizFlow and retrying 3 times. See [docs/N8N.md](docs/N8N.md). Both were imported and run inside n8n 2.35.7 (lead created, repeat de-duplicated); the failure/retry branch was not exercised there. See the verification note in that file.
-
-## Where leads go
-
-By default every lead becomes a contact, a company and a deal in HizFlow's own CRM (driver `native`). The sync service talks to a `CrmGateway` (two methods: `upsertContact`, `createDeal`). The only other implementation is the bundled Mock CRM (`HIZFLOW_CRM_DRIVER=mock`), a sandbox for demos and tests. Adapters for outside CRMs were removed: HizFlow does not connect to other CRMs.
-
-## Calibrating the scoring rules on real outcomes
-
-The shipped rules are sensible examples, **not tuned on real conversion data** (none exists for this demo). When you have real leads and outcomes, export `email,outcome` (won / lost) from the CRM and run:
+Requirements: PHP 8.3 with `pdo_sqlite`, `mbstring`, `intl`, Composer 2, Node.js 22.
 
 ```bash
-php artisan hizflow:calibrate outcomes.csv
+git clone https://github.com/Hanzalah45/hizflow.git
+cd hizflow
+composer install
+npm ci && npm run build
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
 ```
 
-It matches leads by canonical email and prints win rate by tier and, for every rule, the win rate with and without it plus a suggested point value (10 x ln of the odds ratio, smoothed, clamped to -30..30). Rules with fewer than 30 leads on either side are marked "too thin". It is advisory: it never edits a rule. Treat the output as a prompt to review, not a verdict (correlation is not cause, and a few dozen outcomes are noisy).
+Then open http://127.0.0.1:8000 and sign in with a seeded account from `database/seeders` (local only).
 
-## Tests
+Run the scheduler in a second terminal so deadlines, alerts and the morning list fire:
 
 ```bash
-php artisan test
+php artisan schedule:work
 ```
 
-123 tests: signature scheme, normaliser, scoring, routing (region, segment, capacity, load balancing), the full webhook path (bad/old/tampered signatures, validation, idempotency, duplicates, spam, consent, oversized bodies), CRM sync (backoff schedule, Retry-After, dead letter, partial progress, no duplicate contacts, bad credentials), the Mock CRM API, roles and every admin action, the retry sweep and heartbeat, the scoring calibration command, and the public demo mode. `docs/e2e-results.txt` holds a 43-check real-browser run (Chrome via Playwright): sending signed leads, failure simulator, retry, dead letter, role limits, secret rotation, mobile layout.
+## Tests and code style
 
-## Limitations (honest list)
+```bash
+php artisan test          # full suite
+vendor/bin/pint --test    # code style check
+vendor/bin/pint           # fix code style
+```
 
-- **The built-in CRM is early.** No email sync, custom fields or mobile app. The Mock CRM is a demo sandbox only; HizFlow does not connect to outside CRMs.
-- **Scoring rules are examples.** There is no real conversion data in this project. `hizflow:calibrate` exists so the rules can be checked against real won/lost outcomes once you have them.
-- **Retries** run from the scheduler, the worker loop, or after page visits and incoming leads. If none of those happen (idle app, nothing running), nothing is retried until one does.
-- **n8n:** see docs/N8N.md for exactly what was and was not run inside n8n.
-- **Docker/Render:** the image itself has never been built (no Docker on the build machine). The container's start-up steps (key generation, demo reset, scheduler, server on `$PORT`) were run locally with a temporary database and the public-demo flow was exercised over HTTP. See docs/DEPLOY_DEMO.md.
-- Phone normalisation covers 25 countries' calling codes; other national numbers are left un-normalised rather than guessed.
-- Duplicate detection is exact on canonical email or E.164 phone. No fuzzy name or company matching.
-- Slack and email are simulated (outbox only).
-- Single workspace, no password reset, no email verification.
-## Design
+Every push and pull request runs the tests, a Pint check and a dependency audit in GitHub Actions.
 
-Deep ink sidebar, cool paper content area, one saffron accent kept for hot leads and the active marker. Geist and Geist Mono (bundled, no CDN). Logo made in Canva. Layout works down to phone width.
+## Project layout
+
+```
+app/
+  Actions/        single-purpose write operations (assign, merge, import ...)
+  Http/           controllers, API presenters, OpenAPI spec, middleware
+  Models/         Eloquent models, all scoped to a workspace
+  Services/       domain logic: Leads, Engage (deadlines and alerts), Crm, Calls, Billing, Privacy ...
+  Console/        scheduled commands
+resources/views/  Blade views for the app and the marketing site
+lang/             translations (JSON, one file per language)
+tests/            Feature and Unit tests
+docs/             product, API, operations and QA documents
+```
+
+## Deployment
+
+Production runs the `Dockerfile` on Render, defined in `render.yaml`. Pushes to `main` deploy automatically, so work goes on a branch and reaches `main` only after review and a green test run. See [docs/OPERATIONS.md](docs/OPERATIONS.md).
+
+## Security
+
+Please report security issues privately. See [SECURITY.md](SECURITY.md).
 
 ## License
 
-All rights reserved. The code is available to view for evaluation; see [LICENSE](LICENSE).
+Copyright (c) 2026 Hanzalah Sohail. All rights reserved. The source is published for viewing and evaluation only. See [LICENSE](LICENSE).
 
-## About the author
+## Author
 
-Built by Hanzalah Sohail, Stripe certified Professional Payments Developer and software developer. I fix and build Stripe, PayPal and custom payment gateway integrations in Laravel, Node.js, Next.js, Python and WordPress.
-
-- Hire a Stripe developer: https://hanzalah-seikhai.vercel.app/stripe-developer/
-- Portfolio: https://hanzalah-seikhai.vercel.app
-- Upwork: https://www.upwork.com/freelancers/them19
+Built and maintained by **Hanzalah Sohail**.

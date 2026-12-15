@@ -1,10 +1,18 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "hanzalah45/routewise-lead-automation",
+    "name": "hanzalah45/hizflow",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
-    "license": "MIT",
+    "description": "HizFlow: lead response software with a built-in CRM for home-service businesses.",
+    "keywords": ["crm", "lead-management", "laravel", "sla", "saas"],
+    "license": "proprietary",
+    "homepage": "https://hizflow.com",
+    "authors": [
+        {
+            "name": "Hanzalah Sohail",
+            "email": "hanzalasohail8@gmail.com",
+            "role": "Developer"
+        }
+    ],
     "require": {
         "php": "^8.3",
         "laravel/framework": "^13.17",

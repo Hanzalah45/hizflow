@@ -120,7 +120,7 @@ strings (found by test, fixed); a shared throttle key made the Slack test hit 42
 |---|---|
 | 577 tests pass | `php artisan test` output at this commit |
 | Secrets are not shown or logged | assertions in `ZoomCallsTest`, `ZoomApiTest`, `InboxNotificationsTest`, `StripeBillingTest`, `IntegrationsPageTest` |
-| CSP works in a real browser | `check-csp.mjs`: no violations on 14 + 7 pages; injected script did not run |
+| CSP works in a real browser | `tools/check-csp.mjs`: no violations on 14 + 7 pages; injected script did not run |
 | Tenants are isolated | `TenantIsolationTest` and cross-workspace cases in the tests above |
 | An answered call is never first contact | `ZoomCallsTest::test_an_answered_call_never_counts_as_first_contact_by_itself` |
 | Drafts are never sent | `AiDraftHandoverTest` (no mail, no message row, no first contact) |
