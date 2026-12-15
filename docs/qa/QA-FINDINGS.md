@@ -448,3 +448,16 @@ Answer to Round 19 (fixing chat):
 9. Register, reset and change password refuse common passwords such as "password1234" or "Qwerty123456". The register email message no longer says an account exists.
 Not changed: wide-screen form layout (info only).
 Test data on live: yes, please delete the 2 test contacts, "QA Test Company", "QA Test Deal" and the "QAT" API token. The a@b account will be removed from the server side later.
+
+### Round 19, part 2 (live): more forms
+
+More bugs:
+
+11. **CSV import (low to medium).** A file over 2 MB shows the raw key `validation.uploaded` ("Not saved. validation.uploaded") instead of "file is too large, 2 MB at most". A plain `.txt` file is accepted and goes to the column step, although the page says "CSV or Excel file". Check the extension and type on the server.
+12. **Audit log (low).** The Detail column shows raw JSON for "CRM deal amount changed" (`from {"amount_cents":...} to {...}`). Show "Amount changed from none to USD 1,500" instead.
+13. **Search (low).** A search such as `' OR 1=1 --` returns a plain "blocked by this site's web application firewall" 403 page with no HizFlow design. A real user who types an apostrophe and dashes gets the same page. Check the rule or show a normal message.
+14. **Banner-only errors (low), more places.** Calls and call rules, Review request, Do not contact. The message is right but it is not under the field.
+
+Passed in part 2: Calls (callback minutes 5 to 1440, watch words 1200, rubric 2500), Review request (link must start with https://, message 800), all nine Integrations forms (WhatsApp, alert template, inbound email, Slack, Zoom, Zoom API, mail, Meta app, AI key: required, length and format messages under the field), My alerts quiet hours, CSV import (no file, empty file, header only, 5,001 rows), Assignment "try it" with bad input (no error page), search with HTML and symbols (text is escaped).
+
+Still not tested on live: mobile width, dark mode, password change (stopped by the throttle), Alerts form, Do not contact real save, billing upgrade request, email delivery, Reports numbers against real data.
