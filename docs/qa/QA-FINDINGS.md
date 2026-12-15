@@ -461,3 +461,17 @@ More bugs:
 Passed in part 2: Calls (callback minutes 5 to 1440, watch words 1200, rubric 2500), Review request (link must start with https://, message 800), all nine Integrations forms (WhatsApp, alert template, inbound email, Slack, Zoom, Zoom API, mail, Meta app, AI key: required, length and format messages under the field), My alerts quiet hours, CSV import (no file, empty file, header only, 5,001 rows), Assignment "try it" with bad input (no error page), search with HTML and symbols (text is escaped).
 
 Still not tested on live: mobile width, dark mode, password change (stopped by the throttle), Alerts form, Do not contact real save, billing upgrade request, email delivery, Reports numbers against real data.
+
+## Round 19 part 3: email templates (checked live in Gmail and rendered locally)
+
+Mails checked in the inbox of the test account: verify email, password reset, and the alert mails (Escalated lead, Deadline missed, Still unanswered). Invitation, contact request, lead email and booking mails were rendered from the code (desktop 700 px and mobile 380 px).
+
+15. **Medium: auth and invitation mails are the stock Laravel template.** Verify email, password reset and team invitation show only the text "HizFlow" as header, a black button and "Regards, HizFlow". No logo, no brand green/dark colour, while the app itself has the branded "hizflow." look. Not premium and not matching the product. Fix: publish the mail theme (`php artisan vendor:publish --tag=laravel-mail`), add logo header, brand colour button, footer with company name and support line, and use one layout for all system mails.
+16. **Medium: alert mails are one plain line.** "Escalated lead for you", "Deadline missed" and "Still unanswered" contain a single sentence and a footer. No link to the lead, no phone/email of the lead, no source, no time left, no button. The person has to open the app and search. Fix: HTML version with lead name, source, temperature, deadline, a "Open lead" button and the plain text as fallback.
+17. **Low: wording.** "Regards, HizFlow" and "Hello!" are generic. Verify mail has no name of the user. Subject "Escalated lead for you: Sam Webster" and the body repeat the same thing.
+18. **Low: link text.** The fallback URL is printed in full under the button (long signed link). Fine for safety, but it makes the mail look heavy. Keep it only in the plain text part.
+19. **Low: team invitation** does not show the workspace name in the body header, role explanation, or who invited in a highlighted block.
+20. **Info: customer-facing mails** (lead email, booking mails) are plain text by design. For a premium feel offer an optional HTML layout with workspace name and signature. Contact-request mail to the team uses the stock layout too.
+21. **Info: not yet checked in Gmail** (need real data or a safe trigger): morning digest, Monday report, meeting reminder, booking customer mails, review request. Rendering them needs seeded data, so only the code paths were read.
+
+Passed: subjects are clear and have no raw keys, links open the correct hizflow.tech page, signed link expiry is stated (60 minutes reset, 7 days invite), "If you did not create an account" safety line is present, sender name is HizFlow from no-reply@hizflow.tech, reset response on the page is generic (does not reveal if the address exists).
