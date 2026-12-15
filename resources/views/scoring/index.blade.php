@@ -33,7 +33,7 @@
             <ul role="list">
                 @forelse ($rules as $rule)
                     <li class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line px-5 py-3.5 md:px-8">
-                        <span class="min-w-0 flex-1 basis-56"><span class="block text-[14px] font-medium">{{ $rule->label }}</span><span class="block text-[13px] text-ink-3">{{ $rule->description }}</span>@if ($errors->has('rules.'.$rule->id.'.points'))<span class="mt-1 block text-[13px] font-medium text-late">{{ $rule->label }}: {{ $errors->first('rules.'.$rule->id.'.points') }}</span>@endif</span>
+                        <span class="min-w-0 flex-1 basis-56"><span class="block text-[14px] font-medium">{{ $rule->label }}</span><span class="block text-[13px] text-ink-3">{{ $rule->description }}</span>@if ($errors->has('rules.'.$rule->id.'.points'))<span class="mt-1 block text-[13px] font-medium text-late">{{ $errors->first('rules.'.$rule->id.'.points') }}</span>@endif</span>
                         <span class="flex items-center gap-2">
                             <label class="sr-only" for="pts-{{ $rule->id }}">Points for {{ $rule->label }}</label>
                             <input id="pts-{{ $rule->id }}" type="number" step="1" min="-100" max="100" name="rules[{{ $rule->id }}][points]" value="{{ old('rules.'.$rule->id.'.points', $rule->points) }}" required @if ($errors->has('rules.'.$rule->id.'.points')) aria-invalid="true" @endif @disabled(! $admin) class="clock h-10 w-20 rounded-lg border border-line bg-surface px-2 text-end text-[14px] outline-none focus:border-accent disabled:opacity-60">

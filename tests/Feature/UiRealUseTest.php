@@ -135,7 +135,7 @@ class UiRealUseTest extends TestCase
 
     public function test_the_deal_amount_message_covers_minus_signs_and_decimals(): void
     {
-        $this->actingAs($this->admin)->post('/deals', ['name' => 'Braces', 'amount' => '-500', 'currency' => 'USD'])->assertSessionHasErrors(['amount' => 'Enter the amount as a positive number, for example 12500 or 12,500.50: no letters, no minus sign, at most two decimals. Commas and spaces are fine.']);
+        $this->actingAs($this->admin)->post('/deals', ['name' => 'Braces', 'amount' => '-500', 'currency' => 'USD'])->assertSessionHasErrors(['amount' => 'Enter the amount as a positive number, for example 12500 or 12,500.50. Use no letters or minus sign, and at most two decimals. Commas and spaces are fine.']);
     }
 
     public function test_the_lead_page_shows_what_the_customer_wrote_and_escapes_it(): void
@@ -165,7 +165,7 @@ class UiRealUseTest extends TestCase
         $rule = ScoringRule::firstOrFail();
         $page = $this->actingAs($this->admin)->from('/scoring')->followingRedirects()->put('/scoring', ['rules' => [$rule->id => ['points' => '500', 'active' => '1']]])->assertOk();
 
-        $page->assertSee($rule->label.': Points must be between -100 and 100.', false)->assertDontSee('Fix the rules marked below');
+        $page->assertSee('Points for "'.$rule->label.'" must be between -100 and 100.')->assertDontSee('Fix the rules marked below');
         $this->assertMatchesRegularExpression('/aria-invalid="true"\s+class="clock/', $page->getContent());
     }
 

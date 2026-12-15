@@ -16,6 +16,7 @@ use App\Services\Messaging\WhatsAppCloudChannel;
 use App\Services\Messaging\WhatsAppConnection;
 use App\Services\MockCrm\MockCrmApi;
 use App\Support\Access;
+use App\Support\AppValidator;
 use App\Support\CurrentWorkspace;
 use App\Support\Permissions;
 use App\Support\RecordVisibility;
@@ -23,6 +24,7 @@ use App\Support\Validation\SafeValidator;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
@@ -79,6 +81,15 @@ class AppServiceProvider extends ServiceProvider
             }
         }
 
+        // Stricter email rule everywhere (see AppValidator).
+        Validator::resolver(fn ($translator, $data, $rules, $messages, $attributes) => new AppValidator($translator, $data, $rules, $messages, $attributes));
+
+        // The framework's English messages for every rule not worded below, so no raw key such as "validation.timezone" can reach a page.
+        $framework = base_path('vendor/laravel/framework/src/Illuminate/Translation/lang/en/validation.php');
+        if (is_file($framework)) {
+            app('translator')->addLines(Arr::dot(['validation' => Arr::except(require $framework, ['custom', 'attributes'])]), 'en');
+        }
+
         // Plain-English wording for the validation messages people meet most (the framework defaults read like code).
         app('translator')->addLines([
             'validation.required' => __(':Attribute is required.'),
@@ -103,6 +114,10 @@ class AppServiceProvider extends ServiceProvider
             'validation.password.mixed' => ':Attribute needs an upper-case and a lower-case letter.',
             'validation.password.symbols' => ':Attribute needs at least one symbol.',
             'validation.max.array' => __('Choose at most :max items for :attribute.'),
+            'validation.timezone' => __('Choose a time zone from the list for :attribute.'),
+            'validation.date_format' => __('Enter a valid date and time for :attribute.'),
+            'validation.regex' => __(':Attribute is not in the right format.'),
+            'validation.attributes.owner_id' => __('owner'),
         ], 'en');
 
         Gate::define('manage', fn (User $user) => $user->isAdmin());                       // owner or admin

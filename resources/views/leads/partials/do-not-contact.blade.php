@@ -18,9 +18,9 @@
             <form method="post" action="{{ route('leads.do-not-contact', $lead->uuid) }}" class="mt-3 grid gap-3" novalidate>@csrf
                 <p class="text-[12.5px] text-ink-3">{{ __('Use this when they asked to be left alone. Their email and phone go on the do-not-contact list, planned follow-ups are cancelled, and nothing can be sent to them from HizFlow. The lead and its history stay.') }}</p>
                 <label for="dnc-reason" class="sr-only">{{ __('Reason (optional)') }}</label>
-                <input id="dnc-reason" name="reason" maxlength="200" placeholder="{{ __('Reason, e.g. asked by phone (optional)') }}" class="h-10 rounded-xl border border-line bg-surface px-3.5 text-[14px] outline-none placeholder:text-ink-3 focus:border-accent">
+                <input id="dnc-reason" name="reason" maxlength="200" placeholder="{{ __('Reason, e.g. asked by phone (optional)') }}" class="h-10 rounded-xl border {{ $errors->has('reason') ? 'border-err' : 'border-line' }} bg-surface px-3.5 text-[14px] outline-none placeholder:text-ink-3 focus:border-accent">
                 <button type="submit" class="h-10 rounded-xl border border-line-strong px-4 text-[13.5px] font-medium text-late transition hover:bg-surface-3">{{ __('Put on the do-not-contact list') }}</button>
-            </form>
+            @error('reason')<p class="mt-1.5 w-full text-[12.5px] text-err">{{ $message }}</p>@enderror</form>
         </details>
     </section>
 @endif

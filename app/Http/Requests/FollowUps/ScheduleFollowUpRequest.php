@@ -34,4 +34,9 @@ class ScheduleFollowUpRequest extends FormRequest
     {
         return app(WorkspaceTime::class)->parse((string) $this->input('due_at'));
     }
+
+    public function attributes(): array
+    {
+        return ['kind' => __('what to do'), 'due_at' => __('when'), 'note' => __('note')];
+    }
 }

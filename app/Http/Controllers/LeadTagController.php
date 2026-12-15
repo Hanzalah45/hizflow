@@ -16,10 +16,10 @@ class LeadTagController extends Controller
         $raw = $request->input('name');
         $name = is_string($raw) ? Tag::clean($raw) : '';   // anything but plain text counts as nothing typed
         if ($name === '' || mb_strlen($name) > 30 || ! preg_match(Tag::PATTERN, $name)) {
-            return back()->with('error', __('A tag is 1 to 30 letters, numbers or simple signs (space - _ & . + # /), for example "VIP" or "Quote sent".'));
+            return back()->withInput()->withErrors(['name' => __('A tag is 1 to 30 letters, numbers or simple signs (space - _ & . + # /), for example "VIP" or "Quote sent".')]);
         }
         if ($lead->tags()->count() >= Tag::MAX_PER_LEAD && ! $lead->tags()->where('tags.slug', Tag::slugOf($name))->exists()) {
-            return back()->with('error', __('A lead can have at most :max_per_lead tags. Remove one first.', ['max_per_lead' => Tag::MAX_PER_LEAD]));
+            return back()->withInput()->withErrors(['name' => __('A lead can have at most :max_per_lead tags. Remove one first.', ['max_per_lead' => Tag::MAX_PER_LEAD])]);
         }
 
         $tag = Tag::where('slug', Tag::slugOf($name))->first();

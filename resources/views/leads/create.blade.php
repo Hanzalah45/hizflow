@@ -6,7 +6,8 @@
     :action="route('leads.store')" :back="route('leads.list')" submit="{{ __('Create lead') }}">
     <x-ui.f-input name="name" label="{{ __('Name') }}" required minlength="2" maxlength="160"/>
     <x-ui.f-input name="company" label="{{ __('Company') }}" maxlength="190"/>
-    <x-ui.f-input name="email" label="{{ __('Email') }}" type="email" maxlength="190" hint="{{ __('Give an email or a phone number: at least one of the two.') }}"/>
+    <p class="col-span-full -mb-1 text-[13px] text-ink-2">{{ __('Email or phone: give at least one of the two.') }}</p>
+    <x-ui.f-input name="email" label="{{ __('Email') }}" type="email" maxlength="190"/>
     <x-ui.f-input name="phone" label="{{ __('Phone (with country code)') }}" type="tel" inputmode="tel" maxlength="40" placeholder="+971 4 555 0188"/>
     <x-ui.f-input name="job_title" label="{{ __('Job title') }}" maxlength="190"/>
     <x-ui.f-input name="postcode" label="{{ __('Postcode') }}" maxlength="12" autocomplete="postal-code" hint="{{ __('Optional. Used for area rules.') }}"/>

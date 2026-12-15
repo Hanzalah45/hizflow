@@ -87,8 +87,8 @@ class WebsiteFormTest extends TestCase
     public function test_a_missing_email_and_phone_or_a_bad_email_says_what_to_fix(): void
     {
         $this->formJson(['name' => 'No Contact'])->assertStatus(422)->assertJsonPath('ok', false)->assertJsonPath('message', 'Please give an email address or a phone number so we can reply.');
-        $this->formJson(['name' => 'Bad', 'email' => 'not-an-email'])->assertStatus(422)->assertJsonPath('message', 'Please enter a valid email address.');
-        $this->formPost(['name' => 'Bad', 'email' => 'nope'])->assertStatus(422)->assertSee('Your message was not sent')->assertSee('Please enter a valid email address.');
+        $this->formJson(['name' => 'Bad', 'email' => 'not-an-email'])->assertStatus(422)->assertJsonPath('message', 'Please check your email address. It should look like name@example.com.');
+        $this->formPost(['name' => 'Bad', 'email' => 'nope'])->assertStatus(422)->assertSee('Your message was not sent')->assertSee('Please check your email address. It should look like name@example.com.');
         $this->formJson(['name' => 'Typo', 'email' => 'typo.person@gmail'])->assertStatus(422)->assertJsonPath('message', 'Please check your email address. It should look like name@example.com.');
         $this->formJson(['name' => 'Fine', 'email' => 'first.last+tag@sub.example.co.uk'])->assertCreated();
         $this->assertSame(1, Lead::count(), 'only the valid one was stored');

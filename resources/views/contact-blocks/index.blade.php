@@ -21,7 +21,8 @@
             </div>
             <div>
                 <label for="reason" class="mb-1.5 block text-[13px] font-medium text-ink-2">{{ __('Reason (optional)') }}</label>
-                <input id="reason" name="reason" value="{{ is_string(old('reason')) ? old('reason') : '' }}" maxlength="200" placeholder="{{ __('Asked by phone on 3 Dec') }}" class="h-10 w-full rounded-xl border border-line bg-surface px-3.5 text-[14px] outline-none placeholder:text-ink-3 focus:border-accent">
+                <input id="reason" name="reason" value="{{ is_string(old('reason')) ? old('reason') : '' }}" maxlength="200" placeholder="{{ __('Asked by phone on 3 Dec') }}" class="h-10 w-full rounded-xl border {{ $errors->has('reason') ? 'border-err' : 'border-line' }} bg-surface px-3.5 text-[14px] outline-none placeholder:text-ink-3 focus:border-accent">
+                @error('reason')<p class="mt-1.5 text-[12.5px] text-err">{{ $message }}</p>@enderror
             </div>
             <div><button type="submit" class="h-10 rounded-xl bg-accent px-5 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Add to the list') }}</button></div>
         </form>

@@ -25,7 +25,7 @@ class ContactBlockController extends Controller
 
     public function store(Request $request, DoNotContact $dnc, LeadNormalizer $normalizer): RedirectResponse
     {
-        $data = $request->validate(['value' => ['required', 'string', 'max:254'], 'reason' => ['nullable', 'string', 'max:200']], ['value.required' => __('Type an email address or a phone number.')]);
+        $data = $request->validate(['value' => ['required', 'string', 'max:254'], 'reason' => ['nullable', 'string', 'max:200']], ['value.required' => __('Type an email address or a phone number.'), 'value.max' => __('This can be at most 254 characters.'), 'reason.max' => __('A reason can be at most 200 characters.')]);
         $raw = trim($data['value']);
         if (str_contains($raw, '@')) {
             $n = $normalizer->normalise(['email' => $raw]);
@@ -37,7 +37,7 @@ class ContactBlockController extends Controller
             $value = $n['phone_e164'] ?? null;
         }
         if (blank($value)) {
-            return back()->withInput()->with('error', __('That is not a valid email address or phone number. Phone numbers need the country code, for example +44 7700 900123.'));
+            return back()->withInput()->withErrors(['value' => __('That is not a valid email address or phone number. Phone numbers need the country code, for example +44 7700 900123.')]);
         }
         if (ContactBlock::where('kind', $kind)->where('value', $value)->exists()) {
             return back()->with('status', 'That '.$kind.' is already on the list.');

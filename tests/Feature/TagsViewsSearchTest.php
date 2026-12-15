@@ -78,10 +78,10 @@ class TagsViewsSearchTest extends TestCase
     {
         $lead = $this->lead('Emma');
         foreach (['', '   ', str_repeat('x', 31), '<script>alert(1)</script>', 'a,b', '-leading', "\u{202E}evil", 'zero​width', '😀'] as $bad) {
-            $this->tag($lead, $bad)->assertSessionHas('error');
+            $this->tag($lead, $bad)->assertSessionHasErrors('name');
         }
-        $this->actingAs($this->member)->post("/leads/{$lead->uuid}/tags", ['name' => ['x']])->assertSessionHas('error');
-        $this->actingAs($this->member)->post("/leads/{$lead->uuid}/tags", [])->assertSessionHas('error');
+        $this->actingAs($this->member)->post("/leads/{$lead->uuid}/tags", ['name' => ['x']])->assertSessionHasErrors('name');
+        $this->actingAs($this->member)->post("/leads/{$lead->uuid}/tags", [])->assertSessionHasErrors('name');
         $this->assertSame(0, Tag::count());
         foreach (['Quote sent', 'Zoë & Co', 'Kunde-2', 'a/b', 'C++', '#hot'] as $ok) {
             $this->tag($lead, $ok)->assertSessionMissing('error');
@@ -95,7 +95,7 @@ class TagsViewsSearchTest extends TestCase
         for ($i = 1; $i <= 10; $i++) {
             $this->tag($lead, "Tag {$i}")->assertSessionMissing('error');
         }
-        $this->tag($lead, 'Tag 11')->assertSessionHas('error', fn ($m) => str_contains($m, 'at most 10'));
+        $this->tag($lead, 'Tag 11')->assertSessionHasErrors('name');
         $this->tag($lead, 'tag 3')->assertSessionHas('status', fn ($m) => str_contains($m, 'already has'));   // an existing one still answers, never "limit"
 
         $other = $this->lead('Zed');

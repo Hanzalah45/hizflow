@@ -10,4 +10,9 @@ class RecordContactRequest extends FormRequest
     {
         return ['channel' => ['required', 'in:call,whatsapp,email,meeting'], 'note' => ['nullable', 'string', 'max:200']];
     }
+
+    public function attributes(): array
+    {
+        return ['channel' => __('how you contacted them'), 'note' => __('note')];
+    }
 }

@@ -24,5 +24,6 @@
             <datalist id="tag-options">@foreach ($known as $k)<option value="{{ $k }}"></option>@endforeach</datalist>
             <button type="submit" class="h-10 shrink-0 rounded-xl border border-line-strong px-3.5 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Add') }}</button>
         </form>
+            @error('name')<p class="mt-1.5 text-[12.5px] text-err">{{ $message }}</p>@enderror
     @endif
 </section>

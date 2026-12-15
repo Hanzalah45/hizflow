@@ -42,4 +42,9 @@ class CreateLeadRequest extends FormRequest
     {
         return ['email.required_without' => 'Enter an email address or a phone number.', 'phone.required_without' => 'Enter an email address or a phone number.', 'temperature_reason.prohibited_unless' => 'Choose a temperature first, or leave the reason empty.', 'phone.regex' => __('Enter a phone number with digits, spaces and + ( ) - . only, for example +971 4 555 0188.'), 'postcode.regex' => __('Use letters, numbers, spaces and hyphens only, for example M14 5RT.')];
     }
+
+    public function attributes(): array
+    {
+        return ['owner_id' => __('owner'), 'source_id' => __('source'), 'job_title' => __('job title')];
+    }
 }

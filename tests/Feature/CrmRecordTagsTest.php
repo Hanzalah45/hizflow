@@ -85,13 +85,13 @@ class CrmRecordTagsTest extends TestCase
     {
         $r = $this->record($kind);
         foreach (['', '   ', str_repeat('a', 31), '<b>x</b>', '-start'] as $bad) {
-            $this->actingAs($this->manager)->post("/{$base}/{$r->uuid}/tags", ['name' => $bad])->assertSessionHas('error');
+            $this->actingAs($this->manager)->post("/{$base}/{$r->uuid}/tags", ['name' => $bad])->assertSessionHasErrors('name');
         }
-        $this->actingAs($this->manager)->post("/{$base}/{$r->uuid}/tags", ['name' => ['x']])->assertSessionHas('error');
+        $this->actingAs($this->manager)->post("/{$base}/{$r->uuid}/tags", ['name' => ['x']])->assertSessionHasErrors('name');
         for ($i = 1; $i <= Tag::MAX_PER_LEAD; $i++) {
-            $this->actingAs($this->manager)->post("/{$base}/{$r->uuid}/tags", ['name' => "T{$i}"])->assertSessionMissing('error');
+            $this->actingAs($this->manager)->post("/{$base}/{$r->uuid}/tags", ['name' => "T{$i}"])->assertSessionHasNoErrors();
         }
-        $this->actingAs($this->manager)->post("/{$base}/{$r->uuid}/tags", ['name' => 'One more'])->assertSessionHas('error', fn ($m) => str_contains($m, 'at most'));
+        $this->actingAs($this->manager)->post("/{$base}/{$r->uuid}/tags", ['name' => 'One more'])->assertSessionHasErrors('name');
         $this->assertSame(Tag::MAX_PER_LEAD, $r->tags()->count());
     }
 

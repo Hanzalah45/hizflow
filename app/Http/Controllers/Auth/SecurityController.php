@@ -7,6 +7,7 @@ use App\Actions\Auth\TwoFactor;
 use App\Exceptions\RuleViolation;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
+use App\Rules\NotCommonPassword;
 use App\Support\Totp;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -119,7 +120,7 @@ class SecurityController extends Controller
     {
         $data = $request->validate([
             'current_password' => ['required', 'string', 'max:200'],
-            'new_password' => ['required', 'confirmed', Password::min(10)->max(72)->letters()->numbers(), 'different:current_password'],
+            'new_password' => ['required', 'confirmed', Password::min(10)->max(72)->letters()->numbers(), new NotCommonPassword, 'different:current_password'],
         ], ['new_password.confirmed' => __('The two new passwords do not match.'), 'new_password.different' => 'The new password must be different from the current one.'], ['current_password' => __('current password'), 'new_password' => __('new password')]);
         // The password hash only reads the first 72 bytes, so a password of accented or non-Latin letters must be counted in bytes.
         if (strlen($data['new_password']) > 72) {

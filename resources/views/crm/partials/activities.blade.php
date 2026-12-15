@@ -18,6 +18,7 @@
                 <button type="submit" class="ms-auto h-9 rounded-lg bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover">{{ __('Add') }}</button>
             </div>
             @error('due_at')<p class="px-1 pt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror
+            @error('kind')<p class="px-1 pt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror
         </form>
     @endif
 

@@ -25,7 +25,7 @@ class DealRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'min:2', 'max:160'],
-            'amount' => ['nullable', 'regex:/^\d+(\.\d{1,2})?$/', 'max:16',
+            'amount' => ['nullable', 'regex:/^\d+(\.\d{1,2})?$/',
                 fn ($attribute, $value, $fail) => is_string($value) && strlen(explode('.', $value)[0]) > 12 ? $fail('The amount can have at most 12 digits before the decimal point.') : null],
             'amount_status' => ['nullable', Rule::in(['estimated', 'confirmed'])],
             'currency' => ['required', Rule::in(Deal::CURRENCIES)],
@@ -46,7 +46,7 @@ class DealRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'amount.regex' => __('Enter the amount as a positive number, for example 12500 or 12,500.50: no letters, no minus sign, at most two decimals. Commas and spaces are fine.'),
+            'amount.regex' => __('Enter the amount as a positive number, for example 12500 or 12,500.50. Use no letters or minus sign, and at most two decimals. Commas and spaces are fine.'),
             'expected_close_on.date_format' => __('Enter the expected close date as year-month-day, for example 2026-12-31.'),
             'expected_close_on.after' => 'Choose an expected close date after the year 2000.',
             'expected_close_on.before' => 'Choose an expected close date before the year 2100.',

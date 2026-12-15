@@ -139,7 +139,7 @@ class NativeCrmTest extends TestCase
         $this->actingAs($this->member);
 
         $this->post('/contacts', ['email' => 'Taken@x.example', 'last_name' => 'Other'])->assertSessionHasErrors('email');
-        $this->post('/contacts', ['job_title' => 'Buyer'])->assertSessionHasErrors('last_name');
+        $this->post('/contacts', ['job_title' => 'Buyer'])->assertSessionHasErrors('first_name');
         $this->post('/contacts', ['last_name' => 'Ok', 'email' => 'nope'])->assertSessionHasErrors('email');
         $this->post('/contacts', ['last_name' => 'Ok', 'country' => 'ZZ'])->assertSessionHasErrors('country');
         $this->assertSame(1, Contact::count());

@@ -16,6 +16,7 @@ use App\Support\RecordVisibility;
 use Closure;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\ViewErrorBag;
 
 /**
  * Tags, the workspace's own fields and tasks. The rules for tags and fields live in the screens' controllers, so those are called
@@ -104,10 +105,14 @@ class RecordsController extends CrmApiController
 
     private function screen(Closure $call): void
     {
-        session()->forget(['error', 'status']);
+        session()->forget(['error', 'status', 'errors']);
         $call();
         if ($message = session()->pull('error')) {
             throw RuleViolation::because($message);
+        }
+        $bag = session()->pull('errors');
+        if ($bag instanceof ViewErrorBag && $bag->any()) {
+            throw RuleViolation::because((string) $bag->first());
         }
     }
 }

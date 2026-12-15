@@ -24,7 +24,7 @@
         ['Leads', route('leads.list'), 'leads*', 'M16 19v-1a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v1M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM20 19v-1a4 4 0 0 0-3-3.9M16 4.2a3.5 3.5 0 0 1 0 6.6'],
         ['Pipeline', route('deals.focus'), 'deals*', 'M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v5h-4z'],
         ['Inbox', route('inbox.focus'), 'inbox*', 'M21 12.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8M3 8l9 6 9-6'],
-        ['Tasks', route('followups.index'), 'follow-ups*', 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2'],
+        ['Follow-ups', route('followups.index'), 'follow-ups*', 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2'],
         ['Mentions', route('mentions.index'), 'mentions*', 'M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z'],
         ['Calls', route('calls.focus'), 'calls*', 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z'],
     ];
@@ -46,7 +46,7 @@
     $work = array_values(array_filter($work, fn ($item) => ($item[0] !== 'Calls' || $showCalls) && ($item[0] !== 'Mentions' || ($navMentions ?? 0) > 0 || request()->is('mentions*'))));
     $groups = [['', $work], ['Records', $records], ['Insights', $insights]];
     // The phone bar keeps the working places only: Today, Leads, Pipeline, Inbox, (Mentions), (Calls) and Settings.
-    $nav = array_merge(array_values(array_filter($work, fn ($i) => $i[0] !== 'Tasks')), [$settingsItem]);
+    $nav = array_merge(array_values(array_filter($work, fn ($i) => $i[0] !== 'Follow-ups')), [$settingsItem]);
     $user = auth()->user();
     $canAct = $user?->can('act');
     $isOn = fn ($match) => request()->routeIs($match) || request()->is($match);

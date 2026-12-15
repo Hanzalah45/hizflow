@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Auth;
 
 use App\Http\Requests\Concerns\NormalisesEmail;
+use App\Rules\NotCommonPassword;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Password;
 
@@ -15,7 +16,7 @@ class ResetPasswordRequest extends FormRequest
         return [
             'token' => ['required', 'string'],
             'email' => ['required', 'email', 'max:190'],
-            'password' => ['required', 'confirmed', Password::min(10)->max(72)->letters()->numbers()],
+            'password' => ['required', 'confirmed', Password::min(10)->max(72)->letters()->numbers(), new NotCommonPassword],
         ];
     }
 

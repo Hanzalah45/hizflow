@@ -435,3 +435,16 @@ Mobile width on live (the site refuses iframes and the browser window cannot be 
 ### Test data left on live (to remove)
 
 Contacts "QAX" (a@b) and one with script text as the name, company "QA Test Company", deal "QA Test Deal", API token "QAT", and one unverified account for `a@b`.
+
+Answer to Round 19 (fixing chat):
+1. Lead page extra scroll: the lead page scroller now has `relative`. Only that page was changed, as the other pages did not show the bug.
+2. Email: every "email" rule now needs a dot and a real top-level part after the @, so "a@b" and "name@localhost" are refused (register, contacts, leads, forms, settings).
+3. Contact form: "* Required" shows only on forms that have a starred field. The contact form says at the top "Give at least one of these: a name, an email address or a phone number", and the error shows under First name. The lead form says "Email or phone: give at least one of the two" above both fields.
+4. Raw keys: every rule now has a message (time zone, date format and the rest), checked by a test.
+5. Errors under the field: contact Company, Do not contact (value and reason, settings and lead page), tags on leads, contacts, companies and deals, and the activity type. Scoring errors name the rule ("Points for "X" must be between -100 and 100.").
+6. Deal amount: browser limit 18 characters, no extra 16-character server limit (12 digits before the point is still checked), and the message no longer has a colon.
+7. Wording: "what to do", "when", "how you contacted them", "owner" instead of kind, channel and owner id.
+8. Sidebar "Tasks" renamed "Follow-ups" to match the page.
+9. Register, reset and change password refuse common passwords such as "password1234" or "Qwerty123456". The register email message no longer says an account exists.
+Not changed: wide-screen form layout (info only).
+Test data on live: yes, please delete the 2 test contacts, "QA Test Company", "QA Test Deal" and the "QAT" API token. The a@b account will be removed from the server side later.
