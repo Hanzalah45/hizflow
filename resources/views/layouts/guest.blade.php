@@ -18,14 +18,14 @@
 {{-- Sign-in and sign-up: the form on white on the left, the real product on the dark brand green on the right (wide screens only). --}}
 <main class="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
     <section class="flex min-h-dvh flex-col bg-surface px-5 py-8 sm:px-10">
-        <a href="{{ url('/') }}" class="flex w-fit items-center">
+        <a href="{{ url('/') }}" class="mx-auto mb-6 flex w-full max-w-[400px] items-center">
             <img src="{{ asset('brand/hizflow-logo-clear.svg') }}" alt="{{ __('HizFlow') }}" class="h-7 w-auto max-w-none shrink-0 dark:hidden"><img src="{{ asset('brand/hizflow-logo-clear-reversed.svg') }}" alt="" class="hidden h-7 w-auto max-w-none shrink-0 dark:block">
         </a>
         <div class="mx-auto my-auto w-full max-w-[400px] py-10">
             @if (session('error'))<p class="mb-5 rounded-xl bg-err-soft px-4 py-3 text-[13.5px] text-err" role="alert">{{ session('error') }}</p>@endif
             @yield('content')
         </div>
-        <p class="text-[12.5px] text-ink-3">{{ __('Your data stays inside your workspace.') }}</p>
+        <p class="mx-auto w-full max-w-[400px] text-[12.5px] text-ink-3">{{ __('Your data stays inside your workspace.') }}</p>
     </section>
 
     <section class="relative hidden overflow-hidden bg-[#061a12] px-12 pt-16 text-[#b8c8c0] lg:flex lg:flex-col" aria-hidden="true">
