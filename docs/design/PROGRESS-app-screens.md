@@ -32,9 +32,9 @@
 - Namecheap forwarding: hello@ and privacy@hizflow.tech -> hizflow2@gmail.com.
 - Brevo (free, login via hanzalasohail8 Google) sends app mail: no-reply@hizflow.tech, domain authenticated (brevo-code TXT, DKIM CNAMEs brevo1/brevo2, DMARC p=none). SMTP login c89531001@smtp-brevo.com; key (Standard, expires 15 Dec 2027, also after 90 days unused) set by owner in Render MAIL_PASSWORD.
 - Render env added: MAIL_MAILER/HOST/PORT/USERNAME/FROM_*, SITE_CONTACT_EMAIL, SITE_LEGAL_EMAIL, SITE_MAIL_PROVIDER, SITE_LEGAL_FINAL=true. Contact form test email delivered (Brevo log: sent + opened).
-- Unpushed on main: 528aa7b (hero ticks, reviews band only with real ratings), eb206d5 (no "(draft)" in legal titles). Needs owner OK to push.
+- Pushed: everything through 238b78d is live on hizflow.tech (15 Dec 08:15).
 
-## 15 Dec, 03:15 "real product" pass (branch real-product, not pushed)
+## 15 Dec, 03:15 "real product" pass (live since 15 Dec 08:15)
 Decided with ChatGPT + Gemini: publish plans, drop pilot/pre-launch/sample wording, no invented proof.
 - Plans (config/plans.php, single source): Starter £39/mo £390/yr (€45/€450), Growth £99/mo £990/yr (€115/€1,150), Larger teams = talk to us. 14-day trial, no card. Purchasable stays false until Stripe keys; in-app Choose opens contact form prefilled with the plan, team switches the plan on.
 - New partial site/partials/plan-cards (monthly/yearly + GBP/EUR via CSS :has). Pricing page rebuilt (cards, comparison table, FAQ incl. limits, cancel, VAT). Home pricing uses same cards; founder note removed from home (About only).
