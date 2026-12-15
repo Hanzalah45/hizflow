@@ -1,10 +1,10 @@
 @extends('layouts.article')
 
 @section('body')
-<p>{{ __('"Speed to lead" is the time between a person asking for contact and a human actually responding. It is easy to say and surprisingly rarely measured.') }}</p>
+<p>{{ __('“Speed to lead” is the time between a person asking for contact and a human actually responding. It is easy to say and surprisingly rarely measured.') }}</p>
 
 <h2>{{ __('Count the right thing') }}</h2>
-<p>{{ __('Measure the first') }} <em>{{ __('human') }}</em> {{ __('response, not the automatic "thanks, we got your message" email. Start the clock when the enquiry is received and stop it when someone calls, writes or meets them. Record the channel, so you can see which one works.') }}</p>
+<p>{{ __('Measure the first') }} <em>{{ __('human') }}</em> {{ __('response, not the automatic “thanks, we got your message” email. Start the clock when the enquiry is received and stop it when someone calls, writes or meets them. Record the channel, so you can see which one works.') }}</p>
 
 <h2>{{ __('Respect working hours') }}</h2>
 <p>{{ __('A form submitted at 23:00 should not count as an eight-hour failure at 07:00 if your team starts at 09:00. Start the clock when the office opens, and say so in the report. Otherwise the number is unfair and people stop trusting it.') }}</p>

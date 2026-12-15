@@ -7,7 +7,7 @@
     <div class="wrap">
         <div class="inner">
             <p class="label">{{ __('Legal') }}</p>
-            <h1>{{ __('Cookie preferences') }}</h1>
+            <h1>{{ __('Cookies') }}</h1>
         </div>
     </div>
 </header>
@@ -21,7 +21,7 @@
             <tbody>
                 <tr><td class="mono">{{ \Illuminate\Support\Str::slug(config('app.name'), '_') }}_session</td><td>{{ __('Keeps you signed in and holds one-time messages.') }}</td><td>{{ __('Browser session (or the configured session lifetime)') }}</td></tr>
                 <tr><td class="mono">{{ __('XSRF-TOKEN') }}</td><td>{{ __('Protects forms against requests made by other sites.') }}</td><td>{{ __('Browser session') }}</td></tr>
-                <tr><td class="mono">{{ __('remember_web_*') }}</td><td>{{ __('Only if you tick "Keep me signed in".') }}</td><td>{{ __('Long-lived, until you sign out') }}</td></tr>
+                <tr><td class="mono">{{ __('remember_web_*') }}</td><td>{{ __('Only if you tick “Keep me signed in”.') }}</td><td>{{ __('Long-lived, until you sign out') }}</td></tr>
             </tbody>
         </table>
         <p class="mt-4">{{ __('If we ever add analytics or marketing tools, this page will change and a consent choice will appear first.') }}</p>

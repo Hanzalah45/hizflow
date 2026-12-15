@@ -77,15 +77,15 @@ return [
         ['name' => 'HizFlow CRM', 'group' => 'CRM and calendar', 'status' => 'available', 'note' => 'Built in. Enquiries become contacts, companies and deals, with a pipeline board, tasks, notes and CSV export.'],
         ['name' => 'Calendar feed', 'group' => 'CRM and calendar', 'status' => 'available', 'note' => 'Each person gets a private calendar address for Google Calendar, Outlook or Apple Calendar, with their meetings and tasks.'],
         ['name' => 'Zoom Phone', 'group' => 'CRM and calendar', 'status' => 'available', 'note' => 'Connect your own Zoom Phone account. Calls are logged on the matching enquiry, and an answered call counts as first contact.'],
-        ['name' => 'Email alerts', 'group' => 'Alerts', 'status' => 'available', 'note' => 'Owners and managers are emailed about new enquiries and missed deadlines, from your own HizFlow sending address.'],
+        ['name' => 'Email alerts', 'group' => 'Alerts', 'status' => 'available', 'note' => 'Owners and managers are emailed about new enquiries and missed deadlines.'],
         ['name' => 'Slack', 'group' => 'Alerts', 'status' => 'available', 'note' => 'A channel message for hot enquiries and missed deadlines, with a button to send a test message.'],
         ['name' => 'WhatsApp alerts', 'group' => 'Alerts', 'status' => 'available', 'note' => 'Alerts to your team on WhatsApp, on the Growth plan.'],
-        ['name' => 'AI assistance', 'group' => 'Alerts', 'status' => 'available', 'note' => 'Connect OpenAI or Anthropic with your own key to read messages and suggest reply wording. A person always sends the reply.'],
+        ['name' => 'AI assistance', 'group' => 'Replies', 'status' => 'available', 'note' => 'Connect OpenAI or Anthropic with your own key to read messages and suggest reply wording. A person always sends the reply.'],
         ['name' => 'Google Sheets', 'group' => 'Alerts', 'status' => 'planned', 'note' => 'Send enquiries to a spreadsheet automatically.'],
     ],
 
     'resources' => [
-        ['slug' => 'speed-to-lead', 'title' => 'What "speed to lead" means, and how to measure it', 'summary' => 'Why the first response matters, what to count, and a simple way to set a deadline your team can keep.', 'minutes' => 4, 'published' => '2026-10-29', 'modified' => '2026-10-29'],
+        ['slug' => 'speed-to-lead', 'title' => 'What “speed to lead” means, and how to measure it', 'summary' => 'Why the first response matters, what to count, and a simple way to set a deadline your team can keep.', 'minutes' => 4, 'published' => '2026-10-29', 'modified' => '2026-10-29'],
         ['slug' => 'lead-scoring-basics', 'title' => 'Enquiry scoring without a data science team', 'summary' => 'A short set of rules you can explain to a salesperson, and how to check they work.', 'minutes' => 5, 'published' => '2026-10-29', 'modified' => '2026-10-29'],
         ['slug' => 'signing-webhooks', 'title' => 'Signing webhooks so nobody can fake an enquiry', 'summary' => 'Why a shared secret is not enough, and how a signature plus a timestamp stops replays.', 'minutes' => 4, 'published' => '2026-10-29', 'modified' => '2026-10-29'],
         ['slug' => 'lead-routing-methods', 'title' => 'Round robin, capacity or region: how to route enquiries', 'summary' => 'Three ways to decide who gets a new enquiry, what each one gets wrong, and how to combine them.', 'minutes' => 5, 'published' => '2026-10-29', 'modified' => '2026-10-29'],

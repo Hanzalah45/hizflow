@@ -21,13 +21,13 @@
     <div class="legal-wrap">
         <nav aria-label="{{ __('On this page') }}"><ul class="legal-nav"><li class="h">{{ __('On this page') }}</li><li><a href="#part-1">{!! __('1. What :product does, and what it does not', ['product' => $product]) !!}</a></li><li><a href="#part-2">{{ __('2. Accounts and people in your workspace') }}</a></li><li><a href="#part-3">{{ __('3. Trial, plans and payment') }}</a></li><li><a href="#part-4">{{ __('4. Your data, and who is responsible for what') }}</a></li><li><a href="#part-5">{{ __('5. Acceptable use') }}</a></li><li><a href="#part-6">{{ __('6. Messages sent through the service') }}</a></li><li><a href="#part-7">{{ __('7. Outside tools you connect') }}</a></li><li><a href="#part-8">{{ __('8. Availability, support and changes') }}</a></li><li><a href="#part-9">{{ __('9. Confidentiality and feedback') }}</a></li><li><a href="#part-10">{{ __('10. Our rights in the service') }}</a></li><li><a href="#part-11">{{ __('11. Ending') }}</a></li><li><a href="#part-12">{{ __('12. Warranty and liability') }}</a></li><li><a href="#part-13">{{ __('13. Changes to these terms') }}</a></li><li><a href="#part-14">{{ __('14. Law and disputes') }}</a></li><li><a href="#part-15">{{ __('15. Contact') }}</a></li></ul></nav>
         <section class="legal-text"><div class="wrap prose">
-        <p>{!! __('These terms are an agreement between the business that uses :product ("you") and :entity ("we", "us"), registered at :address. They apply to the free trial and to every paid plan. By creating a workspace, or by accepting these terms when you are invited to one, you agree to them. If you accept for a company, you confirm you may bind it.', ['product' => $product, 'entity' => $L('entity'), 'address' => $L('address')]) !!}</p>
+        <p>{!! __('These terms are an agreement between the business that uses :product (“you”) and :entity (“we”, “us”), registered at :address. They apply to the free trial and to every paid plan. By creating a workspace, or by accepting these terms when you are invited to one, you agree to them. If you accept for a company, you confirm you may bind it.', ['product' => $product, 'entity' => $L('entity'), 'address' => $L('address')]) !!}</p>
         <p>{!! __(':product is for businesses. It is not for personal or household use.', ['product' => $product]) !!}</p>
 
         <h2 id="part-1">{!! __('1. What :product does, and what it does not', ['product' => $product]) !!}</h2>
         <ul>
             <li>{{ __('It receives the enquiries your forms and channels send in, shows who has to answer them, times the answer, reminds people, and reports where enquiries went unanswered.') }}</li>
-            <li>{{ __('It records what a person did. "Contacted" is set only when a person answers. An automatic message never counts as an answer, and a message is shown as "sent" only when the sending service accepted it. A message that was only recorded, or that failed, is shown that way.') }}</li>
+            <li>{{ __('It records what a person did. “Contacted” is set only when a person answers. An automatic message never counts as an answer, and a message is shown as “sent” only when the sending service accepted it. A message that was only recorded, or that failed, is shown that way.') }}</li>
             <li>{{ __('It does') }} <strong>{{ __('not') }}</strong> {{ __('guarantee that enquiries are answered, that customers reply, or that you win business. Reply targets are set by you. We do not promise any sales or response result.') }}</li>
         </ul>
 
@@ -50,7 +50,7 @@
         <h2 id="part-4">{{ __('4. Your data, and who is responsible for what') }}</h2>
         <ul>
             <li>{!! __('You own the enquiries and other content you put into :product. We use them only to provide the service to you, as set out in our', ['product' => $product]) !!} <a href="{{ route('site.privacy') }}">{{ __('privacy policy') }}</a> {{ __('and') }} <a href="{{ route('site.dpa') }}">{{ __('data processing terms') }}</a>{{ __('. We do not sell them and do not use them for advertising.') }}</li>
-            <li>{{ __('For the personal data of the people who contact your business,') }} <strong>{{ __('you') }}</strong> {{ __('decide why and how it is used (you are the "controller" or "business"), and we act on your instructions (we are the "processor" or "service provider"). For your own account details, we are responsible.') }}</li>
+            <li>{{ __('For the personal data of the people who contact your business,') }} <strong>{{ __('you') }}</strong> {{ __('decide why and how it is used (you are the “controller” or “business”), and we act on your instructions (we are the “processor” or “service provider”). For your own account details, we are responsible.') }}</li>
             <li>{!! __('You must have a lawful basis, and where the law requires it the person\'s consent, to collect and use their data and to contact them. :product records the consent a form or person reports; it does not decide for you that consent is valid.', ['product' => $product]) !!}</li>
             <li>{{ __('You must answer the requests of the people in your enquiries (access, correction, deletion and so on). Settings has tools to find, export and erase a person\'s data to help you do that.') }}</li>
             <li>{{ __('You can export your data, and ask us to delete your workspace, at any time.') }}</li>
@@ -91,13 +91,13 @@
         <h2 id="part-11">{{ __('11. Ending') }}</h2>
         <ul>
             <li>{{ __('You may stop at any time. We may suspend or end a workspace that seriously or repeatedly breaks these terms, or after telling you in writing, with reasonable notice.') }}</li>
-            <li>{{ __('After the agreement ends we keep your data for a short period so you can export it (30 days unless you ask us to delete sooner), then delete it from our systems. Copies in encrypted backups are overwritten as the backups rotate, within about 14 days after that.') }}</li>
+            <li>{{ __('After the agreement ends we keep your data for a short period so you can export it (30 days unless you ask us to delete sooner), then delete it from our systems. Copies in encrypted backups expire as they age, within about 7 days after that.') }}</li>
             <li>{{ __('Sections that by their nature should continue (confidentiality, liability, payment owed, governing law) do.') }}</li>
         </ul>
 
         <h2 id="part-12">{{ __('12. Warranty and liability') }}</h2>
         <ul>
-            <li>{{ __('The service is provided "as is" and "as available". To the extent the law allows, we do not make promises beyond those written here.') }}</li>
+            <li>{{ __('The service is provided “as is” and “as available”. To the extent the law allows, we do not make promises beyond those written here.') }}</li>
             <li>{{ __('To the extent the law allows, we are not liable for indirect or consequential loss, or for lost sales, profit or goodwill. Our total liability for anything arising from the service in any 12 months is limited to the amount you paid us in that period, or USD 100 if you paid nothing.') }}</li>
             <li>{{ __('You are responsible for claims that arise from your data or from your messages to your customers, including contacting people without a valid basis, and you will cover our reasonable costs from such claims.') }}</li>
             <li>{{ __('Nothing here limits liability that the law does not allow to be limited, such as for fraud or for death or personal injury caused by negligence.') }}</li>

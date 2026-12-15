@@ -67,14 +67,14 @@
         <ul>
             <li><strong>{{ __('While the workspace exists:') }}</strong> {{ __('enquiries and their history, contacts, meetings, messages and the audit log, so the business keeps its record.') }}</li>
             <li><strong>{{ __('When something is deleted:') }}</strong> {{ __('a contact, company or deal that a person deletes is held in a trash for 30 days so a mistake can be undone, then removed.') }}</li>
-            <li><strong>{{ __('When a person asks to be erased:') }}</strong> {{ __('their personal details are removed from the enquiry and its messages, calls and notes, and what is held about them in custom fields. The enquiry stays in the business\'s reports as "Erased person" with no way back to who it was, so counts and response times remain true.') }}</li>
+            <li><strong>{{ __('When a person asks to be erased:') }}</strong> {{ __('their personal details are removed from the enquiry and its messages, calls and notes, and what is held about them in custom fields. The enquiry stays in the business\'s reports as “Erased person” with no way back to who it was, so counts and response times remain true.') }}</li>
             <li><strong>{{ __('Technical logs:') }}</strong> {{ __('intake delivery logs 30 days; CRM and outside-tool sync logs 90 days; finished alert records 90 days.') }}</li>
-            <li><strong>{{ __('After the account ends:') }}</strong> {{ __('30 days to export, then deleted. Encrypted backups are overwritten as they rotate, within about 14 days after that.') }}</li>
+            <li><strong>{{ __('After the account ends:') }}</strong> {{ __('30 days to export, then deleted. Encrypted backup copies expire within about 7 days after that.') }}</li>
             <li><strong>{{ __('Website messages:') }}</strong> {{ __('until we have answered them, then removed on request.') }}</li>
         </ul>
 
         <h2 id="part-7">{{ __('7. How we protect it') }}</h2>
-        <p>{{ __('Each business\'s data is kept apart from every other business\'s, and inside a business people see only what their role allows. Connections use HTTPS. Passwords are hashed. Keys and tokens for outside tools are stored encrypted and never shown again. Sign-in has optional two-factor protection. Changes are recorded in an audit log. Backups are encrypted and taken nightly. Public booking and calendar links are secret and revocable. If we confirm a breach that affects personal data, we tell the affected business without undue delay, and within 72 hours of confirming it. No system is perfectly secure.') }}</p>
+        <p>{{ __('Each business\'s data is kept apart from every other business\'s, and inside a business people see only what their role allows. Connections use HTTPS. Passwords are hashed. Keys and tokens for outside tools are stored encrypted and never shown again. Sign-in has optional two-factor protection. Changes are recorded in an audit log. The database is backed up continuously, encrypted, and can be restored to any point in the last 3 days. Public booking and calendar links are secret and revocable. If we confirm a breach that affects personal data, we tell the affected business without undue delay, and within 72 hours of confirming it. No system is perfectly secure.') }}</p>
 
         <h2 id="part-8">{{ __('8. Your rights, and how to use them') }}</h2>
         <ul>

@@ -38,7 +38,7 @@
                 </a>
             @endforeach
         </div>
-        <p class="fine" style="margin-top:2rem">{{ __('This is the whole library today. We add a guide when we have something worth saying, not to fill a page.') }}</p>
+        <p class="fine" style="margin-top:2rem">{{ __('New guides are added when we have something useful to say.') }}</p>
     </div>
 </section>
 @include('site.partials.closing')

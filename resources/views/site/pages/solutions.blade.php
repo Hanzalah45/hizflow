@@ -34,13 +34,13 @@
             <div class="copy pv-reveal">
                 <p class="label">{{ __('Routing') }}</p>
                 <h2>{{ __('How routing reads, in plain text') }}</h2>
-                <p class="lede">{{ __('Owners declare the regions and segments they cover and how many enquiries a day they can take. The router picks the best match and keeps its reason on the enquiry. When a deadline is missed it picks again, excluding the owner who missed it.') }}</p>
+                <p class="lede">{{ __('Owners declare the areas and types of work they cover and how many enquiries a day they can take. The router picks the best match and keeps its reason on the enquiry. When a deadline is missed it picks again, excluding the owner who missed it.') }}</p>
                 <p class="fine">{{ __('This is the idea in plain text. In the product it is set in the Owners and Response SLA screens.') }}</p>
             </div>
             <div class="media pv-reveal">
 <pre class="spec"><span class="c">{{ __('# routing, in words the team can read') }}</span>
-enquiry from  <span class="k">{{ __('US') }}</span>, segment <span class="k">{{ __('smb') }}</span>
-  &rarr; owner who covers US
+enquiry from  <span class="k">{{ __('Manchester') }}</span>, work <span class="k">{{ __('boiler service') }}</span>
+  &rarr; owner who covers Manchester and boilers
   &rarr; with capacity left today
   &rarr; else the next best owner
 
@@ -76,7 +76,7 @@ missed     reassign when another owner has capacity,
             <h2>{{ __('Built for businesses where the first reply wins the job') }}</h2>
         </div>
         <ul class="cards four pv-reveal">
-            <li><h3>{{ __('Trades and repairs') }}</h3><p>{{ __('Call-outs and quotes for plumbers, electricians, roofers and builders. Urgent words like "leak" or "today" put an enquiry on the fast track to whoever covers the area.') }}</p></li>
+            <li><h3>{{ __('Trades and repairs') }}</h3><p>{{ __('Call-outs and quotes for plumbers, electricians, roofers and builders. Urgent words like “leak” or “today” put an enquiry on the fast track to whoever covers the area.') }}</p></li>
             <li><h3>{{ __('Clinics') }}</h3><p>{{ __('Appointment requests for dental, physio and beauty clinics. Each request goes to the right front desk with a reply time, and booked visits sit on the same record.') }}</p></li>
             <li><h3>{{ __('Salons and spas') }}</h3><p>{{ __('Bookings and package questions from Instagram, WhatsApp and your website, answered by whoever is free, without double replies.') }}</p></li>
             <li><h3>{{ __('Property') }}</h3><p>{{ __('Viewing requests and valuations for letting and estate agents, routed by branch and area, with a manager told when one waits too long.') }}</p></li>

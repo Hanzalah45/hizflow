@@ -32,10 +32,10 @@
     <div class="wrap">
         <div class="feature fsec" id="intake">
             <div class="copy pv-reveal">
-                <p class="label">{{ __('Intake') }} <span class="mark mark-available">{{ __('Available') }}</span></p>
+                <p class="label">{{ __('Intake') }}</p>
                 <h2>{{ __('Only your own forms can create enquiries') }}</h2>
                 <p class="lede">{{ __('Each source has its own endpoint and secret. A request must carry a signature over its body and a fresh timestamp, so a leaked address cannot be used to plant or replay enquiries.') }}</p>
-                <p>{{ __('Repeats are recognised by an external id and answered "already received". The same person arriving twice is linked, not doubled, and throwaway domains and spam phrases are held for review.') }}</p>
+                <p>{{ __('Repeats are recognised by an external id and answered “already received”. The same person arriving twice is linked, not doubled, and throwaway domains and spam phrases are held for review.') }}</p>
                 <a class="hz-link" href="{{ route('site.integrations') }}">{{ __('Where enquiries can come from') }}</a>
             </div>
             <div class="media pv-reveal"><x-site.frame image="sources" :bar="__('Lead sources')" :alt="__('The HizFlow lead sources page: each source with its own address, secret and the time of its last enquiry')"/></div>
@@ -43,7 +43,7 @@
 
         <div class="feature flip fsec" id="scoring">
             <div class="copy pv-reveal">
-                <p class="label">{{ __('Scoring') }} <span class="mark mark-available">{{ __('Available') }}</span></p>
+                <p class="label">{{ __('Scoring') }}</p>
                 <h2>{{ __('A score a salesperson can argue with') }}</h2>
                 <ul class="checks">
                     <li><b>{{ __('Rules with points') }}.</b> {{ __('Company email, senior title, named company, valid phone, buying words and priority markets add points. Personal and disposable emails subtract them.') }}</li>
@@ -57,7 +57,7 @@
 
         <div class="feature fsec" id="routing">
             <div class="copy pv-reveal">
-                <p class="label">{{ __('Routing and the clock') }} <span class="mark mark-available">{{ __('Available') }}</span></p>
+                <p class="label">{{ __('Routing and the clock') }}</p>
                 <h2>{{ __('An owner, a deadline, and a record of misses') }}</h2>
                 <ul class="checks">
                     <li><b>{{ __('Routed by region, segment and capacity') }}.</b> {{ __('Owners declare where and what they cover and how many enquiries a day they can take. The reason for the choice is kept on the enquiry.') }}</li>
@@ -80,9 +80,9 @@
                 <h2>{{ __('What happens when a deadline is missed') }}</h2>
             </div>
             <ol class="clock-path">
-                <li><span class="tt">1</span><span><b>{{ __('Missed once') }}</b><span class="d">{{ __('Missed once: reassigned to the next best owner when one has capacity, and the managers you chose are alerted by email or Slack when those are connected, otherwise in the outbox.') }}</span></span></li>
-                <li class="late"><span class="tt">2</span><span><b>{{ __('Missed again') }}</b><span class="d">{{ __('Missed again: a second alert goes the same way, and both misses stay on the enquiry.') }}</span></span></li>
-                <li><span class="tt">3</span><span><b>{{ __('A late contact still counts') }}</b><span class="d">{{ __('A late contact still counts, but the miss stays on the record.') }}</span></span></li>
+                <li><span class="tt">1</span><span><b>{{ __('Missed once') }}</b><span class="d">{{ __('Reassigned to the next best owner when one has capacity, and the managers you chose are alerted by email or Slack when those are connected, otherwise in the outbox.') }}</span></span></li>
+                <li class="late"><span class="tt">2</span><span><b>{{ __('Missed again') }}</b><span class="d">{{ __('A second alert goes the same way, and both misses stay on the enquiry.') }}</span></span></li>
+                <li><span class="tt">3</span><span><b>{{ __('A late contact still counts') }}</b><span class="d">{{ __('The reply is recorded, and the miss stays on the record for reports.') }}</span></span></li>
             </ol>
         </div>
     </div>
@@ -92,7 +92,7 @@
     <div class="wrap">
         <div class="feature fsec" id="visibility">
             <div class="copy pv-reveal">
-                <p class="label">{{ __('Dashboard') }} <span class="mark mark-available">{{ __('Available') }}</span></p>
+                <p class="label">{{ __('Dashboard') }}</p>
                 <h2>{{ __('See where enquiries wait') }}</h2>
                 <ul class="checks">
                     <li><b>{{ __('Speed to lead') }}.</b> {{ __('Median time to first contact and the share answered within the deadline.') }}</li>
@@ -105,7 +105,7 @@
 
         <div class="feature flip fsec" id="crm">
             <div class="copy pv-reveal">
-                <p class="label">{{ __('Built-in CRM') }} <span class="mark mark-available">{{ __('Available') }}</span></p>
+                <p class="label">{{ __('Built-in CRM') }}</p>
                 <h2>{{ __('Enquiries land in a CRM that is already built in') }}</h2>
                 <p class="lede">{{ __('An enquiry becomes a contact, a company and a deal inside your workspace, once, with no duplicates. No outside CRM is needed.') }}</p>
                 <ul class="checks">
@@ -126,7 +126,7 @@
 
         <div class="feature fsec" id="reports" style="margin-top:clamp(4.5rem,9vw,7.5rem)">
             <div class="copy pv-reveal">
-                <p class="label">{{ __('Pipeline report') }} <span class="mark mark-available">{{ __('Available') }}</span></p>
+                <p class="label">{{ __('Pipeline report') }}</p>
                 <h2>{{ __('Read the pipeline you have entered') }}</h2>
                 <ul class="checks">
                     <li><b>{{ __('Weighted value') }}.</b> {{ __('A way to read the shape of the pipeline. The probabilities are your own estimates, so it is not a prediction.') }}</li>
@@ -140,7 +140,7 @@
 
         <div class="feature flip fsec" id="automations">
             <div class="copy pv-reveal">
-                <p class="label">{{ __('Automations') }} <span class="mark mark-available">{{ __('Available') }}</span></p>
+                <p class="label">{{ __('Automations') }}</p>
                 <h2>{{ __('Let the follow-up create itself') }}</h2>
                 <p class="lede">{{ __('Rule-based: when an enquiry is saved, misses its deadline or a deal changes stage, create a task, add a note, assign an owner or move the deal.') }}</p>
                 <ul class="checks">
@@ -158,8 +158,8 @@
 <section class="section on-tint">
     <div class="wrap">
         <div class="sec-intro fsec" id="teams">
-            <p class="label">{{ __('Teams and workspaces') }} <span class="mark mark-available">{{ __('Available') }}</span></p>
-            <h2>{{ __('Separate customers, clear roles') }}</h2>
+            <p class="label">{{ __('Teams and workspaces') }}</p>
+            <h2>{{ __('Your own workspace, clear roles') }}</h2>
         </div>
         <ul class="cards four pv-reveal">
             <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg></span><h3>{{ __('Workspaces') }}</h3><p>{{ __('Each customer\'s enquiries, owners, rules, sources and settings are separate. Isolation is enforced in the data layer and covered by automated tests.') }}</p></li>
@@ -170,7 +170,7 @@
 
         <div class="feature-article fsec pv-reveal" id="billing" style="margin-top:clamp(3rem,6vw,4.5rem);background:#fff;border:1px solid var(--line)">
             <div>
-                <p class="label">{{ __('Plans and limits') }} <span class="mark mark-available">{{ __('Available') }}</span></p>
+                <p class="label">{{ __('Plans and limits') }}</p>
                 <h2 style="margin-top:0.875rem">{{ __('Limits the system enforces') }}</h2>
             </div>
             <div>

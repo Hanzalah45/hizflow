@@ -16,7 +16,7 @@
         <div class="split">
             <div>
                 <p class="label">{{ __('Why HizFlow exists') }}</p>
-                <h2 style="margin-top:0.875rem">{{ __('Most enquiries are lost in the gap between "someone will reply" and a reply') }}</h2>
+                <h2 style="margin-top:0.875rem">{{ __('Most enquiries are lost in the gap between “someone will reply” and a reply') }}</h2>
             </div>
             <div class="stack-lg">
                 <p class="lede">{{ __('Plumbers, clinics, salons and letting agents get enquiries from forms, ads and WhatsApp all day. When nobody owns an enquiry, everybody assumes somebody else answered it. By then the customer has booked someone else.') }}</p>

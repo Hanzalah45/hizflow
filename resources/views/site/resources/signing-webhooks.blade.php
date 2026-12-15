@@ -17,7 +17,7 @@
 <p>{{ __('Include the time in what is signed and reject requests older than a few minutes. A recorded request then stops working shortly after it was captured.') }}</p>
 
 <h2>{{ __('Handle retries safely') }}</h2>
-<p>{{ __('Senders retry. Give each enquiry an external id so the receiver can recognise a repeat and answer "already received" instead of creating a duplicate.') }}</p>
+<p>{{ __('Senders retry. Give each enquiry an external id so the receiver can recognise a repeat and answer “already received” instead of creating a duplicate.') }}</p>
 
 <h2>{{ __('Rotate secrets') }}</h2>
 <p>{{ __('When a secret might have leaked, replace it. A good receiver lets you do that without touching other sources.') }}</p>

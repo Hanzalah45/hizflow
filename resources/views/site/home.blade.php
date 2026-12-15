@@ -13,7 +13,7 @@
 <section class="hz-hero">
     <div class="wrap">
         <div class="intro">
-            <span class="chip-note"><b>{{ __('New') }}</b>{{ __('Lead response software with a built-in CRM') }}</span>
+            <span class="chip-note">{{ __('Lead response software with a built-in CRM') }}</span>
             <h1>{{ __('Every enquiry gets an owner and a deadline') }}</h1>
             <p class="lede">{{ __('HizFlow gives each new enquiry to the right person with a time to reply. If nobody replies in time, it moves to the next person and your manager is told. The reason for every step is kept.') }}</p>
             <div class="cta-row">
@@ -44,7 +44,7 @@
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h3l3-7 4 14 3-7h3"/></svg>{{ __('Meta lead ads') }}</li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h3l3-7 4 14 3-7h3"/></svg>{{ __('Google lead ads') }}</li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>{{ __('WhatsApp') }}</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>{{ __('Any tool that sends a signed web request') }}</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>{{ __('Your other tools, through the API') }}</li>
             </ul>
         </div>
     </div>
@@ -347,7 +347,7 @@
         <div class="faq">
             <details><summary>{{ __('Does it replace my CRM?') }}</summary><p>{{ __('It can. Every enquiry becomes a contact and a deal in the built-in CRM, with notes, calls, meetings, tasks and a pipeline report. If you already use another CRM, enquiries can still be sent to it.') }}</p></details>
             <details><summary>{{ __('What happens when nobody answers in time?') }}</summary><p>{{ __('The enquiry moves to the next best owner who has room, a fresh deadline starts, and the miss stays on the record. The people you chose are alerted by email, and by Slack or WhatsApp where you have connected them.') }}</p></details>
-            <details><summary>{{ __('Where can enquiries come from?') }}</summary><p>{{ __('Your website forms and any tool that can send a signed web request, Meta and Google lead ads, and WhatsApp. Duplicates are linked and spam is flagged.') }}</p></details>
+            <details><summary>{{ __('Where can enquiries come from?') }}</summary><p>{{ __('Website forms, Meta and Google lead ads, WhatsApp, and any other tool through the API. Duplicates are linked and spam is flagged.') }}</p></details>
             <details><summary>{{ __('Who decides how long a reply may take?') }}</summary><p>{{ __('You do. Set a deadline for hot, warm and cold enquiries, choose working hours, and decide who is alerted when one is missed.') }}</p></details>
             <details><summary>{{ __('Does it write replies for me?') }}</summary><p>{{ __('It suggests wording and keeps saved replies. A person always sends the reply, and only a human contact stops the clock.') }}</p></details>
             <details><summary>{{ __('How does the free trial work?') }}</summary><p>{{ __('Fourteen days, no card needed. See the') }} <a href="{{ route('site.pricing') }}">{{ __('pricing page') }}</a> {{ __('for the details.') }}</p></details>

@@ -13,7 +13,7 @@
 </ul>
 
 <h2>{{ __('Keep the weights small and visible') }}</h2>
-<p>{{ __('Use a few whole numbers, such as +20 for a decision-maker title and -30 for a throwaway domain. When someone asks "why is this enquiry cold?", you should be able to point at the rules that fired.') }}</p>
+<p>{{ __('Use a few whole numbers, such as +20 for a decision-maker title and -30 for a throwaway domain. When someone asks “why is this enquiry cold?”, you should be able to point at the rules that fired.') }}</p>
 
 <h2>{{ __('Check that it works') }}</h2>
 <ol>

@@ -4,7 +4,7 @@
 <p>{{ __('A pipeline report summarises the deals you are working on. Read carefully it shows where deals pile up; read carelessly it gives a confident number that means very little. Here is what the common figures can and cannot tell you.') }}</p>
 
 <h2>{{ __('Open value and weighted value') }}</h2>
-<p>{{ __('Open value is the sum of the amounts of deals that are not yet won or lost. Weighted value multiplies each deal by a win probability attached to its stage, for example 25% for "Qualified" and 75% for "Negotiation".') }}</p>
+<p>{{ __('Open value is the sum of the amounts of deals that are not yet won or lost. Weighted value multiplies each deal by a win probability attached to its stage, for example 25% for “Qualified” and 75% for “Negotiation”.') }}</p>
 <ul>
     <li><strong>{{ __('Can tell you:') }}</strong> {{ __('how the pipeline is shaped, and whether it is top-heavy with early stages.') }}</li>
     <li><strong>{{ __('Cannot tell you:') }}</strong> {{ __('what will close. The probabilities are estimates someone typed in. Until you have compared them with what really happened, treat the weighted number as a reading aid, not a forecast.') }}</li>

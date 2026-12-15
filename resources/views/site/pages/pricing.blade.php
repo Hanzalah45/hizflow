@@ -73,7 +73,7 @@
             <details><summary>{{ __('Can I cancel?') }}</summary><p>{{ __('Yes. Monthly plans can be cancelled at any time and end at the close of the month you have paid for. Yearly plans end at the close of the paid year. You keep access to export your data.') }}</p></details>
             <details><summary>{{ __('Do prices include VAT?') }}</summary><p>{{ __('No. Prices are shown without VAT. VAT is added where the law requires it, based on where your business is.') }}</p></details>
             <details><summary>{{ __('Are WhatsApp and email messages included?') }}</summary><p>{{ __('Emails HizFlow sends for you are included. If you connect your own WhatsApp Business number, Meta charges you for messages under your own account.') }}</p></details>
-            <details><summary>{{ __('Can I get my data out?') }}</summary><p>{{ __('Yes. Enquiries and contacts export as CSV files from inside the app, and every person can download the data held about them from the Security page.') }}</p></details>
+            <details><summary>{{ __('Can I get my data out?') }}</summary><p>{{ __('Yes. Enquiries and contacts export as CSV files from inside the app, and admins can download or erase everything held about one person under Settings, Privacy requests.') }}</p></details>
         </div>
     </div>
 </section>

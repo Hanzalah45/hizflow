@@ -11,7 +11,7 @@
 </ul>
 
 <h2>{{ __('By region or segment') }}</h2>
-<p>{{ __('Each person owns places or kinds of customer, for example a country list or "small business" versus "enterprise".') }}</p>
+<p>{{ __('Each person owns places or kinds of customer, for example a country list or “small business” versus “enterprise”.') }}</p>
 <ul>
     <li><strong>{{ __('Gets wrong:') }}</strong> {{ __('uneven demand. One owner can be flooded while another has nothing, and an enquiry from an uncovered country has nowhere to go.') }}</li>
     <li><strong>{{ __('Use it when:') }}</strong> {{ __('knowing the language, market or product line clearly matters for the first reply.') }}</li>

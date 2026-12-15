@@ -134,7 +134,7 @@
                     <li><a href="{{ route('site.privacy') }}">{{ __('Privacy') }}{{ $draftTag ? ' ('.__('draft').')' : '' }}</a></li>
                     <li><a href="{{ route('site.dpa') }}">{{ __('Data processing') }}{{ $draftTag ? ' ('.__('draft').')' : '' }}</a></li>
                     <li><a href="{{ route('site.subprocessors') }}">{{ __('Sub-processors') }}</a></li>
-                    <li><a href="{{ route('site.cookies') }}">{{ __('Cookie preferences') }}</a></li>
+                    <li><a href="{{ route('site.cookies') }}">{{ __('Cookies') }}</a></li>
                 </ul>
             </div>
         </div>

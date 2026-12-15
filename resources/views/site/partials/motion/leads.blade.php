@@ -6,7 +6,7 @@
             <div class="md-head"><b>{{ __('Leads') }}</b><span class="md-filter"><em class="is-on">{{ __('All') }}</em><em>{{ __('Hot') }}</em><em>{{ __('Overdue') }}</em></span></div>
             <div class="md-row md-new">
                 <span class="hd-av">TB</span>
-                <div><b>Tom Becker <em class="hd-pill p-new m1">{{ __('New') }}</em><em class="hd-pill p-due m2">{{ __('Reply due in 1 min') }}</em><em class="hd-pill p-late m3">{{ __('Missed deadline') }}</em><em class="hd-pill p-ok m4">{{ __('Answered') }}</em></b><span>{{ __('Water leaking under the sink, can someone come today?') }}</span><small>{{ __('Owner') }}: <span class="o-a">Jo Harris</span><span class="o-b">Ryan Patel <i class="md-moved">{{ __('moved after the miss') }}</i></span></small></div>
+                <div><b>Tom Becker <em class="hd-pill p-new m1">{{ __('New') }}</em><em class="hd-pill p-due m2">{{ __('Reply due in 1 min') }}</em><em class="hd-pill p-late m3">{{ __('Missed deadline') }}</em><em class="hd-pill p-ok m4">{{ __('Answered') }}</em></b><span>{{ __('Water leaking under the sink, can someone come today?') }}</span><small>{{ __('Owner') }}: <span class="o-a">Jo Harris</span><span class="o-b">Ryan Patel <i class="md-moved">{{ __('after a missed deadline') }}</i></span></small></div>
                 <span class="hd-temp"><i></i>{{ __('Hot') }}</span>
             </div>
             <div class="md-row"><span class="hd-av a2">RL</span><div><b>Rachel Lewis <em class="hd-pill p-ok">{{ __('Answered') }}</em></b><span>{{ __('Boiler service quote for a 3-bed semi') }}</span><small>{{ __('Owner') }}: Mia Clarke</small></div><span class="hd-temp w"><i></i>{{ __('Warm') }}</span></div>

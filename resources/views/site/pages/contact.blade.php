@@ -1,6 +1,6 @@
 @extends('layouts.site')
 @section('title', __('Contact and demo'))
-@section('description', __('Book a HizFlow demo, ask a question or tell us what you need from paid plans. We reply by email.'))
+@section('description', __('Book a HizFlow demo, ask a question or ask about plans. A person replies by email.'))
 
 @section('content')
 @php($sent = (bool) session('sent'))
@@ -96,7 +96,7 @@
                     </div>
                     <div class="card">
                         <h2 class="h4" style="margin-bottom:0.5rem">{{ __('Security questions') }}</h2>
-                        <p>{{ __('Read what is in place and what is not done yet before you ask.') }}</p>
+                        <p>{{ __('See how HizFlow protects your data before you ask.') }}</p>
                         <a class="hz-link" href="{{ route('site.security') }}">{{ __('Security') }}</a>
                     </div>
                 </div>

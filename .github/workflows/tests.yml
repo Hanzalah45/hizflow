@@ -27,6 +27,11 @@ jobs:
       - name: Install PHP dependencies
         run: composer install --prefer-dist --no-interaction --no-progress
 
+      - name: Check dependencies for known advisories
+        run: |
+          composer audit --no-dev --no-interaction
+          npm audit --omit=dev
+
       - name: Prepare the app
         run: |
           cp .env.example .env
