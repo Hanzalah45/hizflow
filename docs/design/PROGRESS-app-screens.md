@@ -44,3 +44,13 @@ Decided with ChatGPT + Gemini: publish plans, drop pilot/pre-launch/sample wordi
 - sources-1000/2000.webp recaptured with hizflow.tech addresses.
 - Tests 1522/1522, QA 3 widths no errors, 65-page link crawl clean, customer flow walked (register, verify, onboarding, today, sources, billing).
 Open: translations of new strings (other languages fall back to English); Stripe keys for online checkout; app screenshots still show USD deal values; lawyer review of terms.
+
+
+## QA pass 2 (15 Dec 2026, branch qa-pass-2)
+Done:
+- Word-by-word read of all 19 public pages; removed leftover pre-launch wording (meta descriptions, contact, platform "Available" badges, hero "New" chip), home-service examples, curly quotes.
+- Security: Laravel 13.45 -> 13.46 (6 advisories fixed); CI now runs composer audit and npm audit. New "Secure sessions" card.
+- Legal: backup wording matches Render Postgres (point-in-time recovery, 3 days; copies expire within ~7 days).
+- Motion: every section on every page reveals on scroll (home.js auto-tags), grids stagger, inner-page heroes animate on load; tall blocks are skipped so nothing stays hidden; 4 s fallback removes the hidden state if the script fails.
+- Hero email sign-up (prefills /register?email=), "What is HizFlow?" FAQ, plan table ticks.
+Open: Stripe keys, ~270 translations, lawyer review, review profile links.

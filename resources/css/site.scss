@@ -1213,3 +1213,12 @@ h1 em, h2 em, .page-hero h1 em { color: inherit; }
   .hero-signup input { height: 3rem; }
   .hero-signup .btn { width: 100%; }
 }
+
+// Plan comparison: a tick or a dash instead of the words (kept for screen readers), and a wider first column on phones.
+.tbl td.yes::before, .tbl td.no::before { content: ''; display: inline-block; width: 1.25rem; height: 1.25rem; border-radius: 50%; vertical-align: middle; }
+.tbl td.yes::before { background: var(--primary-soft) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a5a3d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M6 12.5l4 4 8-9'/></svg>") center / 0.75rem no-repeat; }
+.tbl td.no::before { width: 0.75rem; height: 2px; border-radius: 1px; background: var(--line-strong); margin-inline-start: 0.25rem; }
+@media (max-width: 600px) {
+  .tbl th, .tbl td { padding: 0.875rem 0.625rem; }
+  .tbl tbody th { width: 56%; }
+}

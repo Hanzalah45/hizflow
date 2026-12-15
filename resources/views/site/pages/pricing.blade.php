@@ -39,21 +39,21 @@
                     <tr><th scope="row">{{ __('Contacts in the CRM') }}</th><td>{{ $n($cfg['starter']['limits']['contacts']) }}</td><td>{{ $n($cfg['growth']['limits']['contacts']) }}</td></tr>
                     <tr><th scope="row">{{ __('Automations') }}</th><td>{{ $n($cfg['starter']['limits']['automations']) }}</td><td>{{ $n($cfg['growth']['limits']['automations']) }}</td></tr>
                     <tr class="grp"><th colspan="3">{{ __('Response') }}</th></tr>
-                    <tr><th scope="row">{{ __('Scoring with rules you can read and change') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
-                    <tr><th scope="row">{{ __('Routing by area, type of work and daily capacity') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
-                    <tr><th scope="row">{{ __('Reply deadlines, escalation and manager alerts') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
-                    <tr><th scope="row">{{ __('Duplicate linking and spam holding') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
-                    <tr><th scope="row">{{ __('WhatsApp alerts to your team') }}</th><td class="no">{{ __('Not included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
+                    <tr><th scope="row">{{ __('Scoring with rules you can read and change') }}</th><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td></tr>
+                    <tr><th scope="row">{{ __('Routing by area, type of work and daily capacity') }}</th><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td></tr>
+                    <tr><th scope="row">{{ __('Reply deadlines, escalation and manager alerts') }}</th><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td></tr>
+                    <tr><th scope="row">{{ __('Duplicate linking and spam holding') }}</th><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td></tr>
+                    <tr><th scope="row">{{ __('WhatsApp alerts to your team') }}</th><td class="no"><span class="visually-hidden">{{ __('Not included') }}</span></td><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td></tr>
                     <tr class="grp"><th colspan="3">{{ __('CRM and reports') }}</th></tr>
-                    <tr><th scope="row">{{ __('Contacts, companies, deals, pipeline and tasks') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
-                    <tr><th scope="row">{{ __('Calls, email and WhatsApp on the enquiry record') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
-                    <tr><th scope="row">{{ __('Response, source and pipeline reports') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
-                    <tr><th scope="row">{{ __('CSV import and export') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
+                    <tr><th scope="row">{{ __('Contacts, companies, deals, pipeline and tasks') }}</th><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td></tr>
+                    <tr><th scope="row">{{ __('Calls, email and WhatsApp on the enquiry record') }}</th><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td></tr>
+                    <tr><th scope="row">{{ __('Response, source and pipeline reports') }}</th><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td></tr>
+                    <tr><th scope="row">{{ __('CSV import and export') }}</th><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td></tr>
                     <tr class="grp"><th colspan="3">{{ __('Team and security') }}</th></tr>
-                    <tr><th scope="row">{{ __('Owner, Admin, Manager, Member and Viewer roles') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
-                    <tr><th scope="row">{{ __('Custom roles') }}</th><td class="no">{{ __('Not included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
-                    <tr><th scope="row">{{ __('Two-factor sign-in and a full audit log') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
-                    <tr><th scope="row">{{ __('Data hosted in Frankfurt, Germany') }}</th><td class="yes">{{ __('Included') }}</td><td class="yes">{{ __('Included') }}</td></tr>
+                    <tr><th scope="row">{{ __('Owner, Admin, Manager, Member and Viewer roles') }}</th><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td></tr>
+                    <tr><th scope="row">{{ __('Custom roles') }}</th><td class="no"><span class="visually-hidden">{{ __('Not included') }}</span></td><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td></tr>
+                    <tr><th scope="row">{{ __('Two-factor sign-in and a full audit log') }}</th><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td></tr>
+                    <tr><th scope="row">{{ __('Data hosted in Frankfurt, Germany') }}</th><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td><td class="yes"><span class="visually-hidden">{{ __('Included') }}</span></td></tr>
                     <tr><th scope="row">{{ __('Support') }}</th><td>{{ __('Email') }}</td><td>{{ __('Email, with a setup call') }}</td></tr>
                 </tbody>
             </table>
