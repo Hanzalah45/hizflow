@@ -1230,3 +1230,11 @@ h1 em, h2 em, .page-hero h1 em { color: inherit; }
 @media (pointer: coarse) {
   .fine a, .note a, .lede a, .faq p a, .hero-checks a { display: inline-block; padding-block: 0.25rem; margin-block: -0.25rem; }
 }
+
+// Headings break into even lines, so no heading ends on a single short word ("anything").
+h1, h2, h3 { text-wrap: balance; }
+.lede { text-wrap: pretty; }
+// Text-only page heroes (contact, security, resources) are shorter, so the form or content starts sooner.
+.pg-hero.solo { padding-bottom: clamp(2rem, 4vw, 3rem); }
+.pg-hero.solo .grid { padding-top: clamp(1.5rem, 3vw, 2.25rem); }
+.pg-hero.solo h1 { max-width: 24ch; }

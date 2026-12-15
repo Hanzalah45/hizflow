@@ -66,3 +66,15 @@ Repo: routewise-lead-automation, branch main. 6 local commits NOT pushed (25c777
 - SERIOUS link-in-text-block: /contact consent "privacy" link and the dashboard "today" link are told apart from text only by colour. Fix: underline them.
 - SERIOUS nested-interactive: /today, `div[data-due]` rows (4) hold interactive controls inside an interactive element. Fix: do not put buttons or links inside a clickable row div.
 - CRITICAL aria-required-parent / aria-required-children: /calendar uses role="columnheader" (42 nodes) without a role="row"/grid parent on `.grid-cols-7`. Fix: add role="grid" and role="row" wrappers, or drop the roles.
+## Fixed by the fixing chat (15 Dec, branch qa-fixes)
+- 1 Meta descriptions 130-165 chars on all 11 catalog pages and contact, translated in all six languages; docs pages get a longer description.
+- 2 /docs: canonical, og tags and image, hidden Markdown source labelled.
+- 3 Tap targets: footer, legal and breadcrumb links 28px tall; small note links get a taller hit area on touch screens.
+- 4 Read-only forms (fieldset disabled) now look locked: grey fields, no placeholders, no required stars.
+- 5 Success messages inside the app open as a centred dialog (OK, Escape, click outside, auto-close 4 s; Undo kept for deletes). Errors stay at the top.
+- 7 Contact and other text-only heroes are shorter; all headings use balanced line breaks (no one-word last line).
+- 8 CSP parser error: the sign-in success dialog used an inline arrow function; it now uses the shared flash component.
+- 9 Password fields on Account > Security are called "password", "current password", "new password" in errors.
+- Speed: the container now runs PHP's built-in server with 3 workers and docker/router.php, which sends /build/assets/* with "public, max-age=31536000, immutable" and other static files with a one-day cache (ETag and 304 supported).
+- Billing: plans are cards with the Choose button always visible; Usage aligned with the other sections at 820.
+Open: home page length on mobile (6), session cookie on marketing pages, short inner-page titles.
