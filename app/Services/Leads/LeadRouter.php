@@ -8,6 +8,7 @@ use App\Models\Owner;
 /**
  * Picks the owner for a lead.
  *   1. only active owners who are not away and have capacity left today
+ *   1b. with a postcode: owners whose areas include it; owners tied to other areas are left out
  *   2. owners covering the lead's country (an owner with no regions covers anywhere); if none match, owners covering anywhere
  *   3. owners handling the lead's segment (hot leads and senior titles are "enterprise", the rest "smb"); if none match, keep step 2
  *   4. the owner with the fewest leads routed today, ties broken by id (even load, stable order)
@@ -74,6 +75,22 @@ class LeadRouter
 
         if ($pool->isEmpty()) {
             return ['owner' => null, 'reason' => 'Nobody is available right now (paused, away, or at the daily limit).'];
+        }
+
+        // Area rules come first: with a known postcode, owners whose areas include it are the candidates, and owners tied to other
+        // areas are left out. Owners with no areas are the fallback, through the country and customer type steps below.
+        if ($lead->postcode) {
+            $byArea = $pool->filter(fn (Owner $o) => collect($o->areaList())->contains(fn ($a) => \App\Support\Postcode::inArea($lead->postcode, $a)));
+            if ($byArea->isNotEmpty()) {
+                $owner = $byArea->sort(fn (Owner $a, Owner $b) => [$load[$a->id] ?? 0, $a->id] <=> [$load[$b->id] ?? 0, $b->id])->first();
+                $area = collect($owner->areaList())->first(fn ($a) => \App\Support\Postcode::inArea($lead->postcode, $a));
+
+                return ['owner' => $owner, 'reason' => "{$owner->name}: covers area {$area} (postcode {$lead->postcode}), {$this->loadNote($load[$owner->id] ?? 0)}."];
+            }
+            $pool = $pool->filter(fn (Owner $o) => $o->areaList() === []);
+            if ($pool->isEmpty()) {
+                return ['owner' => null, 'reason' => "No owner covers postcode {$lead->postcode}."];
+            }
         }
 
         $country = $lead->country;

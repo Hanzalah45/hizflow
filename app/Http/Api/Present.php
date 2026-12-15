@@ -27,7 +27,7 @@ final class Present
             'source' => $l->source ? ['id' => $l->source->id, 'name' => $l->source->name] : null,
             'owner' => $l->owner ? ['id' => $l->owner->id, 'name' => $l->owner->name] : null,
             'tags' => $l->relationLoaded('tags') ? $l->tags->pluck('name')->values()->all() : [],
-            'sla_status' => $l->sla_status, 'fast_track' => (bool) $l->fast_track, 'emergency' => (bool) $l->emergency,
+            'sla_status' => $l->sla_status, 'fast_track' => (bool) $l->fast_track, 'emergency' => (bool) $l->emergency, 'postcode' => $l->postcode,
             'received_at' => self::time($l->received_at), 'first_response_due_at' => self::time($l->first_response_due_at), 'first_response_at' => self::time($l->first_response_at),
             'closed_at' => self::time($l->closed_at), 'closed_reason' => $l->closed_reason,
         ];

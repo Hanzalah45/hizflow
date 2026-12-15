@@ -18,7 +18,7 @@ return [
         'Lead' => [
             'id' => 'string', 'first_name' => 'string?', 'last_name' => 'string?', 'name' => 'string', 'email' => 'string?', 'phone' => 'string?', 'company' => 'string?', 'job_title' => 'string?', 'country' => 'string?', 'message' => 'string?',
             'status' => ['string', null, ['received', 'held', 'duplicate', 'spam', 'routed', 'synced', 'retrying', 'dead']], 'score' => 'integer?', 'tier' => 'string?', 'temperature' => 'string?',
-            'source' => 'Ref', 'owner' => 'Ref', 'tags' => 'array:string', 'sla_status' => 'string', 'fast_track' => 'boolean', 'emergency' => 'boolean',
+            'source' => 'Ref', 'owner' => 'Ref', 'tags' => 'array:string', 'sla_status' => 'string', 'fast_track' => 'boolean', 'emergency' => 'boolean', 'postcode' => 'string?',
             'received_at' => 'datetime?', 'first_response_due_at' => 'datetime?', 'first_response_at' => 'datetime?', 'closed_at' => 'datetime?', 'closed_reason' => 'string?',
         ],
         'Event' => ['type' => 'string', 'message' => 'string', 'at' => 'datetime'],

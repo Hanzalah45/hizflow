@@ -3662,5 +3662,16 @@
  "“:word”: :message": "«:word»: :message",
  ":owner has it now. Reply within :count minutes.": ":owner la tiene ahora. Responde en menos de :count minutos.",
  "Nobody is available to take it. Open HizFlow and give it to someone now.": "No hay nadie disponible para atenderla. Abre HizFlow y asígnala a alguien ahora.",
- "Words you choose, like “burst pipe” or “locked out”, give an enquiry a shorter deadline that runs day and night, send it to the on-duty person first and tell the manager.": "Las palabras que elijas, como «burst pipe» o «locked out», dan a la consulta un plazo más corto que corre día y noche, la envían primero a la persona de guardia y avisan al responsable."
+ "Words you choose, like “burst pipe” or “locked out”, give an enquiry a shorter deadline that runs day and night, send it to the on-duty person first and tell the manager.": "Las palabras que elijas, como «burst pipe» o «locked out», dan a la consulta un plazo más corto que corre día y noche, la envían primero a la persona de guardia y avisan al responsable.",
+ "Area deadlines": "Plazos por zona",
+ "A shorter deadline for enquiries from some postcode areas, for example where you have a van nearby. The postcode comes from the form, or from a UK postcode written in the message. Who takes each area is set on each owner.": "Un plazo más corto para las consultas de algunas zonas postales, por ejemplo donde tienes una furgoneta cerca. El código postal viene del formulario o de un código postal británico escrito en el mensaje. Quién atiende cada zona se configura en cada responsable.",
+ "Rules": "Reglas",
+ "One rule per line: postcode areas, then = and the minutes. “M” covers every Manchester postcode, “SK4” one district. The shortest deadline that applies wins.": "Una regla por línea: zonas postales, luego = y los minutos. «M» cubre todos los códigos postales de Manchester, «SK4» un distrito. Gana el plazo más corto que se aplique.",
+ "Use postcode areas or districts separated by commas, for example M, SK4, WA14.": "Usa zonas o distritos postales separados por comas, por ejemplo M, SK4, WA14.",
+ "Postcode areas": "Zonas postales",
+ "Optional. Enquiries with a postcode in these areas go to this person first; enquiries from other areas do not. “M” covers every Manchester postcode, “SK4” one district. Leave empty to take any area.": "Opcional. Las consultas con un código postal de estas zonas van primero a esta persona; las de otras zonas no. «M» cubre todos los códigos postales de Manchester, «SK4» un distrito. Déjalo vacío para atender cualquier zona.",
+ "Postcode": "Código postal",
+ "A lead owner is a person new leads are given to. HizFlow checks the postcode area, then the country, then the customer type, then who has the fewest leads today.": "Un responsable es una persona a la que se asignan las consultas nuevas. HizFlow mira la zona postal, luego el país, luego el tipo de cliente y luego quién tiene menos consultas hoy.",
+ "Areas": "Zonas",
+ "Give each person the postcode areas they cover, and give an area a shorter deadline. The postcode comes from the form, or from a UK postcode in the message.": "Asigna a cada persona las zonas postales que cubre y da a una zona un plazo más corto. El código postal viene del formulario o de un código postal británico en el mensaje."
 }

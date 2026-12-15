@@ -36,14 +36,21 @@ class SlaService
         return app(CrmGateway::class);   // the current workspace's CRM, resolved when needed
     }
 
+    /** The shortest deadline that applies: the tier's, an emergency's, the fast track's or the lead's area's. */
     public function minutesFor(Lead $lead): int
     {
-        $tier = $this->settings->slaMinutes($lead->tier);
+        $minutes = $this->settings->slaMinutes($lead->tier);
         if ($lead->emergency) {
-            return min($tier, $this->settings->emergencyMinutes());
+            $minutes = min($minutes, $this->settings->emergencyMinutes());
+        }
+        if ($lead->fast_track) {
+            $minutes = min($minutes, $this->settings->fastTrackMinutes());
+        }
+        if ($area = $this->settings->areaDeadlineFor($lead->postcode)) {
+            $minutes = min($minutes, $area['minutes']);
         }
 
-        return $lead->fast_track ? min($tier, $this->settings->fastTrackMinutes()) : $tier;
+        return $minutes;
     }
 
     /** An emergency is timed around the clock: a burst pipe at night cannot wait for the office to open. */
@@ -80,6 +87,7 @@ class SlaService
         $why = match (true) {
             (bool) $lead->emergency => "emergency: “{$lead->emergency_reason}”",
             (bool) $lead->fast_track => 'fast track: buying intent with high urgency',
+            ($area = $this->settings->areaDeadlineFor($lead->postcode)) !== null && $area['minutes'] < $this->settings->slaMinutes($lead->tier) => "area {$area['area']}",
             default => "{$lead->tier} lead",
         };
         $p = ['why' => $why, 'when' => $this->when($due)];

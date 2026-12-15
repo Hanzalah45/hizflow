@@ -114,6 +114,7 @@ class OwnerController extends Controller
             'name' => ['required', 'string', 'min:2', 'max:120'],
             'email' => ['required', 'email', 'max:190', Rule::unique('owners', 'email')->where('workspace_id', app(\App\Support\CurrentWorkspace::class)->id())->ignore($owner?->id)],
             'regions' => ['nullable', 'string', 'max:120', 'regex:/^\s*([A-Za-z]{2}\s*(,\s*[A-Za-z]{2}\s*)*)?$/'],
+            'areas' => ['nullable', 'string', 'max:300', 'regex:/^\s*([A-Za-z0-9 ]{1,10}\s*(,\s*[A-Za-z0-9 ]{1,10}\s*)*)?$/'],
             'segments' => ['nullable', 'string', 'max:60', 'regex:/^\s*((enterprise|smb)\s*(,\s*(enterprise|smb)\s*)*)?$/i'],
             'capacity_per_day' => ['required', 'integer', 'min:1', 'max:500'],
             'crm_owner_id' => ['nullable', 'string', 'max:60'],
@@ -122,7 +123,7 @@ class OwnerController extends Controller
             'whatsapp_allowed' => ['nullable', 'boolean'],
             // The login this owner profile belongs to: an active member of this workspace, and each login links to at most one profile.
             'user_id' => ['nullable', Rule::exists('workspace_user', 'user_id')->where('workspace_id', app(\App\Support\CurrentWorkspace::class)->id())->where('status', 'active'), Rule::unique('owners', 'user_id')->where('workspace_id', app(\App\Support\CurrentWorkspace::class)->id())->ignore($owner?->id)],
-        ], ['regions.regex' => __('Use two-letter country codes separated by commas, for example US, CA.'), 'segments.regex' => __('Use enterprise, smb, or both separated by a comma.'), 'user_id.unique' => __('That login is already linked to another owner profile.'), 'user_id.exists' => __('Choose an active member of this workspace.'), 'email.unique' => __('There is already an owner with this email.'), 'capacity_per_day.min' => __('Leads per day must be at least 1.'), 'capacity_per_day.max' => __('Leads per day can be at most 500.')], ['name' => 'owner name', 'capacity_per_day' => 'leads per day', 'crm_owner_id' => 'CRM owner id', 'user_id' => 'linked login']);
+        ], ['regions.regex' => __('Use two-letter country codes separated by commas, for example US, CA.'), 'areas.regex' => __('Use postcode areas or districts separated by commas, for example M, SK4, WA14.'), 'segments.regex' => __('Use enterprise, smb, or both separated by a comma.'), 'user_id.unique' => __('That login is already linked to another owner profile.'), 'user_id.exists' => __('Choose an active member of this workspace.'), 'email.unique' => __('There is already an owner with this email.'), 'capacity_per_day.min' => __('Leads per day must be at least 1.'), 'capacity_per_day.max' => __('Leads per day can be at most 500.')], ['name' => 'owner name', 'capacity_per_day' => 'leads per day', 'crm_owner_id' => 'CRM owner id', 'user_id' => 'linked login']);
 
         $data['regions'] = $this->clean($data['regions'] ?? null, true);
         foreach (array_filter(explode(',', (string) $data['regions'])) as $code) {
@@ -131,6 +132,8 @@ class OwnerController extends Controller
             }
         }
         $data['segments'] = $this->clean($data['segments'] ?? null, false);
+        $areas = array_values(array_unique(array_filter(array_map(fn ($a) => strtoupper(preg_replace('/\s+/', '', $a)), explode(',', (string) ($data['areas'] ?? ''))))));
+        $data['areas'] = $areas === [] ? null : implode(', ', $areas);
 
         // "Away until" is typed in the workspace's time zone and stored in UTC. It must still be ahead, and not absurdly far.
         $data['away_until'] = null;

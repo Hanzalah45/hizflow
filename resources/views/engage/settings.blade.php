@@ -52,6 +52,14 @@
                     </div>
                 </section>
 
+                <section class="border-t border-line px-5 py-6 md:px-8" aria-label="{{ __('Area deadlines') }}">
+                    <h2 class="{{ $h }}">{{ __('Area deadlines') }}</h2>
+                    <p class="mt-1 max-w-2xl text-[12.5px] text-ink-3">{{ __('A shorter deadline for enquiries from some postcode areas, for example where you have a van nearby. The postcode comes from the form, or from a UK postcode written in the message. Who takes each area is set on each owner.') }}</p>
+                    <div class="mt-4 grid max-w-3xl gap-5">
+                        <x-ui.f-area name="area_deadlines" label="{{ __('Rules') }}" :value="old('area_deadlines', $areaDeadlines)" rows="3" maxlength="3000" placeholder="M, SK4 = 10" hint="{{ __('One rule per line: postcode areas, then = and the minutes. “M” covers every Manchester postcode, “SK4” one district. The shortest deadline that applies wins.') }}"/>
+                    </div>
+                </section>
+
                 <section class="border-t border-line px-5 py-6 md:px-8" aria-label="{{ __('Business hours') }}">
                     <h2 class="{{ $h }}">{{ __('Business hours') }}</h2>
                     <p class="mt-1 text-[12.5px] text-ink-3">{{ __('Off by default: the clock runs around the clock.') }}</p>

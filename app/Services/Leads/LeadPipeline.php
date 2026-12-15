@@ -79,7 +79,7 @@ class LeadPipeline
                 'external_id' => $externalId,
                 'first_name' => $n['first_name'], 'last_name' => $n['last_name'],
                 'email' => $n['email'], 'phone' => $n['phone'], 'company' => $n['company'],
-                'job_title' => $n['job_title'], 'country' => $n['country'], 'message' => $n['message'],
+                'job_title' => $n['job_title'], 'country' => $n['country'], 'message' => $n['message'], 'postcode' => $n['postcode'],
                 'consent' => $n['consent'],
                 'raw_payload' => $payload,
                 'attribution' => Attribution::from($payload),

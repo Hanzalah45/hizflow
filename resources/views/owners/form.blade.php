@@ -2,11 +2,12 @@
 @section('title', $owner->exists ? 'Edit '.$owner->name : 'Add lead owner')
 
 @section('content')
-<x-ui.form-page :title="$owner->exists ? 'Edit '.$owner->name : 'Add lead owner'" sub="{{ __('A lead owner is a person new leads are given to. HizFlow checks the country, then the customer type, then who has the fewest leads today.') }}"
+<x-ui.form-page :title="$owner->exists ? 'Edit '.$owner->name : 'Add lead owner'" sub="{{ __('A lead owner is a person new leads are given to. HizFlow checks the postcode area, then the country, then the customer type, then who has the fewest leads today.') }}"
     :action="$owner->exists ? route('owners.update', $owner) : route('owners.store')" :method="$owner->exists ? 'put' : 'post'" :back="route('owners.index')" submit="{{ __('Save owner') }}">
     <x-ui.f-input name="name" label="{{ __('Name') }}" :value="$owner->name" required minlength="2" maxlength="120" autocomplete="off"/>
     <x-ui.f-input name="email" label="{{ __('Email') }}" type="email" :value="$owner->email" required maxlength="190" autocomplete="off"/>
     <x-ui.f-input name="regions" label="{{ __('Countries') }}" :value="$owner->regions" placeholder="US, CA" maxlength="120" hint="{{ __('Two-letter country codes separated by commas, for example US, GB (United Kingdom) or CH (Switzerland). Leave empty to cover any country.') }}"/>
+    <x-ui.f-input name="areas" label="{{ __('Postcode areas') }}" :value="$owner->areas" placeholder="M, SK4, WA14" maxlength="300" hint="{{ __('Optional. Enquiries with a postcode in these areas go to this person first; enquiries from other areas do not. “M” covers every Manchester postcode, “SK4” one district. Leave empty to take any area.') }}"/>
     <fieldset class="min-w-0 border-0 p-0">
         <legend class="mb-1.5 text-[13px] font-medium text-ink-2">{{ __('Customer type') }}</legend>
         <input type="hidden" name="segments_form" value="1">

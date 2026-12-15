@@ -43,12 +43,25 @@ class LeadNormalizer
             'job_title' => $this->text($in['job_title'] ?? ($in['title'] ?? null), 160),
             'country' => $country,
             'message' => $this->text($in['message'] ?? null, 5000),
+            'postcode' => $this->postcode($in),
             'consent' => $this->bool($in['consent'] ?? null),
             'company_domain' => ($domain && ! $isFree && ! $isDisposable) ? $domain : null,
             'is_free_email' => $isFree,
             'is_disposable_email' => $isDisposable,
             'honeypot' => filled($in['website'] ?? null) || filled($in['_gotcha'] ?? null),
         ];
+    }
+
+    /** The postcode from a form field (postcode, zip, postal_code...), or else a full UK postcode written in the message. */
+    private function postcode(array $in): ?string
+    {
+        foreach (['postcode', 'post_code', 'postal_code', 'postalcode', 'zip', 'zipcode', 'zip_code'] as $key) {
+            if ($p = \App\Support\Postcode::normalise($in[$key] ?? null)) {
+                return $p;
+            }
+        }
+
+        return \App\Support\Postcode::fromText(is_string($in['message'] ?? null) ? $in['message'] : null);
     }
 
     /** Lower-cases, strips +tags and (for Gmail) dots so one person is one key. */

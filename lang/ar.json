@@ -3662,5 +3662,16 @@
  "“:word”: :message": "“:word”: :message",
  ":owner has it now. Reply within :count minutes.": "الاستفسار الآن لدى :owner. يرجى الرد خلال :count دقائق.",
  "Nobody is available to take it. Open HizFlow and give it to someone now.": "لا يوجد أحد متاح لاستلامه. افتح HizFlow وأسنده إلى شخص الآن.",
- "Words you choose, like “burst pipe” or “locked out”, give an enquiry a shorter deadline that runs day and night, send it to the on-duty person first and tell the manager.": "الكلمات التي تختارها، مثل “burst pipe” أو “locked out”، تمنح الاستفسار موعدًا أقصر يسري ليلًا ونهارًا، وترسله أولًا إلى الشخص المناوب وتبلغ المدير."
+ "Words you choose, like “burst pipe” or “locked out”, give an enquiry a shorter deadline that runs day and night, send it to the on-duty person first and tell the manager.": "الكلمات التي تختارها، مثل “burst pipe” أو “locked out”، تمنح الاستفسار موعدًا أقصر يسري ليلًا ونهارًا، وترسله أولًا إلى الشخص المناوب وتبلغ المدير.",
+ "Area deadlines": "مواعيد حسب المنطقة",
+ "A shorter deadline for enquiries from some postcode areas, for example where you have a van nearby. The postcode comes from the form, or from a UK postcode written in the message. Who takes each area is set on each owner.": "موعد أقصر للاستفسارات من بعض مناطق الرموز البريدية، مثلًا حيث تكون لديك سيارة قريبة. يأتي الرمز البريدي من النموذج، أو من رمز بريدي بريطاني مكتوب في الرسالة. يُحدَّد من يتولى كل منطقة في صفحة كل مسؤول.",
+ "Rules": "القواعد",
+ "One rule per line: postcode areas, then = and the minutes. “M” covers every Manchester postcode, “SK4” one district. The shortest deadline that applies wins.": "قاعدة واحدة في كل سطر: مناطق الرموز البريدية، ثم = والدقائق. “M” تغطي كل رموز مانشستر البريدية، و“SK4” منطقة واحدة. يُطبَّق أقصر موعد منطبق.",
+ "Use postcode areas or districts separated by commas, for example M, SK4, WA14.": "استخدم مناطق أو مقاطعات بريدية مفصولة بفواصل، مثل M, SK4, WA14.",
+ "Postcode areas": "مناطق الرموز البريدية",
+ "Optional. Enquiries with a postcode in these areas go to this person first; enquiries from other areas do not. “M” covers every Manchester postcode, “SK4” one district. Leave empty to take any area.": "اختياري. الاستفسارات ذات الرمز البريدي في هذه المناطق تذهب إلى هذا الشخص أولًا، أما المناطق الأخرى فلا. “M” تغطي كل رموز مانشستر البريدية، و“SK4” منطقة واحدة. اتركه فارغًا لتولي أي منطقة.",
+ "Postcode": "الرمز البريدي",
+ "A lead owner is a person new leads are given to. HizFlow checks the postcode area, then the country, then the customer type, then who has the fewest leads today.": "المسؤول هو الشخص الذي تُسند إليه الاستفسارات الجديدة. يتحقق HizFlow من منطقة الرمز البريدي، ثم البلد، ثم نوع العميل، ثم من لديه أقل عدد من الاستفسارات اليوم.",
+ "Areas": "المناطق",
+ "Give each person the postcode areas they cover, and give an area a shorter deadline. The postcode comes from the form, or from a UK postcode in the message.": "أعطِ كل شخص مناطق الرموز البريدية التي يغطيها، وامنح منطقة ما موعدًا أقصر. يأتي الرمز البريدي من النموذج، أو من رمز بريدي بريطاني في الرسالة."
 }

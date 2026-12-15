@@ -3662,5 +3662,16 @@
  "“:word”: :message": "“:word”: :message",
  ":owner has it now. Reply within :count minutes.": ":owner کے پاس اب یہ ہے۔ :count منٹ کے اندر جواب دیں۔",
  "Nobody is available to take it. Open HizFlow and give it to someone now.": "اسے لینے کے لیے کوئی دستیاب نہیں۔ HizFlow کھولیں اور ابھی کسی کو دیں۔",
- "Words you choose, like “burst pipe” or “locked out”, give an enquiry a shorter deadline that runs day and night, send it to the on-duty person first and tell the manager.": "آپ کے چنے ہوئے الفاظ، جیسے “burst pipe” یا “locked out”، انکوائری کو کم وقت دیتے ہیں جو دن رات چلتا ہے، اسے پہلے ڈیوٹی والے شخص کو بھیجتے ہیں اور مینیجر کو بتاتے ہیں۔"
+ "Words you choose, like “burst pipe” or “locked out”, give an enquiry a shorter deadline that runs day and night, send it to the on-duty person first and tell the manager.": "آپ کے چنے ہوئے الفاظ، جیسے “burst pipe” یا “locked out”، انکوائری کو کم وقت دیتے ہیں جو دن رات چلتا ہے، اسے پہلے ڈیوٹی والے شخص کو بھیجتے ہیں اور مینیجر کو بتاتے ہیں۔",
+ "Area deadlines": "علاقے کے لحاظ سے آخری حد",
+ "A shorter deadline for enquiries from some postcode areas, for example where you have a van nearby. The postcode comes from the form, or from a UK postcode written in the message. Who takes each area is set on each owner.": "کچھ پوسٹ کوڈ علاقوں کی انکوائریوں کے لیے کم وقت، مثلاً جہاں آپ کی گاڑی قریب ہو۔ پوسٹ کوڈ فارم سے آتا ہے، یا پیغام میں لکھے برطانوی پوسٹ کوڈ سے۔ کون سا علاقہ کون لے گا یہ ہر ذمہ دار پر طے ہوتا ہے۔",
+ "Rules": "اصول",
+ "One rule per line: postcode areas, then = and the minutes. “M” covers every Manchester postcode, “SK4” one district. The shortest deadline that applies wins.": "ہر لائن میں ایک اصول: پوسٹ کوڈ علاقے، پھر = اور منٹ۔ “M” مانچسٹر کے ہر پوسٹ کوڈ کو، “SK4” ایک ڈسٹرکٹ کو کور کرتا ہے۔ جو سب سے کم وقت لاگو ہو وہی مانا جاتا ہے۔",
+ "Use postcode areas or districts separated by commas, for example M, SK4, WA14.": "پوسٹ کوڈ علاقے یا ڈسٹرکٹ کوما سے الگ لکھیں، مثلاً M, SK4, WA14۔",
+ "Postcode areas": "پوسٹ کوڈ علاقے",
+ "Optional. Enquiries with a postcode in these areas go to this person first; enquiries from other areas do not. “M” covers every Manchester postcode, “SK4” one district. Leave empty to take any area.": "اختیاری۔ ان علاقوں کے پوسٹ کوڈ والی انکوائریاں پہلے اس شخص کو جاتی ہیں؛ دوسرے علاقوں کی نہیں۔ “M” مانچسٹر کے ہر پوسٹ کوڈ کو، “SK4” ایک ڈسٹرکٹ کو کور کرتا ہے۔ ہر علاقہ لینے کے لیے خالی چھوڑ دیں۔",
+ "Postcode": "پوسٹ کوڈ",
+ "A lead owner is a person new leads are given to. HizFlow checks the postcode area, then the country, then the customer type, then who has the fewest leads today.": "لیڈ کا ذمہ دار وہ شخص ہے جسے نئی لیڈز دی جاتی ہیں۔ HizFlow پہلے پوسٹ کوڈ علاقہ، پھر ملک، پھر گاہک کی قسم، پھر یہ دیکھتا ہے کہ آج کس کے پاس سب سے کم لیڈز ہیں۔",
+ "Areas": "علاقے",
+ "Give each person the postcode areas they cover, and give an area a shorter deadline. The postcode comes from the form, or from a UK postcode in the message.": "ہر شخص کو وہ پوسٹ کوڈ علاقے دیں جو وہ کور کرتا ہے، اور کسی علاقے کو کم وقت دیں۔ پوسٹ کوڈ فارم سے آتا ہے، یا پیغام میں لکھے برطانوی پوسٹ کوڈ سے۔"
 }

@@ -26,6 +26,7 @@ class EngageSettingsController extends Controller
                 'enabled' => $settings->emergencyEnabled(), 'minutes' => $settings->emergencyMinutes(),
                 'words' => implode("\n", $settings->emergencyWords()), 'on_duty' => $settings->onDutyOwnerId(),
             ],
+            'areaDeadlines' => (string) \App\Models\Setting::get('sla.area_deadlines'),
             'owners' => \App\Models\Owner::where('active', true)->orderBy('name')->get(['id', 'name']),
         ]);
     }
@@ -42,6 +43,7 @@ class EngageSettingsController extends Controller
             'hours_timezone' => ['required', 'timezone'], 'brand' => ['required', 'string', 'max:60'],
             'closed_dates' => ['nullable', 'string', 'max:4000'],
             'emergency_minutes' => ['nullable', 'integer', 'min:1', 'max:60'],
+            'area_deadlines' => ['nullable', 'string', 'max:3000'],
             'emergency_words' => ['nullable', 'string', 'max:3000'],
             'on_duty_owner_id' => ['nullable', 'integer', \Illuminate\Validation\Rule::exists('owners', 'id')->where('workspace_id', app(\App\Support\CurrentWorkspace::class)->id())],
         ], [
@@ -54,7 +56,7 @@ class EngageSettingsController extends Controller
             'minutes_hot' => 'hot lead deadline (minutes)', 'minutes_warm' => 'warm lead deadline (minutes)', 'minutes_cold' => 'cold lead deadline (minutes)',
             'fast_track_minutes' => 'fast-track deadline (minutes)', 'second_level_minutes' => 'second deadline (minutes)', 'manager_email' => 'manager email address',
             'hours_start' => 'start of the working day', 'hours_end' => 'end of the working day', 'hours_timezone' => 'working hours time zone', 'brand' => 'name used in messages', 'closed_dates' => 'closed days',
-            'emergency_minutes' => 'emergency deadline (minutes)', 'emergency_words' => 'emergency words', 'on_duty_owner_id' => 'on-duty person',
+            'emergency_minutes' => 'emergency deadline (minutes)', 'emergency_words' => 'emergency words', 'on_duty_owner_id' => 'on-duty person', 'area_deadlines' => 'area deadlines',
         ]);
 
         if ($request->boolean('hours_enabled') && empty($data['hours_days'])) {
@@ -89,6 +91,31 @@ class EngageSettingsController extends Controller
         if (count($words) > 100) {
             return back()->withInput()->withErrors(['emergency_words' => 'Keep the list to 100 words or phrases.']);
         }
+        // Area deadlines: one rule per line, "M, SK4 = 10". Areas are postcode areas or districts (letters and digits, up to 8), minutes 1 to 10,080.
+        $areaRules = [];
+        foreach (preg_split('/\R/u', (string) $request->input('area_deadlines', '')) as $n => $line) {
+            if (trim($line) === '') {
+                continue;
+            }
+            if (! preg_match('/^\s*([A-Za-z0-9 ,]+?)\s*=\s*(\d{1,5})\s*$/', $line, $m)) {
+                return back()->withInput()->withErrors(['area_deadlines' => 'Line '.($n + 1).' is not a rule. Write areas, then = and the minutes, for example: M, SK4 = 10']);
+            }
+            $areas = array_values(array_filter(array_map(fn ($a) => strtoupper(preg_replace('/\s+/', '', $a)), explode(',', $m[1]))));
+            foreach ($areas as $a) {
+                if (! preg_match('/^[A-Z0-9]{1,8}$/', $a)) {
+                    return back()->withInput()->withErrors(['area_deadlines' => "“{$a}” on line ".($n + 1).' is not a postcode area. Use letters and digits only, up to 8, for example M or SK4.']);
+                }
+            }
+            $minutes = (int) $m[2];
+            if ($areas === [] || $minutes < 1 || $minutes > 10080) {
+                return back()->withInput()->withErrors(['area_deadlines' => 'Line '.($n + 1).' needs at least one area and 1 to 10,080 minutes.']);
+            }
+            $areaRules[] = implode(', ', $areas).' = '.$minutes;
+        }
+        if (count($areaRules) > 50) {
+            return back()->withInput()->withErrors(['area_deadlines' => 'Keep the list to 50 rules.']);
+        }
+
         $withEmergency = $request->has('emergency_minutes');   // the form always sends it; an older client that does not leaves emergencies as they are
         if ($withEmergency && $request->boolean('emergency_enabled') && $words === []) {
             return back()->withInput()->withErrors(['emergency_words' => 'Add at least one word, or switch emergencies off.']);
@@ -103,7 +130,7 @@ class EngageSettingsController extends Controller
             'sla.hours.days' => implode(',', $data['hours_days'] ?? []), 'sla.hours.timezone' => $data['hours_timezone'],
             'sla.closed_dates' => implode(',', $closed),
             'messaging.auto_reply' => $request->boolean('auto_reply') ? 1 : 0, 'messaging.brand' => $data['brand'],
-        ] + ($withEmergency ? [
+        ] + ($request->has('area_deadlines') ? ['sla.area_deadlines' => implode("\n", $areaRules)] : []) + ($withEmergency ? [
             'emergency.enabled' => $request->boolean('emergency_enabled') ? 1 : 0, 'emergency.minutes' => $data['emergency_minutes'] ?? $settings->emergencyMinutes(),
             'emergency.words' => implode("\n", $words), 'emergency.on_duty_owner_id' => $data['on_duty_owner_id'] ?? null,
         ] : []));

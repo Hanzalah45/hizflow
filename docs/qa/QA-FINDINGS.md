@@ -105,3 +105,8 @@ FINDINGS:
 - MINOR the error text repeats the label ("Emergency deadline (minutes) can be at most 60"); "Enter 1 to 60 minutes." would read better.
 - MINOR a negated sentence such as "no heating problem, just asking for a quote" matches the word "no heating". Document it in the hint or ignore words preceded by "not"/"no problem".
 NOT YET TESTED: on-duty person paused or away, escalation when nobody replies, the emails and Slack alert, the "Emergency" badge screenshot on the list and lead page, dark mode of the new section.
+## Feature 2 built: area rules (branch qa-fixes) - please test
+- Leads keep a postcode: from a form field (postcode, post_code, postal_code, zip, zipcode) or a full UK postcode written in the message. Shown on the lead page and in the API.
+- Owners > Postcode areas (e.g. "M, SK4, WA14"): an enquiry with a postcode in those areas goes to that person first; owners tied to other areas do not get it; owners with no areas are the fallback. "M" = every M postcode (not MK), "SK4" = that district only (not SK41).
+- Response time > Area deadlines: one rule per line "M, SK4 = 10". The shortest of tier, fast track, emergency and area deadline wins; the history says "area M".
+- Test ideas: bad lines ("M = fast", "M = 0", "M<b> = 5"), owner areas with ";" refused under the field, a message with "SK4 1AA" and no postcode field.

@@ -82,6 +82,43 @@ class EngageSettings
         return filled($id) && ctype_digit((string) $id) ? (int) $id : null;
     }
 
+    /**
+     * Area deadlines: one rule per line, "M, SK4 = 10" (these postcode areas get a 10-minute deadline). The first rule that matches wins.
+     *
+     * @return list<array{areas:list<string>,minutes:int}>
+     */
+    public function areaDeadlines(): array
+    {
+        $rules = [];
+        foreach (preg_split('/\R/u', (string) Setting::get('sla.area_deadlines')) as $line) {
+            if (preg_match('/^\s*([A-Za-z0-9 ,]+?)\s*=\s*(\d{1,4})\s*$/', $line, $m)) {
+                $areas = array_values(array_filter(array_map(fn ($a) => strtoupper(trim($a)), explode(',', $m[1]))));
+                if ($areas) {
+                    $rules[] = ['areas' => $areas, 'minutes' => (int) $m[2]];
+                }
+            }
+        }
+
+        return $rules;
+    }
+
+    /** The area deadline for a postcode, and the area that matched, or null. @return array{area:string,minutes:int}|null */
+    public function areaDeadlineFor(?string $postcode): ?array
+    {
+        if (! $postcode) {
+            return null;
+        }
+        foreach ($this->areaDeadlines() as $rule) {
+            foreach ($rule['areas'] as $area) {
+                if (\App\Support\Postcode::inArea($postcode, $area)) {
+                    return ['area' => $area, 'minutes' => $rule['minutes']];
+                }
+            }
+        }
+
+        return null;
+    }
+
     public function autoReplyEnabled(): bool
     {
         return (bool) ((int) (Setting::get('messaging.auto_reply') ?? (int) config('hizflow.messaging.auto_reply')));

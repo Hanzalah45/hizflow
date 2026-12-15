@@ -43,6 +43,12 @@ class Owner extends Model
         return $this->listOf($this->regions, true);
     }
 
+    /** @return list<string> postcode areas this person covers ("M", "SK4"); empty means no area rule */
+    public function areaList(): array
+    {
+        return $this->listOf($this->areas, true);
+    }
+
     /** @return list<string> */
     public function segmentList(): array
     {
