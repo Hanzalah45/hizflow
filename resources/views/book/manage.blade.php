@@ -3,6 +3,7 @@
 @section('content')
 <div class="card">
     <p class="brand">{{ $brand }}</p>
+    @if (session('error'))<div class="alert" role="alert">{{ session('error') }}</div>@endif
     @if ($m->status === 'cancelled')
         <h1>{{ __('Booking cancelled') }}</h1><p>{{ __('This booking is cancelled and the time is free again.') }}</p>
     @elseif ($booked)

@@ -3808,5 +3808,8 @@
  "Save customer emails": "Enregistrer les e-mails clients",
  "Customer email settings saved.": "Réglages des e-mails clients enregistrés.",
  "The signature can be at most 300 characters.": "La signature peut comporter au plus 300 caractères.",
- "The signature cannot contain < or >.": "La signature ne peut pas contenir < ou >."
+ "The signature cannot contain < or >.": "La signature ne peut pas contenir < ou >.",
+ "Go to the home page": "Aller à l’accueil",
+ "Give a phone number, an email address, or both.": "Indiquez un téléphone, un e-mail, ou les deux.",
+ "times are in :place time (:abbr)": "heures de :place (:abbr)"
 }

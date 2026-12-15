@@ -4,10 +4,11 @@
 <div class="card">
     <p class="brand">{{ $brand }}</p>
     <h1>{{ $settings->title() }}</h1>
-    <p>{{ $settings->minutes() }} minutes @if ($settings->where()) · {{ $settings->where() }}@endif · times are in {{ str_replace('_', ' ', $time->zone()) }} time</p>
+    <p>{{ $settings->minutes() }} minutes @if ($settings->where()) · {{ $settings->where() }}@endif · {{ __('times are in :place time (:abbr)', ['place' => str_replace('_', ' ', \Illuminate\Support\Str::afterLast($time->zone(), '/')), 'abbr' => now($time->zone())->format('T')]) }}</p>
     @if ($settings->intro())<p>{{ $settings->intro() }}</p>@endif
 
     @if (session('status'))<p class="ok" role="status">{{ session('status') }}</p>@endif
+    @if (session('error'))<div class="alert" role="alert">{{ session('error') }}</div>@endif
     @if ($errors->has('slot'))<div class="alert" role="alert">@foreach ($errors->get('slot') as $e)<div>{{ $e }}</div>@endforeach</div>@endif
 
     @if (! count($days))

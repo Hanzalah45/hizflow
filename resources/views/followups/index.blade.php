@@ -35,7 +35,7 @@
                     <li class="flex flex-wrap items-center border-b border-line hover:bg-surface-2"><a href="{{ route('leads.focus', $f->lead->uuid) }}" class="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3.5 transition-colors md:px-8">
                         <span class="min-w-0 flex-1 basis-56">
                             <span class="block truncate text-[14px] font-semibold">{{ $f->lead->fullName() }}</span>
-                            <span class="block truncate text-[13px] text-ink-3">{{ \App\Models\FollowUp::KINDS[$f->kind] }}@if ($f->reschedules) · moved {{ $f->reschedules }} {{ $f->reschedules === 1 ? 'time' : 'times' }}@endif @if ($tab === 'done' ? $f->outcome : $f->note) · {{ $tab === 'done' ? $f->outcome : $f->note }}@endif</span>
+                            <span class="block truncate text-[13px] text-ink-3">{{ \App\Models\FollowUp::KINDS[$f->kind] ?? ucfirst(str_replace('_', ' ', (string) $f->kind)) }}@if ($f->reschedules) · moved {{ $f->reschedules }} {{ $f->reschedules === 1 ? 'time' : 'times' }}@endif @if ($tab === 'done' ? $f->outcome : $f->note) · {{ $tab === 'done' ? $f->outcome : $f->note }}@endif</span>
                         </span>
                         <span class="hidden w-36 shrink-0 truncate text-[13px] text-ink-2 md:block">{{ $f->owner?->name ?? 'Unassigned' }}</span>
                         <span class="w-44 shrink-0 text-[13px] {{ $tab === 'overdue' ? 'text-late' : 'text-ink-2' }}">
@@ -46,7 +46,7 @@
                     @if ($tab !== 'done')
                         @can('act')
                             <form method="post" action="{{ route('followups.complete', $f) }}" class="shrink-0 pe-5 md:pe-8" x-data="busyForm" @submit="start" data-busy="Saving…">@csrf
-                                <button type="submit" class="h-9 rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3" aria-label="Mark done: {{ \App\Models\FollowUp::KINDS[$f->kind] }} for {{ $f->lead->fullName() }}">Done</button>
+                                <button type="submit" class="h-9 rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3" aria-label="Mark done: {{ \App\Models\FollowUp::KINDS[$f->kind] ?? ucfirst(str_replace('_', ' ', (string) $f->kind)) }} for {{ $f->lead->fullName() }}">Done</button>
                             </form>
                         @endcan
                     @endif

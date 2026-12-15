@@ -47,7 +47,7 @@
                         @endif
                     @endif
                 </span>
-                <span class="w-52 shrink-0">{{ \App\Models\CallRecord::STATUSES[$c->status] }}@if ($c->talk_seconds)<span class="block text-[12px] text-ink-3">Talk time {{ intdiv($c->talk_seconds, 60) }} min {{ $c->talk_seconds % 60 }} s</span>@endif
+                <span class="w-52 shrink-0">{{ \App\Models\CallRecord::STATUSES[$c->status] ?? ucfirst(str_replace('_', ' ', (string) $c->status)) }}@if ($c->talk_seconds)<span class="block text-[12px] text-ink-3">Talk time {{ intdiv($c->talk_seconds, 60) }} min {{ $c->talk_seconds % 60 }} s</span>@endif
                     @if ($c->has_recording)
                         @if ($review && $hasApi)<audio controls preload="none" class="mt-1.5 block h-9 w-full max-w-[240px]" src="{{ route('calls.recording', $c) }}"></audio>
                         @else<span class="block text-[12px] text-ink-3">{{ __('Recording exists in Zoom (not played here)') }}</span>@endif

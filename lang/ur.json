@@ -3808,5 +3808,8 @@
  "Save customer emails": "کسٹمر ای میلز محفوظ کریں",
  "Customer email settings saved.": "کسٹمر ای میل کی سیٹنگز محفوظ ہو گئیں۔",
  "The signature can be at most 300 characters.": "دستخط زیادہ سے زیادہ 300 حروف کا ہو سکتا ہے۔",
- "The signature cannot contain < or >.": "دستخط میں < یا > نہیں ہو سکتا۔"
+ "The signature cannot contain < or >.": "دستخط میں < یا > نہیں ہو سکتا۔",
+ "Go to the home page": "ہوم پیج پر جائیں",
+ "Give a phone number, an email address, or both.": "فون نمبر، ای میل ایڈریس یا دونوں دیں۔",
+ "times are in :place time (:abbr)": ":place کا وقت (:abbr)"
 }

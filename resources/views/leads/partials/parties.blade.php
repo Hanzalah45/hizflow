@@ -66,7 +66,7 @@
                     <div><label class="{{ $lbl }}" for="pt-note">{{ __('Note (optional)') }}</label>
                         <input id="pt-note" name="note" maxlength="200" value="{{ $pe->any() ? old('note') : '' }}" placeholder="{{ __('For example: approves jobs over £200') }}" class="{{ $in }} {{ $bc($pe, 'note') }}" @if ($pe->has('note')) aria-invalid="true" aria-describedby="pt-note-e" @endif>
                         @if ($pe->has('note'))<p id="pt-note-e" class="{{ $err }}">{{ $pe->first('note') }}</p>@endif</div>
-                    <p class="text-[12px] text-ink-3">{{ __('A phone number or an email address is needed.') }}</p>
+                    <p class="text-[12px] text-ink-3">{{ __('Give a phone number, an email address, or both.') }}</p>
                     <div><button type="submit" class="h-10 rounded-xl border border-line-strong px-3.5 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Add person') }}</button></div>
                 </form>
             </details>

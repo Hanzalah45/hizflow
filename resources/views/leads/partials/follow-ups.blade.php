@@ -10,7 +10,7 @@
     <ul role="list" class="mt-3">
         @forelse ($followUps as $f)
             <li class="border-t border-line py-3 first:border-0">
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="text-[14px] font-medium">{{ \App\Models\FollowUp::KINDS[$f->kind] }}</span>
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="text-[14px] font-medium">{{ \App\Models\FollowUp::KINDS[$f->kind] ?? ucfirst(str_replace('_', ' ', (string) $f->kind)) }}</span>
                     @if ($f->isOverdue())<span class="rounded-full bg-late-soft px-2 py-0.5 text-[12px] font-medium text-late">{{ __('Overdue') }}</span>@else<span class="rounded-full bg-surface-3 px-2 py-0.5 text-[12px] font-medium text-ink-2">{{ __('Planned') }}</span>@endif
                     @if ($f->reschedules)<span class="text-[12px] text-ink-3">moved {{ $f->reschedules }} {{ $f->reschedules === 1 ? 'time' : 'times' }}</span>@endif</div>
                 <p class="text-[13px] text-ink-2">{{ $time->show($f->due_at) }} · {{ $f->owner?->name ?? 'Unassigned' }}</p>
@@ -44,7 +44,7 @@
 
     @if ($doneFollowUps->isNotEmpty())
         <ul class="mt-4 grid gap-1 border-t border-line pt-3 text-[12.5px] text-ink-3" role="list">
-            @foreach ($doneFollowUps as $d)<li>{{ \App\Models\FollowUp::KINDS[$d->kind] }} {{ $d->status === 'done' ? 'done' : 'cancelled' }} {{ $time->show($d->completed_at) }}@if ($d->outcome): {{ $d->outcome }}@endif</li>@endforeach
+            @foreach ($doneFollowUps as $d)<li>{{ \App\Models\FollowUp::KINDS[$d->kind] ?? ucfirst(str_replace('_', ' ', (string) $d->kind)) }} {{ $d->status === 'done' ? 'done' : 'cancelled' }} {{ $time->show($d->completed_at) }}@if ($d->outcome): {{ $d->outcome }}@endif</li>@endforeach
         </ul>
     @endif
 </section>

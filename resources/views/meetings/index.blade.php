@@ -26,7 +26,7 @@
                         <span class="block truncate text-[13px] text-ink-3"><a href="{{ route('leads.show', $m->lead) }}#meetings" class="hover:text-accent hover:underline">{{ $m->lead->fullName() }}</a>@if ($m->location) · {{ $m->location }}@endif @if ($m->outcome) · {{ $m->outcome }}@endif</span>
                     </span>
                     <span class="hidden w-36 shrink-0 truncate text-[13px] text-ink-2 md:block">{{ $m->owner?->name ?? 'Unassigned' }}</span>
-                    <span class="shrink-0 rounded-full px-2.5 py-1 text-[12px] font-medium {{ $tone }}">{{ \App\Models\Meeting::STATUSES[$m->status] }}</span>
+                    <span class="shrink-0 rounded-full px-2.5 py-1 text-[12px] font-medium {{ $tone }}">{{ \App\Models\Meeting::STATUSES[$m->status] ?? ucfirst(str_replace('_', ' ', (string) $m->status)) }}</span>
                     @can('act')
                         @if ($m->isOpen())
                             @if ($m->starts_at->isPast())

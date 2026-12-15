@@ -15,7 +15,7 @@
             @php($prev = $i > 0 ? ($calls[$i - 1]->started_at ?? $calls[$i - 1]->created_at) : null)
             <li class="border-t border-line py-3 text-[13px] first:border-0">
                 <div class="flex items-start justify-between gap-2"><b class="text-[14px]">Attempt {{ $callsTotal - $calls->count() + $i + 1 }} · {{ ['inbound' => 'Incoming', 'outbound' => 'Outgoing', 'unknown' => 'Call'][$c->direction] }}</b>
-                    <span class="shrink-0 rounded-full px-2 py-0.5 text-[12px] font-medium {{ $tone[$c->status] ?? 'bg-surface-3 text-ink-2' }}">{{ \App\Models\CallRecord::STATUSES[$c->status] }}</span></div>
+                    <span class="shrink-0 rounded-full px-2 py-0.5 text-[12px] font-medium {{ $tone[$c->status] ?? 'bg-surface-3 text-ink-2' }}">{{ \App\Models\CallRecord::STATUSES[$c->status] ?? ucfirst(str_replace('_', ' ', (string) $c->status)) }}</span></div>
                 <p class="text-ink-2">{{ $time->show($c->started_at ?? $c->created_at) }}@if ($c->talk_seconds) · talk time {{ intdiv($c->talk_seconds, 60) }} min {{ $c->talk_seconds % 60 }} s @endif</p>
                 @if ($c->placedBy)<p class="text-ink-3">Placed from HizFlow by {{ $c->placedBy->name }}</p>@endif
                 @if ($prev)<p class="text-ink-3">{{ ($c->started_at ?? $c->created_at)->diffForHumans($prev, \Carbon\CarbonInterface::DIFF_ABSOLUTE) }} after the previous call</p>@endif

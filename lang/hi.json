@@ -3808,5 +3808,8 @@
  "Save customer emails": "ग्राहक ईमेल सेव करें",
  "Customer email settings saved.": "ग्राहक ईमेल सेटिंग सेव हो गई।",
  "The signature can be at most 300 characters.": "हस्ताक्षर अधिकतम 300 अक्षरों का हो सकता है।",
- "The signature cannot contain < or >.": "हस्ताक्षर में < या > नहीं हो सकता।"
+ "The signature cannot contain < or >.": "हस्ताक्षर में < या > नहीं हो सकता।",
+ "Go to the home page": "होम पेज पर जाएँ",
+ "Give a phone number, an email address, or both.": "फ़ोन नंबर, ईमेल पता या दोनों दें।",
+ "times are in :place time (:abbr)": ":place का समय (:abbr)"
 }

@@ -3808,5 +3808,8 @@
  "Save customer emails": "Guardar correos a clientes",
  "Customer email settings saved.": "Ajustes de correos a clientes guardados.",
  "The signature can be at most 300 characters.": "La firma puede tener como máximo 300 caracteres.",
- "The signature cannot contain < or >.": "La firma no puede contener < ni >."
+ "The signature cannot contain < or >.": "La firma no puede contener < ni >.",
+ "Go to the home page": "Ir a la página de inicio",
+ "Give a phone number, an email address, or both.": "Indique un teléfono, un correo o ambos.",
+ "times are in :place time (:abbr)": "horas de :place (:abbr)"
 }

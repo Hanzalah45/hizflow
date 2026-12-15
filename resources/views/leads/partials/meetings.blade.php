@@ -12,7 +12,7 @@
     <ul role="list" class="mt-3">
         @foreach ($meetings as $m)
             <li class="border-t border-line py-3 text-[13px] first:border-0">
-                <div class="flex items-start justify-between gap-2"><b class="text-[14px]">{{ $m->title }}</b><span class="shrink-0 rounded-full px-2 py-0.5 text-[12px] font-medium {{ $tone[$m->status] ?? 'bg-surface-3 text-ink-2' }}">{{ \App\Models\Meeting::STATUSES[$m->status] }}</span></div>
+                <div class="flex items-start justify-between gap-2"><b class="text-[14px]">{{ $m->title }}</b><span class="shrink-0 rounded-full px-2 py-0.5 text-[12px] font-medium {{ $tone[$m->status] ?? 'bg-surface-3 text-ink-2' }}">{{ \App\Models\Meeting::STATUSES[$m->status] ?? ucfirst(str_replace('_', ' ', (string) $m->status)) }}</span></div>
                 <p class="text-ink-2">{{ $time->show($m->starts_at) }} to {{ $time->show($m->ends_at, 'H:i') }}@if ($m->reschedules) <span class="text-ink-3">· moved {{ $m->reschedules }} {{ $m->reschedules === 1 ? 'time' : 'times' }}</span>@endif</p>
                 @if ($m->location)<p class="break-all text-ink-3">{{ $m->location }}</p>@endif
                 @if ($m->outcome)<p class="text-ink-3">{{ $m->outcome }}</p>@endif

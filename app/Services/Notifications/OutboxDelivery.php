@@ -4,6 +4,7 @@ namespace App\Services\Notifications;
 
 use App\Actions\Leads\SendLeadEmail;
 use App\Mail\NotificationEmail;
+use App\Models\Lead;
 use App\Models\OutboxMessage;
 use App\Models\Owner;
 use App\Services\Integrations\WorkspaceMail;
@@ -65,7 +66,7 @@ class OutboxDelivery
             }
             try {
                 // The text was written in the recipient's language when the alert was queued; the fixed lines around it are written in it now.
-                Say::inLocale(Say::localeForEmail((string) $row->recipient), fn () => WorkspaceMail::to($row->recipient)->send(new NotificationEmail($row->subject, $row->body)));
+                Say::inLocale(Say::localeForEmail((string) $row->recipient), fn () => WorkspaceMail::to($row->recipient)->send(new NotificationEmail($row->subject, $row->body, $row->lead_id ? Lead::withoutGlobalScopes()->whereKey($row->lead_id)->value('uuid') : null)));
 
                 return $this->finish($row, 'sent');
             } catch (\Throwable $e) {

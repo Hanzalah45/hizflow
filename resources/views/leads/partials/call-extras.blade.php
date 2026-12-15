@@ -9,7 +9,7 @@
 
 @if ($c->isFinal())
     @if ($c->outcome)
-        <p class="mt-1.5"><span class="{{ $chip }} bg-surface-3 text-ink-2">{{ \App\Models\CallRecord::OUTCOMES[$c->outcome] }}</span> <span class="text-ink-3">recorded{{ $c->outcome_at ? ' '.$c->outcome_at->diffForHumans() : '' }}@if ($c->outcome_note): {{ $c->outcome_note }}@endif</span></p>
+        <p class="mt-1.5"><span class="{{ $chip }} bg-surface-3 text-ink-2">{{ \App\Models\CallRecord::OUTCOMES[$c->outcome] ?? ucfirst(str_replace('_', ' ', (string) $c->outcome)) }}</span> <span class="text-ink-3">recorded{{ $c->outcome_at ? ' '.$c->outcome_at->diffForHumans() : '' }}@if ($c->outcome_note): {{ $c->outcome_note }}@endif</span></p>
     @elseif (auth()->user()->canAct())
         <details class="mt-2" @if ((string) old('_call') === (string) $c->id && $errors->any()) open @endif><summary class="cursor-pointer text-[13px] font-medium text-accent">{{ __('Record what happened') }}</summary>
             <form method="post" action="{{ route('calls.outcome', $c) }}" class="mt-2 grid gap-3 sm:grid-cols-2">@csrf<input type="hidden" name="_call" value="{{ $c->id }}">

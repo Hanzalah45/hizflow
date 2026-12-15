@@ -3808,5 +3808,8 @@
  "Save customer emails": "حفظ رسائل العملاء",
  "Customer email settings saved.": "تم حفظ إعدادات رسائل العملاء.",
  "The signature can be at most 300 characters.": "يمكن أن يتكون التوقيع من 300 حرف كحد أقصى.",
- "The signature cannot contain < or >.": "لا يمكن أن يحتوي التوقيع على < أو >."
+ "The signature cannot contain < or >.": "لا يمكن أن يحتوي التوقيع على < أو >.",
+ "Go to the home page": "اذهب إلى الصفحة الرئيسية",
+ "Give a phone number, an email address, or both.": "أدخل رقم هاتف أو بريدًا إلكترونيًا أو كليهما.",
+ "times are in :place time (:abbr)": "الأوقات بتوقيت :place (:abbr)"
 }

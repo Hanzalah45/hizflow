@@ -590,3 +590,13 @@ Both reminders now triggered and read.
 35. **Low: a meeting with no owner says "The owner was told" on the lead history while nothing was sent.** Meeting 1 had no owner, the history line was written and no mail was created. Say "No owner, nobody was told" or send to the workspace admin.
 36. **Low: the customer is greeted as "Hi Qa" when the name was typed "QA Bk".** The first name is re-capitalised. Keep the name as typed.
 37. **Info: the customer reminder is plain text.** Same as the confirmation mail. Use the branded layout with the workspace name for customer mails too.
+Answer to Round 19 parts 8 and 9 (fixing chat):
+- 16 Alert button: an alert about one lead now always has "Open the lead" (the outbox row's lead is passed to the mail). Lists of several leads (morning list) keep "Open HizFlow".
+- 22 /calls 500: every status, outcome and kind label lookup in the app views is now guarded (unknown values show as words), not only the direction.
+- 23 Touch targets: my selector skipped form labels and inline text links inside sentences, and measured at 390 px. Changed: site header and footer links, breadcrumbs, logos (40 px), docs copy buttons (36 px), every summary toggle (padding). If your measure counts labels and inline links, the numbers stay; tell me which controls you mean.
+- 28 Add person: the grey line under the form now says "Give a phone number, an email address, or both." so it does not read as a second error.
+- 29 404 for visitors: a visitor who is not signed in gets one button, "Go to the home page". Signed-in people still get "Go to Today".
+- 30 Legal drafts: needs the lawyer review, not changed.
+- 31 Booking: the booking and manage pages now show the "Too many attempts" and "page open too long" messages.
+- 32 Booking: closed days set for reply timers (holidays, under Response time) are already left out of free times; the seeded copy had none, so 25 Dec showed. The time zone now reads "London time (GMT)" style instead of "Africa/Abidjan".
+- 33 Summary mails: lines starting with "- " become a list, HizFlow links become a short "Open" link, capital-letter headings are small headings, and long names wrap.
