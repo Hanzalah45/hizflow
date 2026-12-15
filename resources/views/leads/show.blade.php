@@ -23,6 +23,12 @@
                 <div class="min-w-0">
                     <h1 class="break-words text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ $lead->fullName() }}</h1>
                     <div class="mt-1.5 flex flex-wrap items-center gap-2">@if ($lead->emergency)<span class="rounded-md bg-late-soft px-2 py-0.5 text-[12.5px] font-semibold text-late">{{ __('Emergency') }} · “{{ $lead->emergency_reason }}”</span>@endif<x-ui.tier :tier="$lead->tier"/><x-ui.status :status="$lead->status"/><span class="text-[13.5px] text-ink-3">{{ collect([$lead->job_title, $lead->company])->filter()->implode(' at ') ?: 'No company given' }}</span></div>
+                    @php $steps = app(\App\Services\Leads\LeadOutcomes::class)->forLead($lead); @endphp
+                    <ol class="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-[12.5px]" aria-label="{{ __('What happened next') }}">
+                        @foreach (\App\Services\Leads\LeadOutcomes::STEPS as $key => $label)
+                            <li class="flex items-center gap-1.5 {{ $steps[$key] ? 'text-ink' : 'text-ink-3' }}"><span aria-hidden="true" class="grid size-4 place-items-center rounded-full {{ $steps[$key] ? 'bg-ok-soft text-ok' : 'border border-line' }}">@if ($steps[$key])<svg viewBox="0 0 24 24" class="size-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>@endif</span>{{ __($label) }}@if ($steps[$key])<span class="clock text-ink-3">{{ app(\App\Support\WorkspaceTime::class)->show($steps[$key], 'j M, H:i') }}</span>@else<span class="sr-only">{{ __('not yet') }}</span>@endif</li>
+                        @endforeach
+                    </ol>
                 </div>
             </div>
         </div>

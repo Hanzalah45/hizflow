@@ -59,6 +59,37 @@
             </ul>
         </section>
 
+        @php $o = $r['outcomes']; @endphp
+        <section class="border-t border-line px-5 py-6 md:px-8" aria-label="{{ __('What happened next') }}">
+            <h2 class="{{ $h }}">{{ __('What happened next') }}</h2>
+            <p class="mt-1 max-w-2xl text-[12.5px] text-ink-3">{{ __('Each step is counted on its own, from what is on each enquiry. An automatic reply is never counted as contact, and the customer only counts as answered when they really did.') }}</p>
+            <ol class="mt-4 grid gap-3 sm:grid-cols-5">
+                @foreach (['received' => __('Enquiries'), 'auto' => __('Automatic reply sent'), 'person' => __('A person made contact'), 'answered' => __('Customer answered'), 'booked' => __('Visit or meeting booked')] as $k => $label)
+                    @php
+                        $v = $o['total'][$k];
+                        $pct = $o['total']['received'] > 0 ? (int) round($v / $o['total']['received'] * 100) : 0;
+                    @endphp
+                    <li class="rounded-xl border border-line bg-surface px-4 py-3">
+                        <p class="text-[12.5px] text-ink-3">{{ $label }}</p>
+                        <p class="mt-1 flex items-baseline gap-2"><span class="clock text-[22px] font-semibold text-ink">{{ number_format($v) }}</span>@if ($k !== 'received')<span class="text-[12.5px] text-ink-3">{{ $pct }}%</span>@endif</p>
+                    </li>
+                @endforeach
+            </ol>
+            @if (count($o['sources']) > 1)
+                <div class="mt-4 overflow-x-auto rounded-xl border border-line">
+                    <table class="w-full min-w-[560px] text-[13px]">
+                        <caption class="sr-only">{{ __('What happened next, by source') }}</caption>
+                        <thead><tr class="border-b border-line bg-surface-2 text-[12px] text-ink-3"><th scope="col" class="px-3 py-2 text-start font-medium">{{ __('Source') }}</th><th scope="col" class="px-3 py-2 text-end font-medium">{{ __('Enquiries') }}</th><th scope="col" class="px-3 py-2 text-end font-medium">{{ __('Automatic reply') }}</th><th scope="col" class="px-3 py-2 text-end font-medium">{{ __('Person') }}</th><th scope="col" class="px-3 py-2 text-end font-medium">{{ __('Answered') }}</th><th scope="col" class="px-3 py-2 text-end font-medium">{{ __('Booked') }}</th></tr></thead>
+                        <tbody>
+                            @foreach ($o['sources'] as $row)
+                                <tr class="border-b border-line last:border-0"><th scope="row" class="px-3 py-2 text-start font-medium">{{ $row['name'] }}</th>@foreach (['received', 'auto', 'person', 'answered', 'booked'] as $k)<td class="clock px-3 py-2 text-end">{{ number_format($row['counts'][$k]) }}</td>@endforeach</tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @endif
+        </section>
+
         <div class="grid shrink-0 gap-3 border-t border-line px-5 py-5 sm:grid-cols-2 xl:grid-cols-4 md:px-8">
             <x-ui.stat label="{{ __('Typical wait for a first contact') }}" time :note="$r['median_seconds'] === null ? 'No first contact recorded yet' : 'The middle value, from arrival to a person\'s first contact'">{{ $human($r['median_seconds']) }}</x-ui.stat>
             <x-ui.stat label="{{ __('Waiting past the deadline, right now') }}" :alert="$r['overdue_now'] > 0" note="{{ __('All time, not only this period') }}">{{ number_format($r['overdue_now']) }}</x-ui.stat>

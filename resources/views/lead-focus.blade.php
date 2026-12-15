@@ -46,6 +46,16 @@
                     @if ($lead->isClosed())<span class="rounded-full bg-surface-3 px-2.5 py-1 font-medium text-ink-2">Closed · {{ \App\Models\Lead::closeLabel($lead->closed_reason) }}</span>@endif
                     @if ($localTime)<span class="rounded-md border border-line bg-surface px-2 py-0.5 text-ink-2">{{ $localTime }} there · estimated</span>@endif
                 </div>
+                {{-- What really happened so far, each step on its own: an automatic reply is not contact, contact is not an answer. --}}
+                @php $steps = app(\App\Services\Leads\LeadOutcomes::class)->forLead($lead); @endphp
+                <ol class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[12.5px]" aria-label="{{ __('What happened next') }}">
+                    @foreach (\App\Services\Leads\LeadOutcomes::STEPS as $key => $label)
+                        <li class="flex items-center gap-1.5 {{ $steps[$key] ? 'text-ink' : 'text-ink-3' }}">
+                            <span aria-hidden="true" class="grid size-4 place-items-center rounded-full {{ $steps[$key] ? 'bg-ok-soft text-ok' : 'border border-line' }}">@if ($steps[$key])<svg viewBox="0 0 24 24" class="size-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>@endif</span>
+                            {{ __($label) }}@if ($steps[$key])<span class="clock text-ink-3">{{ app(\App\Support\WorkspaceTime::class)->show($steps[$key], 'j M, H:i') }}</span>@else<span class="sr-only">{{ __('not yet') }}</span>@endif
+                        </li>
+                    @endforeach
+                </ol>
             </div>
         </div>
 

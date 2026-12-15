@@ -3694,5 +3694,17 @@
  "Check the page now": "Check the page now",
  "Checking…": "Checking…",
  "Source watch": "Source watch",
- "A source that goes quiet for longer than usual, starts refusing enquiries, or whose website form disappears from its page is flagged, and the admins are emailed.": "A source that goes quiet for longer than usual, starts refusing enquiries, or whose website form disappears from its page is flagged, and the admins are emailed."
+ "A source that goes quiet for longer than usual, starts refusing enquiries, or whose website form disappears from its page is flagged, and the admins are emailed.": "A source that goes quiet for longer than usual, starts refusing enquiries, or whose website form disappears from its page is flagged, and the admins are emailed.",
+ "What happened next": "What happened next",
+ "Each step is counted on its own, from what is on each enquiry. An automatic reply is never counted as contact, and the customer only counts as answered when they really did.": "Each step is counted on its own, from what is on each enquiry. An automatic reply is never counted as contact, and the customer only counts as answered when they really did.",
+ "Enquiries": "Enquiries",
+ "Automatic reply sent": "Automatic reply sent",
+ "A person made contact": "A person made contact",
+ "Customer answered": "Customer answered",
+ "Visit or meeting booked": "Visit or meeting booked",
+ "What happened next, by source": "What happened next, by source",
+ "Automatic reply": "Automatic reply",
+ "Person": "Person",
+ "Booked": "Booked",
+ "not yet": "not yet"
 }

@@ -3694,5 +3694,17 @@
  "Check the page now": "صفحہ ابھی چیک کریں",
  "Checking…": "چیک ہو رہا ہے…",
  "Source watch": "سورس کی نگرانی",
- "A source that goes quiet for longer than usual, starts refusing enquiries, or whose website form disappears from its page is flagged, and the admins are emailed.": "جو سورس معمول سے زیادہ دیر خاموش رہے، انکوائریاں رد کرنے لگے، یا جس کا ویب سائٹ فارم صفحے سے غائب ہو جائے، اس پر نشان لگتا ہے اور ایڈمنز کو ای میل جاتی ہے۔"
+ "A source that goes quiet for longer than usual, starts refusing enquiries, or whose website form disappears from its page is flagged, and the admins are emailed.": "جو سورس معمول سے زیادہ دیر خاموش رہے، انکوائریاں رد کرنے لگے، یا جس کا ویب سائٹ فارم صفحے سے غائب ہو جائے، اس پر نشان لگتا ہے اور ایڈمنز کو ای میل جاتی ہے۔",
+ "What happened next": "اس کے بعد کیا ہوا",
+ "Each step is counted on its own, from what is on each enquiry. An automatic reply is never counted as contact, and the customer only counts as answered when they really did.": "ہر قدم الگ گنا جاتا ہے، ہر انکوائری پر موجود ریکارڈ سے۔ خودکار جواب کو کبھی رابطہ نہیں گنا جاتا، اور گاہک کو تبھی جواب دینے والا گنا جاتا ہے جب اس نے واقعی جواب دیا ہو۔",
+ "Enquiries": "انکوائریاں",
+ "Automatic reply sent": "خودکار جواب بھیجا گیا",
+ "A person made contact": "کسی شخص نے رابطہ کیا",
+ "Customer answered": "گاہک نے جواب دیا",
+ "Visit or meeting booked": "وزٹ یا میٹنگ بک ہوئی",
+ "What happened next, by source": "اس کے بعد کیا ہوا، سورس کے لحاظ سے",
+ "Automatic reply": "خودکار جواب",
+ "Person": "شخص",
+ "Booked": "بک ہوا",
+ "not yet": "ابھی نہیں"
 }

@@ -3694,5 +3694,17 @@
  "Check the page now": "Seite jetzt prüfen",
  "Checking…": "Wird geprüft…",
  "Source watch": "Quellen-Überwachung",
- "A source that goes quiet for longer than usual, starts refusing enquiries, or whose website form disappears from its page is flagged, and the admins are emailed.": "Eine Quelle, die länger als üblich still ist, Anfragen ablehnt oder deren Website-Formular von der Seite verschwindet, wird markiert, und die Admins bekommen eine E-Mail."
+ "A source that goes quiet for longer than usual, starts refusing enquiries, or whose website form disappears from its page is flagged, and the admins are emailed.": "Eine Quelle, die länger als üblich still ist, Anfragen ablehnt oder deren Website-Formular von der Seite verschwindet, wird markiert, und die Admins bekommen eine E-Mail.",
+ "What happened next": "Was danach geschah",
+ "Each step is counted on its own, from what is on each enquiry. An automatic reply is never counted as contact, and the customer only counts as answered when they really did.": "Jeder Schritt wird einzeln gezählt, aus dem, was an jeder Anfrage steht. Eine automatische Antwort zählt nie als Kontakt, und der Kunde zählt nur als „geantwortet“, wenn er es wirklich getan hat.",
+ "Enquiries": "Anfragen",
+ "Automatic reply sent": "Automatische Antwort gesendet",
+ "A person made contact": "Eine Person hat Kontakt aufgenommen",
+ "Customer answered": "Kunde hat geantwortet",
+ "Visit or meeting booked": "Termin oder Besuch gebucht",
+ "What happened next, by source": "Was danach geschah, nach Quelle",
+ "Automatic reply": "Automatische Antwort",
+ "Person": "Person",
+ "Booked": "Gebucht",
+ "not yet": "noch nicht"
 }

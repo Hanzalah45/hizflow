@@ -43,7 +43,10 @@ class LeakageReport
 
         $noNext = $this->noNextStep($base(), $since);
 
+        $outcomes = app(\App\Services\Leads\LeadOutcomes::class)->summary($base()->where('received_at', '>=', $since)->with('source:id,name')->orderByDesc('id')->limit(5000)->get(['id', 'lead_source_id', 'first_response_at']));
+
         return [
+            'outcomes' => $outcomes,
             'days' => $days,
             'since' => $since,
             'states' => $states,

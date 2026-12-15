@@ -3694,5 +3694,17 @@
  "Check the page now": "تحقق من الصفحة الآن",
  "Checking…": "جارٍ التحقق…",
  "Source watch": "مراقبة المصادر",
- "A source that goes quiet for longer than usual, starts refusing enquiries, or whose website form disappears from its page is flagged, and the admins are emailed.": "المصدر الذي يصمت أطول من المعتاد، أو يبدأ برفض الاستفسارات، أو يختفي نموذج موقعه من صفحته، يتم تمييزه ويتلقى المسؤولون بريدًا."
+ "A source that goes quiet for longer than usual, starts refusing enquiries, or whose website form disappears from its page is flagged, and the admins are emailed.": "المصدر الذي يصمت أطول من المعتاد، أو يبدأ برفض الاستفسارات، أو يختفي نموذج موقعه من صفحته، يتم تمييزه ويتلقى المسؤولون بريدًا.",
+ "What happened next": "ما الذي حدث بعد ذلك",
+ "Each step is counted on its own, from what is on each enquiry. An automatic reply is never counted as contact, and the customer only counts as answered when they really did.": "تُحسب كل خطوة على حدة، مما هو مسجل على كل استفسار. لا يُحسب الرد التلقائي أبدًا كتواصل، ولا يُحسب العميل قد ردّ إلا إذا ردّ فعلًا.",
+ "Enquiries": "الاستفسارات",
+ "Automatic reply sent": "تم إرسال رد تلقائي",
+ "A person made contact": "تواصل شخص",
+ "Customer answered": "ردّ العميل",
+ "Visit or meeting booked": "تم حجز زيارة أو اجتماع",
+ "What happened next, by source": "ما الذي حدث بعد ذلك، حسب المصدر",
+ "Automatic reply": "رد تلقائي",
+ "Person": "شخص",
+ "Booked": "محجوز",
+ "not yet": "ليس بعد"
 }
