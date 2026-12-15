@@ -136,3 +136,8 @@
 .md-tog::after { content: ''; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left 0.3s; }
 .md-tog.is-on { background: #0e6b4a; } .md-tog.is-on::after { left: 17px; }
 .md-runs { margin-top: 0.9rem; }
+/* Sign-in panel: the moving list has a fixed size, so nothing beside it moves while it plays. */
+.auth-demo { height: 440px; overflow: hidden; flex: none; }
+.auth-demo .md-body { height: 400px; min-height: 0; overflow: hidden; }
+.auth-demo .md-row b { flex-wrap: nowrap; overflow: hidden; }
+@media (max-height: 760px) { .auth-demo { display: none; } }

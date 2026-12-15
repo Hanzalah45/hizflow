@@ -29,14 +29,14 @@
         <p class="mx-auto w-full max-w-[400px] text-[12.5px] text-ink-3">{{ __('Your data stays inside your workspace.') }}</p>
     </section>
 
-    <section class="relative hidden overflow-hidden bg-[#061a12] px-12 pt-16 text-[#b8c8c0] lg:flex lg:flex-col" aria-hidden="true">
+    <section class="relative hidden overflow-hidden bg-[#061a12] px-12 pt-16 text-[#b8c8c0] lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col" aria-hidden="true">
         <p class="max-w-md text-[34px] font-semibold leading-[40px] tracking-[-0.025em] text-white">{{ __('Answer every lead fast, and never lose one.') }}</p>
         <ul class="mt-6 mb-10 grid max-w-md gap-2.5 text-[15px] leading-6">
             <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-1 size-4 shrink-0 text-[#4cc79a]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>{{ __('One named owner for each new enquiry, chosen by your rules') }}</li>
             <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-1 size-4 shrink-0 text-[#4cc79a]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>{{ __('A reply deadline, and escalation when it is missed') }}</li>
             <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-1 size-4 shrink-0 text-[#4cc79a]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>{{ __('Contacts, companies, deals and tasks on the same record') }}</li>
         </ul>
-        <div class="mt-auto mb-16">@include('site.partials.motion.leads')</div>
+        <div class="auth-demo mt-auto mb-16">@include('site.partials.motion.leads')</div>
         <p class="absolute bottom-4 start-12 text-[12px] text-[#b8c8c0]/80">{{ __('Data hosted in Frankfurt, Germany') }}</p>
     </section>
 </main>
