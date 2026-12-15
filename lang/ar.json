@@ -3799,5 +3799,14 @@
  "Task overdue :time": "مهمة متأخرة :time",
  "Task due today": "مهمة مستحقة اليوم",
  "No next step planned": "لا توجد خطوة تالية مخططة",
- "Stuck leads (all time)": "عملاء محتملون عالقون (كل الوقت)"
+ "Stuck leads (all time)": "عملاء محتملون عالقون (كل الوقت)",
+ "Emails to customers": "رسائل إلى العملاء",
+ "Emails your team sends to leads and booking emails. Plain text reads like a personal email and lands in the inbox most reliably. A styled email adds your business name at the top and a signature at the bottom.": "الرسائل التي يرسلها فريقك إلى العملاء المحتملين ورسائل الحجز. النص العادي يبدو كرسالة شخصية ويصل إلى البريد الوارد بأكبر موثوقية. الرسالة المنسقة تضيف اسم نشاطك في الأعلى وتوقيعًا في الأسفل.",
+ "Send customer emails as a styled email": "أرسل رسائل العملاء بتنسيق",
+ "Signature (optional)": "التوقيع (اختياري)",
+ "For example your phone number and website. Shown under every customer email, plain or styled. Up to 300 characters.": "مثل رقم هاتفك وموقعك. يظهر أسفل كل رسالة لعميل، عادية أو منسقة. حتى 300 حرف.",
+ "Save customer emails": "حفظ رسائل العملاء",
+ "Customer email settings saved.": "تم حفظ إعدادات رسائل العملاء.",
+ "The signature can be at most 300 characters.": "يمكن أن يتكون التوقيع من 300 حرف كحد أقصى.",
+ "The signature cannot contain < or >.": "لا يمكن أن يحتوي التوقيع على < أو >."
 }

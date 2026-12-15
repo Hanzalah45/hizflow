@@ -27,6 +27,17 @@
                 </form>
             </section>
 
+            <section class="border-t border-line px-5 py-6 md:px-8" aria-label="{{ __('Emails to customers') }}">
+                <h2 class="{{ $h }}">{{ __('Emails to customers') }}</h2>
+                <p class="mt-1 max-w-2xl text-[12.5px] text-ink-3">{{ __('Emails your team sends to leads and booking emails. Plain text reads like a personal email and lands in the inbox most reliably. A styled email adds your business name at the top and a signature at the bottom.') }}</p>
+                <form method="post" action="{{ route('workspace.customer-mail') }}" novalidate class="mt-4 grid max-w-2xl gap-4" x-data="busyForm" @submit="start" data-busy="{{ __('Saving…') }}">
+                    @csrf @method('PUT')
+                    <label class="flex min-h-10 cursor-pointer items-center gap-2.5 text-[14px] md:min-h-0"><input type="hidden" name="styled" value="0"><input type="checkbox" name="styled" value="1" class="size-4 accent-[var(--accent)]" @checked(old('styled', \App\Models\Setting::get('mail.customer_styled')) == '1')>{{ __('Send customer emails as a styled email') }}</label>
+                    <x-ui.f-area name="signature" label="{{ __('Signature (optional)') }}" rows="3" maxlength="300" :value="\App\Models\Setting::get('mail.customer_signature')" hint="{{ __('For example your phone number and website. Shown under every customer email, plain or styled. Up to 300 characters.') }}"/>
+                    <div><button type="submit" class="{{ $main }}">{{ __('Save customer emails') }}</button></div>
+                </form>
+            </section>
+
             <section class="border-t border-line px-5 py-6 md:px-8" aria-label="{{ __('Who sees which leads') }}">
                 <h2 class="{{ $h }}">{{ __('Who sees which leads') }}</h2>
                 <p class="mt-1 text-[12.5px] text-ink-3">{{ __('Members only. Managers, admins and owners always see all leads.') }}</p>

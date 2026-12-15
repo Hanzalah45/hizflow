@@ -37,7 +37,7 @@
                         <td class="min-w-[12rem] px-3 py-3 [overflow-wrap:anywhere]">{{ $r['email'] ?: ($r['phone'] ?: 'None') }}</td>
                         <td class="px-3 py-3">{{ $r['owner'] ?? ($owner?->name ?? 'By routing rules') }}</td>
                         <td class="px-3 py-3">{{ ucfirst($r['temperature'] ?? ($import->options['temperature'] ?? '')) ?: 'Not set' }}</td>
-                        <td class="px-3 py-3 pe-5 md:pe-8">@if ($r['problem'])<span class="block min-w-[10rem] text-[13px] text-late">{{ $r['problem'] }}</span>@else<span class="rounded-full bg-ok-soft px-2 py-0.5 text-[12px] font-medium text-ok">{{ __('Ready') }}</span>@endif</td>
+                        <td class="px-3 py-3 pe-5 md:pe-8">@if ($r['problem'])<span class="block min-w-[10rem] text-[13px] text-late">{{ $r['problem'] }}</span>@elseif (! empty($r['note']))<span class="block min-w-[10rem] text-[13px] text-warn">{{ $r['note'] }}</span>@else<span class="rounded-full bg-ok-soft px-2 py-0.5 text-[12px] font-medium text-ok">{{ __('Ready') }}</span>@endif</td>
                     </tr>
                 @endforeach</tbody>
             </table></div>
@@ -47,7 +47,7 @@
             <p class="px-5 pb-2 text-[12.5px] text-ink-3 md:px-8 xl:px-6">@if (count($a['problems']) < $a['invalid'] + $a['in_file_duplicates'])The first {{ count($a['problems']) }} are shown here. Every problem row is in the file you can download after the import.@else All problems are shown.@endif</p>
             <ul role="list">
                 @forelse ($a['problems'] as $p)
-                    <li class="border-t border-line px-5 py-2.5 text-[13px] md:px-8 xl:px-6"><b>Line {{ $p['line'] }}</b> <span class="text-ink-2">{{ $p['message'] }}</span></li>
+                    <li class="border-t border-line px-5 py-2.5 text-[13px] md:px-8 xl:px-6"><b>Line {{ $p['line'] }}</b> <span class="{{ ! empty($p['note']) ? 'text-warn' : 'text-ink-2' }}">{{ $p['message'] }}</span></li>
                 @empty
                     <li class="border-t border-line px-6 py-10 text-center text-[13.5px] text-ink-3">{{ __('No problems found.') }}</li>
                 @endforelse

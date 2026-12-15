@@ -3799,5 +3799,14 @@
  "Task overdue :time": "काम :time से देर",
  "Task due today": "काम आज करना है",
  "No next step planned": "अगला कदम तय नहीं",
- "Stuck leads (all time)": "अटकी लीड (पूरा समय)"
+ "Stuck leads (all time)": "अटकी लीड (पूरा समय)",
+ "Emails to customers": "ग्राहकों को ईमेल",
+ "Emails your team sends to leads and booking emails. Plain text reads like a personal email and lands in the inbox most reliably. A styled email adds your business name at the top and a signature at the bottom.": "आपकी टीम के लीड को भेजे ईमेल और बुकिंग ईमेल। सादा टेक्स्ट निजी ईमेल जैसा लगता है और सबसे भरोसे से इनबॉक्स में पहुँचता है। डिज़ाइन वाला ईमेल ऊपर आपके कारोबार का नाम और नीचे हस्ताक्षर जोड़ता है।",
+ "Send customer emails as a styled email": "ग्राहक ईमेल डिज़ाइन के साथ भेजें",
+ "Signature (optional)": "हस्ताक्षर (वैकल्पिक)",
+ "For example your phone number and website. Shown under every customer email, plain or styled. Up to 300 characters.": "जैसे आपका फ़ोन नंबर और वेबसाइट। हर ग्राहक ईमेल के नीचे दिखता है, सादा हो या डिज़ाइन वाला। अधिकतम 300 अक्षर।",
+ "Save customer emails": "ग्राहक ईमेल सेव करें",
+ "Customer email settings saved.": "ग्राहक ईमेल सेटिंग सेव हो गई।",
+ "The signature can be at most 300 characters.": "हस्ताक्षर अधिकतम 300 अक्षरों का हो सकता है।",
+ "The signature cannot contain < or >.": "हस्ताक्षर में < या > नहीं हो सकता।"
 }

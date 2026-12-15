@@ -8,6 +8,8 @@ use App\Actions\Workspaces\UpdateAccessSettings;
 use App\Actions\Workspaces\UpdateWorkspace;
 use App\Http\Requests\Workspaces\UpdateAccessRequest;
 use App\Http\Requests\Workspaces\UpdateWorkspaceRequest;
+use App\Models\AuditLog;
+use App\Models\Setting;
 use App\Models\Workspace;
 use App\Services\Onboarding\SampleData;
 use App\Support\Countries;
@@ -45,6 +47,20 @@ class WorkspaceController extends Controller
         $update->handle($current->require(), $request->user(), $request->validated('member_scope'), $request->boolean('member_reassign'), $request->validated('export_min_role'), $request->validated('review_min_role'));
 
         return redirect()->route('workspace.edit')->with('status', __('Access settings saved.'));
+    }
+
+    /** How emails to customers look: plain text (default, reads like a personal email) or a styled email with the business name and a signature. */
+    public function customerMail(Request $request): RedirectResponse
+    {
+        $data = $request->validate(['styled' => ['nullable', 'boolean'], 'signature' => ['nullable', 'string', 'max:300', 'not_regex:/[<>]/']], [
+            'signature.max' => __('The signature can be at most 300 characters.'),
+            'signature.not_regex' => __('The signature cannot contain < or >.'),
+        ]);
+        Setting::put('mail.customer_styled', $request->boolean('styled') ? '1' : '0');
+        Setting::put('mail.customer_signature', filled($data['signature'] ?? null) ? trim($data['signature']) : null);
+        AuditLog::record('workspace.customer_mail_updated', $request->user(), null, ['styled' => $request->boolean('styled')]);
+
+        return redirect()->route('workspace.edit')->with('status', __('Customer email settings saved.'));
     }
 
     public function switch(Request $request, Workspace $workspace, SwitchWorkspace $switch): RedirectResponse

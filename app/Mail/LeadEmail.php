@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Models\Setting;
 use App\Services\Integrations\WorkspaceMail;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
@@ -33,6 +34,13 @@ class LeadEmail extends Mailable
 
     public function content(): Content
     {
-        return new Content(text: 'emails.lead', with: ['body' => $this->text, 'senderName' => $this->senderName, 'workspaceName' => $this->workspaceName]);
+        $signature = Setting::get('mail.customer_signature');
+        $with = ['body' => $this->text, 'senderName' => $this->senderName, 'workspaceName' => $this->workspaceName, 'signature' => $signature, 'subjectLine' => $this->subjectLine,
+            'footer' => __('You can reply to this email to answer :name directly.', ['name' => $this->senderName])];
+
+        // Plain text always; a styled HTML version as well when the workspace chose it (Settings, Workspace, Emails to customers).
+        return Setting::get('mail.customer_styled') === '1'
+            ? new Content(html: 'emails.customer-html', text: 'emails.lead', with: $with)
+            : new Content(text: 'emails.lead', with: $with);
     }
 }

@@ -387,6 +387,7 @@ Route::middleware(['auth', 'verified', 'workspace.required'])->group(function ()
         Route::get('/workspace', [WorkspaceController::class, 'edit'])->name('workspace.edit');
         Route::put('/workspace', [WorkspaceController::class, 'update'])->name('workspace.update');
         Route::put('/workspace/access', [WorkspaceController::class, 'access'])->name('workspace.access');
+        Route::put('/workspace/customer-mail', [WorkspaceController::class, 'customerMail'])->name('workspace.customer-mail');
         Route::get('/settings/teams', [TeamController::class, 'index'])->name('teams.index');
         Route::post('/settings/teams', [TeamController::class, 'store'])->middleware('throttle:30,1')->name('teams.store');
         Route::put('/settings/teams/{team}', [TeamController::class, 'update'])->name('teams.update');

@@ -189,6 +189,26 @@ class LeadImportExportTest extends TestCase
         Storage::disk('local')->assertMissing($import->path);   // the uploaded file holds personal data and is removed once done
     }
 
+    public function test_a_row_with_one_good_and_one_bad_contact_detail_is_imported_without_the_bad_one(): void
+    {
+        $import = $this->upload([
+            'Imp Four,four@ok.example,12345,,,,,',
+            'Imp Five,not-an-email,+44 7700 900123,,,,,',
+            'Imp Six,nope,123,,,,,',
+        ]);
+        $this->map($import);
+        $this->actingAs($this->member)->get(route('leads.import.review', $import))->assertOk()
+            ->assertSee('Imported without the phone number')->assertSee('Imported without the email address');
+        $this->actingAs($this->member)->post("/leads/import/{$import->uuid}/confirm")->assertRedirect();
+        $import->refresh();
+
+        $this->assertSame([2, 1], [$import->created_count, $import->failed_count], 'a row with both bad is still refused');
+        $four = Lead::where('email', 'four@ok.example')->firstOrFail();
+        $this->assertNull($four->phone, 'the bad phone is left out, not saved');
+        $five = Lead::where('phone_e164', '+447700900123')->firstOrFail();
+        $this->assertNull($five->email);
+    }
+
     public function test_an_imported_list_starts_no_reply_clock_and_sends_no_alerts_unless_the_person_asks(): void
     {
         $rows = ['Old Customer,old@customer.example,+971 4 555 0111,Old Co,AE,Bought last year,,', 'Another One,another@customer.example,,,,,,'];

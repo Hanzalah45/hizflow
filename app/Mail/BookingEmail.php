@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Models\Setting;
 use App\Services\Integrations\WorkspaceMail;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
@@ -24,6 +25,11 @@ class BookingEmail extends Mailable
 
     public function content(): Content
     {
-        return new Content(text: 'emails.booking', with: ['body' => $this->text, 'workspaceName' => $this->workspaceName]);
+        $with = ['body' => $this->text, 'workspaceName' => $this->workspaceName, 'senderName' => null, 'signature' => Setting::get('mail.customer_signature'),
+            'subjectLine' => $this->subjectLine, 'footer' => __('You are getting this because you booked a time with :name.', ['name' => $this->workspaceName])];
+
+        return Setting::get('mail.customer_styled') === '1'
+            ? new Content(html: 'emails.customer-html', text: 'emails.booking', with: $with)
+            : new Content(text: 'emails.booking', with: $with);
     }
 }

@@ -3799,5 +3799,14 @@
  "Task overdue :time": "کام :time سے لیٹ",
  "Task due today": "کام آج کرنا ہے",
  "No next step planned": "اگلا قدم طے نہیں",
- "Stuck leads (all time)": "رکی ہوئی لیڈز (تمام وقت)"
+ "Stuck leads (all time)": "رکی ہوئی لیڈز (تمام وقت)",
+ "Emails to customers": "کسٹمرز کو ای میلز",
+ "Emails your team sends to leads and booking emails. Plain text reads like a personal email and lands in the inbox most reliably. A styled email adds your business name at the top and a signature at the bottom.": "آپ کی ٹیم کی لیڈز کو بھیجی گئی ای میلز اور بکنگ ای میلز۔ سادہ ٹیکسٹ ذاتی ای میل جیسا لگتا ہے اور سب سے یقینی طور پر ان باکس میں پہنچتا ہے۔ ڈیزائن والی ای میل میں اوپر آپ کے کاروبار کا نام اور نیچے دستخط ہوتا ہے۔",
+ "Send customer emails as a styled email": "کسٹمر ای میلز ڈیزائن کے ساتھ بھیجیں",
+ "Signature (optional)": "دستخط (اختیاری)",
+ "For example your phone number and website. Shown under every customer email, plain or styled. Up to 300 characters.": "مثلاً آپ کا فون نمبر اور ویب سائٹ۔ ہر کسٹمر ای میل کے نیچے دکھایا جاتا ہے، سادہ ہو یا ڈیزائن والی۔ زیادہ سے زیادہ 300 حروف۔",
+ "Save customer emails": "کسٹمر ای میلز محفوظ کریں",
+ "Customer email settings saved.": "کسٹمر ای میل کی سیٹنگز محفوظ ہو گئیں۔",
+ "The signature can be at most 300 characters.": "دستخط زیادہ سے زیادہ 300 حروف کا ہو سکتا ہے۔",
+ "The signature cannot contain < or >.": "دستخط میں < یا > نہیں ہو سکتا۔"
 }

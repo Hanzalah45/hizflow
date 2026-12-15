@@ -127,11 +127,23 @@ class LeadImportAnalyzer
         }
 
         $n = $this->normalizer->normalise($data + ['name' => $name]);
-        if (isset($data['email']) && $n['email_normalized'] === null) {
+        $notes = [];
+        $badEmail = isset($data['email']) && $n['email_normalized'] === null;
+        $badPhone = isset($data['phone']) && $n['phone_e164'] === null;
+        // One bad way to reach the person does not lose the row when the other way is good: the bad one is left out and the row says so.
+        if ($badEmail && $badPhone) {
             $issues[] = 'The email address is not valid.';
-        }
-        if (isset($data['phone']) && $n['phone_e164'] === null) {
             $issues[] = 'The phone number is not valid. Include the country code, for example +44.';
+        } elseif ($badEmail) {
+            isset($data['phone']) ? $notes[] = 'Imported without the email address, because "'.$data['email'].'" is not valid.' : $issues[] = 'The email address is not valid.';
+            if (isset($data['phone'])) {
+                unset($data['email']);
+            }
+        } elseif ($badPhone) {
+            isset($data['email']) ? $notes[] = 'Imported without the phone number, because "'.$data['phone'].'" is not valid. Include the country code, for example +44.' : $issues[] = 'The phone number is not valid. Include the country code, for example +44.';
+            if (isset($data['email'])) {
+                unset($data['phone']);
+            }
         }
         if (isset($data['country']) && $n['country'] === null) {
             $issues[] = 'The country is not recognised. Use a two-letter code such as GB.';
@@ -180,7 +192,7 @@ class LeadImportAnalyzer
             'company' => $data['company'] ?? null, 'job_title' => $data['job_title'] ?? null, 'postcode' => $data['postcode'] ?? null, 'message' => $data['message'] ?? null, 'consent' => $consent,
         ], fn ($v) => $v !== null && $v !== '');
 
-        return ['payload' => $payload, 'custom' => $custom['values'], 'issues' => $issues, 'email' => $n['email_normalized'], 'phone' => $n['phone_e164'], 'temperature' => $temperature, 'owner' => $owner];
+        return ['payload' => $payload, 'custom' => $custom['values'], 'issues' => $issues, 'notes' => $notes, 'email' => $n['email_normalized'], 'phone' => $n['phone_e164'], 'temperature' => $temperature, 'owner' => $owner];
     }
 
     /** Active owners of this workspace, keyed by lower-case email. */
@@ -231,6 +243,7 @@ class LeadImportAnalyzer
 
         foreach ($checked as $line => $c) {
             $problem = null;
+            $note = ($c['notes'] ?? []) ? implode(' ', $c['notes']) : null;   // the row is imported, with a note on what was left out
             if ($c['issues']) {
                 $counts['invalid']++;
                 $problem = implode(' ', $c['issues']);
@@ -250,10 +263,12 @@ class LeadImportAnalyzer
 
             if ($problem && count($problems) < self::SAMPLE) {
                 $problems[] = ['line' => $line, 'message' => $problem];
+            } elseif ($note && count($problems) < self::SAMPLE) {
+                $problems[] = ['line' => $line, 'message' => $note, 'note' => true];
             }
             if (count($sample) < 8) {
                 $sample[] = ['line' => $line, 'name' => $c['payload']['name'] ?? '', 'email' => $c['payload']['email'] ?? '', 'phone' => $c['payload']['phone'] ?? '', 'company' => $c['payload']['company'] ?? '',
-                    'temperature' => $c['temperature'], 'owner' => $c['owner']?->name, 'problem' => $problem];
+                    'temperature' => $c['temperature'], 'owner' => $c['owner']?->name, 'problem' => $problem, 'note' => $problem ? null : $note];
             }
         }
 

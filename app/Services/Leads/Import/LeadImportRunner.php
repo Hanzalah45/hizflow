@@ -108,6 +108,8 @@ class LeadImportRunner
                         $counts['created']++;
                         if ($lead->status === Lead::STATUS_DUPLICATE) {
                             $problem('created', "Saved as a linked duplicate of lead #{$lead->duplicate_of_id}.");
+                        } elseif ($c['notes'] ?? []) {
+                            $problem('created', implode(' ', $c['notes']));
                         }
                     } catch (UniqueConstraintViolationException) {
                         $counts['created']++;
