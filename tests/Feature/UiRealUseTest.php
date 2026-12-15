@@ -163,7 +163,7 @@ class UiRealUseTest extends TestCase
         $rule = \App\Models\ScoringRule::firstOrFail();
         $page = $this->actingAs($this->admin)->from('/scoring')->followingRedirects()->put('/scoring', ['rules' => [$rule->id => ['points' => '500', 'active' => '1']]])->assertOk();
 
-        $page->assertSee($rule->label.': Points must be between -100 and 100.', false)->assertSee('Fix the rules marked below');
+        $page->assertSee($rule->label.': Points must be between -100 and 100.', false)->assertDontSee('Fix the rules marked below');
         $this->assertMatchesRegularExpression('/aria-invalid="true"\s+class="clock/', $page->getContent());
     }
 

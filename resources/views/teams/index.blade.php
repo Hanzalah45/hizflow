@@ -36,7 +36,7 @@
                 @error('name')<p class="mb-2 text-[13px] text-err" role="alert">{{ $message }}</p>@enderror
                 <form method="post" action="{{ route('teams.store') }}" novalidate class="flex max-w-lg items-center gap-2">@csrf
                     <label class="sr-only" for="new-team">{{ __('New team name (required)') }}</label>
-                    <input id="new-team" class="{{ $field }}" name="name" maxlength="80" placeholder="{{ __('New team name') }}" required aria-required="true">
+                    <input id="new-team" class="{{ $field }} @error('name') border-err @enderror" @error('name') aria-invalid="true" @enderror name="name" maxlength="80" placeholder="{{ __('New team name') }}" required aria-required="true">
                     <button type="submit" class="h-10 shrink-0 rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Add team') }}</button>
                 </form>
                 <p class="mt-1.5 text-[12.5px] text-ink-3">{{ __('Up to 80 characters.') }}</p>

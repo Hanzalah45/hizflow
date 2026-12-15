@@ -28,7 +28,7 @@
                 </div>
                 @if ($admin)<button type="submit" class="h-10 rounded-xl bg-accent px-5 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Save rules') }}</button>@endif
             </div>
-            @if ($errors->any())<p class="mx-5 mb-3 rounded-xl bg-late-soft px-4 py-2.5 text-[13px] text-late md:mx-8" role="alert"><b>{{ __('Not saved.') }}</b> @if ($errors->has('rules.*') || collect($errors->keys())->contains(fn ($k) => str_starts_with($k, 'rules.')))<span class="block">{{ __('Fix the rules marked below, then press Save rules again.') }}</span>@else @foreach ($errors->all() as $message)<span class="block">{{ $message }}</span>@endforeach @endif</p>@endif
+            @foreach ($errors->keys() as $k)@unless (str_starts_with($k, 'rules.'))<p class="mx-5 mb-3 text-[13px] text-err md:mx-8" role="alert">{{ $errors->first($k) }}</p>@endunless @endforeach
 
             <ul role="list">
                 @forelse ($rules as $rule)

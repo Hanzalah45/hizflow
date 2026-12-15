@@ -241,7 +241,8 @@ class MarketingSiteTest extends TestCase
         $this->assertStringContainsString('data-loading-text="Sending"', $html);
 
         $errors = $this->from('/contact')->followingRedirects()->post('/contact', ['rendered_at' => time() - 30])->getContent();
-        $this->assertStringContainsString('data-error-summary', $errors);
+        $this->assertStringNotContainsString('data-error-summary', $errors, 'no top banner: errors sit under their own field');
+        $this->assertStringNotContainsString('Please fix the', $errors);
         $this->assertStringContainsString('aria-invalid="true"', $errors);
     }
 

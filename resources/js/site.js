@@ -70,8 +70,8 @@ $$('form[data-loading]').forEach((form) => form.addEventListener('submit', () =>
     setTimeout(() => { button.disabled = true; }, 0);
 }));
 
-// Errors: move focus to the summary so keyboard and screen-reader users land on them
-document.querySelector('[data-error-summary]')?.focus();
+// Errors: each one sits under its own field; focus the first invalid field so keyboard and screen-reader users land on it
+document.querySelector('[aria-invalid="true"]')?.focus({ preventScroll: false });
 
 // Inner pages: the sticky jump bar marks the section in view. Plain links still work without this.
 (() => {

@@ -8,7 +8,7 @@
     @if ($settings->intro())<p>{{ $settings->intro() }}</p>@endif
 
     @if (session('status'))<p class="ok" role="status">{{ session('status') }}</p>@endif
-    @if ($errors->has('slot'))<div class="alert" role="alert">@foreach ($errors->get('slot') as $e)<div>{{ $e }}</div>@endforeach</div>@elseif ($errors->any())<div class="alert" role="alert">{{ __('Please check the details below.') }}</div>@endif
+    @if ($errors->has('slot'))<div class="alert" role="alert">@foreach ($errors->get('slot') as $e)<div>{{ $e }}</div>@endforeach</div>@endif
 
     @if (! count($days))
         <h2>{{ __('No times are free right now') }}</h2>

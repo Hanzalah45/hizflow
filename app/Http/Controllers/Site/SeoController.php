@@ -18,7 +18,10 @@ class SeoController extends Controller
 
         abort_unless(Seo::indexable(), 404);   // a staging copy publishes no sitemap
 
-        return response()->view('site.sitemap', ['paths' => $paths, 'base' => Seo::baseUrl(), 'modified' => collect(config('site.resources'))->pluck('modified', 'slug')])->header('Content-Type', 'application/xml');
+        // The XML declaration is added here, not in the template: a literal "<?xml" in a Blade file is read as PHP on servers that have short tags on (the default without a php.ini), which made the sitemap fail on the live site.
+        $urls = view('site.sitemap', ['paths' => $paths, 'base' => Seo::baseUrl(), 'modified' => collect(config('site.resources'))->pluck('modified', 'slug')])->render();
+
+        return response('<'.'?xml version="1.0" encoding="UTF-8"?'.">\n".$urls, 200, ['Content-Type' => 'application/xml']);
     }
 
     /**

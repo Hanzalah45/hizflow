@@ -69,7 +69,7 @@ class PublicBookingController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'min:2', 'max:100'],
             'email' => ['required', 'email:rfc', 'max:190'],
-            'phone' => ['nullable', 'string', 'max:40'],
+            'phone' => ['nullable', 'string', 'max:40', 'regex:/^(?=(?:\D*\d){6,15}\D*$)[+0-9 ().-]{6,40}$/'],
             'note' => ['nullable', 'string', 'max:300'],
             'slot' => ['required', 'string', 'max:40'],
             'agree' => ['accepted'],

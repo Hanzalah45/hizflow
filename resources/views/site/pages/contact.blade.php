@@ -21,11 +21,6 @@
         <div class="contact-grid">
             <div class="form-card">
                 @if(session('error'))<div class="form-alert" role="alert">{{ session('error') }}</div>@endif
-                @if($errors->any())
-                    <div class="form-alert" role="alert" tabindex="-1" data-error-summary>
-                        <div><strong>{{ $errors->count() === 1 ? __('Please fix the field marked below.') : __('Please fix the :count fields marked below.', ['count' => $errors->count()]) }}</strong></div>
-                    </div>
-                @endif
                 <form method="post" action="{{ route('site.contact.send') }}" novalidate data-loading>
                         @csrf
                         <input type="hidden" name="rendered_at" value="{{ $renderedAt }}">
