@@ -3835,5 +3835,7 @@
  "The text of an enquiry": "Le texte d’une demande",
  "USA. Only for a workspace that uses our AI account, after we tell you": "États-Unis. Uniquement pour un espace qui utilise notre compte IA, après vous avoir prévenu",
  "Services a customer connects themselves (WhatsApp, Zoom, Slack, a CRM, a calendar, their own AI key) are the customer's own providers, not ours, and are not listed here. Stripe will be added here before paid plans are switched on.": "Les services qu’un client connecte lui-même (WhatsApp, Zoom, Slack, un CRM, un calendrier, sa propre clé IA) sont ses propres prestataires, pas les nôtres, et ne figurent pas ici. Stripe sera ajouté ici avant l’ouverture des formules payantes.",
- "Short videos of each job in HizFlow. No sound needed: every step is captioned.": "De courtes vidéos de chaque tâche dans HizFlow. Pas besoin de son : chaque étape est sous-titrée."
+ "Short videos of each job in HizFlow. No sound needed: every step is captioned.": "De courtes vidéos de chaque tâche dans HizFlow. Pas besoin de son : chaque étape est sous-titrée.",
+ "Agreed with you": "Convenu avec vous",
+ "Comparison of the Starter, Growth and Larger teams plans": "Comparaison des formules Starter, Growth et Larger teams"
 }

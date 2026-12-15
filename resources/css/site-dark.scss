@@ -42,6 +42,10 @@
   .frame-bar, .pv-win-bar { background: #0f2219; }
   .demo .pv-win, .d-phone { --ink: #0c1a14; --body: #24332c; --muted: #55665e; --line: #e1e7e3; --tint: #eef3f0; --line-strong: #c8d2cc; --signal-soft: #fdede6; --signal-ink: #b03a15; --ok: #127a4f; color: #24332c; }
   .notice.err { background: #2c1210; }
+  .integ li, .article-card { background: var(--tint); }
+  .draft-banner { border-bottom-color: #4a3a14; color: #f2d79b; }
+  .legal-todo { color: #f2d79b; }
+  .md .frame-bar { background: #f6f8f7; color: #55665e; }
   .on-dark .btn-primary, .on-dark .btn-ink, .closing .btn-ink { background: #fff; color: #0c1a14; }
 }
 
