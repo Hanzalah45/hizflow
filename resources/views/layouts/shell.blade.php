@@ -58,7 +58,7 @@
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-[14px] focus:font-medium focus:text-ink focus:shadow-pop">{{ __('Skip to the main content') }}</a>
 <div class="flex min-h-dvh md:h-dvh md:overflow-hidden">
     {{-- Sidebar on the canvas colour (Close style); the working sheet is joined to it on the right. --}}
-    <aside class="nav-aside hidden md:flex w-[232px] min-h-0 shrink-0 flex-col px-3 pt-4 pb-3" aria-label="{{ __('Main') }}">
+    <aside class="nav-aside hidden md:flex w-[232px] min-h-0 shrink-0 flex-col overflow-y-auto px-3 pt-4 pb-3" aria-label="{{ __('Main') }}">
         <div class="flex shrink-0 items-center justify-between ps-2 pb-4">
             <a href="{{ route('today') }}" class="flex items-center" aria-label="{{ __('HizFlow home') }}">
                 <img src="{{ asset('brand/hizflow-logo-clear.svg') }}" alt="{{ __('HizFlow') }}" class="h-[22px] w-auto max-w-none shrink-0 dark:hidden"><img src="{{ asset('brand/hizflow-logo-clear-reversed.svg') }}" alt="" class="hidden h-[22px] w-auto max-w-none shrink-0 dark:block">
@@ -68,7 +68,7 @@
                 {{-- Quick add, like Pipedrive: start a new record from any page. A native <details>, no script. --}}
                 <details class="app-new relative shrink-0" x-data="closer" @keydown.escape="close">
                     <summary class="grid size-8 cursor-pointer list-none place-items-center rounded-lg bg-accent text-accent-ink transition hover:bg-accent-hover" title="{{ __('Add new') }}"><span class="sr-only">{{ __('Add new') }}</span><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-                    <div class="absolute end-0 top-[calc(100%+6px)] z-50 grid w-52 gap-px rounded-popover border border-line bg-surface p-1.5 shadow-pop">
+                    <div class="absolute end-0 top-[calc(100%+6px)] z-50 grid w-44 gap-px rounded-popover border border-line bg-surface p-1.5 shadow-pop">
                         <p class="px-2.5 pb-1 pt-1 text-[12px] font-medium text-ink-3">{{ __('Add new') }}</p>
                         @foreach ([['Lead', route('leads.create'), 'M16 19v-1a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v1M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM20 19v-1a4 4 0 0 0-3-3.9M16 4.2a3.5 3.5 0 0 1 0 6.6'], ['Deal', route('deals.create'), 'M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v5h-4z'], ['Contact', route('contacts.create'), 'M15 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM17 8h4M17 12h4'], ['Company', route('companies.create'), 'M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M2 21h20M8 8h3M8 12h3M8 16h3']] as [$l, $h, $ic])
                             <a href="{{ $h }}" class="flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[13.5px] font-medium text-ink hover:bg-surface-3"><svg viewBox="0 0 24 24" class="size-4 text-ink-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $ic }}"/></svg>{{ __($l) }}</a>
@@ -82,7 +82,7 @@
             </div>
         </div>
         @include('partials.search-box', ['id' => 'search-side', 'class' => 'shrink-0 pb-4', 'kbd' => true])
-        <nav class="grid min-h-0 flex-1 content-start gap-5 overflow-y-auto pb-2" aria-label="{{ __('Places') }}">
+        <nav class="grid flex-1 content-start gap-5 pb-2" aria-label="{{ __('Places') }}">
             @foreach ($groups as [$heading, $items])
                 <div class="grid gap-px">
                     @if ($heading)<p class="px-2.5 pb-1 text-[12px] font-medium text-ink-3">{{ __($heading) }}</p>@endif

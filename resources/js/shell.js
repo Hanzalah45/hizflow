@@ -667,3 +667,10 @@ document.addEventListener('DOMContentLoaded', () => {
     eyeAll(document);
     new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) { if (n.matches('input[type="password"]')) addEye(n); else eyeAll(n); } }))).observe(document.body, { childList: true, subtree: true });
 });
+
+// Deal form: the "Reason for losing" box shows only while a Lost stage is chosen.
+document.addEventListener('change', (e) => {
+    const sel = e.target.closest?.('select[name="stage_id"]');
+    const box = sel?.form?.querySelector('[data-lost-box]');
+    if (box) box.hidden = sel.selectedOptions[0]?.dataset.kind !== 'lost';
+});

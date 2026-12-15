@@ -30,6 +30,7 @@ class HumanEvent
         $rules = [
             '/^Still no first contact after the second deadline.*$/i' => 'Still nobody has contacted them. The manager was alerted again.',
             '/^CRM contact owner updated.*$/i' => 'The owner was updated in your CRM.',
+            '/^Reassigned from (.+?) to (.+?) by ([^.(]+)\.(.*)$/i' => 'Moved from $1 to $2 by $3.$4',
             '/^Reassigned from (.+?) to (.+?)(?: \(.*)?$/i' => 'Moved from $1 to $2.',
             '/^Saved to the CRM.*$/i' => 'Saved to your CRM.',
             '/^Another submission arrived from the same person.*$/i' => 'They wrote again.',

@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Models\Workspace;
 use App\Services\Leads\LeadPipeline;
 use App\Support\CurrentWorkspace;
+use App\Support\HumanEvent;
 use App\Support\ReservedAddress;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -79,8 +80,20 @@ class QaRound19Part11Test extends TestCase
             $sampleOwner = Owner::where('email', 'like', '%@sample.hizflow.example')->firstOrFail();
             Lead::where('external_id', 'real-1')->update(['owner_id' => $sampleOwner->id]);
         });
-        (require database_path('migrations/2026_12_21_000002_move_real_work_off_sample_owners.php'))->up();
+        $migration = require database_path('migrations/2026_12_21_000002_move_real_work_off_sample_owners.php');
+        $migration->down();   // the test database already ran it once; run it again on the new data
+        $migration->up();
         $owner = $run(fn () => Lead::where('external_id', 'real-1')->firstOrFail()->owner);
         $this->assertSame('Simran', $owner->name);
+
+        // And it can be undone exactly.
+        $migration->down();
+        $this->assertStringEndsWith('@sample.hizflow.example', $run(fn () => Lead::where('external_id', 'real-1')->firstOrFail()->owner->email));
+        $migration->up();
+    }
+
+    public function test_history_line_for_a_move_reads_once_with_one_full_stop(): void
+    {
+        $this->assertSame('Moved from Sample: Mia Clarke to Areeb Malik by Areeb Malik.', HumanEvent::text('Reassigned from Sample: Mia Clarke to Areeb Malik by Areeb Malik.'));
     }
 }

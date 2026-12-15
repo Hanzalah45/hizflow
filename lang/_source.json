@@ -191,7 +191,6 @@
  ":name moved \":title\" from :from to :to.": ":name moved \":title\" from :from to :to.",
  ":name moved a :kind from :from to :to.": ":name moved a :kind from :from to :to.",
  ":name now takes leads nobody else can.": ":name now takes leads nobody else can.",
- ":name planned a chase: 1 :kind reminder (:from to :to).": ":name planned a chase: 1 :kind reminder (:from to :to).",
  ":name planned a chase: :count :kind reminders (:from to :to).": ":name planned a chase: :count :kind reminders (:from to :to).",
  ":name planned a meeting \":title\" for :when (:minutes min).": ":name planned a meeting \":title\" for :when (:minutes min).",
  ":name put this person on the do-not-contact list.": ":name put this person on the do-not-contact list.",
@@ -3854,5 +3853,9 @@
  "A note, call or meeting is saved as history. For a reminder, choose Task and set when it is due (:zone time).": "A note, call or meeting is saved as history. For a reminder, choose Task and set when it is due (:zone time).",
  "Leave it as Manual entry for a phone call or a walk-in.": "Leave it as Manual entry for a phone call or a walk-in.",
  "Manual entry": "Manual entry",
- "Write a note about this lead…": "Write a note about this lead…"
+ "Write a note about this lead…": "Write a note about this lead…",
+ ":name planned a chase: 1 :kind reminder (:on).": ":name planned a chase: 1 :kind reminder (:on).",
+ "This lead already belongs to :name.": "This lead already belongs to :name.",
+ "This lead already has no owner.": "This lead already has no owner.",
+ "Show why": "Show why"
 }

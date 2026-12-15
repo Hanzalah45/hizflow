@@ -14,6 +14,7 @@ use App\Models\Owner;
 use App\Models\PipelineStage;
 use App\Models\User;
 use App\Services\Crm\Native\PipelineProvisioner;
+use App\Support\RecordVisibility;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -92,6 +93,8 @@ class DealController extends Controller
 
         return [
             'deal' => $deal, 'pipeline' => $pipeline, 'pipelines' => $deal->exists ? collect([$pipeline]) : $this->pipelines->all(), 'owners' => Owner::where(fn ($q) => $q->where('active', true)->orWhere('id', $deal->owner_id))->orderBy('name')->get(),
+            // What saving will really set: the deal's owner, or, for a person who may only own their own records, themselves.
+            'ownerShown' => $deal->owner_id ?? app(RecordVisibility::class)->defaultOwnerId(null),
         ];
     }
 }

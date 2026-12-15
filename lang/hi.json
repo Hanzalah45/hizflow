@@ -188,7 +188,6 @@
  ":name moved \":title\" from :from to :to.": ":name ने \":title\" को :from से :to पर बदला।",
  ":name moved a :kind from :from to :to.": ":name ने :kind को :from से :to पर बदला।",
  ":name now takes leads nobody else can.": ":name अब वे लीड लेता है जिन्हें कोई और नहीं ले सकता।",
- ":name planned a chase: 1 :kind reminder (:from to :to).": ":name ने चेज़ की योजना बनाई: 1 :kind रिमाइंडर (:from से :to तक)।",
  ":name planned a chase: :count :kind reminders (:from to :to).": ":name ने चेज़ की योजना बनाई: :count :kind रिमाइंडर (:from से :to तक)।",
  ":name planned a meeting \":title\" for :when (:minutes min).": ":name ने \":title\" मीटिंग :when के लिए तय की (:minutes मिनट)।",
  ":name put this person on the do-not-contact list.": ":name ने इस व्यक्ति को संपर्क-न-करें सूची में डाला।",
@@ -3854,5 +3853,9 @@
  "A note, call or meeting is saved as history. For a reminder, choose Task and set when it is due (:zone time).": "नोट, कॉल या मीटिंग इतिहास में सहेजी जाती है। रिमाइंडर के लिए टास्क चुनें और समय तय करें (:zone समय)।",
  "Leave it as Manual entry for a phone call or a walk-in.": "फ़ोन कॉल या खुद आने वाले के लिए मैनुअल एंट्री रहने दें।",
  "Manual entry": "मैनुअल एंट्री",
- "Write a note about this lead…": "इस लीड के बारे में नोट लिखें…"
+ "Write a note about this lead…": "इस लीड के बारे में नोट लिखें…",
+ ":name planned a chase: 1 :kind reminder (:on).": ":name ने चेज़ की योजना बनाई: 1 :kind रिमाइंडर (:on)।",
+ "This lead already belongs to :name.": "यह लीड पहले से :name की है।",
+ "This lead already has no owner.": "इस लीड का पहले से कोई मालिक नहीं है।",
+ "Show why": "कारण देखें"
 }

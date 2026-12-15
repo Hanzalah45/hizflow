@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Contact;
 use App\Models\Deal;
 use App\Models\Lead;
+use App\Models\Owner;
 use App\Models\PipelineStage;
 use App\Models\ScoringRule;
 use App\Models\User;
@@ -213,5 +214,16 @@ class UiRealUseTest extends TestCase
 
         $viewer = User::factory()->viewer()->create();
         $this->assertStringNotContainsString('draggable="true"', $this->actingAs($viewer)->get('/deals/board')->assertOk()->getContent(), 'a viewer cannot pick a card up');
+    }
+
+    public function test_the_deal_edit_form_shows_the_deal_owner_and_saving_keeps_it(): void
+    {
+        $this->aLead();
+        $deal = Deal::firstOrFail();
+        $owner = Owner::firstOrFail();
+        $deal->update(['owner_id' => $owner->id]);
+
+        $html = $this->actingAs($this->admin)->get("/deals/{$deal->uuid}/edit")->assertOk()->getContent();
+        $this->assertMatchesRegularExpression('/<option value="'.$owner->id.'"\s+selected/', $html, 'the owner is preselected');
     }
 }

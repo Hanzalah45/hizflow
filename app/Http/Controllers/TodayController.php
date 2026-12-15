@@ -15,6 +15,7 @@ use App\Support\WorkspaceTime;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 /**
@@ -83,7 +84,15 @@ class TodayController extends Controller
             'page' => $page,
             'filtering' => $filtering,
             'zone' => app(WorkspaceTime::class)->zone(),
-            'zoneLabel' => now(app(WorkspaceTime::class)->zone())->format('T (P)'),
+            'zoneLabel' => (function () {
+                // "PKT (UTC+05:00)" where the zone has a short name; otherwise the city ("Aden, UTC+03:00"), never the offset twice.
+                $zone = app(WorkspaceTime::class)->zone();
+                $now = now($zone);
+                $abbr = $now->format('T');
+                $city = str_replace('_', ' ', Str::afterLast($zone, '/'));
+
+                return preg_match('/^[A-Z]{2,5}$/', $abbr) ? $abbr.' (UTC'.$now->format('P').')' : $city.', UTC'.$now->format('P');
+            })(),
             'waitingTotal' => $waitingTotal,
             'matchTotal' => $page->total(),
             'owners' => Owner::orderBy('name')->get(),

@@ -188,7 +188,6 @@
  ":name moved \":title\" from :from to :to.": ":name hat \":title\" von :from auf :to verschoben.",
  ":name moved a :kind from :from to :to.": ":name hat eine Nachfassaktion (:kind) von :from auf :to verschoben.",
  ":name now takes leads nobody else can.": ":name übernimmt jetzt Leads, die sonst niemand übernehmen kann.",
- ":name planned a chase: 1 :kind reminder (:from to :to).": ":name hat eine Nachfassserie geplant: 1 Erinnerung (:kind) (:from bis :to).",
  ":name planned a chase: :count :kind reminders (:from to :to).": ":name hat eine Nachfassserie geplant: :count Erinnerungen (:kind) (:from bis :to).",
  ":name planned a meeting \":title\" for :when (:minutes min).": ":name hat einen Termin \":title\" für :when geplant (:minutes Min.).",
  ":name put this person on the do-not-contact list.": ":name hat diese Person auf die Do-not-contact-Liste gesetzt.",
@@ -3854,5 +3853,9 @@
  "A note, call or meeting is saved as history. For a reminder, choose Task and set when it is due (:zone time).": "Notiz, Anruf oder Termin werden als Verlauf gespeichert. Für eine Erinnerung wählen Sie Aufgabe und legen die Fälligkeit fest (Zeit :zone).",
  "Leave it as Manual entry for a phone call or a walk-in.": "Lassen Sie „Manuelle Eingabe“ für einen Anruf oder Laufkundschaft.",
  "Manual entry": "Manuelle Eingabe",
- "Write a note about this lead…": "Notiz zu diesem Lead schreiben…"
+ "Write a note about this lead…": "Notiz zu diesem Lead schreiben…",
+ ":name planned a chase: 1 :kind reminder (:on).": ":name hat eine Nachfassserie geplant: 1 Erinnerung (:kind) (:on).",
+ "This lead already belongs to :name.": "Dieser Lead gehört bereits :name.",
+ "This lead already has no owner.": "Dieser Lead hat bereits keinen Owner.",
+ "Show why": "Grund anzeigen"
 }

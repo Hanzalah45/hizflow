@@ -49,7 +49,7 @@ class PlanChase
                 $made[] = $this->schedule->handle($lead, $kind, $due, 'Chase '.($i + 1).' of '.count($days).'. It stops by itself if they reply.', $actor, ['chase_id' => $chase, 'stops_on_reply' => true]);
             }
             $lead->record('chase_planned', (count($made) === 1
-                ? Say::t(':name planned a chase: 1 :kind reminder (:from to :to).', ['name' => $actor->name, 'kind' => strtolower(self::KINDS[$kind]), 'from' => $this->time->show($made[0]->due_at, 'j M'), 'to' => $this->time->show(end($made)->due_at, 'j M')], words: ['kind'])
+                ? Say::t(':name planned a chase: 1 :kind reminder (:on).', ['name' => $actor->name, 'kind' => strtolower(self::KINDS[$kind]), 'on' => $this->time->show($made[0]->due_at, 'j M')], words: ['kind'])
                 : Say::t(':name planned a chase: :count :kind reminders (:from to :to).', ['name' => $actor->name, 'count' => count($made), 'kind' => strtolower(self::KINDS[$kind]), 'from' => $this->time->show($made[0]->due_at, 'j M'), 'to' => $this->time->show(end($made)->due_at, 'j M')], words: ['kind'])
             )->and(Say::t('It stops if the customer replies.')));
 

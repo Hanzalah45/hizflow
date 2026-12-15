@@ -695,3 +695,16 @@ Simran sent a screenshot of the edit page of the deal for Tranika Starks (stage 
 
 58. **Medium, to verify: the edit form shows Owner "Unassigned" although the deal has an owner.** In the live database that deal (id 11, workspace 5, last changed 21:05 PKT) has `owner_id` 17, which is Simran's own owner record. The form code (`crm/deals/form.blade.php` line 25) selects `old('owner_id', $deal->owner_id)`, and the controller list includes the deal's own owner, so it should show "Simran". Possible causes: old input kept from an earlier submit that failed validation, or the owner list on that page does not contain owner 17. If a person saves this form as shown, the owner is cleared without warning. Please reproduce on the Deals edit page with a deal that has an owner, and check that "Save deal" never clears an owner the person did not change.
 59. **Low: the "Reason for losing" box is shown on a deal that is not lost.** The page says "Only saved when the stage is a Lost stage." Show the box only when a Lost stage is chosen.
+
+## Fixing chat, parts 13 to 15 (15 Dec 2026)
+- 54: the Today column scrolls as a whole and the waiting list keeps at least 340 px; the "Some alerts cannot reach anyone yet" notice is one line until opened. Measured list height: 413 px at 1536x730, 451 px at 1366x768, 340 px at 1229x584 (1536x730 at 125%).
+- 55: the Add new menu is 176 px wide and opens from the button's right edge, fully inside the sidebar (left 8 px, right 184 px).
+- 56: the whole sidebar scrolls instead of the inner menu box, so Today, Leads, Pipeline and Inbox are always the first thing in it (checked visible at all three sizes).
+- 57: the workspace time reads "PKT (UTC+05:00)" or, with no short name, "Aden, UTC+03:00".
+- 58: reproduced the form with an owned deal: the owner is preselected (test added). Simran's deal most likely had no owner before 21:05: for a person who may only own their own records, saving with "Unassigned" sets their own owner. The form now preselects that owner, so it shows what saving will do.
+- 59: "Reason for losing" shows only while a Lost stage is chosen.
+- 50: choosing the owner a lead already has saves nothing, writes no history and says "This lead already belongs to X."
+- 51: the history line reads "Moved from X to Y by Areeb Malik." (one full stop).
+- 52: a one-reminder chase shows one date: "(16 Dec)".
+- 53 / 40: the data migration that moves real work off sample owners now logs every row in `sample_owner_moves`, and `down()` puts each row back exactly (tested both ways).
+- 23: out of scope are text links inside sentences, table cells and labels. Buttons, toggles, menu items and form controls are in scope.

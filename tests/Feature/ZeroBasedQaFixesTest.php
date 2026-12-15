@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Actions\Leads\MarkLeadSpam;
 use App\Actions\Leads\ReassignLead;
 use App\Actions\Leads\ReopenLead;
+use App\Exceptions\RuleViolation;
 use App\Models\AuditLog;
 use App\Models\Contact;
 use App\Models\CrmSyncAttempt;
@@ -90,9 +91,15 @@ class ZeroBasedQaFixesTest extends TestCase
         $admin = User::factory()->admin()->create();
         $lead = $this->lead(['owner_id' => $a->id, 'sla_status' => 'breached', 'first_response_due_at' => now()->subHour(), 'escalation_level' => 1]);
 
-        app(ReassignLead::class)->handle($lead->refresh(), $a, $admin);
+        try {
+            app(ReassignLead::class)->handle($lead->refresh(), $a, $admin);
+            $this->fail('choosing the owner it already has is refused');
+        } catch (RuleViolation $e) {
+            $this->assertSame('This lead already belongs to Anna A.', $e->getMessage());
+        }
         $lead->refresh();
         $this->assertSame('breached', $lead->sla_status, 'the same owner again changes nothing');
+        $this->assertSame(0, $lead->events()->where('type', 'reassigned')->count(), 'and writes no history');
         $this->assertTrue($lead->first_response_due_at->isPast());
 
         app(ReassignLead::class)->handle($lead, $b, $admin);

@@ -48,7 +48,7 @@
 @section('content')
 <div x-data="today" data-today-root data-rows='@json($rows)' class="flex min-h-0 flex-1">
     <p class="sr-only" role="status" aria-live="polite" x-text="announce"></p>
-    <div class="flex min-w-0 flex-1 flex-col">
+    <div class="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto">
         <header class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 pt-6 pb-5 md:px-8">
             <div class="min-w-0">
                 <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">
@@ -111,11 +111,15 @@
             </div>
         @endif
         @if ($alertProblems !== [])
-            <div class="mx-5 mb-3 grid gap-0.5 rounded-xl bg-warn-soft px-4 py-2 text-[13px] text-warn md:mx-8" role="status">
+            {{-- One line until opened, so the list of waiting leads keeps its room on a laptop screen. --}}
+            <details class="mx-5 mb-3 rounded-xl bg-warn-soft px-4 py-2 text-[13px] text-warn md:mx-8" role="status">
+                <summary class="cursor-pointer"><b class="font-medium">{{ __('Some alerts cannot reach anyone yet.') }}</b> {{ __('Show why') }}</summary>
+                <div class="mt-1 grid gap-0.5">
                 @foreach ($alertProblems as $problem)
-                    <p>@if ($loop->first)<b class="font-medium">{{ __('Some alerts cannot reach anyone yet.') }}</b> @endif{{ $problem['text'] }} <a href="{{ $problem['href'] }}" class="font-medium underline">{{ $problem['link'] }}</a></p>
+                    <p>{{ $problem['text'] }} <a href="{{ $problem['href'] }}" class="font-medium underline">{{ $problem['link'] }}</a></p>
                 @endforeach
-            </div>
+                </div>
+            </details>
         @endif
 
         <div x-show="hasNotice" x-cloak class="mx-5 mb-3 flex items-center gap-3 rounded-xl bg-warn-soft px-4 py-2.5 text-[13px] text-warn md:mx-8" role="status"><span class="flex-1" x-text="notice"></span><button type="button" @click="dismissNotice" class="font-medium underline">{{ __('Dismiss') }}</button></div>
@@ -144,7 +148,7 @@
             <div class="hidden w-full text-[12.5px] text-ink-3 md:block md:text-end xl:ms-auto xl:w-auto"><span x-show="failed" x-cloak class="text-warn">{{ __('Could not update. Trying again.') }} </span><span>{{ __('Live · updated :time', ['time' => now(app(\App\Support\WorkspaceTime::class)->zone())->format('g:i:s A')]) }}</span></div>
         </div>
 
-        <div data-today-list class="min-h-0 flex-1 overflow-y-auto pb-6">
+        <div data-today-list class="min-h-[340px] flex-1 overflow-y-auto pb-6">
             @if ($queue->isEmpty())
                 <div class="max-w-md px-5 py-10 md:px-8">
                     <p class="text-[15px] font-medium">{{ $filtering ? 'Nothing matches.' : 'Nothing is waiting.' }}</p>

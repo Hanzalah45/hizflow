@@ -18,13 +18,13 @@
     <x-ui.f-select name="stage_id" label="{{ __('Stage') }}" :hint="$deal->exists ? 'Moving a deal to Won or Lost closes it. A deal stays in its own pipeline.' : ($pipelines->count() > 1 ? 'Choosing a stage also chooses the pipeline. A new deal starts in the first open stage of the pipeline you came from unless you choose another.' : 'A new deal starts in the first open stage unless you choose another.')">
         @foreach ($pipelines as $p)
             @if ($pipelines->count() > 1)<optgroup label="{{ $p->name }}">@endif
-            @foreach ($p->stages as $s)<option value="{{ $s->id }}" @selected((string) old('stage_id', $deal->stage_id ?? $pipeline->stages->firstWhere('kind', 'open')?->id) === (string) $s->id)>{{ $s->name }}</option>@endforeach
+            @foreach ($p->stages as $s)<option value="{{ $s->id }}" data-kind="{{ $s->kind }}" @selected((string) old('stage_id', $deal->stage_id ?? $pipeline->stages->firstWhere('kind', 'open')?->id) === (string) $s->id)>{{ $s->name }}</option>@endforeach
             @if ($pipelines->count() > 1)</optgroup>@endif
         @endforeach
     </x-ui.f-select>
-    <x-ui.f-select name="owner_id" label="{{ __('Owner') }}"><option value="">{{ __('Unassigned') }}</option>@foreach ($owners as $o)<option value="{{ $o->id }}" @selected((string) old('owner_id', $deal->owner_id) === (string) $o->id)>{{ $o->name }}</option>@endforeach</x-ui.f-select>
+    <x-ui.f-select name="owner_id" label="{{ __('Owner') }}"><option value="">{{ __('Unassigned') }}</option>@foreach ($owners as $o)<option value="{{ $o->id }}" @selected((string) old('owner_id', $ownerShown ?? $deal->owner_id) === (string) $o->id)>{{ $o->name }}</option>@endforeach</x-ui.f-select>
     <x-ui.lookup name="contact_id" label="{{ __('Contact') }}" kind="contacts" :value="$deal->contact_id" :text="$deal->contact?->fullName()" placeholder="{{ __('Search name, email or phone') }}"/>
     <x-ui.lookup name="company_id" label="{{ __('Company') }}" kind="companies" :value="$deal->company_id" :text="$deal->company?->name" placeholder="{{ __('Search name or web domain') }}"/>
-    @if ($deal->exists)<x-ui.f-input name="lost_reason" label="{{ __('Reason for losing') }}" :value="$deal->lost_reason" wide maxlength="190" hint="{{ __('Only saved when the stage is a Lost stage.') }}"/>@endif
+    @if ($deal->exists)<div data-lost-box class="sm:col-span-2" @if (! in_array((string) old('stage_id', $deal->stage_id), $pipeline->stages->where('kind', 'lost')->pluck('id')->map(fn ($i) => (string) $i)->all(), true)) hidden @endif><x-ui.f-input name="lost_reason" label="{{ __('Reason for losing') }}" :value="$deal->lost_reason" wide maxlength="190" hint="{{ __('Only saved when the stage is a Lost stage.') }}"/></div>@endif
 </x-ui.form-page>
 @endsection

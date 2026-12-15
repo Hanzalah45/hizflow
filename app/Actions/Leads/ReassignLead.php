@@ -2,6 +2,7 @@
 
 namespace App\Actions\Leads;
 
+use App\Exceptions\RuleViolation;
 use App\Models\AuditLog;
 use App\Models\Contact;
 use App\Models\Deal;
@@ -28,6 +29,13 @@ class ReassignLead
     public function handle(Lead $lead, ?Owner $owner, User $actor, ?string $reason = null): bool
     {
         $previous = $lead->owner;
+        // Choosing the owner the lead already has changes nothing, so nothing is saved or written to its history.
+        if ($owner === null && $lead->owner_id === null) {
+            return true;
+        }
+        if ($owner !== null && (int) $lead->owner_id === $owner->id) {
+            throw RuleViolation::because(__('This lead already belongs to :name.', ['name' => $owner->name]));
+        }
         $lead->update(['owner_id' => $owner?->id]);
         $reason = filled($reason) ? trim((string) $reason) : null;
         $from = $previous?->name ?? 'nobody';
