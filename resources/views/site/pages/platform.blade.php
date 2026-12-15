@@ -168,7 +168,7 @@
             <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span><h3>{{ __('Audit log') }}</h3><p>{{ __('Sign-ins, invitations, role changes and removals, with who and when.') }}</p></li>
         </ul>
 
-        <div class="feature-article fsec pv-reveal" id="billing" style="margin-top:clamp(3rem,6vw,4.5rem);background:#fff;border:1px solid var(--line)">
+        <div class="feature-article fsec pv-reveal" id="billing" style="margin-top:clamp(3rem,6vw,4.5rem);background:var(--card-on-tint, #fff);border:1px solid var(--line)">
             <div>
                 <p class="label">{{ __('Plans and limits') }}</p>
                 <h2 style="margin-top:0.875rem">{{ __('Limits the system enforces') }}</h2>

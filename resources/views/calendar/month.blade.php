@@ -26,8 +26,8 @@
     @if ($capped)<p class="mx-5 mb-3 max-w-2xl rounded-xl bg-warn-soft px-4 py-2.5 text-[13px] text-warn md:mx-8" role="note">This month has more than {{ number_format(\App\Http\Controllers\MonthCalendarController::MAX_ITEMS) }} items, so some are not shown here. The Meetings and Follow-ups lists show everything.</p>@endif
 
     <div class="border-t border-line px-2 py-3 md:px-8">
-        <div class="grid grid-cols-7 gap-px overflow-hidden rounded-2xl border border-line bg-line" role="grid" aria-label="{{ $month->format('F Y') }}">
-            @foreach ($weekdays as $d)<div role="columnheader" class="bg-surface-2 px-2 py-2 text-center text-[11.5px] font-medium text-ink-3">{{ $d }}</div>@endforeach
+        <div class="grid grid-cols-7 gap-px overflow-hidden rounded-2xl border border-line bg-line" aria-label="{{ $month->format('F Y') }}">
+            @foreach ($weekdays as $d)<div aria-hidden="true" class="bg-surface-2 px-2 py-2 text-center text-[11.5px] font-medium text-ink-3">{{ $d }}</div>@endforeach
             @for ($day = $gridStart->copy(); $day->lte($gridEnd); $day->addDay())
                 @php
                     $key = $day->toDateString();
@@ -36,7 +36,7 @@
                     $isToday = $day->isSameDay($today);
                     $isPicked = $key === $selectedKey;
                 @endphp
-                <a role="gridcell" href="{{ route('calendar.month', ['month' => $month->format('Y-m'), 'day' => $key]) }}" aria-label="{{ $day->format('j F') }}, {{ count($items) }} {{ count($items) === 1 ? 'item' : 'items' }}" @if ($isPicked) aria-current="date" @endif
+                <a href="{{ route('calendar.month', ['month' => $month->format('Y-m'), 'day' => $key]) }}" aria-label="{{ $day->format('j F') }}, {{ count($items) }} {{ count($items) === 1 ? 'item' : 'items' }}" @if ($isPicked) aria-current="date" @endif
                    class="flex min-h-[4.5rem] flex-col gap-1 p-1.5 transition hover:bg-surface-2 md:min-h-[7rem] md:p-2 {{ $inMonth ? 'bg-surface' : 'bg-surface-2' }} {{ $isPicked ? 'outline outline-2 -outline-offset-2 outline-[var(--accent)]' : '' }}">
                     <span class="grid size-6 place-items-center rounded-full text-[12.5px] font-medium {{ $isToday ? 'bg-accent text-accent-ink' : ($inMonth ? 'text-ink' : 'text-ink-3') }}">{{ $day->day }}</span>
                     @foreach (array_slice($items, 0, 3) as $it)

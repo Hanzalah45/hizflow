@@ -60,7 +60,7 @@
     {{-- Sidebar on the canvas colour (Close style); the working sheet is joined to it on the right. --}}
     <aside class="nav-aside hidden md:flex w-[232px] min-h-0 shrink-0 flex-col px-3 pt-4 pb-3" aria-label="{{ __('Main') }}">
         <div class="flex shrink-0 items-center justify-between ps-2 pb-4">
-            <a href="{{ route('today') }}" class="flex items-center">
+            <a href="{{ route('today') }}" class="flex items-center" aria-label="{{ __('HizFlow home') }}">
                 <img src="{{ asset('brand/hizflow-logo-clear.svg') }}" alt="{{ __('HizFlow') }}" class="h-[22px] w-auto max-w-none shrink-0 dark:hidden"><img src="{{ asset('brand/hizflow-logo-clear-reversed.svg') }}" alt="" class="hidden h-[22px] w-auto max-w-none shrink-0 dark:block">
             </a>
             <div class="flex items-center gap-1">

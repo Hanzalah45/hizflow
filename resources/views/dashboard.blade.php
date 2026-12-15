@@ -15,7 +15,7 @@
     <header class="flex shrink-0 flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 pt-6 pb-4 md:px-8">
         <div class="min-w-0">
             <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Dashboard') }}</h1>
-            <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('What came in over the last 14 days, where it went, and what needs a person. For the day\'s work, open') }} <a href="{{ route('today') }}" class="text-accent hover:underline">{{ __('Today') }}</a>.</p>
+            <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('What came in over the last 14 days, where it went, and what needs a person. For the day\'s work, open') }} <a href="{{ route('today') }}" class="text-accent underline underline-offset-2">{{ __('Today') }}</a>.</p>
         </div>
         <div class="flex flex-wrap gap-2"><a href="{{ route('leads.list', ['status' => 'attention']) }}" class="{{ $link }}">Needs attention</a><a href="{{ route('reports.sources') }}" class="{{ $link }}">{{ __('Source report') }}</a><a href="{{ route('sources.index') }}" class="{{ $link }}">{{ __('Lead sources') }}</a></div>
     </header>

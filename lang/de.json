@@ -3643,5 +3643,6 @@
  "password": "Passwort",
  "code": "Code",
  "current password": "aktuelles Passwort",
- "new password": "neues Passwort"
+ "new password": "neues Passwort",
+ "HizFlow home": "HizFlow Startseite"
 }

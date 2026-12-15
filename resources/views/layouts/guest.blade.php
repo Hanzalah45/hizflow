@@ -18,7 +18,7 @@
 {{-- Sign-in and sign-up: the form on white on the left, the real product on the dark brand green on the right (wide screens only). --}}
 <main class="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
     <section class="flex min-h-dvh flex-col bg-surface px-5 py-8 sm:px-10">
-        <a href="{{ url('/') }}" class="mx-auto mb-6 flex w-full max-w-[400px] items-center">
+        <a href="{{ url('/') }}" class="mx-auto mb-6 flex w-full max-w-[400px] items-center" aria-label="{{ __('HizFlow home') }}">
             <img src="{{ asset('brand/hizflow-logo-clear.svg') }}" alt="{{ __('HizFlow') }}" class="h-7 w-auto max-w-none shrink-0 dark:hidden"><img src="{{ asset('brand/hizflow-logo-clear-reversed.svg') }}" alt="" class="hidden h-7 w-auto max-w-none shrink-0 dark:block">
         </a>
         <div class="mx-auto my-auto w-full max-w-[400px] py-10">

@@ -164,7 +164,7 @@
             <ul role="list">
                 @foreach ($rows as $r)
                 <li class="rise" style="--i: {{ $loop->index }}">
-                    <div x-data="leadRow" data-id="{{ $r['id'] }}" data-due="{{ $r['due'] }}" data-zone="{{ $r['zone'] }}" @click="pick" @keydown.enter="pick" tabindex="0" role="button"
+                    <div x-data="leadRow" data-id="{{ $r['id'] }}" data-due="{{ $r['due'] }}" data-zone="{{ $r['zone'] }}" @click="pick"
                          :class="rowClass"
                          class="group relative flex min-h-[60px] cursor-pointer items-center gap-3 border-b border-line px-5 py-2.5 transition-colors md:gap-4 md:px-8">
                         <span :class="railClass"></span>
