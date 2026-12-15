@@ -2,6 +2,7 @@
 
 namespace App\Exceptions;
 
+use App\Http\Api\ApiError;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -39,7 +40,7 @@ class RuleViolation extends RuntimeException
         if ($request->attributes->get('api')) {
             $limit = $this instanceof LimitReached;
 
-            return \App\Http\Api\ApiError::response($limit ? 402 : 422, $limit ? 'limit_reached' : 'refused', $this->getMessage(), $this->field ? [$this->field => [$this->getMessage()]] : []);
+            return ApiError::response($limit ? 402 : 422, $limit ? 'limit_reached' : 'refused', $this->getMessage(), $this->field ? [$this->field => [$this->getMessage()]] : []);
         }
         if ($request->expectsJson()) {
             return response()->json(['message' => $this->getMessage()], 422);

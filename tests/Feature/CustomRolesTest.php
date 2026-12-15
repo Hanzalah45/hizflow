@@ -3,15 +3,19 @@
 namespace Tests\Feature;
 
 use App\Models\AuditLog;
+use App\Models\CallRecord;
 use App\Models\CustomRole;
 use App\Models\Lead;
 use App\Models\Owner;
 use App\Models\Setting;
+use App\Models\Team;
 use App\Models\User;
 use App\Models\WorkspaceUser;
 use App\Support\Access;
+use App\Support\CurrentWorkspace;
 use App\Support\Permissions;
 use App\Support\RecordVisibility;
+use App\Support\Roles;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
@@ -24,9 +28,13 @@ class CustomRolesTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $admin;
+
     private Owner $ownerAna;
+
     private Owner $ownerBen;
+
     private Lead $leadAna;
+
     private Lead $leadBen;
 
     protected function setUp(): void
@@ -220,7 +228,7 @@ class CustomRolesTest extends TestCase
         $role = $this->role('manager');
         $user = $this->give($this->person('agent'), $role);
 
-        app(\App\Support\CurrentWorkspace::class)->require()->addMember($user, 'member');
+        app(CurrentWorkspace::class)->require()->addMember($user, 'member');
 
         $this->assertNull(WorkspaceUser::where('user_id', $user->id)->value('custom_role_id'));
     }
@@ -248,7 +256,7 @@ class CustomRolesTest extends TestCase
 
     public function test_the_team_scope_shows_the_persons_team(): void
     {
-        $team = \App\Models\Team::create(['name' => 'North']);
+        $team = Team::create(['name' => 'North']);
         $this->ownerAna->update(['team_id' => $team->id]);
         $this->ownerBen->update(['team_id' => $team->id]);
         $ana = $this->person('agent', $this->ownerAna);
@@ -341,7 +349,7 @@ class CustomRolesTest extends TestCase
 
     public function test_a_manager_role_limited_to_own_leads_sees_only_the_calls_of_those_leads(): void
     {
-        $call = fn (Lead $lead, ?int $leadId = null) => \App\Models\CallRecord::create(['uuid' => (string) Str::uuid(), 'provider' => 'zoom', 'provider_call_id' => 'c'.Str::random(6), 'direction' => 'inbound', 'status' => 'ended',
+        $call = fn (Lead $lead, ?int $leadId = null) => CallRecord::create(['uuid' => (string) Str::uuid(), 'provider' => 'zoom', 'provider_call_id' => 'c'.Str::random(6), 'direction' => 'inbound', 'status' => 'ended',
             'from_number' => '+442071234567', 'to_number' => '+442079999999', 'match_state' => $leadId ? 'matched' : 'none', 'lead_id' => $leadId, 'started_at' => now()->subMinutes(5)]);
         $mine = $call($this->leadAna, $this->leadAna->id);
         $theirs = $call($this->leadBen, $this->leadBen->id);
@@ -349,13 +357,13 @@ class CustomRolesTest extends TestCase
 
         $plain = $this->person('manager', $this->ownerAna);
         $this->actingAs($plain);
-        $this->assertSame(3, \App\Models\CallRecord::visible()->count(), 'a plain manager still sees every call');
+        $this->assertSame(3, CallRecord::visible()->count(), 'a plain manager still sees every call');
 
         $limited = $this->give($this->person('manager', $this->owner('Cy Agent')), $this->role('manager', ['scope' => 'own']));
         $this->ownerAna->update(['user_id' => $limited->id]);
         app(RecordVisibility::class)->flush();
         $this->actingAs($limited);
-        $ids = \App\Models\CallRecord::visible()->pluck('id')->all();
+        $ids = CallRecord::visible()->pluck('id')->all();
 
         $this->assertSame([$mine->id], $ids);
         $this->assertNotContains($theirs->id, $ids);
@@ -364,7 +372,7 @@ class CustomRolesTest extends TestCase
 
     public function test_the_top_role_is_called_account_owner_so_it_is_never_mixed_up_with_a_lead_owner(): void
     {
-        $this->assertSame(['Account owner', 'Admin', 'Manager', 'Member', 'Viewer', ''], array_map(fn ($r) => \App\Support\Roles::label($r), ['owner', 'admin', 'manager', 'member', 'viewer', null]));
+        $this->assertSame(['Account owner', 'Admin', 'Manager', 'Member', 'Viewer', ''], array_map(fn ($r) => Roles::label($r), ['owner', 'admin', 'manager', 'member', 'viewer', null]));
 
         $owner = User::factory()->create();
         $this->workspace->addMember($owner, 'owner');

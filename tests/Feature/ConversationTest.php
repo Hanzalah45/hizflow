@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Actions\Leads\SendLeadEmail;
+use App\Models\FollowUp;
 use App\Models\Lead;
 use App\Models\Message;
 use App\Models\OutboxMessage;
@@ -10,8 +12,10 @@ use App\Services\Messaging\ConversationService;
 use App\Services\Messaging\MessageChannel;
 use App\Services\Messaging\SimulatedChannel;
 use App\Services\Messaging\WhatsAppCloudChannel;
+use App\Services\Messaging\WhatsAppConnection;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\Factory;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Tests\Support\SetsUpHizFlow;
@@ -125,13 +129,13 @@ class ConversationTest extends TestCase
     public function test_a_plain_stop_withdraws_consent_cancels_reminders_and_stops_all_messages(): void
     {
         $lead = $this->lead();
-        $followUp = \App\Models\FollowUp::create(['lead_id' => $lead->id, 'kind' => 'call', 'due_at' => now()->addDay(), 'status' => 'open']);
+        $followUp = FollowUp::create(['lead_id' => $lead->id, 'kind' => 'call', 'due_at' => now()->addDay(), 'status' => 'open']);
 
         foreach (['STOP', ' stop. ', 'Unsubscribe!', 'STOP ALL'] as $word) {
-            $this->assertTrue(\App\Services\Messaging\ConversationService::isOptOut($word), $word);
+            $this->assertTrue(ConversationService::isOptOut($word), $word);
         }
         foreach (['please do not stop calling', 'I cannot stop by today', 'Stopping by at 5', 'what is the cancel fee?', ''] as $text) {
-            $this->assertFalse(\App\Services\Messaging\ConversationService::isOptOut($text), $text);
+            $this->assertFalse(ConversationService::isOptOut($text), $text);
         }
 
         $this->conversation()->recordInbound($lead, 'STOP');
@@ -141,12 +145,13 @@ class ConversationTest extends TestCase
         $this->assertSame('cancelled', $followUp->fresh()->status);
         $this->assertContains('opted_out', $lead->events->pluck('type')->all());
         $this->assertFalse($this->conversation()->canMessage($lead), 'nothing more may be sent');
-        $this->assertFalse(\App\Actions\Leads\SendLeadEmail::canEmail($lead));
+        $this->assertFalse(SendLeadEmail::canEmail($lead));
     }
 
     public function test_a_message_that_failed_to_send_does_not_count_as_contact(): void
     {
-        $this->app->bind(MessageChannel::class, fn () => new class implements MessageChannel {
+        $this->app->bind(MessageChannel::class, fn () => new class implements MessageChannel
+        {
             public function send(Lead $lead, string $body, string $kind): array
             {
                 return ['status' => 'failed', 'external_id' => null, 'error' => 'Number not on WhatsApp'];
@@ -230,7 +235,7 @@ class ConversationTest extends TestCase
         $this->assertSame('failed', $refused['status']);
         $this->assertStringContainsString('Recipient phone number not in allowed list', $refused['error']);
 
-        Http::swap(new \Illuminate\Http\Client\Factory());
+        Http::swap(new Factory);
         Http::fake(fn () => throw new ConnectionException('timeout'));
         $this->assertStringContainsString('Could not reach WhatsApp', $this->cloud()->send($lead, 'x', 'manual')['error']);
 
@@ -247,7 +252,7 @@ class ConversationTest extends TestCase
         $this->assertInstanceOf(SimulatedChannel::class, app(MessageChannel::class));
 
         config(['hizflow.public_demo' => false]);
-        \App\Services\Messaging\WhatsAppConnection::disconnect();
+        WhatsAppConnection::disconnect();
         $this->assertInstanceOf(SimulatedChannel::class, app(MessageChannel::class), 'Cloud without credentials stays simulated');
     }
 

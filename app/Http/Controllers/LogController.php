@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\OutboxMessage;
 use App\Models\WebhookDelivery;
+use App\Support\Paging;
+use App\Support\RecordVisibility;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -24,7 +26,7 @@ class LogController extends Controller
         }
 
         return view('logs.deliveries', [
-            'deliveries' => \App\Support\Paging::guard($q->orderByDesc('created_at')->orderByDesc('id')->paginate(\App\Support\Paging::size())->withQueryString()),
+            'deliveries' => Paging::guard($q->orderByDesc('created_at')->orderByDesc('id')->paginate(Paging::size())->withQueryString()),
             'accepted' => WebhookDelivery::where('http_status', '<', 400)->count(),
             'rejected' => WebhookDelivery::where('http_status', '>=', 400)->count(),
         ]);
@@ -38,12 +40,12 @@ class LogController extends Controller
             $q->where('channel', $channel);
         }
 
-        return view('logs.outbox', ['messages' => \App\Support\Paging::guard($q->orderByDesc('created_at')->orderByDesc('id')->paginate(\App\Support\Paging::size())->withQueryString())]);
+        return view('logs.outbox', ['messages' => Paging::guard($q->orderByDesc('created_at')->orderByDesc('id')->paginate(Paging::size())->withQueryString())]);
     }
 
     /** These logs name leads and quote their messages, so a member who sees only their own leads may not read them. */
     private function denyWhenRestricted(): void
     {
-        abort_if(app(\App\Support\RecordVisibility::class)->restricted(), 403, 'Ask a manager or an admin to look this up.');
+        abort_if(app(RecordVisibility::class)->restricted(), 403, 'Ask a manager or an admin to look this up.');
     }
 }

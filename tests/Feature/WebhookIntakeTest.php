@@ -3,8 +3,12 @@
 namespace Tests\Feature;
 
 use App\Models\Lead;
+use App\Models\MockCrmContact;
+use App\Models\OutboxMessage;
 use App\Models\WebhookDelivery;
+use App\Services\Webhooks\SignatureVerifier;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -44,11 +48,11 @@ class WebhookIntakeTest extends TestCase
         $ts = time();
         $this->webhook($src, $this->goodLead(), timestamp: $ts)->assertCreated();
         $this->webhook($src, $this->goodLead(), timestamp: $ts)->assertOk()->assertJsonPath('replay', true);
-        $this->assertSame(1, \App\Models\Lead::count());
+        $this->assertSame(1, Lead::count());
 
         // A new submission (new time, so a new signature) is still taken.
         $this->webhook($src, $this->goodLead(['email' => 'second@example.test', 'phone' => '+44 20 7946 0999']), timestamp: $ts + 1)->assertCreated();
-        $this->assertSame(2, \App\Models\Lead::count());
+        $this->assertSame(2, Lead::count());
     }
 
     public function test_a_wrong_signature_is_rejected_and_nothing_is_stored(): void
@@ -87,7 +91,7 @@ class WebhookIntakeTest extends TestCase
         $signed = json_encode($this->goodLead());
         $tampered = json_encode($this->goodLead(['email' => 'attacker@evil.example']));
 
-        $signature = app(\App\Services\Webhooks\SignatureVerifier::class)->sign($this->secret, $signed);
+        $signature = app(SignatureVerifier::class)->sign($this->secret, $signed);
         $this->call('POST', "/api/v1/webhooks/{$source->slug}", [], [], [], $this->transformHeadersToServerVars([
             'CONTENT_TYPE' => 'application/json', 'HTTP_X_HIZFLOW_SIGNATURE' => $signature,
         ]), $tampered)->assertUnauthorized();
@@ -142,7 +146,7 @@ class WebhookIntakeTest extends TestCase
         $this->assertSame($first->json('id'), $second->json('id'));
         $this->assertTrue($second->json('replay'));
         $this->assertSame(1, Lead::count());
-        $this->assertSame(1, \App\Models\MockCrmContact::count());
+        $this->assertSame(1, MockCrmContact::count());
         $this->assertDatabaseHas('webhook_deliveries', ['outcome' => 'duplicate_delivery']);
     }
 
@@ -169,7 +173,7 @@ class WebhookIntakeTest extends TestCase
         $copy = Lead::orderByDesc('id')->first();
         $this->assertSame($original->id, $copy->duplicate_of_id);
         $this->assertNull($copy->crm_contact_id);
-        $this->assertSame(1, \App\Models\MockCrmContact::count());
+        $this->assertSame(1, MockCrmContact::count());
         $this->assertContains('duplicate_seen', $original->events->pluck('type')->all());
     }
 
@@ -189,8 +193,8 @@ class WebhookIntakeTest extends TestCase
         $this->webhook($source, ['email' => 'bot@seo-boost.example', 'message' => 'Cheap backlinks, click here'])->assertCreated()->assertJsonPath('status', 'spam')->assertJsonPath('tier', 'spam');
         $this->webhook($source, ['email' => 'bot2@x.example', 'website' => 'http://bot.example'])->assertJsonPath('status', 'spam');
 
-        $this->assertSame(0, \App\Models\MockCrmContact::count());
-        $this->assertSame(0, \App\Models\OutboxMessage::count());
+        $this->assertSame(0, MockCrmContact::count());
+        $this->assertSame(0, OutboxMessage::count());
     }
 
     public function test_a_lead_without_consent_is_held_not_routed_or_sent(): void
@@ -202,7 +206,7 @@ class WebhookIntakeTest extends TestCase
 
         $lead = Lead::firstOrFail();
         $this->assertNull($lead->owner_id);
-        $this->assertSame(0, \App\Models\MockCrmContact::count());
+        $this->assertSame(0, MockCrmContact::count());
     }
 
     public function test_a_lead_with_no_owner_available_is_stored_unassigned_but_still_synced(): void
@@ -237,7 +241,7 @@ class WebhookIntakeTest extends TestCase
     {
         $source = $this->source();
 
-        $this->assertStringNotContainsString($this->secret, (string) \Illuminate\Support\Facades\DB::table('lead_sources')->value('secret'));
+        $this->assertStringNotContainsString($this->secret, (string) DB::table('lead_sources')->value('secret'));
         $this->assertSame($this->secret, $source->fresh()->secret());
     }
 }

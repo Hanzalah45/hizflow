@@ -3,13 +3,21 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Leads\SendLeadEmail;
+use App\Models\AuditLog;
+use App\Models\OutboxMessage;
+use App\Models\Owner;
+use App\Models\Setting;
 use App\Services\Engage\AlertPlan;
 use App\Services\Engage\EngageSettings;
+use App\Services\Messaging\WhatsAppConnection;
 use App\Services\Notifications\SlackConnection;
 use App\Support\CurrentWorkspace;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 /** Who is told, and where, when a lead arrives and when nobody answers it. Everyone can read it; only admins can change it. */
@@ -31,11 +39,11 @@ class AlertSettingsController extends Controller
 
         return view('alerts.edit', [
             'events' => AlertPlan::TITLES, 'plans' => $plans, 'summaries' => $summaries, 'members' => $members, 'handlers' => $handlers,
-            'reassign' => $reassign, 'manager' => $settings->managerEmail(), 'digest' => (bool) ((int) (\App\Models\Setting::get('digest.enabled') ?? 1)),
+            'reassign' => $reassign, 'manager' => $settings->managerEmail(), 'digest' => (bool) ((int) (Setting::get('digest.enabled') ?? 1)),
             'slackOn' => SlackConnection::isConnected(), 'emailOn' => SendLeadEmail::delivers(),
-            'waReady' => \App\Services\Messaging\WhatsAppConnection::alertsReady(),
-            'waPlan' => \App\Services\Messaging\WhatsAppConnection::planAllows(),
-            'problems' => $this->problems($plans, $members, \App\Models\Owner::where('active', true)->pluck('id')->all(), $settings->managerEmail()),
+            'waReady' => WhatsAppConnection::alertsReady(),
+            'waPlan' => WhatsAppConnection::planAllows(),
+            'problems' => $this->problems($plans, $members, Owner::where('active', true)->pluck('id')->all(), $settings->managerEmail()),
             'recent' => $this->recent(),
         ]);
     }
@@ -46,7 +54,7 @@ class AlertSettingsController extends Controller
      *
      * @return list<string>
      */
-    private function problems(array $plans, \Illuminate\Support\Collection $members, array $activeOwnerIds, string $manager): array
+    private function problems(array $plans, Collection $members, array $activeOwnerIds, string $manager): array
     {
         $out = [];
         $managerOk = (bool) filter_var($manager, FILTER_VALIDATE_EMAIL);
@@ -70,7 +78,7 @@ class AlertSettingsController extends Controller
     /** What happened to the alerts of the last 24 hours, by outcome, so a page of settings is never the only evidence. @return array<string,int> */
     private function recent(): array
     {
-        $rows = \App\Models\OutboxMessage::where('created_at', '>=', now()->subDay())->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
+        $rows = OutboxMessage::where('created_at', '>=', now()->subDay())->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
 
         return ['sent' => (int) ($rows['sent'] ?? 0), 'pending' => (int) ($rows['pending'] ?? 0), 'skipped' => (int) ($rows['skipped'] ?? 0), 'failed' => (int) ($rows['failed'] ?? 0)];
     }
@@ -101,12 +109,12 @@ class AlertSettingsController extends Controller
             $anyone = $request->boolean("{$event}.assignee") || $request->boolean("{$event}.previous") || $request->boolean("{$event}.manager")
                 || (array) $request->input("{$event}.users", []) !== [] || (array) $request->input("{$event}.owners", []) !== [] || $request->input("{$event}.slack") !== 'off';
             if (! $anyone) {
-                throw \Illuminate\Validation\ValidationException::withMessages(["{$event}.assignee" => ($event === 'missed_first' ? 'Step 2' : 'Step 3').' has to tell somebody or post to Slack. Otherwise a lead nobody answered would go unnoticed.']);
+                throw ValidationException::withMessages(["{$event}.assignee" => ($event === 'missed_first' ? 'Step 2' : 'Step 3').' has to tell somebody or post to Slack. Otherwise a lead nobody answered would go unnoticed.']);
             }
         }
 
         // All three steps and the reassign switch are saved together or not at all.
-        \Illuminate\Support\Facades\DB::transaction(function () use ($request, $alerts, $settings) {
+        DB::transaction(function () use ($request, $alerts, $settings) {
             foreach (AlertPlan::EVENTS as $event) {
                 $alerts->save($event, [
                     'assignee' => $request->boolean("{$event}.assignee"), 'previous' => $request->boolean("{$event}.previous"),
@@ -118,7 +126,7 @@ class AlertSettingsController extends Controller
                 + ($request->has('digest') ? ['digest.enabled' => $request->boolean('digest') ? 1 : 0] : []));
         });
 
-        \App\Models\AuditLog::record('alerts.updated', $request->user(), null, ['reassign' => $settings->reassignOnMiss()]);
+        AuditLog::record('alerts.updated', $request->user(), null, ['reassign' => $settings->reassignOnMiss()]);
 
         return redirect()->route('alerts.edit')->with('status', __('Alert settings saved. New leads use them straight away.'));
     }
@@ -127,19 +135,19 @@ class AlertSettingsController extends Controller
      * The active owners (the people leads are routed to) who are NOT already listed as a login, so nobody shows twice. Most small teams
      * have owners without a login, so the "also tell these people" list must offer them too.
      *
-     * @return \Illuminate\Support\Collection<int,object{id:int,name:string,email:string}>
+     * @return Collection<int,object{id:int,name:string,email:string}>
      */
-    private function handlers(\Illuminate\Support\Collection $members): \Illuminate\Support\Collection
+    private function handlers(Collection $members): Collection
     {
         $loginIds = $members->pluck('id')->all();
 
-        return \App\Models\Owner::where('active', true)->orderBy('name')->orderBy('id')->get(['id', 'name', 'email', 'user_id'])
+        return Owner::where('active', true)->orderBy('name')->orderBy('id')->get(['id', 'name', 'email', 'user_id'])
             ->reject(fn ($o) => $o->user_id !== null && in_array((int) $o->user_id, $loginIds, true))
             ->map(fn ($o) => (object) ['id' => $o->id, 'name' => $o->name, 'email' => $o->email])->values();
     }
 
     /** The active logins of this workspace, for the "also tell these people" lists. */
-    private function members(): \Illuminate\Support\Collection
+    private function members(): Collection
     {
         return app(CurrentWorkspace::class)->require()->memberships()->where('status', 'active')->with('user')->get()
             ->map(fn ($m) => $m->user ? (object) ['id' => $m->user->id, 'name' => $m->user->name, 'email' => $m->user->email, 'role' => $m->role] : null)

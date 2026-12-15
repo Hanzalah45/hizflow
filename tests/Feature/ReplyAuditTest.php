@@ -8,6 +8,7 @@ use App\Services\Leads\ReplyAudit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -109,7 +110,7 @@ class ReplyAuditTest extends TestCase
         $url = $go->headers->get('Location');
         $this->actingAs($user)->get($url.'?received=Foo')->assertOk()->assertSee('No row could be read');
         $this->actingAs($user)->get('/leads/reply-check/not-a-real-id')->assertNotFound();
-        $this->actingAs($user)->get('/leads/reply-check/'.\Illuminate\Support\Str::uuid())->assertNotFound();
+        $this->actingAs($user)->get('/leads/reply-check/'.Str::uuid())->assertNotFound();
     }
 
     public function test_a_viewer_cannot_use_it_and_a_file_is_private_to_its_workspace(): void

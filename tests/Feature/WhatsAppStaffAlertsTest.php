@@ -5,8 +5,8 @@ namespace Tests\Feature;
 use App\Models\AuditLog;
 use App\Models\Lead;
 use App\Models\Message;
-use App\Models\Owner;
 use App\Models\OutboxMessage;
+use App\Models\Owner;
 use App\Models\User;
 use App\Services\Engage\AlertPlan;
 use App\Services\Engage\SlaService;
@@ -24,9 +24,13 @@ class WhatsAppStaffAlertsTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $admin;
+
     private User $agent;
+
     private Owner $sam;
+
     private Owner $dan;
+
     private ?int $queuedLeadId = null;
 
     protected function setUp(): void

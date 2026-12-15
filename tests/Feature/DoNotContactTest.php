@@ -19,7 +19,9 @@ class DoNotContactTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $member;
+
     private User $viewer;
+
     private Lead $lead;
 
     protected function setUp(): void

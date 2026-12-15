@@ -17,7 +17,9 @@ class CallSettings
         ['key' => 'next_step', 'label' => 'Agreed a clear next step', 'weight' => 25],
         ['key' => 'tone', 'label' => 'Polite and clear', 'weight' => 10],
     ];
+
     public const MAX_CRITERIA = 10;
+
     public const MAX_WATCH_WORDS = 20;
 
     public static function autoCallback(): bool

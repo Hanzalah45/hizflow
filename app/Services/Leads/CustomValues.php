@@ -3,6 +3,7 @@
 namespace App\Services\Leads;
 
 use App\Models\CustomField;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
 /** Checks what a person typed into the "details" of a lead against the workspace's own fields, and returns the clean values or the problems. */
@@ -11,7 +12,7 @@ class CustomValues
     /**
      * @param  Collection<int,CustomField>  $fields
      * @param  array<int|string,mixed>  $input  field id => typed value
-     * @return array{values:array<string,mixed>, errors:array<string,string>}  values keyed by field id (empty ones left out), errors keyed "custom.{id}"
+     * @return array{values:array<string,mixed>, errors:array<string,string>} values keyed by field id (empty ones left out), errors keyed "custom.{id}"
      */
     public static function clean(Collection $fields, array $input): array
     {
@@ -46,7 +47,7 @@ class CustomValues
                     }
                     break;
                 case 'date':
-                    if (! \Illuminate\Support\Carbon::hasFormat($v, 'Y-m-d') || \Illuminate\Support\Carbon::createFromFormat('Y-m-d', $v)->format('Y-m-d') !== $v) {
+                    if (! Carbon::hasFormat($v, 'Y-m-d') || Carbon::createFromFormat('Y-m-d', $v)->format('Y-m-d') !== $v) {
                         $errors["custom.{$f->id}"] = "{$f->name}: enter a real date as year-month-day, for example 2026-12-31.";
                     } else {
                         $values[(string) $f->id] = $v;

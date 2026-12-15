@@ -4,12 +4,18 @@ namespace App\Services\Messaging;
 
 use App\Models\Lead;
 use App\Models\Message;
+use App\Models\Owner;
 use App\Models\UnmatchedMessage;
 use App\Models\User;
 use App\Services\Email\InboundEmailConnection;
-use Illuminate\Database\UniqueConstraintViolationException;
-use Illuminate\Support\Str;
+use App\Services\Engage\HandoverDetector;
+use App\Services\Engage\SlaService;
+use App\Services\Leads\LeadNormalizer;
+use App\Support\CurrentWorkspace;
 use App\Support\Say;
+use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 /**
  * Files a message a customer sent: onto the lead when exactly one open lead has the sender's address, otherwise into a review queue where a
@@ -59,12 +65,12 @@ class InboundMessages
     /** The name of the team member (or lead owner) whose email address this is in the current workspace, or null for anyone else. */
     private function staffNamed(string $address): ?string
     {
-        $user = app(\App\Support\CurrentWorkspace::class)->get()?->users()->whereRaw('lower(users.email) = ?', [$address])->first();
+        $user = app(CurrentWorkspace::class)->get()?->users()->whereRaw('lower(users.email) = ?', [$address])->first();
         if ($user) {
             return $user->name;
         }
 
-        return \App\Models\Owner::whereRaw('lower(email) = ?', [$address])->value('name');
+        return Owner::whereRaw('lower(email) = ?', [$address])->value('name');
     }
 
     /**
@@ -75,7 +81,7 @@ class InboundMessages
     private function staffEmail(string $staff, string $from, array $payload, ?string $subject, string $body, ?string $id): string
     {
         $recipients = collect([...$this->addresses($payload['to'] ?? null), ...$this->addresses($payload['cc'] ?? null)])->unique()->reject(fn ($a) => $a === $from || $this->staffNamed($a))->take(20);
-        $normalizer = app(\App\Services\Leads\LeadNormalizer::class);
+        $normalizer = app(LeadNormalizer::class);
         $stored = 0;
 
         foreach ($recipients as $address) {
@@ -90,7 +96,7 @@ class InboundMessages
             }
 
             try {
-                \Illuminate\Support\Facades\DB::transaction(fn () => Message::create([
+                DB::transaction(fn () => Message::create([
                     'lead_id' => $lead->id, 'direction' => 'out', 'channel' => 'email', 'kind' => 'manual', 'subject' => $subject, 'reply_to' => $from,
                     'body' => Str::limit(trim($body), 5000, ''), 'status' => 'sent', 'sender' => $staff, 'external_id' => $messageId,
                 ]));
@@ -100,8 +106,8 @@ class InboundMessages
             $lead->record('email_sent', $subject
                 ? Say::t(':name emailed :address: :subject (copied from their own mailbox)', ['name' => $staff, 'address' => $address, 'subject' => $subject])
                 : Say::t(':name emailed :address. (copied from their own mailbox)', ['name' => $staff, 'address' => $address]), ['channel' => 'email', 'copied' => true]);
-            app(\App\Services\Engage\SlaService::class)->markContacted($lead->refresh(), $staff, 'email', 'sent an email from their own mailbox');
-            \App\Services\Engage\HandoverDetector::clear($lead->refresh(), $staff);
+            app(SlaService::class)->markContacted($lead->refresh(), $staff, 'email', 'sent an email from their own mailbox');
+            HandoverDetector::clear($lead->refresh(), $staff);
             $stored++;
         }
 
@@ -125,7 +131,7 @@ class InboundMessages
     public function park(string $channel, string $from, ?string $subject, string $body, ?string $externalId, string $matchState): string
     {
         try {
-            \Illuminate\Support\Facades\DB::transaction(fn () => UnmatchedMessage::create(['channel' => $channel, 'from_address' => mb_substr($from, 0, 190), 'subject' => $subject, 'body' => Str::limit($body, 5000, ''), 'external_id' => $externalId, 'match_state' => $matchState, 'received_at' => now()]));
+            DB::transaction(fn () => UnmatchedMessage::create(['channel' => $channel, 'from_address' => mb_substr($from, 0, 190), 'subject' => $subject, 'body' => Str::limit($body, 5000, ''), 'external_id' => $externalId, 'match_state' => $matchState, 'received_at' => now()]));
         } catch (UniqueConstraintViolationException) {
             return 'duplicate';
         }

@@ -7,10 +7,11 @@ use App\Models\Concerns\HasPublicUuid;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Company extends Model
 {
-    use BelongsToWorkspace, HasPublicUuid, \App\Models\Concerns\VisibleByOwner;
+    use \App\Models\Concerns\VisibleByOwner, BelongsToWorkspace, HasPublicUuid;
 
     protected $guarded = ['id', 'uuid', 'workspace_id'];
 
@@ -29,7 +30,7 @@ class Company extends Model
         return $this->hasMany(Deal::class);
     }
 
-    public function tags(): \Illuminate\Database\Eloquent\Relations\MorphToMany
+    public function tags(): MorphToMany
     {
         return $this->morphToMany(Tag::class, 'taggable')->orderBy('tags.name');
     }

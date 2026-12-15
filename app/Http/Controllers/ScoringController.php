@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Lead;
 use App\Models\ScoringRule;
 use App\Services\Leads\LeadNormalizer;
 use App\Services\Leads\LeadRouter;
@@ -47,7 +48,7 @@ class ScoringController extends Controller
         $normalised = $normalizer->normalise($input);
         $result = $scorer->score($normalised);
 
-        $lead = new \App\Models\Lead(['country' => $normalised['country'], 'job_title' => $normalised['job_title'], 'tier' => $result['tier']]);
+        $lead = new Lead(['country' => $normalised['country'], 'job_title' => $normalised['job_title'], 'tier' => $result['tier']]);
         $route = $result['spam'] ? ['owner' => null, 'reason' => 'Spam is never routed.'] : app(LeadRouter::class)->choose($lead);
 
         return response()->json($result + ['segment' => app(LeadRouter::class)->segment($lead), 'owner' => $route['owner']?->name, 'route_reason' => $route['reason']]);

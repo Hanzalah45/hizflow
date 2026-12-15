@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\MockCrmContact;
+use App\Models\MockCrmDeal;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
@@ -55,7 +56,7 @@ class MockCrmApiTest extends TestCase
         $again = $this->postJson('/api/mock-crm/v1/deals', ['contact_id' => $contact, 'name' => 'Acme'], $this->auth() + ['Idempotency-Key' => 'k2'])->assertOk();
 
         $this->assertSame($first->json('id'), $again->json('id'));
-        $this->assertSame(1, \App\Models\MockCrmDeal::count());
+        $this->assertSame(1, MockCrmDeal::count());
     }
 
     public function test_a_contact_can_be_looked_up_by_email(): void

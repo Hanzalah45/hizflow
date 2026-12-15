@@ -18,7 +18,7 @@ class XlsxToCsv
     /** @throws \RuntimeException with a message safe to show to the person */
     public function convert(string $xlsxPath, string $csvPath): int
     {
-        $zip = new ZipArchive();
+        $zip = new ZipArchive;
         if ($zip->open($xlsxPath) !== true) {
             throw new \RuntimeException('This is not a valid Excel (.xlsx) file.');
         }
@@ -107,7 +107,7 @@ class XlsxToCsv
         if (stripos($xml, '<!DOCTYPE') !== false || stripos($xml, '<!ENTITY') !== false) {
             throw new \RuntimeException('This Excel file contains content that is not allowed.');
         }
-        $reader = new XMLReader();
+        $reader = new XMLReader;
         if (! $reader->XML($xml, null, LIBXML_NONET)) {
             throw new \RuntimeException('This is not a valid Excel (.xlsx) file.');
         }

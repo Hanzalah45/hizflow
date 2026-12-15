@@ -2,14 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToWorkspace;
 use Illuminate\Database\Eloquent\Model;
 
 /** A named set of filters on the Leads list. Only the keys the list understands are ever stored. */
 class SavedView extends Model
 {
-    use \App\Models\Concerns\BelongsToWorkspace;
+    use BelongsToWorkspace;
 
     public const MAX_PER_WORKSPACE = 30;
+
     /** The filters a view may hold. Fixed dates are left out on purpose: a view called "This week" must not freeze last week. */
     public const KEYS = ['q', 'status', 'tier', 'temperature', 'owner', 'source', 'sla', 'tag', 'since', 'field', 'fv'];
 

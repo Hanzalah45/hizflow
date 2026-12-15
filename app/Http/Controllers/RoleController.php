@@ -4,9 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\AuditLog;
 use App\Models\CustomRole;
+use App\Models\Workspace;
+use App\Services\Billing\Entitlements;
 use App\Support\Access;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -17,7 +20,7 @@ class RoleController extends Controller
     public function index(): View
     {
         return view('roles.index', [
-            'planAllows' => app(\App\Services\Billing\Entitlements::class)->allows('custom_roles'),
+            'planAllows' => app(Entitlements::class)->allows('custom_roles'),
             'roles' => CustomRole::withCount(['memberships as people' => fn ($q) => $q->where('status', 'active')])->orderBy('name')->get(),
             'full' => CustomRole::count() >= CustomRole::MAX_PER_WORKSPACE,
         ]);
@@ -25,7 +28,7 @@ class RoleController extends Controller
 
     public function edit(CustomRole $role): View
     {
-        abort_unless(app(\App\Services\Billing\Entitlements::class)->allows('custom_roles'), 403, 'Editing custom roles is not part of your plan.');
+        abort_unless(app(Entitlements::class)->allows('custom_roles'), 403, 'Editing custom roles is not part of your plan.');
 
         return view('roles.edit', ['role' => $role, 'people' => $role->memberships()->where('status', 'active')->count()]);
     }
@@ -50,7 +53,7 @@ class RoleController extends Controller
             return $blocked;
         }
         $data = $this->validated($request, $role);
-        \Illuminate\Support\Facades\DB::transaction(function () use ($role, $data) {
+        DB::transaction(function () use ($role, $data) {
             $role->update($data);
             // The people who have this role keep the role it sits on in step with it.
             $role->memberships()->where('role', '!=', $role->base_role)->update(['role' => $role->base_role]);
@@ -78,7 +81,7 @@ class RoleController extends Controller
     /** Making or changing roles is part of Growth. Roles that already exist keep working and can be given or deleted on any plan. */
     private function planBlock(): ?RedirectResponse
     {
-        return app(\App\Services\Billing\Entitlements::class)->allows('custom_roles')
+        return app(Entitlements::class)->allows('custom_roles')
             ? null : back()->with('error', __('Custom roles are not part of your plan. They are included in Growth: see Plan and usage.'));
     }
 
@@ -95,7 +98,7 @@ class RoleController extends Controller
         if (CustomRole::where('name', $data['name'])->when($except, fn ($q) => $q->where('id', '!=', $except->id))->exists()) {
             throw ValidationException::withMessages(['name' => 'You already have a role with this name.']);
         }
-        if (in_array(mb_strtolower($data['name']), \App\Models\Workspace::ROLES, true)) {
+        if (in_array(mb_strtolower($data['name']), Workspace::ROLES, true)) {
             throw ValidationException::withMessages(['name' => 'That name is one of the built-in roles. Choose a different name.']);
         }
 

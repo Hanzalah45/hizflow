@@ -6,6 +6,7 @@ use App\Models\ContactRequest;
 use App\Models\User;
 use App\Notifications\ContactRequestReceived;
 use App\Site\PageCatalog;
+use App\Site\Seo;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
@@ -127,13 +128,13 @@ class MarketingSiteTest extends TestCase
 
         $sitemap = $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml')->getContent();
         foreach ($this->publicPaths() as $path) {
-            $this->assertStringContainsString(\App\Site\Seo::baseUrl().$path, $sitemap);
+            $this->assertStringContainsString(Seo::baseUrl().$path, $sitemap);
         }
         $this->assertStringNotContainsString('/dashboard', $sitemap);
 
         $robots = $this->get('/robots.txt')->assertOk()->getContent();
         $this->assertStringNotContainsString('Disallow', $robots);   // noindex pages must stay fetchable; see SeoController::robots
-        $this->assertStringContainsString('Sitemap: '.\App\Site\Seo::baseUrl().'/sitemap.xml', $robots);
+        $this->assertStringContainsString('Sitemap: '.Seo::baseUrl().'/sitemap.xml', $robots);
     }
 
     public function test_structured_data_is_valid_json_and_claims_no_ratings(): void
@@ -202,9 +203,10 @@ class MarketingSiteTest extends TestCase
             preg_match_all('/<img [^>]*>/', $html, $imgs);
             $this->assertNotEmpty($imgs[0], "{$path} should show the product");
             foreach ($imgs[0] as $tag) {
-                if (str_contains($tag, "/brand/")) {   // the logo: a named brand mark, checked for dimensions and a real file below
-                    $this->assertStringContainsString("alt=\"HizFlow\"", $tag);
-                    $this->assertFileExists(public_path("pwa/icon-192.png"));
+                if (str_contains($tag, '/brand/')) {   // the logo: a named brand mark, checked for dimensions and a real file below
+                    $this->assertStringContainsString('alt="HizFlow"', $tag);
+                    $this->assertFileExists(public_path('pwa/icon-192.png'));
+
                     continue;
                 }
                 $this->assertMatchesRegularExpression('/\swidth="\d+"/', $tag);

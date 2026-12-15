@@ -31,7 +31,7 @@ class NativeCrmGateway implements CrmGateway
             $company = $this->companies->handle($lead->company, $lead->is_free_email ? null : $lead->company_domain, $lead->owner_id);
 
             // A person is matched by email; a person who gave only a phone number (common for calls and WhatsApp) is matched by that number.
-            $contact = $email !== null ? Contact::firstOrNew(['email' => $email]) : (Contact::where('phone', $phone)->first() ?? new Contact());
+            $contact = $email !== null ? Contact::firstOrNew(['email' => $email]) : (Contact::where('phone', $phone)->first() ?? new Contact);
             if (! $contact->exists && ! $this->entitlements->canAdd('contacts')) {
                 // Visible, not silent: the lead is marked dead with this reason and can be retried after the plan changes.
                 throw new CrmPermanentException('The contact limit of your plan is reached, so this lead could not be saved to the CRM.', 402);

@@ -7,6 +7,7 @@ use App\Models\MockCrmDeal;
 use App\Models\MockCrmRequest;
 use App\Models\Setting;
 use App\Services\MockCrm\MockCrmApi;
+use App\Support\CurrentWorkspace;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -25,8 +26,8 @@ class MockCrmAdminController extends Controller
             'mode' => Setting::get('mock_crm.mode', 'ok'),
             'remaining' => (int) Setting::get('mock_crm.fail_remaining', '0'),
             'endpoint' => url('/api/mock-crm/v1'),
-            'token' => in_array(app(\App\Support\CurrentWorkspace::class)->require()->plan, ['internal', 'demo'], true) ? config('hizflow.crm.token') : null,   // the platform token is not for customers
-            'workspaceId' => app(\App\Support\CurrentWorkspace::class)->require()->uuid,
+            'token' => in_array(app(CurrentWorkspace::class)->require()->plan, ['internal', 'demo'], true) ? config('hizflow.crm.token') : null,   // the platform token is not for customers
+            'workspaceId' => app(CurrentWorkspace::class)->require()->uuid,
         ]);
     }
 

@@ -4,15 +4,20 @@ namespace Tests\Feature;
 
 use App\Models\Connector;
 use App\Models\ConnectorDelivery;
+use App\Models\CustomField;
 use App\Models\Lead;
+use App\Models\Tag;
 use App\Models\User;
 use App\Services\Connectors\ConnectorPush;
 use App\Services\Connectors\SafeUrl;
+use App\Services\Crm\CrmSyncService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Factory;
 use Illuminate\Http\Client\Request as HttpRequest;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
+use Illuminate\Testing\TestResponse;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
@@ -23,7 +28,9 @@ class ConnectorsTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $admin;
+
     private User $member;
+
     private const TOKEN = 'pat-na1-AAAA-1111-2222-3333';
 
     protected function setUp(): void
@@ -51,7 +58,9 @@ class ConnectorsTest extends TestCase
     private function connector(string $kind = 'hubspot', array $secrets = [], array $o = []): Connector
     {
         $c = new Connector($o + ['kind' => $kind, 'name' => ucfirst($kind).' main', 'active' => true]);
-        $c->setSecrets($secrets ?: match ($kind) { 'webhook' => ['url' => 'https://hooks.example.com/catch/abc', 'secret' => 'rws_test_secret'], default => ['token' => self::TOKEN] });
+        $c->setSecrets($secrets ?: match ($kind) {
+            'webhook' => ['url' => 'https://hooks.example.com/catch/abc', 'secret' => 'rws_test_secret'], default => ['token' => self::TOKEN]
+        });
         $c->save();
 
         return $c;
@@ -60,7 +69,7 @@ class ConnectorsTest extends TestCase
     /** Replaces earlier fakes: Laravel keeps the first matching stub, so a second Http::fake would never be reached. */
     private function fake(array $stubs): void
     {
-        Http::swap(new \Illuminate\Http\Client\Factory());
+        Http::swap(new Factory);
         Http::fake($stubs);
     }
 
@@ -69,7 +78,7 @@ class ConnectorsTest extends TestCase
         return app(ConnectorPush::class)->runDue();
     }
 
-    private function create(array $d, ?User $as = null): \Illuminate\Testing\TestResponse
+    private function create(array $d, ?User $as = null): TestResponse
     {
         return $this->actingAs($as ?? $this->admin)->post('/settings/connectors', $d);
     }
@@ -144,7 +153,7 @@ class ConnectorsTest extends TestCase
     {
         return [['http://hooks.example.com/x'], ['https://127.0.0.1/x'], ['https://10.0.0.5/x'], ['https://192.168.1.10/x'], ['https://172.16.0.1/x'], ['https://169.254.169.254/latest/meta-data'],
             ['https://[::1]/x'], ['https://[::ffff:127.0.0.1]/x'], ['https://0.0.0.0/x'], ['https://localhost/x'], ['https://intranet/x'], ['https://user:pw@hooks.example.com/x'],
-            ['https://hooks.example.com:22/x'], ['https://hooks.example.com:6379/x'], ["https://hooks.example.com/a b"], ['ftp://hooks.example.com/x'], ['javascript:alert(1)'], ['hooks.example.com/x'], [''],
+            ['https://hooks.example.com:22/x'], ['https://hooks.example.com:6379/x'], ['https://hooks.example.com/a b'], ['ftp://hooks.example.com/x'], ['javascript:alert(1)'], ['hooks.example.com/x'], [''],
             ['https://hooks.example.com/'.str_repeat('a', 500)], ['https://[fd00::1]/x'], ['https://100.64.0.1/x']];
     }
 
@@ -354,8 +363,8 @@ class ConnectorsTest extends TestCase
         Http::fake(['hooks.example.com/*' => Http::response('ok', 200)]);
         $this->connector('webhook');
         $lead = $this->lead('Emma');
-        $lead->tags()->attach(\App\Models\Tag::create(['name' => 'VIP', 'slug' => 'vip'])->id);
-        $field = \App\Models\CustomField::create(['name' => 'Postcode', 'kind' => 'text', 'position' => 1]);
+        $lead->tags()->attach(Tag::create(['name' => 'VIP', 'slug' => 'vip'])->id);
+        $field = CustomField::create(['name' => 'Postcode', 'kind' => 'text', 'position' => 1]);
         $lead->forceFill(['custom' => [(string) $field->id => 'SW1A 1AA']])->save();
         app(ConnectorPush::class)->enqueue($lead);
         $this->push();
@@ -507,17 +516,18 @@ class ConnectorsTest extends TestCase
         config(['hizflow.crm.driver' => 'mock']);
         $this->connector('hubspot');
         $lead = $this->lead('Routed', ['status' => 'routed']);
-        $saved = app(\App\Services\Crm\CrmSyncService::class)->sync($lead);
+        $saved = app(CrmSyncService::class)->sync($lead);
         $this->assertSame('synced', $saved->status);
         $this->assertSame(1, ConnectorDelivery::count());
 
-        $this->app->bind(ConnectorPush::class, fn () => new class extends ConnectorPush {
+        $this->app->bind(ConnectorPush::class, fn () => new class extends ConnectorPush
+        {
             public function enqueue(Lead $lead): int
             {
                 throw new \RuntimeException('queue is down');
             }
         });
-        $second = app(\App\Services\Crm\CrmSyncService::class)->sync($this->lead('Routed2', ['status' => 'routed']));
+        $second = app(CrmSyncService::class)->sync($this->lead('Routed2', ['status' => 'routed']));
         $this->assertSame('synced', $second->status, 'the lead is saved even when queueing fails');
     }
 

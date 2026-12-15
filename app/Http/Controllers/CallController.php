@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\Say;
 use App\Actions\Calls\LogCallOutcome;
 use App\Actions\Calls\ScoreCall;
 use App\Models\AuditLog;
@@ -10,12 +9,16 @@ use App\Models\CallRecord;
 use App\Models\Lead;
 use App\Services\Ai\CallSummarizer;
 use App\Services\Calls\CallTranscripts;
+use App\Services\Calls\ZoomApi;
 use App\Services\Engage\SlaService;
 use App\Support\CallSettings;
+use App\Support\Paging;
+use App\Support\Say;
 use App\Support\WorkspaceTime;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Calls the phone provider reported. Everyone reads the calls of leads they may read; calls that could not be matched to a lead are for
@@ -37,7 +40,7 @@ class CallController extends Controller
         };
 
         return view('calls.index', [
-            'tab' => $tab, 'tabs' => self::TABS, 'time' => $time, 'rows' => \App\Support\Paging::guard($query->paginate(\App\Support\Paging::size())->withQueryString()),
+            'tab' => $tab, 'tabs' => self::TABS, 'time' => $time, 'rows' => Paging::guard($query->paginate(Paging::size())->withQueryString()),
             'counts' => ['all' => $base()->count(), 'unmatched' => $base()->whereNull('lead_id')->count(), 'unreviewed' => $base()->where('review_status', 'unreviewed')->whereNotNull('lead_id')->whereIn('status', ['ended', 'missed', 'rejected', 'voicemail'])->count()],
         ]);
     }
@@ -74,7 +77,7 @@ class CallController extends Controller
     }
 
     /** Plays a call recording through HizFlow so the Zoom token never reaches the browser. Managers only; every play is audited. */
-    public function recording(Request $request, CallRecord $call, \App\Services\Calls\ZoomApi $api): \Symfony\Component\HttpFoundation\Response
+    public function recording(Request $request, CallRecord $call, ZoomApi $api): Response
     {
         abort_unless($call->has_recording && $api->configured(), 404);
         try {

@@ -4,16 +4,23 @@ namespace Tests\Feature;
 
 use App\Jobs\ProcessLeadImport;
 use App\Models\AuditLog;
+use App\Models\Contact;
 use App\Models\Lead;
 use App\Models\LeadImport;
 use App\Models\LeadSource;
 use App\Models\Message;
+use App\Models\OutboxMessage;
 use App\Models\User;
+use App\Services\Billing\Entitlements;
+use App\Services\Leads\Import\LeadImportAnalyzer;
 use App\Services\Leads\Import\LeadImportRunner;
+use App\Services\Leads\Import\XlsxToCsv;
+use App\Support\CurrentWorkspace;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Testing\TestResponse;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -48,7 +55,7 @@ class LeadImportExportTest extends TestCase
         return LeadImport::latest('id')->firstOrFail();
     }
 
-    private function map(LeadImport $import, array $options = [], ?User $as = null): \Illuminate\Testing\TestResponse
+    private function map(LeadImport $import, array $options = [], ?User $as = null): TestResponse
     {
         $mapping = ['name' => 'Full Name', 'email' => 'Email', 'phone' => 'Phone', 'company' => 'Company', 'country' => 'Country', 'message' => 'Notes', 'temperature' => 'Temperature', 'owner_email' => 'Owner Email'];
 
@@ -68,7 +75,7 @@ class LeadImportExportTest extends TestCase
 
     public function test_a_name_written_surname_first_is_turned_around_but_company_names_are_not(): void
     {
-        $f = [\App\Services\Leads\Import\LeadImportAnalyzer::class, 'firstNameFirst'];
+        $f = [LeadImportAnalyzer::class, 'firstNameFirst'];
 
         $this->assertSame('David Collins', $f('Collins, David'));
         $this->assertSame('David Collins', $f('  Collins ,David '));
@@ -194,7 +201,7 @@ class LeadImportExportTest extends TestCase
             $this->assertNull($lead->first_response_due_at, "{$lead->email}: no reply deadline");
             $this->assertFalse($lead->awaitingFirstResponse(), 'it does not show as waiting or overdue');
         }
-        $this->assertSame(0, \App\Models\OutboxMessage::count(), 'nobody is told about 2 old customers');
+        $this->assertSame(0, OutboxMessage::count(), 'nobody is told about 2 old customers');
     }
 
     public function test_the_person_can_say_the_imported_leads_are_fresh_and_waiting_for_a_reply(): void
@@ -204,7 +211,7 @@ class LeadImportExportTest extends TestCase
         $lead = Lead::where('email', 'fresh@lead.example')->firstOrFail();
         $this->assertNotNull($lead->first_response_due_at);
         $this->assertTrue($lead->awaitingFirstResponse());
-        $this->assertGreaterThan(0, \App\Models\OutboxMessage::count(), 'the owner is told, as for any new lead');
+        $this->assertGreaterThan(0, OutboxMessage::count(), 'the owner is told, as for any new lead');
     }
 
     public function test_the_mapping_page_offers_the_choice_in_plain_words(): void
@@ -303,7 +310,7 @@ class LeadImportExportTest extends TestCase
         Queue::assertPushed(ProcessLeadImport::class, fn ($job) => $job->importId === $import->id);
         $this->assertSame(0, Lead::count());
 
-        (new ProcessLeadImport($import->id, $this->workspace->id))->handle(app(LeadImportRunner::class), app(\App\Support\CurrentWorkspace::class));
+        (new ProcessLeadImport($import->id, $this->workspace->id))->handle(app(LeadImportRunner::class), app(CurrentWorkspace::class));
         $this->assertSame(['done', 501], [$import->refresh()->status, $import->created_count]);
         $this->actingAs($this->member)->get("/leads/import/{$import->uuid}")->assertOk()->assertSee('Import finished');
     }
@@ -344,8 +351,8 @@ class LeadImportExportTest extends TestCase
         $admin = User::factory()->admin()->create();
         $this->actingAs($admin)->get('/sources')->assertOk()->assertDontSee('import-');
         $this->actingAs($admin)->post("/sources/{$source->id}/rotate")->assertNotFound();
-        $this->assertSame(0, app(\App\Services\Billing\Entitlements::class)->usage('sources'));
-        $this->assertSame('import', \App\Models\Contact::firstOrFail()->source, 'the CRM shows plain "import", not the random slug');
+        $this->assertSame(0, app(Entitlements::class)->usage('sources'));
+        $this->assertSame('import', Contact::firstOrFail()->source, 'the CRM shows plain "import", not the random slug');
     }
 
     // ------------------------------------------------------------------ export
@@ -371,7 +378,7 @@ class LeadImportExportTest extends TestCase
         $res->assertOk()->assertHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         $file = tempnam(sys_get_temp_dir(), 'xt');
         file_put_contents($file, $res->streamedContent());
-        $zip = new \ZipArchive();
+        $zip = new \ZipArchive;
         $this->assertTrue($zip->open($file) === true, 'the download is a real zip package');
         $sheet = (string) $zip->getFromName('xl/worksheets/sheet1.xml');
         $this->assertStringContainsString('lead_id', $sheet);
@@ -379,7 +386,7 @@ class LeadImportExportTest extends TestCase
         $this->assertNotFalse(simplexml_load_string($sheet), 'the sheet is well-formed XML');
         // The importer reads our own file back: what we write, we can read.
         $csv = tempnam(sys_get_temp_dir(), 'xc');
-        (new \App\Services\Leads\Import\XlsxToCsv())->convert($file, $csv);
+        (new XlsxToCsv)->convert($file, $csv);
         $this->assertStringContainsString('lead_id', (string) file_get_contents($csv));
         @unlink($file);
         @unlink($csv);

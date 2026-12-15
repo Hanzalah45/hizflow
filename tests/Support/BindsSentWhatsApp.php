@@ -10,7 +10,8 @@ trait BindsSentWhatsApp
 {
     protected function bindSentWhatsApp(): void
     {
-        $this->app->bind(MessageChannel::class, fn () => new class implements MessageChannel {
+        $this->app->bind(MessageChannel::class, fn () => new class implements MessageChannel
+        {
             public function send(Lead $lead, string $body, string $kind): array
             {
                 return ['status' => 'sent', 'external_id' => 'wamid.'.uniqid(), 'error' => null];

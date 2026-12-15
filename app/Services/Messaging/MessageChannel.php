@@ -9,7 +9,7 @@ interface MessageChannel
 {
     /**
      * @param  string  $kind  auto (first instant reply), manual (an agent)
-     * @return array{status:string,external_id:?string,error:?string}  status is recorded (simulated), sent or failed
+     * @return array{status:string,external_id:?string,error:?string} status is recorded (simulated), sent or failed
      */
     public function send(Lead $lead, string $body, string $kind): array;
 

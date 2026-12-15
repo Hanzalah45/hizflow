@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToWorkspace;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
 class Owner extends Model
 {
-    use \App\Models\Concerns\BelongsToWorkspace;
+    use BelongsToWorkspace;
 
     protected $guarded = [];
 
@@ -22,7 +24,7 @@ class Owner extends Model
     }
 
     /** On leave right now: gets no new leads until the moment passes. A paused person (active = false) is a different, permanent switch. */
-    public function isAway(?\Illuminate\Support\Carbon $at = null): bool
+    public function isAway(?Carbon $at = null): bool
     {
         return $this->away_until !== null && $this->away_until->greaterThan($at ?? now());
     }

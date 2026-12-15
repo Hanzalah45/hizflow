@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\Say;
 use App\Actions\Leads\CreateManualLead;
 use App\Actions\Leads\MarkLeadSpam;
 use App\Actions\Leads\ReassignLead;
@@ -11,25 +10,32 @@ use App\Actions\Leads\SendLeadEmail;
 use App\Actions\Leads\SetLeadTemperature;
 use App\Http\Requests\Leads\AssignLeadRequest;
 use App\Http\Requests\Leads\CreateLeadRequest;
-use App\Http\Requests\Leads\LeadFilterRequest;
 use App\Http\Requests\Leads\MessageRequest;
 use App\Http\Requests\Leads\RecordContactRequest;
 use App\Http\Requests\Leads\SendEmailRequest;
 use App\Http\Requests\Leads\SetTemperatureRequest;
+use App\Models\AuditLog;
 use App\Models\Contact;
 use App\Models\Deal;
 use App\Models\Lead;
-use App\Models\LeadSource;
+use App\Models\Mention;
+use App\Models\OutboxMessage;
 use App\Models\Owner;
 use App\Models\User;
-use App\Support\Countries;
-use App\Queries\LeadListQuery;
 use App\Services\Ai\LeadQualifier;
+use App\Services\Ai\ReplyDrafter;
 use App\Services\Crm\CrmSyncService;
+use App\Services\Engage\HandoverDetector;
+use App\Services\Engage\NextStep;
 use App\Services\Engage\SlaService;
+use App\Services\Leads\Mentions;
 use App\Services\Messaging\ConversationService;
+use App\Support\Countries;
+use App\Support\Say;
+use App\Support\WorkspaceTime;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 /** HTTP only: read the request, call the service or action that holds the rule, answer with a redirect or a view. */
@@ -44,7 +50,7 @@ class LeadController extends Controller
         $lead->setRelation('events', $newest('events'));
         $lead->setRelation('messages', $newest('messages'));
 
-        $step = app(\App\Services\Engage\NextStep::class);
+        $step = app(NextStep::class);
 
         return view('leads.show', [
             'lead' => $lead,
@@ -55,7 +61,7 @@ class LeadController extends Controller
             'messagesTotal' => $lead->messages()->count(),
             'followUps' => $lead->followUps()->with('owner')->where('status', 'open')->orderBy('due_at')->get(),
             'doneFollowUps' => $lead->followUps()->whereIn('status', ['done', 'cancelled'])->latest('completed_at')->limit(5)->get(),
-            'time' => app(\App\Support\WorkspaceTime::class),
+            'time' => app(WorkspaceTime::class),
             'temperatureSetBy' => $lead->temperature_set_by ? User::find($lead->temperature_set_by)?->name : null,
             'canMessage' => $conversations->canMessage($lead),
             'channel' => $conversations->channel(),
@@ -93,6 +99,7 @@ class LeadController extends Controller
 
         return back()->with('status', $lead->refresh()->temperature ? __('Temperature set to :temperature.', ['temperature' => __(ucfirst($lead->temperature))]) : __('Manual temperature removed.'));
     }
+
     /** A person emails the lead. The result says what really happened to the message. */
     public function email(SendEmailRequest $request, Lead $lead, SendLeadEmail $send): RedirectResponse
     {
@@ -105,6 +112,7 @@ class LeadController extends Controller
             default => back()->with('status', __('Email handed to the mail service.')),
         };
     }
+
     /**
      * A message that started as a review request counts as "asked" only if it really went out: recorded-only and failed messages do not, so a customer is
      * never marked as asked when nothing reached the mail service or WhatsApp.
@@ -119,12 +127,12 @@ class LeadController extends Controller
     }
 
     /** Suggests a reply. Nothing is sent: the text goes into the normal form for the person to change and send. */
-    public function draft(Request $request, Lead $lead, \App\Services\Ai\ReplyDrafter $drafter): RedirectResponse
+    public function draft(Request $request, Lead $lead, ReplyDrafter $drafter): RedirectResponse
     {
-        $channel = $request->validate(['channel' => ['required', 'in:'.implode(',', \App\Services\Ai\ReplyDrafter::CHANNELS)]])['channel'];
+        $channel = $request->validate(['channel' => ['required', 'in:'.implode(',', ReplyDrafter::CHANNELS)]])['channel'];
         $draft = $drafter->draft($lead, $channel, $request->user());
         $lead->record('draft_suggested', Say::t(':user asked for a :channel draft (:provider). Nothing was sent.', ['user' => $request->user()->name, 'channel' => $channel, 'provider' => (string) $draft['label']], words: ['channel']), ['channel' => $channel, 'provider' => $draft['label']]);
-        \App\Models\AuditLog::record('lead.draft_suggested', $request->user(), $lead, ['channel' => $channel, 'provider' => $draft['label'], 'ai' => $draft['is_ai']]);
+        AuditLog::record('lead.draft_suggested', $request->user(), $lead, ['channel' => $channel, 'provider' => $draft['label'], 'ai' => $draft['is_ai']]);
 
         return back()->with('draft', ['channel' => $channel] + $draft);
     }
@@ -132,7 +140,7 @@ class LeadController extends Controller
     /** A person says they have dealt with what the lead asked, without sending anything. */
     public function handled(Request $request, Lead $lead): RedirectResponse
     {
-        \App\Services\Engage\HandoverDetector::clear($lead, $request->user()->name);
+        HandoverDetector::clear($lead, $request->user()->name);
 
         return back()->with('status', __('Marked as handled.'));
     }
@@ -147,11 +155,11 @@ class LeadController extends Controller
         // A note that tells a teammate is all or nothing: if they cannot be told, nothing is saved, so no one believes they were.
         $person = null;
         if (! empty($data['mention'])) {
-            $person = \App\Services\Leads\Mentions::people($me)->firstWhere('id', (int) $data['mention']);
+            $person = Mentions::people($me)->firstWhere('id', (int) $data['mention']);
             if (! $person) {
                 return back()->withInput()->with('error', __('That teammate is not in this workspace, so they were not told and the note was not saved.'));
             }
-            if (! \App\Services\Leads\Mentions::canOpen($lead, $person)) {
+            if (! Mentions::canOpen($lead, $person)) {
                 return back()->withInput()->with('error', __(':name cannot open this lead, so they cannot be told about it. Nothing was saved. Give the lead to them first, or choose someone else.', ['name' => $person->name]));
             }
         }
@@ -159,22 +167,22 @@ class LeadController extends Controller
         // Anyone named with @ inside the text is told too, but only if they can open the lead; the others are named in the answer, never told.
         $told = collect($person ? [$person] : []);
         $cannot = [];
-        foreach (\App\Services\Leads\Mentions::named($body, $me) as $named) {
+        foreach (Mentions::named($body, $me) as $named) {
             if ($told->contains('id', $named->id)) {
                 continue;
             }
-            \App\Services\Leads\Mentions::canOpen($lead, $named) ? $told->push($named) : $cannot[] = $named->name;
+            Mentions::canOpen($lead, $named) ? $told->push($named) : $cannot[] = $named->name;
         }
 
         $lead->record('note', $body, ['by' => $me->name] + ($told->isNotEmpty() ? ['mention' => $told->pluck('name')->implode(', '), 'mention_user_id' => $told->first()->id] : []));
         foreach ($told as $who) {
-            \App\Models\OutboxMessage::create(['lead_id' => $lead->id, 'channel' => 'email', 'kind' => 'mention', 'recipient' => $who->email, 'subject' => "{$me->name} mentioned you on {$lead->fullName()}",
+            OutboxMessage::create(['lead_id' => $lead->id, 'channel' => 'email', 'kind' => 'mention', 'recipient' => $who->email, 'subject' => "{$me->name} mentioned you on {$lead->fullName()}",
                 'body' => "{$me->name} wrote on {$lead->fullName()} and asked you to look:
 
 \"{$body}\"
 
 Open the lead: ".route('leads.focus', $lead->uuid)]);
-            \App\Models\Mention::create(['user_id' => $who->id, 'lead_id' => $lead->id, 'by_name' => mb_substr($me->name, 0, 100), 'excerpt' => \Illuminate\Support\Str::limit($body, 280)]);
+            Mention::create(['user_id' => $who->id, 'lead_id' => $lead->id, 'by_name' => mb_substr($me->name, 0, 100), 'excerpt' => Str::limit($body, 280)]);
         }
 
         $text = $told->isEmpty() ? 'Note saved.' : 'Note saved. '.$told->pluck('name')->join(', ', ' and ').($told->count() === 1 ? ' will' : ' will all').' be told.';

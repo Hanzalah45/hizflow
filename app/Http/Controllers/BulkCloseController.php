@@ -7,6 +7,7 @@ use App\Models\AuditLog;
 use App\Models\Lead;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -67,7 +68,7 @@ class BulkCloseController extends Controller
     }
 
     /** The leads asked for that this person may read, at most MAX, in the order of the list. @return \Illuminate\Support\Collection<int,Lead> */
-    private function selected(mixed $ids): \Illuminate\Support\Collection
+    private function selected(mixed $ids): Collection
     {
         $ids = collect(is_array($ids) ? $ids : [])->filter(fn ($v) => is_string($v) && preg_match('/^[0-9a-f-]{36}$/i', $v))->unique()->take(self::MAX)->values();
 

@@ -46,6 +46,7 @@ class WorkspaceController extends Controller
 
         return redirect()->route('workspace.edit')->with('status', __('Access settings saved.'));
     }
+
     public function switch(Request $request, Workspace $workspace, SwitchWorkspace $switch): RedirectResponse
     {
         $switch->handle($request->user(), $workspace);

@@ -16,6 +16,7 @@ class Setting extends Model
     use BelongsToWorkspace;
 
     public $timestamps = false;
+
     protected $guarded = ['id'];
 
     private static function cacheKey(string $key): ?string

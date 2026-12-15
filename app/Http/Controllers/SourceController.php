@@ -3,11 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Sources\CreateSource;
+use App\Models\AuditLog;
+use App\Models\Lead;
 use App\Models\LeadSource;
+use App\Services\Leads\SourceHealth;
 use App\Services\Webhooks\SignatureVerifier;
+use App\Support\CurrentWorkspace;
+use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class SourceController extends Controller
@@ -16,7 +22,7 @@ class SourceController extends Controller
     {
         return view('sources.index', [
             'sources' => LeadSource::where('kind', 'webhook')->withCount('leads')->orderBy('name')->get(),
-            'health' => app(\App\Services\Leads\SourceHealth::class)->all()->keyBy(fn ($h) => $h['source']->id),
+            'health' => app(SourceHealth::class)->all()->keyBy(fn ($h) => $h['source']->id),
             'base' => url('/api/v1/webhooks'),
             'tolerance' => config('hizflow.webhook_tolerance_seconds'),
         ]);
@@ -25,7 +31,7 @@ class SourceController extends Controller
     public function store(Request $request, CreateSource $create): RedirectResponse
     {
         $data = $request->validate(
-            ['name' => ['required', 'string', 'min:2', 'max:80', \Illuminate\Validation\Rule::unique('lead_sources', 'name')->where('workspace_id', app(\App\Support\CurrentWorkspace::class)->id())]],
+            ['name' => ['required', 'string', 'min:2', 'max:80', Rule::unique('lead_sources', 'name')->where('workspace_id', app(CurrentWorkspace::class)->id())]],
             ['name.unique' => __('You already have a source with this name. Choose a different one.')]
         );
 
@@ -62,7 +68,7 @@ class SourceController extends Controller
         }
         $name = $source->name;
         $source->delete();
-        \App\Models\AuditLog::record('source.deleted', $request->user(), null, ['name' => $name]);
+        AuditLog::record('source.deleted', $request->user(), null, ['name' => $name]);
 
         return redirect()->route('sources.index')->with('status', __('Source ":name" deleted.', ['name' => $name]));
     }
@@ -81,7 +87,7 @@ class SourceController extends Controller
         $body = json_encode($payload);
 
         $original = app('request');
-        $response = app(\Illuminate\Contracts\Http\Kernel::class)->handle(\Illuminate\Http\Request::create(
+        $response = app(Kernel::class)->handle(Request::create(
             url("/api/v1/webhooks/{$source->slug}"), 'POST', [], [], [], [
                 'CONTENT_TYPE' => 'application/json', 'HTTP_ACCEPT' => 'application/json',
                 'HTTP_X_HIZFLOW_SIGNATURE' => $signatures->sign($source->secret(), $body),
@@ -91,7 +97,7 @@ class SourceController extends Controller
 
         $json = json_decode($response->getContent(), true) ?? [];
         if ($response->getStatusCode() === 201 && isset($json['id'])) {
-            $lead = \App\Models\Lead::where('uuid', $json['id'])->first();
+            $lead = Lead::where('uuid', $json['id'])->first();
 
             return redirect()->route('leads.show', $lead)->with('status', __('Test lead received. It scored :score, so it is rated :tier. It is on your Leads list and counts like any other lead, so mark it as spam if you do not want it.', ['score' => $json['score'], 'tier' => $lead->tier ?? 'new']));
         }

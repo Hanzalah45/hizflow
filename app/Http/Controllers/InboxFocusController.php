@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Lead;
 use App\Models\Message;
 use App\Models\UnmatchedMessage;
+use App\Support\Paging;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -37,12 +38,12 @@ class InboxFocusController extends Controller
         ];
 
         if ($tab === 'unmatched') {
-            return view('inbox-focus', ['tab' => $tab, 'tabs' => InboxController::TABS, 'counts' => $counts, 'review' => $review, 'list' => collect(), 'lead' => null, 'thread' => collect(), 'threadTotal' => 0, 'threadSize' => 50, 'chosen' => true, 'unmatched' => \App\Support\Paging::guard(UnmatchedMessage::where('state', 'open')->orderByDesc('received_at')->paginate(25)->withQueryString())]);
+            return view('inbox-focus', ['tab' => $tab, 'tabs' => InboxController::TABS, 'counts' => $counts, 'review' => $review, 'list' => collect(), 'lead' => null, 'thread' => collect(), 'threadTotal' => 0, 'threadSize' => 50, 'chosen' => true, 'unmatched' => Paging::guard(UnmatchedMessage::where('state', 'open')->orderByDesc('received_at')->paginate(25)->withQueryString())]);
         }
 
         $chosen = $request->filled('lead');
         // 30 conversations a page, most recent first. The page may be past the end after replies were answered: then the last real page.
-        $list = \App\Support\Paging::guard(($tab === 'reply' ? (clone $replyThreads) : $threads)->paginate(30)->withQueryString());
+        $list = Paging::guard(($tab === 'reply' ? (clone $replyThreads) : $threads)->paginate(30)->withQueryString());
         $wanted = (string) $request->query('lead', '');
         // The chosen conversation is looked up by itself, so it opens even when it is not on this page of the list.
         $lead = $wanted !== '' ? Lead::visible()->with('owner')->where('uuid', $wanted)->first() : null;

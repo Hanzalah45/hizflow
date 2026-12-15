@@ -31,7 +31,7 @@ class LeadOutcomes
 
     /**
      * @param  Collection<int,Lead>  $leads
-     * @return array<int,array{auto:?Carbon,person:?Carbon,answered:?Carbon,booked:?Carbon}>  by lead id
+     * @return array<int,array{auto:?Carbon,person:?Carbon,answered:?Carbon,booked:?Carbon}> by lead id
      */
     public function forLeads(Collection $leads): array
     {

@@ -6,6 +6,7 @@ use App\Models\Lead;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
+use Illuminate\Testing\TestResponse;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -20,7 +21,7 @@ class LeadWriteHereTest extends TestCase
             'phone' => '+14155550123', 'phone_e164' => '+14155550123', 'consent' => true, 'score' => 1, 'tier' => 'warm', 'status' => 'synced', 'received_at' => now(), 'sla_status' => 'pending']);
     }
 
-    private function page(Lead $lead, ?User $as = null): \Illuminate\Testing\TestResponse
+    private function page(Lead $lead, ?User $as = null): TestResponse
     {
         return $this->actingAs($as ?? User::factory()->agent()->create())->get('/leads/'.$lead->uuid.'/focus')->assertOk();
     }

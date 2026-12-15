@@ -6,7 +6,9 @@ use App\Models\AuditLog;
 use App\Models\ConsentLog;
 use App\Models\ContactBlock;
 use App\Models\Lead;
+use App\Models\LeadSource;
 use App\Services\Privacy\ConsentLedger;
+use App\Services\Privacy\PersonData;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Tests\Support\SetsUpHizFlow;
@@ -19,7 +21,7 @@ class GdprControlsTest extends TestCase
 
     private function lead(array $attrs = []): Lead
     {
-        $src = \App\Models\LeadSource::first() ?? $this->source('site-'.Str::random(4));
+        $src = LeadSource::first() ?? $this->source('site-'.Str::random(4));
 
         return Lead::create($attrs + ['uuid' => (string) Str::uuid(), 'lead_source_id' => $src->id, 'first_name' => 'Mari', 'last_name' => 'Tamm', 'email' => 'mari@example.ee',
             'email_normalized' => 'mari@example.ee', 'consent' => true, 'score' => 10, 'tier' => 'cold', 'status' => 'synced', 'received_at' => now(), 'sla_status' => 'pending']);
@@ -57,7 +59,7 @@ class GdprControlsTest extends TestCase
     public function test_the_consent_log_survives_an_erasure_without_identifying_anyone(): void
     {
         $lead = $this->lead();
-        app(\App\Services\Privacy\PersonData::class)->eraseLead($lead, 'test');
+        app(PersonData::class)->eraseLead($lead, 'test');
 
         $this->assertSame(1, ConsentLog::count());
         $this->assertNull($lead->fresh()->email);
@@ -95,7 +97,11 @@ class GdprControlsTest extends TestCase
         $cfg = require base_path('config/hizflow.php');
         putenv('HIZFLOW_LEAD_RETENTION_DAYS');
         unset($_ENV['HIZFLOW_LEAD_RETENTION_DAYS']);
-        if ($before === null) { unset($_SERVER['HIZFLOW_LEAD_RETENTION_DAYS']); } else { $_SERVER['HIZFLOW_LEAD_RETENTION_DAYS'] = $before; }
+        if ($before === null) {
+            unset($_SERVER['HIZFLOW_LEAD_RETENTION_DAYS']);
+        } else {
+            $_SERVER['HIZFLOW_LEAD_RETENTION_DAYS'] = $before;
+        }
 
         $this->assertSame(30, $cfg['retention']['lead_days']);
     }

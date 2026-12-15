@@ -5,21 +5,31 @@ namespace Tests\Feature;
 use App\Actions\Leads\MarkLeadSpam;
 use App\Actions\Leads\ReassignLead;
 use App\Actions\Leads\ReopenLead;
+use App\Models\AuditLog;
+use App\Models\Contact;
 use App\Models\CrmSyncAttempt;
 use App\Models\FollowUp;
 use App\Models\Lead;
 use App\Models\OutboxMessage;
 use App\Models\ScoringRule;
-use App\Models\Setting;
 use App\Models\User;
 use App\Models\Workspace;
+use App\Services\Billing\Entitlements;
+use App\Services\DashboardMetrics;
+use App\Services\Engage\EngageSettings;
 use App\Services\Engage\SlaService;
+use App\Services\Leads\LeadNormalizer;
 use App\Services\Leads\LeadPipeline;
+use App\Services\Leads\LeadScorer;
 use App\Services\Onboarding\WorkspaceFactory;
 use App\Support\CsvSafe;
 use App\Support\CurrentWorkspace;
 use App\Support\Tenancy;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Route;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
@@ -155,9 +165,9 @@ class ZeroBasedQaFixesTest extends TestCase
             }
         });
 
-        $metrics = (new \ReflectionMethod(\App\Services\DashboardMetrics::class, 'attempts'));
+        $metrics = (new \ReflectionMethod(DashboardMetrics::class, 'attempts'));
         $metrics->setAccessible(true);
-        $this->assertSame(1, $metrics->invoke(app(\App\Services\DashboardMetrics::class))['success']);
+        $this->assertSame(1, $metrics->invoke(app(DashboardMetrics::class))['success']);
     }
 
     public function test_erasing_a_person_in_one_workspace_never_touches_another_workspaces_alerts(): void
@@ -175,7 +185,7 @@ class ZeroBasedQaFixesTest extends TestCase
         $this->actingAs($admin)->post('/settings/privacy/erase', ['q' => 'bob@x.example', 'confirm' => 'ERASE'])->assertSessionHasNoErrors();
 
         $this->assertSame('[erased]', OutboxMessage::first()->body);
-        $row = \Illuminate\Support\Facades\DB::table('outbox_messages')->where('id', $theirs->id)->first();
+        $row = DB::table('outbox_messages')->where('id', $theirs->id)->first();
         $this->assertSame(['bob@x.example', 'Their own alert', 'theirs'], [$row->recipient, $row->subject, $row->body], 'another business keeps its own alert');
     }
 
@@ -184,16 +194,16 @@ class ZeroBasedQaFixesTest extends TestCase
         $admin = User::factory()->admin()->create();
         $lead = $this->lead(['email' => 'carol@x.example', 'email_normalized' => 'carol@x.example', 'score_breakdown' => [['key' => 'phone_provided', 'detail' => '+14155550123']], 'temperature_reason' => 'Carol said she moves house in May']);
         FollowUp::create(['lead_id' => $lead->id, 'kind' => 'call', 'due_at' => now()->subDay(), 'status' => 'done', 'outcome' => 'Spoke to Carol, she wants a quote']);
-        \App\Models\AuditLog::record('crm.contact_updated', $admin, null, ['name' => 'Carol Jones']);
-        \App\Models\Contact::create(['first_name' => 'Carol', 'last_name' => 'Jones', 'email' => 'carol@x.example']);
+        AuditLog::record('crm.contact_updated', $admin, null, ['name' => 'Carol Jones']);
+        Contact::create(['first_name' => 'Carol', 'last_name' => 'Jones', 'email' => 'carol@x.example']);
 
         $this->actingAs($admin)->post('/settings/privacy/erase', ['q' => 'carol@x.example', 'confirm' => 'ERASE'])->assertSessionHasNoErrors();
 
-        $row = \Illuminate\Support\Facades\DB::table('leads')->where('id', $lead->id)->first();
+        $row = DB::table('leads')->where('id', $lead->id)->first();
         $this->assertNull($row->score_breakdown);
         $this->assertNull($row->temperature_reason);
-        $this->assertStringNotContainsString('Carol', (string) \Illuminate\Support\Facades\DB::table('follow_ups')->where('lead_id', $lead->id)->value('outcome'));
-        $this->assertStringNotContainsString('Carol', (string) \Illuminate\Support\Facades\DB::table('audit_logs')->where('action', 'crm.contact_updated')->value('meta'));
+        $this->assertStringNotContainsString('Carol', (string) DB::table('follow_ups')->where('lead_id', $lead->id)->value('outcome'));
+        $this->assertStringNotContainsString('Carol', (string) DB::table('audit_logs')->where('action', 'crm.contact_updated')->value('meta'));
     }
 
     // ---- defaults for clinics and trades
@@ -206,7 +216,7 @@ class ZeroBasedQaFixesTest extends TestCase
         app(CurrentWorkspace::class)->runAs($w, function () {
             $this->assertSame(0, ScoringRule::where('active', true)->whereIn('key', ['free_email', 'senior_title', 'company_provided', 'priority_country', 'corporate_email'])->count());
             $this->assertSame(1, ScoringRule::where('key', 'intent_keywords')->where('active', true)->count());
-            $e = app(\App\Services\Engage\EngageSettings::class);
+            $e = app(EngageSettings::class);
             $this->assertSame([5, 15, 30], [$e->slaMinutes('hot'), $e->slaMinutes('warm'), $e->slaMinutes('cold')]);
         });
     }
@@ -217,7 +227,7 @@ class ZeroBasedQaFixesTest extends TestCase
         $w = app(WorkspaceFactory::class)->create($owner, ['name' => 'SaaS Co', 'country' => 'US', 'timezone' => 'UTC', 'business_type' => 'saas', 'team_size' => '2-5', 'primary_use_case' => 'lead_routing']);
         app(CurrentWorkspace::class)->runAs($w, function () {
             $this->assertSame(11, ScoringRule::where('active', true)->count());
-            $this->assertSame(240, app(\App\Services\Engage\EngageSettings::class)->slaMinutes('cold'));
+            $this->assertSame(240, app(EngageSettings::class)->slaMinutes('cold'));
         });
     }
 
@@ -233,7 +243,7 @@ class ZeroBasedQaFixesTest extends TestCase
     public function test_a_service_enquiry_with_urgent_words_is_read_as_buying_intent(): void
     {
         $this->seedScoring();
-        $out = app(\App\Services\Leads\LeadScorer::class)->score(app(\App\Services\Leads\LeadNormalizer::class)->normalise(['name' => 'A B', 'phone' => '+14155550123', 'message' => 'Emergency, there is a leak in my kitchen. Can you come today?']));
+        $out = app(LeadScorer::class)->score(app(LeadNormalizer::class)->normalise(['name' => 'A B', 'phone' => '+14155550123', 'message' => 'Emergency, there is a leak in my kitchen. Can you come today?']));
         $this->assertContains('intent_keywords', array_column($out['breakdown'], 'key'));
     }
 
@@ -257,15 +267,15 @@ class ZeroBasedQaFixesTest extends TestCase
             $this->lead(['status' => $status]);
         }
         $this->lead(['status' => 'synced']);
-        $this->assertSame(1, app(\App\Services\Billing\Entitlements::class)->usage('leads_per_month'));
+        $this->assertSame(1, app(Entitlements::class)->usage('leads_per_month'));
     }
 
     public function test_providers_that_name_no_customer_get_a_far_larger_webhook_allowance_than_one_source(): void
     {
-        $limiter = \Illuminate\Support\Facades\RateLimiter::limiter('webhooks');
+        $limiter = RateLimiter::limiter('webhooks');
         $make = function (string $uri, string $name, ?string $path = null) {
-            $request = \Illuminate\Http\Request::create($path ?? '/'.$uri, 'POST');
-            $route = (new \Illuminate\Routing\Route('POST', $uri, []))->name($name);
+            $request = Request::create($path ?? '/'.$uri, 'POST');
+            $route = (new Route('POST', $uri, []))->name($name);
             $route->bind($request);
             $request->setRouteResolver(fn () => $route);
 

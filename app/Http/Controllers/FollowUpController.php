@@ -6,11 +6,13 @@ use App\Actions\FollowUps\CancelFollowUp;
 use App\Actions\FollowUps\CompleteFollowUp;
 use App\Actions\FollowUps\RescheduleFollowUp;
 use App\Actions\FollowUps\ScheduleFollowUp;
+use App\Http\Requests\FollowUps\RescheduleFollowUpRequest;
 use App\Http\Requests\FollowUps\ScheduleFollowUpRequest;
 use App\Models\FollowUp;
 use App\Models\Lead;
 use App\Queries\FollowUpBoard;
 use App\Services\FollowUps\FollowUpMonitor;
+use App\Support\Paging;
 use App\Support\WorkspaceTime;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -30,7 +32,7 @@ class FollowUpController extends Controller
 
         return view('followups.index', [
             'tab' => $tab, 'tabs' => FollowUpBoard::TABS, 'counts' => $counts,
-            'rows' => \App\Support\Paging::guard($query->paginate(\App\Support\Paging::size())->withQueryString()), 'time' => $time, 'grace' => FollowUpMonitor::graceMinutes(),
+            'rows' => Paging::guard($query->paginate(Paging::size())->withQueryString()), 'time' => $time, 'grace' => FollowUpMonitor::graceMinutes(),
         ]);
     }
 
@@ -48,7 +50,7 @@ class FollowUpController extends Controller
         return back()->with('status', __('Follow-up marked done.'));
     }
 
-    public function reschedule(\App\Http\Requests\FollowUps\RescheduleFollowUpRequest $request, FollowUp $followUp, RescheduleFollowUp $reschedule): RedirectResponse
+    public function reschedule(RescheduleFollowUpRequest $request, FollowUp $followUp, RescheduleFollowUp $reschedule): RedirectResponse
     {
         $reschedule->handle($followUp, $request->dueAt(), $request->validated('reason'), $request->user());
 

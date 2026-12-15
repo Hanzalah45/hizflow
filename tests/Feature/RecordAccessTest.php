@@ -8,6 +8,7 @@ use App\Models\OutboxMessage;
 use App\Models\Owner;
 use App\Models\Setting;
 use App\Models\User;
+use App\Services\DashboardMetrics;
 use App\Services\Onboarding\WorkspaceFactory;
 use App\Support\RecordVisibility;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -22,11 +23,17 @@ class RecordAccessTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $ana;     // member, linked to owner Ana
+
     private User $ben;     // member, linked to owner Ben
+
     private Owner $ownerAna;
+
     private Owner $ownerBen;
+
     private Lead $leadAna;
+
     private Lead $leadBen;
+
     private Lead $leadNobody;
 
     protected function setUp(): void
@@ -124,9 +131,9 @@ class RecordAccessTest extends TestCase
     public function test_dashboard_numbers_for_a_member_count_only_their_leads(): void
     {
         $this->actingAs($this->ana);
-        $mine = app(\App\Services\DashboardMetrics::class)->build();
+        $mine = app(DashboardMetrics::class)->build();
         $this->actingAs(User::factory()->manager()->create());
-        $all = app(\App\Services\DashboardMetrics::class)->build();
+        $all = app(DashboardMetrics::class)->build();
 
         $this->assertSame(1, $mine['kpis']['received_today']);
         $this->assertSame(3, $all['kpis']['received_today']);

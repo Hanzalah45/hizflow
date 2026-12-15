@@ -2,8 +2,8 @@
 
 namespace App\Actions\Automation;
 
-use App\Models\Automation;
 use App\Models\AuditLog;
+use App\Models\Automation;
 use App\Models\User;
 use App\Services\Billing\Entitlements;
 

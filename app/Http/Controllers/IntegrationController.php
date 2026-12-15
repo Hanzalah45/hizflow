@@ -2,14 +2,24 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Leads\SendLeadEmail;
 use App\Http\Requests\Integrations\ConnectWhatsAppRequest;
+use App\Http\Requests\Integrations\ConnectZoomApiRequest;
 use App\Http\Requests\Integrations\ConnectZoomRequest;
+use App\Mail\NotificationEmail;
 use App\Models\AuditLog;
-use App\Services\Integrations\IntegrationStatus;
+use App\Models\Setting;
+use App\Services\Calls\ZoomApi;
 use App\Services\Calls\ZoomConnection;
+use App\Services\Calls\ZoomHistorySync;
+use App\Services\Email\InboundEmailConnection;
+use App\Services\Integrations\IntegrationStatus;
+use App\Services\Integrations\WorkspaceMail;
 use App\Services\Messaging\WhatsAppConnection;
+use App\Services\Notifications\SlackConnection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 use Illuminate\View\View;
 
 /** One page that says what each connection really is. Everyone reads it; admins and owners connect and disconnect. HTTP only. */
@@ -17,7 +27,7 @@ class IntegrationController extends Controller
 {
     public function index(IntegrationStatus $status): View
     {
-        return view('integrations.index', ['mail' => \App\Services\Integrations\WorkspaceMail::settings(), 'items' => $status->all(), 'labels' => IntegrationStatus::LABELS, 'webhookUrl' => route('whatsapp.receive'), 'inboundUrl' => \App\Services\Email\InboundEmailConnection::key() ? route('email.inbound', \App\Services\Email\InboundEmailConnection::key()) : null, 'zoomUrl' => ZoomConnection::key() ? route('zoom.webhook', ZoomConnection::key()) : null]);
+        return view('integrations.index', ['mail' => WorkspaceMail::settings(), 'items' => $status->all(), 'labels' => IntegrationStatus::LABELS, 'webhookUrl' => route('whatsapp.receive'), 'inboundUrl' => InboundEmailConnection::key() ? route('email.inbound', InboundEmailConnection::key()) : null, 'zoomUrl' => ZoomConnection::key() ? route('zoom.webhook', ZoomConnection::key()) : null]);
     }
 
     public function connectWhatsApp(ConnectWhatsAppRequest $request): RedirectResponse
@@ -56,13 +66,13 @@ class IntegrationController extends Controller
     public function testEmail(Request $request): RedirectResponse
     {
         $user = $request->user();
-        if (! \App\Actions\Leads\SendLeadEmail::delivers()) {
+        if (! SendLeadEmail::delivers()) {
             AuditLog::record('integration.email_tested', $user, null, ['ok' => false, 'reason' => 'not_connected']);
 
             return back()->with('error', __('Email is not connected on this server yet, so nothing was sent. Ask whoever looks after your HizFlow server to connect an email service, then try again.'));
         }
         try {
-            \App\Services\Integrations\WorkspaceMail::to($user->email)->send(new \App\Mail\NotificationEmail('HizFlow test email', "This is a test from HizFlow.\n\nIf you can read this, email from HizFlow reaches you. Nothing else is needed."));
+            WorkspaceMail::to($user->email)->send(new NotificationEmail('HizFlow test email', "This is a test from HizFlow.\n\nIf you can read this, email from HizFlow reaches you. Nothing else is needed."));
         } catch (\Throwable $e) {
             AuditLog::record('integration.email_tested', $user, null, ['ok' => false, 'reason' => class_basename($e)]);
 
@@ -92,7 +102,7 @@ class IntegrationController extends Controller
     public function connectInboundEmail(Request $request): RedirectResponse
     {
         $data = $request->validate(['secret' => ['required', 'string', 'min:16', 'max:200']], ['secret.min' => __('Use at least 16 characters so the signature cannot be guessed.')]);
-        \App\Services\Email\InboundEmailConnection::save($data['secret']);
+        InboundEmailConnection::save($data['secret']);
         AuditLog::record('integration.inbound_email_saved', $request->user());
 
         return redirect()->route('integrations.index')->with('status', __('Inbound email address ready. Point your mail service or automation at it. Nothing has been received yet.'));
@@ -100,7 +110,7 @@ class IntegrationController extends Controller
 
     public function disconnectInboundEmail(Request $request): RedirectResponse
     {
-        \App\Services\Email\InboundEmailConnection::disconnect();
+        InboundEmailConnection::disconnect();
         AuditLog::record('integration.inbound_email_removed', $request->user());
 
         return redirect()->route('integrations.index')->with('status', __('Inbound email address removed. It no longer accepts mail.'));
@@ -109,10 +119,10 @@ class IntegrationController extends Controller
     public function connectSlack(Request $request): RedirectResponse
     {
         $url = trim((string) $request->input('webhook'));
-        if (! \App\Services\Notifications\SlackConnection::valid($url)) {
+        if (! SlackConnection::valid($url)) {
             return back()->withErrors(['webhook' => 'That is not a Slack incoming webhook address (it starts with https://hooks.slack.com/services/).']);
         }
-        \App\Services\Notifications\SlackConnection::save($url);
+        SlackConnection::save($url);
         AuditLog::record('integration.slack_saved', $request->user());   // the address is a secret: it is not logged
 
         return redirect()->route('integrations.index')->with('status', __('Slack webhook saved. It has not been tried yet: use "Send a test message".'));
@@ -121,17 +131,17 @@ class IntegrationController extends Controller
     /** Posts one clearly labelled test message to the saved Slack webhook. */
     public function testSlack(Request $request): RedirectResponse
     {
-        $url = \App\Services\Notifications\SlackConnection::url();
+        $url = SlackConnection::url();
         abort_if($url === null, 404);
         try {
-            $r = \Illuminate\Support\Facades\Http::timeout(10)->post($url, ['text' => 'HizFlow test message from '.$request->user()->name.'. If you can read this, alerts can reach this channel.']);
+            $r = Http::timeout(10)->post($url, ['text' => 'HizFlow test message from '.$request->user()->name.'. If you can read this, alerts can reach this channel.']);
             $ok = $r->successful();
             $error = 'Slack answered '.$r->status().'.';
         } catch (\Throwable) {
             $ok = false;
             $error = 'Slack could not be reached.';
         }
-        \App\Models\Setting::put('notify.slack_tested_at', $ok ? now()->toIso8601String() : null);
+        Setting::put('notify.slack_tested_at', $ok ? now()->toIso8601String() : null);
         AuditLog::record('integration.slack_tested', $request->user(), null, ['ok' => $ok]);
 
         return redirect()->route('integrations.index')->with($ok ? 'status' : 'error', $ok ? 'Slack accepted the test message.' : $error);
@@ -139,14 +149,14 @@ class IntegrationController extends Controller
 
     public function disconnectSlack(Request $request): RedirectResponse
     {
-        \App\Services\Notifications\SlackConnection::disconnect();
-        \App\Models\Setting::put('notify.slack_tested_at', null);
+        SlackConnection::disconnect();
+        Setting::put('notify.slack_tested_at', null);
         AuditLog::record('integration.slack_removed', $request->user());
 
         return redirect()->route('integrations.index')->with('status', __('Slack webhook removed. Slack alerts will be marked skipped.'));
     }
 
-    public function connectZoomApi(\App\Http\Requests\Integrations\ConnectZoomApiRequest $request): RedirectResponse
+    public function connectZoomApi(ConnectZoomApiRequest $request): RedirectResponse
     {
         ZoomConnection::saveApi($request->validated('account_id'), $request->validated('client_id'), $request->validated('client_secret'));
         AuditLog::record('integration.zoom_api_saved', $request->user(), null, ['account_id' => $request->validated('account_id'), 'client_id' => $request->validated('client_id')]);
@@ -155,25 +165,25 @@ class IntegrationController extends Controller
     }
 
     /** Asks Zoom for a token to prove the three values. The only place the word "verified" can honestly appear for the API. */
-    public function checkZoom(Request $request, \App\Services\Calls\ZoomApi $api): RedirectResponse
+    public function checkZoom(Request $request, ZoomApi $api): RedirectResponse
     {
         $error = $api->check();
-        \App\Models\Setting::put('zoom.api_checked_at', $error === null ? now()->toIso8601String() : null);
+        Setting::put('zoom.api_checked_at', $error === null ? now()->toIso8601String() : null);
         AuditLog::record('integration.zoom_api_checked', $request->user(), null, ['ok' => $error === null]);
 
         return redirect()->route('integrations.index')->with($error === null ? 'status' : 'error', $error === null ? 'Zoom accepted the credentials and issued a token.' : $error);
     }
 
-    public function syncZoom(Request $request, \App\Services\Calls\ZoomHistorySync $sync): RedirectResponse
+    public function syncZoom(Request $request, ZoomHistorySync $sync): RedirectResponse
     {
         try {
             $r = $sync->run(7);
-            \App\Models\Setting::put('zoom.last_sync_error', null);
+            Setting::put('zoom.last_sync_error', null);
             AuditLog::record('integration.zoom_synced', $request->user(), null, ['read' => $r['read'], 'applied' => $r['applied']]);
 
             return redirect()->route('integrations.index')->with('status', __('Read :read call(s) from Zoom between :from and :to.', ['read' => $r['read'], 'from' => $r['from'], 'to' => $r['to']]));
         } catch (\Throwable $e) {
-            \App\Models\Setting::put('zoom.last_sync_error', mb_substr($e->getMessage(), 0, 300));
+            Setting::put('zoom.last_sync_error', mb_substr($e->getMessage(), 0, 300));
 
             return redirect()->route('integrations.index')->with('error', $e->getMessage());
         }

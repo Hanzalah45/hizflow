@@ -20,6 +20,7 @@ class StripeBillingTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private const SECRET = 'whsec_test_secret_0123456789';
+
     private const KEY = 'sk_test_never_appears_anywhere_12345';
 
     protected function setUp(): void
@@ -56,7 +57,7 @@ class StripeBillingTest extends TestCase
 
     public function test_the_signature_scheme_follows_stripe_s_documentation(): void
     {
-        $v = new StripeWebhook();
+        $v = new StripeWebhook;
         $raw = '{"id":"evt_1"}';
         $good = 't=1790000000,v1='.hash_hmac('sha256', "1790000000.{$raw}", self::SECRET);
 

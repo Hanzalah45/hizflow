@@ -5,7 +5,13 @@ namespace Tests\Feature;
 use App\Models\Lead;
 use App\Models\MockCrmContact;
 use App\Models\MockCrmDeal;
+use App\Services\Crm\CrmClient;
+use App\Services\Crm\CrmResponse;
 use App\Services\Crm\CrmSyncService;
+use App\Services\Crm\CrmTransport;
+use App\Services\Crm\InProcessMockTransport;
+use App\Services\Leads\LeadPipeline;
+use App\Services\MockCrm\MockCrmApi;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Tests\Support\SetsUpHizFlow;
@@ -110,7 +116,7 @@ class CrmSyncTest extends TestCase
     public function test_bad_credentials_are_permanent(): void
     {
         config(['hizflow.crm.token' => 'the-real-token']);
-        $this->app->bind(\App\Services\Crm\CrmTransport::class, fn ($app) => new \App\Services\Crm\InProcessMockTransport($app->make(\App\Services\MockCrm\MockCrmApi::class), 'wrong-token'));
+        $this->app->bind(CrmTransport::class, fn ($app) => new InProcessMockTransport($app->make(MockCrmApi::class), 'wrong-token'));
 
         $lead = $this->send();
 
@@ -146,21 +152,24 @@ class CrmSyncTest extends TestCase
         // contact call succeeds, deal call is the one that fails
         $this->crmMode('ok', 0);
         $source = $this->source();
-        $lead = app(\App\Services\Leads\LeadPipeline::class)->ingest($source, $this->goodLead());
-        $transport = new class(app(\App\Services\MockCrm\MockCrmApi::class)) implements \App\Services\Crm\CrmTransport {
+        $lead = app(LeadPipeline::class)->ingest($source, $this->goodLead());
+        $transport = new class(app(MockCrmApi::class)) implements CrmTransport
+        {
             public int $calls = 0;
+
             public function __construct(private $api) {}
-            public function send(string $method, string $path, array $body = [], array $headers = []): \App\Services\Crm\CrmResponse
+
+            public function send(string $method, string $path, array $body = [], array $headers = []): CrmResponse
             {
                 $this->calls++;
                 if ($path === '/deals' && $this->calls <= 2) {
-                    return new \App\Services\Crm\CrmResponse(503, ['error' => 'down']);
+                    return new CrmResponse(503, ['error' => 'down']);
                 }
 
                 return $this->api->handle($method, $path, $body, ['authorization' => 'Bearer '.config('hizflow.crm.token')] + array_change_key_case($headers));
             }
         };
-        $sync = new CrmSyncService(new \App\Services\Crm\CrmClient($transport));
+        $sync = new CrmSyncService(new CrmClient($transport));
 
         $lead = $sync->sync($lead);
         $this->assertSame(Lead::STATUS_RETRYING, $lead->status);

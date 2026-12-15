@@ -2,13 +2,18 @@
 
 namespace Tests\Feature;
 
+use App\Mail\NotificationEmail;
 use App\Models\AuditLog;
+use App\Models\Message;
 use App\Models\Setting;
 use App\Models\User;
 use App\Services\Engage\EngageSettings;
+use App\Services\Leads\LeadPipeline;
 use App\Services\Messaging\WhatsAppConnection;
 use App\Services\Onboarding\WorkspaceFactory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Testing\TestResponse;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -27,7 +32,7 @@ class IntegrationsPageTest extends TestCase
         $this->admin = User::factory()->admin()->create();
     }
 
-    private function connect(array $override = [], ?User $as = null): \Illuminate\Testing\TestResponse
+    private function connect(array $override = [], ?User $as = null): TestResponse
     {
         return $this->actingAs($as ?? $this->admin)->post('/settings/integrations/whatsapp', $override + ['phone_number_id' => '109876543210987', 'token' => self::TOKEN, 'template' => 'first_reply', 'language' => 'en']);
     }
@@ -127,10 +132,10 @@ class IntegrationsPageTest extends TestCase
         $this->actingAs(User::factory()->agent()->create())->post('/leads', ['name' => 'Emma Anderson', 'email' => 'emma@bright.example', 'phone' => '+971 4 555 0188', 'consent' => '1'])->assertRedirect();
 
         // a manual lead gets no automatic message at all; an intake lead gets one that is only "recorded"
-        $this->assertSame(0, \App\Models\Message::count());
+        $this->assertSame(0, Message::count());
         $source = $this->source();
-        $lead = app(\App\Services\Leads\LeadPipeline::class)->ingest($source, $this->goodLead(['email' => 'ellen@nb.example', 'phone' => '+49 30 5550 1111']));
-        $message = \App\Models\Message::where('lead_id', $lead->id)->firstOrFail();
+        $lead = app(LeadPipeline::class)->ingest($source, $this->goodLead(['email' => 'ellen@nb.example', 'phone' => '+49 30 5550 1111']));
+        $message = Message::where('lead_id', $lead->id)->firstOrFail();
         $this->assertSame('recorded', $message->status);
         $this->assertNotSame('sent', $message->status);
         $this->assertStringContainsString('sim_', (string) $message->external_id);
@@ -150,24 +155,24 @@ class IntegrationsPageTest extends TestCase
     public function test_the_test_email_button_is_honest_when_email_is_not_connected_and_when_it_is(): void
     {
         $this->actingAs($this->admin)->get('/settings/integrations')->assertSee('Send me a test email');
-        \Illuminate\Support\Facades\Mail::fake();
+        Mail::fake();
 
         config(['mail.default' => 'array']);
         $this->actingAs($this->admin)->post('/settings/integrations/email/test')->assertSessionHas('error');
-        \Illuminate\Support\Facades\Mail::assertNothingSent();
+        Mail::assertNothingSent();
 
         config(['mail.default' => 'smtp']);
         $this->actingAs($this->admin)->post('/settings/integrations/email/test')->assertSessionHas('status');
-        \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\NotificationEmail::class, fn ($m) => $m->hasTo($this->admin->email) && $m->subjectLine === 'HizFlow test email');
+        Mail::assertSent(NotificationEmail::class, fn ($m) => $m->hasTo($this->admin->email) && $m->subjectLine === 'HizFlow test email');
         $this->assertSame(2, AuditLog::where('action', 'integration.email_tested')->count());
     }
 
     public function test_only_an_admin_can_send_the_test_email(): void
     {
-        \Illuminate\Support\Facades\Mail::fake();
+        Mail::fake();
         foreach ([User::factory()->agent()->create(), User::factory()->viewer()->create()] as $user) {
             $this->actingAs($user)->post('/settings/integrations/email/test')->assertForbidden();
         }
-        \Illuminate\Support\Facades\Mail::assertNothingSent();
+        Mail::assertNothingSent();
     }
 }

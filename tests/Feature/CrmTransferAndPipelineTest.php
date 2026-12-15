@@ -2,8 +2,9 @@
 
 namespace Tests\Feature;
 
-use App\Models\Contact;
+use App\Models\AuditLog;
 use App\Models\Company;
+use App\Models\Contact;
 use App\Models\Deal;
 use App\Models\Lead;
 use App\Models\PipelineStage;
@@ -99,7 +100,7 @@ class CrmTransferAndPipelineTest extends TestCase
         $ben = Contact::where('email', 'ben@y.example')->first();
         $this->assertSame(['import', 'Ng Labs'], [$ben->source, $ben->company->name]);
         $this->assertSame(2, Company::count());
-        $this->assertTrue(\App\Models\AuditLog::where('action', 'crm.contacts_imported')->exists());
+        $this->assertTrue(AuditLog::where('action', 'crm.contacts_imported')->exists());
     }
 
     public function test_import_reports_bad_rows_by_line_and_still_saves_the_good_ones(): void

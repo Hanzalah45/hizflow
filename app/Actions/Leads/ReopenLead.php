@@ -5,6 +5,7 @@ namespace App\Actions\Leads;
 use App\Exceptions\RuleViolation;
 use App\Models\Lead;
 use App\Models\User;
+use App\Services\Engage\SlaService;
 use App\Support\Say;
 
 /** Takes a lead back into the work. Its history stays; follow-ups cancelled when it was closed stay cancelled, so a new next step has to be planned. */
@@ -24,7 +25,7 @@ class ReopenLead
         // A lead that was closed before anybody answered it gets a fresh reply window, instead of an old deadline that has long passed
         // (which would raise a false breach and move the lead the moment the next check runs).
         if ($lead->first_response_at === null) {
-            app(\App\Services\Engage\SlaService::class)->start($lead->refresh(), now(), true);
+            app(SlaService::class)->start($lead->refresh(), now(), true);
         }
 
         return $lead->refresh();

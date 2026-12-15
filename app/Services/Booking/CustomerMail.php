@@ -2,15 +2,17 @@
 
 namespace App\Services\Booking;
 
-use App\Support\Say;
 use App\Actions\Leads\SendLeadEmail;
 use App\Mail\BookingEmail;
 use App\Models\Lead;
 use App\Models\Meeting;
 use App\Models\Message;
 use App\Services\Engage\EngageSettings;
+use App\Services\Integrations\WorkspaceMail;
 use App\Support\CurrentWorkspace;
+use App\Support\Say;
 use App\Support\WorkspaceTime;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 
 /**
@@ -80,18 +82,18 @@ class CustomerMail
         $limitKey = 'lead-email:'.($this->workspace->id() ?? 0);
         if (SendLeadEmail::delivers()) {
             $limit = $this->workspace->get()?->created_at?->gt(now()->subDay()) ? SendLeadEmail::NEW_WORKSPACE_LIMIT : SendLeadEmail::DAILY_LIMIT;
-            if (\Illuminate\Support\Facades\RateLimiter::tooManyAttempts($limitKey, $limit)) {
+            if (RateLimiter::tooManyAttempts($limitKey, $limit)) {
                 $lead->record($event.'_skipped', Say::t('No booking email was sent: this workspace reached its daily email limit.'));
 
                 return null;
             }
-            \Illuminate\Support\Facades\RateLimiter::hit($limitKey, 86400);
+            RateLimiter::hit($limitKey, 86400);
         }
         $status = SendLeadEmail::delivers() ? 'sent' : 'recorded';
         $error = null;
         $replyTo = $meeting->owner?->email;
         try {
-            \App\Services\Integrations\WorkspaceMail::to($lead->email)->send(new BookingEmail($subject, $body, $this->engage->brand(), $replyTo));
+            WorkspaceMail::to($lead->email)->send(new BookingEmail($subject, $body, $this->engage->brand(), $replyTo));
         } catch (\Throwable $e) {
             report($e);
             $status = 'failed';

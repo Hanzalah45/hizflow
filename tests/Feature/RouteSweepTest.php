@@ -2,7 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Models\Automation;
+use App\Models\Company;
 use App\Models\Connector;
+use App\Models\Contact;
+use App\Models\CustomRole;
+use App\Models\Deal;
 use App\Models\Lead;
 use App\Models\Meeting;
 use App\Models\SavedReply;
@@ -25,7 +30,7 @@ class RouteSweepTest extends TestCase
 
     /** Pages that are meant to be open to anyone. */
     private const PUBLIC_PREFIXES = ['/', '/platform', '/solutions', '/integrations', '/pricing', '/security', '/availability', '/about', '/terms', '/privacy', '/dpa', '/subprocessors', '/cookies', '/contact', '/resources',
-        '/sitemap.xml', '/robots.txt', '/features', '/login', '/register', '/forgot-password', '/reset-password', '/book/', '/f/', '/calendar/', '/invitations/', '/verify-email', '/up', '/api/v1/health', '/api/docs', '/api/openapi.json', '/docs','/storage', '/two-factor-challenge'];
+        '/sitemap.xml', '/robots.txt', '/features', '/login', '/register', '/forgot-password', '/reset-password', '/book/', '/f/', '/calendar/', '/invitations/', '/verify-email', '/up', '/api/v1/health', '/api/docs', '/api/openapi.json', '/docs', '/storage', '/two-factor-challenge'];
 
     private array $fixtures = [];
 
@@ -43,7 +48,7 @@ class RouteSweepTest extends TestCase
         $connector->setSecrets(['url' => 'https://hooks.example.com/x', 'secret' => 's']);
         $connector->save();
         $this->fixtures = ['lead' => $lead->uuid, 'meeting' => $meeting->uuid, 'source' => $source->id, 'owner' => $owner->id, 'savedReply' => $reply->id, 'connector' => $connector->uuid, 'slug' => $this->workspace->slug];
-        foreach (['contact' => \App\Models\Contact::class, 'company' => \App\Models\Company::class, 'deal' => \App\Models\Deal::class, 'automation' => \App\Models\Automation::class, 'role' => \App\Models\CustomRole::class] as $k => $class) {
+        foreach (['contact' => Contact::class, 'company' => Company::class, 'deal' => Deal::class, 'automation' => Automation::class, 'role' => CustomRole::class] as $k => $class) {
             $m = $class::query()->first();
             if ($m) {
                 $this->fixtures[$k] = $m->getRouteKey();

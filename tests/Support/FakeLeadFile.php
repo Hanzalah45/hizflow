@@ -10,6 +10,7 @@ namespace Tests\Support;
 class FakeLeadFile
 {
     private const FIRST = ['Julia', 'Liam', 'Charlie', 'Dan', 'Amy', 'Claire', 'Gus', 'Anna', 'Ian', 'Sophie', 'Oscar', 'Leah', 'Matthew', 'Nora', 'Jack', 'Emma', 'Nathan', 'Rose', 'Lucy', 'Ethan', 'Ursula', 'Victor', 'Wendy', 'Mason', 'Ella'];
+
     private const LAST = ['Williams', 'Johnson', 'Ward', 'Davis', 'Stone', 'Turner', 'Lee', 'Adams', 'Peters', 'Miller', 'Young', 'Sullivan', 'Brown', 'Newton', 'Gardner', 'Scott', 'Wilson', 'Smith', 'Cole', 'Dawson'];
 
     /** Share of leads: replied within 5 min, within 1 h, within 1 day, later, never. Each business answers differently. */
@@ -51,7 +52,9 @@ class FakeLeadFile
             $valueNumber = null;
             if (mt_rand(0, 9) < 7) {
                 $valueNumber = mt_rand(2, 80) * 50;
-                $valueWritten = $mess ? match (mt_rand(0, 3)) { 0 => (string) $valueNumber, 1 => '$'.number_format($valueNumber), 2 => 'Rs '.number_format($valueNumber), 3 => number_format($valueNumber) } : (string) $valueNumber;
+                $valueWritten = $mess ? match (mt_rand(0, 3)) {
+                    0 => (string) $valueNumber, 1 => '$'.number_format($valueNumber), 2 => 'Rs '.number_format($valueNumber), 3 => number_format($valueNumber)
+                } : (string) $valueNumber;
                 if (str_contains($valueWritten, $delimiter)) {
                     $valueWritten = '"'.$valueWritten.'"';   // a spreadsheet quotes a cell that contains the separator
                 }
@@ -87,7 +90,9 @@ class FakeLeadFile
                 } else {
                     $truth['replied']++;
                     $truth['minutes'][] = $minutes;
-                    $truth['buckets'][match (true) { $minutes <= 5 => '5 minutes', $minutes <= 60 => '1 hour', $minutes <= 1440 => '1 day', default => 'later' }]++;
+                    $truth['buckets'][match (true) {
+                        $minutes <= 5 => '5 minutes', $minutes <= 60 => '1 hour', $minutes <= 1440 => '1 day', default => 'later'
+                    }]++;
                 }
                 if ($minutes === null || $minutes > 1440) {
                     if ($valueNumber !== null) {

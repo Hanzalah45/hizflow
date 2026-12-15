@@ -32,7 +32,7 @@ class QualificationTest extends TestCase
 
     private function read(string $message, string $tier = 'warm'): array
     {
-        return (new RuleQualification())->qualify(['name' => 'Alex Doe', 'company' => null, 'job_title' => null, 'country' => 'US', 'message' => $message, 'tier' => $tier, 'score' => 20, 'replies' => []]);
+        return (new RuleQualification)->qualify(['name' => 'Alex Doe', 'company' => null, 'job_title' => null, 'country' => 'US', 'message' => $message, 'tier' => $tier, 'score' => 20, 'replies' => []]);
     }
 
     private function aiAnswer(array $override = []): array

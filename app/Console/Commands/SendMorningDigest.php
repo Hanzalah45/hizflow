@@ -5,13 +5,14 @@ namespace App\Console\Commands;
 use App\Models\FollowUp;
 use App\Models\Lead;
 use App\Models\Meeting;
-use App\Models\Owner;
 use App\Models\OutboxMessage;
+use App\Models\Owner;
 use App\Models\Setting;
 use App\Models\Workspace;
 use App\Support\CurrentWorkspace;
 use App\Support\WorkspaceTime;
 use Illuminate\Console\Command;
+use Illuminate\Support\Str;
 
 /**
  * The morning list: one short email per person, early in their working morning, with what needs them today. Enquiries still
@@ -85,7 +86,7 @@ class SendMorningDigest extends Command
                     if ($tasks->isNotEmpty()) {
                         $body[] = "\nFOLLOW-UPS DUE";
                         foreach ($tasks->take(15) as $f) {
-                            $body[] = '- '.ucfirst($f->kind).' '.($f->lead?->fullName() ?? '').': '.($f->due_at->lt($dayStart) ? 'late since '.$time->show($f->due_at, 'j M') : 'today '.$time->show($f->due_at, 'H:i')).($f->note ? ' ('.\Illuminate\Support\Str::limit($f->note, 60).')' : '');
+                            $body[] = '- '.ucfirst($f->kind).' '.($f->lead?->fullName() ?? '').': '.($f->due_at->lt($dayStart) ? 'late since '.$time->show($f->due_at, 'j M') : 'today '.$time->show($f->due_at, 'H:i')).($f->note ? ' ('.Str::limit($f->note, 60).')' : '');
                         }
                         if ($lateTasks->isNotEmpty()) {
                             $body[] = $lateTasks->count().' of these '.($lateTasks->count() === 1 ? 'is' : 'are').' already late.';

@@ -3,10 +3,12 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Support\JsStrings;
 use App\Support\Locales;
 use App\Support\WorkspaceTime;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -50,7 +52,7 @@ class LanguagesTest extends TestCase
         $this->withHeaders(['Accept-Language' => 'ur-PK'])->get('/')->assertSee('<html lang="ur" dir="rtl">', false);
         $this->withHeaders(['Accept-Language' => 'ja-JP,ja;q=0.9,fr;q=0.4'])->get('/')->assertSee('<html lang="fr" dir="ltr">', false);   // the first one we offer, by weight
         $this->withHeaders(['Accept-Language' => 'ja-JP,zh;q=0.8'])->get('/')->assertSee('<html lang="en" dir="ltr">', false);
-        foreach (['', '*', 'x', str_repeat('a,', 400), "de;q=abc", 'de;q=0'] as $odd) {
+        foreach (['', '*', 'x', str_repeat('a,', 400), 'de;q=abc', 'de;q=0'] as $odd) {
             $this->withHeaders(['Accept-Language' => $odd])->get('/')->assertOk();
         }
         $this->assertSame('es', Locales::fromHeader('fr;q=0.2, es;q=0.9, de;q=0.5'));
@@ -127,7 +129,7 @@ class LanguagesTest extends TestCase
         }
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('codes')]
+    #[DataProvider('codes')]
     public function test_translations_are_filled_in_safe_and_keep_what_must_not_change(string $code): void
     {
         $t = $this->translations($code);
@@ -184,8 +186,8 @@ class LanguagesTest extends TestCase
         $css = collect($manifest)->first(fn ($e) => str_ends_with($e['src'] ?? '', 'resources/css/site.scss'))['file'] ?? null;
         $this->assertNotNull($css);
         $text = str_replace(['"', "'", ' '], '', (string) file_get_contents(public_path('build/'.$css)));
-        $this->assertStringContainsString("html[dir=rtl]", $text);
-        $this->assertStringContainsString("html[lang=ar]", $text);
+        $this->assertStringContainsString('html[dir=rtl]', $text);
+        $this->assertStringContainsString('html[lang=ar]', $text);
         $this->assertStringContainsString('.lang-switch', $text);
     }
 
@@ -193,7 +195,7 @@ class LanguagesTest extends TestCase
     {
         $source = json_decode(file_get_contents(base_path('lang/_source.json')), true);
 
-        foreach (\App\Support\JsStrings::KEYS as $key) {
+        foreach (JsStrings::KEYS as $key) {
             $this->assertArrayHasKey($key, $source, "Missing from lang/_source.json: {$key}");
         }
     }
@@ -215,7 +217,7 @@ class LanguagesTest extends TestCase
 
     public function test_estonian_is_offered_and_every_translation_belongs_to_a_real_string_and_keeps_placeholders_and_numbers(): void
     {
-        $this->assertTrue(\App\Support\Locales::isSupported('et'));
+        $this->assertTrue(Locales::isSupported('et'));
         $source = $this->source();
         $t = $this->translations('et');
         $this->assertGreaterThan(250, count($t));

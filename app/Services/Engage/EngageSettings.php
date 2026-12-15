@@ -3,6 +3,8 @@
 namespace App\Services\Engage;
 
 use App\Models\Setting;
+use App\Support\CurrentWorkspace;
+use App\Support\Postcode;
 
 /** Admin-editable response SLA, business hours and auto-reply settings; the config file supplies the defaults. */
 class EngageSettings
@@ -44,7 +46,7 @@ class EngageSettings
             'start' => (string) (Setting::get('sla.hours.start') ?: $d['start']),
             'end' => (string) (Setting::get('sla.hours.end') ?: $d['end']),
             'days' => $days === null ? $d['days'] : ($days === '' ? [] : array_values(array_map('intval', explode(',', $days)))),
-            'timezone' => (string) (Setting::get('sla.hours.timezone') ?: (app(\App\Support\CurrentWorkspace::class)->get()?->timezone ?: ($d['timezone'] ?: config('app.timezone')))),
+            'timezone' => (string) (Setting::get('sla.hours.timezone') ?: (app(CurrentWorkspace::class)->get()?->timezone ?: ($d['timezone'] ?: config('app.timezone')))),
         ];
     }
 
@@ -110,7 +112,7 @@ class EngageSettings
         }
         foreach ($this->areaDeadlines() as $rule) {
             foreach ($rule['areas'] as $area) {
-                if (\App\Support\Postcode::inArea($postcode, $area)) {
+                if (Postcode::inArea($postcode, $area)) {
                     return ['area' => $area, 'minutes' => $rule['minutes']];
                 }
             }

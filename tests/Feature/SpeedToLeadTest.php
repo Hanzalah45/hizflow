@@ -3,8 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\Lead;
-use App\Models\Owner;
 use App\Models\OutboxMessage;
+use App\Models\Owner;
 use App\Models\Setting;
 use App\Services\Engage\SlaClock;
 use App\Services\Engage\SlaMetrics;

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Workspace;
 use App\Services\Email\InboundEmailConnection;
 use App\Services\Messaging\InboundMessages;
+use App\Services\Webhooks\SignatureVerifier;
 use App\Support\CurrentWorkspace;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -40,7 +41,7 @@ class InboundEmailController extends Controller
             $secret = InboundEmailConnection::secret();
             $given = (string) $request->header('X-HizFlow-Signature');
             $ok = $secret !== null && (str_starts_with($given, 't=')
-                ? app(\App\Services\Webhooks\SignatureVerifier::class)->verify($secret, $raw, $given) === \App\Services\Webhooks\SignatureVerifier::OK
+                ? app(SignatureVerifier::class)->verify($secret, $raw, $given) === SignatureVerifier::OK
                 : hash_equals('sha256='.hash_hmac('sha256', $raw, $secret), $given));
             if (! $ok) {
                 return response()->json(['error' => 'invalid_signature'], 401);

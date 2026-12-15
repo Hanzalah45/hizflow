@@ -9,6 +9,7 @@ namespace App\Support;
 class Totp
 {
     private const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+
     private const STEP = 30;
 
     public static function secret(): string
@@ -19,8 +20,8 @@ class Totp
     public static function code(string $secret, int $step): string
     {
         $hash = hash_hmac('sha1', pack('J', $step), self::unbase32($secret), true);
-        $o = ord($hash[19]) & 0xf;
-        $n = ((ord($hash[$o]) & 0x7f) << 24) | (ord($hash[$o + 1]) << 16) | (ord($hash[$o + 2]) << 8) | ord($hash[$o + 3]);
+        $o = ord($hash[19]) & 0xF;
+        $n = ((ord($hash[$o]) & 0x7F) << 24) | (ord($hash[$o + 1]) << 16) | (ord($hash[$o + 2]) << 8) | ord($hash[$o + 3]);
 
         return str_pad((string) ($n % 1_000_000), 6, '0', STR_PAD_LEFT);
     }

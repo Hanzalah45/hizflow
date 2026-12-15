@@ -5,6 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\AuditLog;
 use App\Models\Lead;
 use App\Models\LeadSource;
+use App\Services\Integrations\MetaApp;
+use App\Services\Leads\FormPageCheck;
+use App\Services\Leads\Meta\MetaGraph;
+use App\Services\Leads\Meta\MetaGraphException;
+use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -42,7 +47,7 @@ class SourceConnectController extends Controller
             'thanks_message' => ['nullable', 'string', 'max:200'],
             'form_page_url' => ['nullable', 'string', 'max:300', 'url:http,https'],
         ], ['allowed_origins.max' => __('The list of websites is too long.'), 'thanks_message.max' => __('The thank-you message can be at most 200 characters.'), 'form_page_url.url' => __('Enter the full address of the page, starting with https://, for example https://www.your-website.com/contact.'), 'form_page_url.max' => __('The page address can be at most 300 characters.')]);
-        if (filled($data['form_page_url'] ?? null) && ! \App\Services\Leads\FormPageCheck::isPublicUrl(trim($data['form_page_url']))) {
+        if (filled($data['form_page_url'] ?? null) && ! FormPageCheck::isPublicUrl(trim($data['form_page_url']))) {
             return back()->withInput()->withErrors(['form_page_url' => __('That address is not a public web page HizFlow can open.')]);
         }
 
@@ -60,7 +65,7 @@ class SourceConnectController extends Controller
     }
 
     /** "Check now": opens the form's page straight away and shows what was found. */
-    public function checkPage(LeadSource $source, \App\Services\Leads\FormPageCheck $check): RedirectResponse
+    public function checkPage(LeadSource $source, FormPageCheck $check): RedirectResponse
     {
         abort_unless($source->isWebhook() && $source->form_page_url, 404);
         $r = $check->check($source);
@@ -69,10 +74,10 @@ class SourceConnectController extends Controller
     }
 
     /** Saves a Facebook Page's access token after checking it with Facebook, and asks Facebook to send that Page's new leads here. */
-    public function saveMeta(Request $request, LeadSource $source, \App\Services\Leads\Meta\MetaGraph $graph): RedirectResponse
+    public function saveMeta(Request $request, LeadSource $source, MetaGraph $graph): RedirectResponse
     {
         abort_unless($source->isWebhook(), 404);
-        abort_unless(\App\Services\Integrations\MetaApp::availableForLeads(), 404);
+        abort_unless(MetaApp::availableForLeads(), 404);
         $data = $request->validate([
             'meta_page_id' => ['required', 'string', 'regex:/^[0-9]{5,30}$/'],
             'meta_token' => ['required', 'string', 'min:20', 'max:1000'],
@@ -89,7 +94,7 @@ class SourceConnectController extends Controller
         try {
             $name = $graph->page($data['meta_page_id'], $data['meta_token']);
             $graph->subscribe($data['meta_page_id'], $data['meta_token']);
-        } catch (\App\Services\Leads\Meta\MetaGraphException $e) {
+        } catch (MetaGraphException $e) {
             return back()->withInput($request->except('meta_token'))->withErrors(['meta_token' => $e->getMessage()]);
         }
 
@@ -123,7 +128,7 @@ class SourceConnectController extends Controller
         if ($host = $source->allowedHosts()[0] ?? null) {
             $headers['HTTP_ORIGIN'] = 'https://'.$host;   // look like the owner's own website, or the allowed-websites list would refuse the test
         }
-        $response = app(\Illuminate\Contracts\Http\Kernel::class)->handle(\Illuminate\Http\Request::create(
+        $response = app(Kernel::class)->handle(Request::create(
             $source->formUrl(), 'POST', [], [], [], $headers,
             json_encode(['name' => 'Test Visitor', 'email' => "test.visitor+{$stamp}@hizflow-demo.example", 'phone' => '+1 415 555 0100', 'message' => 'Test message from the HizFlow form check. Please ignore.', 'consent' => true, 'utm_source' => 'form-test', 'page_url' => 'https://example.test/contact'])
         ));

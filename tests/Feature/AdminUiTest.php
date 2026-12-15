@@ -4,11 +4,11 @@ namespace Tests\Feature;
 
 use App\Models\Lead;
 use App\Models\LeadSource;
+use App\Models\MockCrmContact;
 use App\Models\Owner;
 use App\Models\ScoringRule;
 use App\Models\Setting;
 use App\Models\User;
-use App\Services\Webhooks\SignatureVerifier;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
@@ -18,6 +18,7 @@ class AdminUiTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $admin;
+
     private User $agent;
 
     protected function setUp(): void
@@ -333,7 +334,7 @@ class AdminUiTest extends TestCase
 
         $lead->refresh();
         $this->assertSame($dan->id, $lead->owner_id);
-        $this->assertSame('own_dan', \App\Models\MockCrmContact::firstOrFail()->owner_id);
+        $this->assertSame('own_dan', MockCrmContact::firstOrFail()->owner_id);
         $this->assertContains('reassigned', $lead->events->pluck('type')->all());
         $this->assertContains('crm_owner_updated', $lead->events->pluck('type')->all());
         $this->assertNotSame($sam->id, $lead->owner_id);

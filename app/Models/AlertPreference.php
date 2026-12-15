@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToWorkspace;
 use Illuminate\Database\Eloquent\Model;
 
 /** One person's own settings for the courtesy emails in one workspace. Missing row = everything on, no quiet hours. */
 class AlertPreference extends Model
 {
-    use \App\Models\Concerns\BelongsToWorkspace;
+    use BelongsToWorkspace;
 
     /** Notification kinds a person may switch off or have held back at night, and the setting that controls each. Anything else is urgent. */
     public const KINDS = ['arrived' => 'email_arrived', 'mention' => 'email_mentions', 'nudge' => 'email_nudges'];

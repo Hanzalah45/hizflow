@@ -14,6 +14,7 @@ use App\Models\Workspace;
 class Permissions
 {
     public const KEYS = ['export' => 'Export records (CSV)', 'review' => 'Review calls and place unmatched messages'];
+
     public const ROLES = ['manager' => 'Managers, admins and owners', 'admin' => 'Admins and owners only', 'owner' => 'Owners only'];
 
     public static function minRole(string $key): string

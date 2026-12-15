@@ -13,6 +13,7 @@ use App\Services\Calls\ZoomWebhookVerifier;
 use App\Support\RecordVisibility;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
+use Illuminate\Testing\TestResponse;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -22,10 +23,13 @@ class ZoomCallsTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private const SECRET = 'zoom-secret-token-abc123XYZ';
+
     private const LEAD_PHONE = '+14155550142';
 
     private string $key;
+
     private Lead $lead;
+
     private int $n = 0;
 
     protected function setUp(): void
@@ -47,11 +51,11 @@ class ZoomCallsTest extends TestCase
         return ['event' => $event, 'event_ts' => 1793325000000 + (++$this->n), 'payload' => ['account_id' => 'ACC123', 'object' => $object]];
     }
 
-    private function deliver(array $body, ?string $secret = null, ?string $key = null, ?int $timestamp = null): \Illuminate\Testing\TestResponse
+    private function deliver(array $body, ?string $secret = null, ?string $key = null, ?int $timestamp = null): TestResponse
     {
         $raw = json_encode($body);
         $ts = (string) ($timestamp ?? time());
-        $sig = (new ZoomWebhookVerifier())->sign($secret ?? self::SECRET, $ts, $raw);
+        $sig = (new ZoomWebhookVerifier)->sign($secret ?? self::SECRET, $ts, $raw);
 
         return $this->call('POST', '/api/v1/zoom/webhook/'.($key ?? $this->key), [], [], [], ['CONTENT_TYPE' => 'application/json', 'HTTP_ACCEPT' => 'application/json', 'HTTP_X_ZM_REQUEST_TIMESTAMP' => $ts, 'HTTP_X_ZM_SIGNATURE' => $sig], $raw);
     }
@@ -85,9 +89,10 @@ class ZoomCallsTest extends TestCase
         $call = CallRecord::where('provider_call_id', 'ring-1')->firstOrFail();
         $this->assertSame('2026-10-30 09:00:00', $call->started_at->utc()->format('Y-m-d H:i:s'));
     }
+
     public function test_the_signature_follows_zoom_s_documented_scheme(): void
     {
-        $v = new ZoomWebhookVerifier();
+        $v = new ZoomWebhookVerifier;
         $body = '{"event":"phone.callee_missed"}';
         $sig = 'v0='.hash_hmac('sha256', "v0:1793325000:{$body}", self::SECRET);
         $this->assertSame($sig, $v->sign(self::SECRET, '1793325000', $body));

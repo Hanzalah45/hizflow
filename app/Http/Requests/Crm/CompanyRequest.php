@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests\Crm;
 
+use App\Http\Requests\Concerns\ReadsText;
 use App\Http\Requests\Concerns\ScopesToWorkspace;
 use App\Support\Countries;
-use App\Http\Requests\Concerns\ReadsText;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 

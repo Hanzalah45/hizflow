@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Exceptions\RuleViolation;
 use App\Models\AuditLog;
+use App\Services\Crm\CrmConnection;
 use App\Services\Privacy\PersonData;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -36,7 +37,7 @@ class PrivacyController extends Controller
             'recent' => AuditLog::with('user')->whereIn('action', ['privacy.exported', 'privacy.erased'])->orderByDesc('id')->limit(20)->get(),
             'nothing' => $found !== null && $this->isEmpty($found),
             // Only a CRM running somewhere else holds copies that erasing here cannot reach; HizFlow's own CRM is covered.
-            'externalCrm' => (($crm = \App\Services\Crm\CrmConnection::config())['driver'] ?? 'native') === 'mock' && filled($crm['base_url'] ?? null),
+            'externalCrm' => (($crm = CrmConnection::config())['driver'] ?? 'native') === 'mock' && filled($crm['base_url'] ?? null),
         ]);
     }
 

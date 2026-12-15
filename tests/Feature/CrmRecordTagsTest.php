@@ -11,6 +11,7 @@ use App\Models\TrashItem;
 use App\Models\User;
 use App\Services\Crm\Native\PipelineProvisioner;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
@@ -21,7 +22,9 @@ class CrmRecordTagsTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $manager;
+
     private Owner $owner;
+
     private $pipeline;
 
     protected function setUp(): void
@@ -122,7 +125,7 @@ class CrmRecordTagsTest extends TestCase
         $id = $r->id;
 
         $this->actingAs($this->manager)->delete("/{$base}/{$r->uuid}")->assertRedirect();
-        $this->assertSame(0, \Illuminate\Support\Facades\DB::table('taggables')->count(), 'no tag links point at a record that is gone');
+        $this->assertSame(0, DB::table('taggables')->count(), 'no tag links point at a record that is gone');
 
         $this->actingAs($this->manager)->post('/trash/'.TrashItem::firstOrFail()->id.'/restore')->assertRedirect();
         $back = $r::findOrFail($id);
@@ -151,7 +154,7 @@ class CrmRecordTagsTest extends TestCase
         $this->actingAs($this->manager)->delete('/settings/tags/'.Tag::first()->id)->assertRedirect();
 
         $this->assertSame(0, $c->tags()->count());
-        $this->assertSame(0, \Illuminate\Support\Facades\DB::table('taggables')->count());
+        $this->assertSame(0, DB::table('taggables')->count());
         $this->assertNotNull(Contact::find($c->id), 'the contact stays');
     }
 }

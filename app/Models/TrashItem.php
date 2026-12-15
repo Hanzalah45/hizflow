@@ -2,14 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToWorkspace;
 use Illuminate\Database\Eloquent\Model;
 
 /** A deleted contact, company or deal, kept for 30 days. See App\Services\Crm\Trash. */
 class TrashItem extends Model
 {
-    use \App\Models\Concerns\BelongsToWorkspace;
+    use BelongsToWorkspace;
 
     public const DAYS = 30;
+
     public const KINDS = ['contact' => 'Contact', 'company' => 'Company', 'deal' => 'Deal'];
 
     public $timestamps = false;

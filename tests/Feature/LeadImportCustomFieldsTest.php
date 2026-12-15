@@ -10,6 +10,7 @@ use App\Services\Leads\Import\LeadImportAnalyzer;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -19,8 +20,11 @@ class LeadImportCustomFieldsTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $member;
+
     private CustomField $service;
+
     private CustomField $postcode;
+
     private CustomField $budget;
 
     protected function setUp(): void
@@ -93,7 +97,7 @@ class LeadImportCustomFieldsTest extends TestCase
 
     public function test_fill_blanks_adds_a_field_only_where_the_existing_lead_has_none(): void
     {
-        $existing = Lead::create(['uuid' => (string) \Illuminate\Support\Str::uuid(), 'lead_source_id' => $this->source()->id, 'first_name' => 'Emma', 'last_name' => 'Anderson', 'email' => 'emma@bright.example',
+        $existing = Lead::create(['uuid' => (string) Str::uuid(), 'lead_source_id' => $this->source()->id, 'first_name' => 'Emma', 'last_name' => 'Anderson', 'email' => 'emma@bright.example',
             'email_normalized' => 'emma@bright.example', 'consent' => true, 'score' => 50, 'tier' => 'warm', 'status' => 'synced', 'received_at' => now(), 'sla_status' => 'pending',
             'custom' => [(string) $this->service->id => 'Electric']]);
 

@@ -11,10 +11,11 @@ use App\Services\Crm\CrmSyncService;
 use App\Services\Leads\LeadPipeline;
 use App\Services\Webhooks\SignatureVerifier;
 use App\Support\CurrentWorkspace;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 /**
@@ -78,7 +79,7 @@ class WebhookController extends Controller
         $src->forceFill(['last_used_at' => now()])->save();
 
         // After the free trial the workspace is read-only: new leads are refused (and the sender is told), not quietly stored and worked for free.
-        if (app(\App\Support\CurrentWorkspace::class)->get()?->isReadOnly()) {
+        if (app(CurrentWorkspace::class)->get()?->isReadOnly()) {
             $log('trial_ended', 402, $src, null, 'workspace is read-only');
 
             return response()->json(['error' => 'workspace_read_only', 'message' => 'This workspace\'s free trial or plan has ended, so it is not accepting new leads. Choose a plan to continue.'], 402);
@@ -130,7 +131,7 @@ class WebhookController extends Controller
         // submissions always differ.
         $replayKey = 'webhook-replay:'.$src->id.':'.hash('sha256', (string) $request->header('X-HizFlow-Signature'));
         // Kept in the database cache, which every web worker and every instance shares (tests use the in-memory one).
-        $replays = \Illuminate\Support\Facades\Cache::store(config('cache.default') === 'array' ? 'array' : 'database');
+        $replays = Cache::store(config('cache.default') === 'array' ? 'array' : 'database');
         if (! $externalId && ($seen = $replays->get($replayKey)) && ($existing = Lead::where('uuid', $seen)->first())) {
             $log('duplicate_delivery', 200, $src, $existing);
 

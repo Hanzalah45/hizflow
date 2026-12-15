@@ -2,12 +2,15 @@
 
 namespace Tests\Feature;
 
+use App\Models\AuditLog;
+use App\Models\Contact;
 use App\Models\Lead;
 use App\Models\LeadSource;
 use App\Models\Message;
-use App\Models\Owner;
 use App\Models\User;
+use App\Services\Billing\Entitlements;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -116,7 +119,7 @@ class ManualLeadTest extends TestCase
         $this->assertNull($lead->temperature_set_by);
 
         $this->assertSame(3, $lead->events->where('type', 'temperature_set')->count());
-        $this->assertSame(3, \App\Models\AuditLog::where('action', 'lead.temperature_set')->count());
+        $this->assertSame(3, AuditLog::where('action', 'lead.temperature_set')->count());
     }
 
     public function test_an_invalid_temperature_or_missing_contact_detail_is_refused(): void
@@ -126,7 +129,7 @@ class ManualLeadTest extends TestCase
         $this->actingAs($this->member)->post('/leads', $this->form(['name' => '']))->assertSessionHasErrors('name');
         $this->assertSame(0, Lead::count());
 
-        $lead = Lead::create(['uuid' => (string) \Illuminate\Support\Str::uuid(), 'lead_source_id' => $this->source()->id, 'first_name' => 'A', 'score' => 1, 'tier' => 'cold', 'status' => 'routed', 'received_at' => now()]);
+        $lead = Lead::create(['uuid' => (string) Str::uuid(), 'lead_source_id' => $this->source()->id, 'first_name' => 'A', 'score' => 1, 'tier' => 'cold', 'status' => 'routed', 'received_at' => now()]);
         $this->actingAs($this->member)->post("/leads/{$lead->uuid}/temperature", ['temperature' => 'lukewarm'])->assertSessionHasErrors('temperature');
     }
 
@@ -138,7 +141,7 @@ class ManualLeadTest extends TestCase
 
         $this->assertSame(2, Lead::count());
         $this->assertSame(1, Lead::where('status', Lead::STATUS_DUPLICATE)->count());
-        $this->assertSame(1, \App\Models\Contact::where('email', 'emma@brightfreight.example')->count());
+        $this->assertSame(1, Contact::where('email', 'emma@brightfreight.example')->count());
     }
 
     public function test_a_chosen_owner_is_used_and_another_workspaces_owner_is_refused(): void
@@ -192,6 +195,6 @@ class ManualLeadTest extends TestCase
         // and it is not listed as an endpoint, nor counted against the sources limit
         $admin = User::factory()->admin()->create();
         $this->actingAs($admin)->get('/sources')->assertOk()->assertDontSee('manual-');
-        $this->assertSame(0, app(\App\Services\Billing\Entitlements::class)->usage('sources'));
+        $this->assertSame(0, app(Entitlements::class)->usage('sources'));
     }
 }

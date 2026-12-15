@@ -1,5 +1,6 @@
 <?php
 
+use App\Services\Health\HealthCheck;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
@@ -45,7 +46,7 @@ Schedule::command('privacy:purge-stale-leads')->dailyAt('04:30')->withoutOverlap
 Schedule::command('workspaces:delete-ended')->dailyAt('04:10')->withoutOverlapping(10);
 
 // The scheduler proves it is alive: the health check reads this heartbeat. Then a health check every 5 minutes emails the operator when something is wrong.
-Schedule::call(fn () => \App\Services\Health\HealthCheck::beat())->everyMinute()->name('heartbeat');
+Schedule::call(fn () => HealthCheck::beat())->everyMinute()->name('heartbeat');
 Schedule::command('hizflow:health --alert')->everyFiveMinutes()->withoutOverlapping(10)->when(fn () => filled(config('hizflow.health.alert_email')));
 
 // Encrypted backup every night and a restore drill every week, only once an operator has set a backup passphrase.

@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Mail\LeadEmail;
 use App\Models\AuditLog;
 use App\Models\Lead;
 use App\Models\Message;
@@ -12,6 +11,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Illuminate\Testing\TestResponse;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -21,6 +21,7 @@ class SavedRepliesTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $member;
+
     private Lead $lead;
 
     protected function setUp(): void
@@ -44,12 +45,12 @@ class SavedRepliesTest extends TestCase
         return SavedReply::create($o + ['title' => 'Thanks, can we call?', 'channel' => 'any', 'subject' => 'Thanks for contacting {business}', 'body' => 'Hi {first_name}, this is {my_name} from {business}. When suits you for a quick call?']);
     }
 
-    private function add(array $data = [], ?User $as = null): \Illuminate\Testing\TestResponse
+    private function add(array $data = [], ?User $as = null): TestResponse
     {
         return $this->actingAs($as ?? $this->member)->post('/settings/saved-replies', $data + ['title' => 'Quote follow-up', 'channel' => 'any', 'subject' => '', 'body' => 'Hi {first_name}, just checking you got our quote.']);
     }
 
-    private function useIt(SavedReply|int $reply, string $channel = 'email', ?Lead $lead = null, ?User $as = null): \Illuminate\Testing\TestResponse
+    private function useIt(SavedReply|int $reply, string $channel = 'email', ?Lead $lead = null, ?User $as = null): TestResponse
     {
         return $this->actingAs($as ?? $this->member)->post('/leads/'.($lead ?? $this->lead)->uuid.'/saved-reply', ['channel' => $channel, 'saved_reply_id' => $reply instanceof SavedReply ? $reply->id : $reply]);
     }

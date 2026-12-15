@@ -5,6 +5,7 @@ namespace App\Actions\Crm;
 use App\Models\AuditLog;
 use App\Models\Company;
 use App\Models\User;
+use App\Support\RecordVisibility;
 
 class SaveCompany
 {
@@ -14,7 +15,7 @@ class SaveCompany
         $company ??= new Company(['created_by' => $actor->id]);
         $isNew = ! $company->exists;
         // Editing keeps the owner unless the form changed it; saving a teammate's record must never take it over.
-        $data['owner_id'] = app(\App\Support\RecordVisibility::class)->defaultOwnerId(array_key_exists('owner_id', $data) || $isNew ? ($data['owner_id'] ?? null) : $company->owner_id, null, $company->owner_id);
+        $data['owner_id'] = app(RecordVisibility::class)->defaultOwnerId(array_key_exists('owner_id', $data) || $isNew ? ($data['owner_id'] ?? null) : $company->owner_id, null, $company->owner_id);
         $company->fill($data)->save();
 
         AuditLog::record($isNew ? 'crm.company_created' : 'crm.company_updated', $actor, $company, ['name' => $company->name]);

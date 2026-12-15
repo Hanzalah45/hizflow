@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Lead;
 use App\Support\ActionLine;
+use App\Support\MessageStates;
+use App\Support\WorkspaceTime;
 use Illuminate\View\View;
 
 /**
@@ -35,14 +37,14 @@ class LeadFocusController extends Controller
             'text' => $e->friendly(),
             'at' => $e->created_at,
         ])->concat($lead->messages()->reorder('id', 'desc')->limit($feedSize)->get()->map(function ($m) {
-            $d = \App\Support\MessageStates::describe($m);
+            $d = MessageStates::describe($m);
 
             return [
                 // A message that did not go out is an alert, never a green "sent" bubble.
                 'kind' => $m->direction === 'in' ? 'in' : ($d['problem'] ? 'alert' : 'out'),
                 'text' => (string) $m->body,
                 'at' => $m->created_at,
-                'meta' => \App\Support\MessageStates::line($m),
+                'meta' => MessageStates::line($m),
                 'auto' => $d['automatic'],
             ];
         }))->sortByDesc('at')->take($feedSize)->values();
@@ -62,7 +64,7 @@ class LeadFocusController extends Controller
             'feedSize' => $feedSize,
             'followUps' => $followUps,
             'hasChase' => $lead->followUps()->where('status', 'open')->where('stops_on_reply', true)->exists(),
-            'timeZone' => app(\App\Support\WorkspaceTime::class)->zone(),
+            'timeZone' => app(WorkspaceTime::class)->zone(),
             'action' => $lead->phone ? 'Call' : 'Email',
             'href' => $lead->phone ? 'tel:'.preg_replace('/[^\d+]/', '', (string) ($lead->phone_e164 ?: $lead->phone)) : 'mailto:'.$lead->email,
             'waLink' => $lead->phone_e164 && $lead->consent !== false ? 'https://wa.me/'.ltrim((string) $lead->phone_e164, '+') : null,

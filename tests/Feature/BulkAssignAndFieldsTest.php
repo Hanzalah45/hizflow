@@ -2,11 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Http\Controllers\LeadExportController;
 use App\Models\AuditLog;
 use App\Models\CustomField;
 use App\Models\Lead;
-use App\Models\Owner;
 use App\Models\OutboxMessage;
+use App\Models\Owner;
 use App\Models\Setting;
 use App\Models\User;
 use App\Services\Privacy\PersonData;
@@ -22,9 +23,13 @@ class BulkAssignAndFieldsTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $admin;
+
     private User $manager;
+
     private User $member;
+
     private Owner $sam;
+
     private Owner $dan;
 
     protected function setUp(): void
@@ -47,7 +52,7 @@ class BulkAssignAndFieldsTest extends TestCase
 
     private function give(array $leads, $ownerId, ?User $as = null, array $extra = [])
     {
-        return ($this->actingAs($as ?? $this->manager))->post('/leads/bulk-assign', ['ids' => collect($leads)->pluck('uuid')->all(), 'owner_id' => $ownerId] + $extra);
+        return $this->actingAs($as ?? $this->manager)->post('/leads/bulk-assign', ['ids' => collect($leads)->pluck('uuid')->all(), 'owner_id' => $ownerId] + $extra);
     }
 
     // ---- bulk hand-over
@@ -277,10 +282,10 @@ class BulkAssignAndFieldsTest extends TestCase
 
         $csv = $this->actingAs($this->manager)->get('/leads/export')->assertOk()->streamedContent();
         $rows = array_map('str_getcsv', array_filter(explode("\n", trim($csv))));
-        $this->assertSame('custom: Budget', $rows[0][count(\App\Http\Controllers\LeadExportController::COLUMNS)]);
-        $this->assertSame('99.5', $rows[1][count(\App\Http\Controllers\LeadExportController::COLUMNS)]);
-        $this->assertStringStartsNotWith('=', $rows[0][count(\App\Http\Controllers\LeadExportController::COLUMNS) + 1], 'a header that looks like a formula is neutralised');
-        $this->assertStringStartsNotWith('=', $rows[1][count(\App\Http\Controllers\LeadExportController::COLUMNS) + 1]);
+        $this->assertSame('custom: Budget', $rows[0][count(LeadExportController::COLUMNS)]);
+        $this->assertSame('99.5', $rows[1][count(LeadExportController::COLUMNS)]);
+        $this->assertStringStartsNotWith('=', $rows[0][count(LeadExportController::COLUMNS) + 1], 'a header that looks like a formula is neutralised');
+        $this->assertStringStartsNotWith('=', $rows[1][count(LeadExportController::COLUMNS) + 1]);
     }
 
     public function test_a_privacy_request_covers_the_fields(): void

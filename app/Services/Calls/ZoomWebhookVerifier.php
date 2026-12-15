@@ -12,8 +12,11 @@ namespace App\Services\Calls;
 class ZoomWebhookVerifier
 {
     public const OK = 'ok';
+
     public const MISSING = 'missing';
+
     public const EXPIRED = 'expired';
+
     public const MISMATCH = 'mismatch';
 
     public function __construct(private readonly int $toleranceSeconds = 300) {}

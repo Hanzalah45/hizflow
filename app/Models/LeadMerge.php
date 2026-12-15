@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToWorkspace;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
 /** What a lead merge changed, kept for 30 days so it can be undone. See App\Actions\Leads\MergeLeads and UndoLeadMerge. */
 class LeadMerge extends Model
 {
-    use \App\Models\Concerns\BelongsToWorkspace;
+    use BelongsToWorkspace;
 
     public const DAYS = 30;
 
@@ -28,7 +30,7 @@ class LeadMerge extends Model
         return is_array($d) ? $d : [];
     }
 
-    public function expiresAt(): \Illuminate\Support\Carbon
+    public function expiresAt(): Carbon
     {
         return $this->created_at->copy()->addDays(self::DAYS);
     }

@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\Workspace;
 use App\Support\CurrentWorkspace;
 use App\Support\IcsBuilder;
+use App\Support\RecordVisibility;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -23,7 +24,9 @@ use Illuminate\View\View;
 class CalendarFeedController extends Controller
 {
     public const PAST_DAYS = 7;
+
     public const AHEAD_DAYS = 90;
+
     public const MAX = 500;
 
     public function show(Request $request): View
@@ -75,7 +78,7 @@ class CalendarFeedController extends Controller
     /** The meetings this person may open themselves, by the same visibility rules as the lists. */
     private function meetingsFor(User $user)
     {
-        $visibility = app(\App\Support\RecordVisibility::class);
+        $visibility = app(RecordVisibility::class);
         $before = Auth::user();
         try {
             Auth::setUser($user);

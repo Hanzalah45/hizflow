@@ -3,12 +3,16 @@
 namespace App\Actions\Leads;
 
 use App\Models\AuditLog;
+use App\Models\Contact;
+use App\Models\Deal;
+use App\Models\FollowUp;
 use App\Models\Lead;
-use App\Models\Owner;
 use App\Models\OutboxMessage;
+use App\Models\Owner;
 use App\Models\User;
 use App\Services\Crm\CrmException;
 use App\Services\Crm\CrmGateway;
+use App\Services\Crm\NativeCrmGateway;
 use App\Services\Engage\SlaService;
 use App\Support\Say;
 
@@ -36,7 +40,7 @@ class ReassignLead
             ['from_owner_id' => $previous?->id, 'to_owner_id' => $owner?->id, 'by' => $actor->id, 'reason' => $reason],
         );
         // A promise made to the old owner now belongs to the new one, with its history intact.
-        \App\Models\FollowUp::where('lead_id', $lead->id)->where('status', 'open')->update(['owner_id' => $owner?->id]);
+        FollowUp::where('lead_id', $lead->id)->where('status', 'open')->update(['owner_id' => $owner?->id]);
         AuditLog::record('lead.reassigned', $actor, $lead, ['from_owner_id' => $previous?->id, 'to_owner_id' => $owner?->id, 'reason' => $reason]);
         if ($owner) {   // recorded like every other notification: nothing is emailed from this app yet
             OutboxMessage::create(['lead_id' => $lead->id, 'channel' => 'email', 'recipient' => $owner->email, 'subject' => "Lead assigned to you: {$lead->fullName()}", 'body' => "{$actor->name} assigned {$lead->fullName()} to you.".($reason ? " Reason: {$reason}" : '')]);
@@ -58,12 +62,12 @@ class ReassignLead
     private function syncOwnerToCrm(Lead $lead): bool
     {
         try {
-            if ($this->crm instanceof \App\Services\Crm\NativeCrmGateway) {
+            if ($this->crm instanceof NativeCrmGateway) {
                 // Only the owner changes. Re-saving the whole contact from the lead would overwrite what the team edited on the contact (phone, name, job title)
                 // and would bring back a contact someone deleted.
-                \App\Models\Contact::where('uuid', $lead->crm_contact_id)->update(['owner_id' => $lead->owner_id]);
+                Contact::where('uuid', $lead->crm_contact_id)->update(['owner_id' => $lead->owner_id]);
                 if ($lead->crm_deal_id) {
-                    \App\Models\Deal::where('uuid', $lead->crm_deal_id)->update(['owner_id' => $lead->owner_id]);
+                    Deal::where('uuid', $lead->crm_deal_id)->update(['owner_id' => $lead->owner_id]);
                 }
                 $lead->record('crm_owner_updated', Say::t('CRM contact owner updated.'));
 

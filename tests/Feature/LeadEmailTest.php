@@ -11,6 +11,7 @@ use App\Support\RecordVisibility;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Illuminate\Testing\TestResponse;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -20,6 +21,7 @@ class LeadEmailTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $member;
+
     private Lead $lead;
 
     protected function setUp(): void
@@ -39,7 +41,7 @@ class LeadEmailTest extends TestCase
             'sla_status' => 'pending', 'first_response_due_at' => now()->addMinutes(30)]);
     }
 
-    private function send(array $data = [], ?Lead $lead = null, ?User $as = null): \Illuminate\Testing\TestResponse
+    private function send(array $data = [], ?Lead $lead = null, ?User $as = null): TestResponse
     {
         return $this->actingAs($as ?? $this->member)->post('/leads/'.($lead ?? $this->lead)->uuid.'/email', $data + ['subject' => 'About your enquiry', 'body' => "Hi Emma,\nHere is the pricing you asked for."]);
     }

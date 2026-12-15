@@ -2,10 +2,17 @@
 
 namespace App\Services\Integrations;
 
-use App\Models\Lead;
+use App\Actions\Leads\SendLeadEmail;
+use App\Models\CallRecord;
 use App\Models\LeadSource;
+use App\Models\Setting;
+use App\Models\UnmatchedMessage;
+use App\Services\Calls\ZoomConnection;
+use App\Services\Email\InboundEmailConnection;
 use App\Services\Engage\EngageSettings;
 use App\Services\Messaging\WhatsAppConnection;
+use App\Services\Notifications\SlackConnection;
+use Illuminate\Support\Carbon;
 
 /**
  * What each connection really is, in one vocabulary. A card says "Connected" only when credentials are stored, and even then it says
@@ -52,7 +59,7 @@ class IntegrationStatus
                 'gives' => 'Message your leads on WhatsApp from HizFlow, and see their replies in the Inbox.',
                 'now' => $on ? 'Your WhatsApp number is saved. It has not been checked against a live number yet, so send a first message to yourself and look at the result.'
                     : 'Not connected. Messages to leads are saved in their conversation, marked as simulated, but nothing is sent to anyone.',
-                'steps' => ["Open a WhatsApp Business account with Meta if you do not have one. Opening it is free. Meta charges you for conversations; HizFlow adds nothing.", "On Meta's WhatsApp setup page, copy two things: the Phone number ID and a permanent access token. If this is new to you, ask the person who set up your WhatsApp Business account.", 'In Meta, write a first-message template (the message a new lead gets) and wait for Meta to approve it. That usually takes a few hours.', 'An admin pastes the number ID, the token and the template name into the form on this card and saves it.'],
+                'steps' => ['Open a WhatsApp Business account with Meta if you do not have one. Opening it is free. Meta charges you for conversations; HizFlow adds nothing.', "On Meta's WhatsApp setup page, copy two things: the Phone number ID and a permanent access token. If this is new to you, ask the person who set up your WhatsApp Business account.", 'In Meta, write a first-message template (the message a new lead gets) and wait for Meta to approve it. That usually takes a few hours.', 'An admin pastes the number ID, the token and the template name into the form on this card and saves it.'],
                 'skip' => 'Not using WhatsApp with your leads? You can skip this card.', 'link' => null,
             ],
             // A company that saved its own email account is no longer waiting for the server's.
@@ -141,8 +148,8 @@ class IntegrationStatus
 
     private function mailbox(): array
     {
-        $on = \App\Services\Email\InboundEmailConnection::isConnected();
-        $waiting = \App\Models\UnmatchedMessage::where('state', 'open')->count();
+        $on = InboundEmailConnection::isConnected();
+        $waiting = UnmatchedMessage::where('state', 'open')->count();
 
         return ['key' => 'mailbox', 'name' => 'Customer replies by email (inbound address)', 'state' => $on ? 'connected' : 'setup',
             'summary' => 'HizFlow does not read Gmail or Outlook mailboxes. Instead a mail service or automation tool forwards each customer email to a signed address, and it appears in the Inbox and on the lead. Mail from an address that matches exactly one lead joins that lead; anything else waits for a person. Built here; never fed by a live mail service.',
@@ -152,23 +159,24 @@ class IntegrationStatus
 
     private function slack(): array
     {
-        $on = \App\Services\Notifications\SlackConnection::isConnected();
-        $tested = \App\Models\Setting::get('notify.slack_tested_at');
+        $on = SlackConnection::isConnected();
+        $tested = Setting::get('notify.slack_tested_at');
 
         return ['key' => 'slack', 'name' => 'Alerts to Slack and email', 'state' => $on ? 'connected' : 'setup',
             'summary' => 'Hot-lead, reply, handover and follow-up alerts are sent to the owner by email (when the mail service delivers) and to a Slack channel (when a webhook is saved). Each alert shows on the Outbox page as sent, skipped (with why) or failed. WhatsApp group alerts are not offered: the WhatsApp Cloud API cannot post to ordinary groups.',
-            'facts' => ['Slack webhook' => $on ? 'Saved, stored encrypted' : 'Not saved', 'Slack test message' => $tested ? 'Accepted '.\Illuminate\Support\Carbon::parse($tested)->diffForHumans() : 'Not sent yet', 'Email alerts' => \App\Actions\Leads\SendLeadEmail::delivers() ? 'The mail service delivers' : 'The mail service does not deliver, so email alerts are skipped'],
+            'facts' => ['Slack webhook' => $on ? 'Saved, stored encrypted' : 'Not saved', 'Slack test message' => $tested ? 'Accepted '.Carbon::parse($tested)->diffForHumans() : 'Not sent yet', 'Email alerts' => SendLeadEmail::delivers() ? 'The mail service delivers' : 'The mail service does not deliver, so email alerts are skipped'],
             'needs' => ['A Slack incoming webhook for the channel (created in Slack by a workspace admin).', 'A real mail service for email alerts.']];
     }
+
     private function zoom(): array
     {
-        $connected = \App\Services\Calls\ZoomConnection::isConnected();
-        $last = \App\Models\CallRecord::max('updated_at');
+        $connected = ZoomConnection::isConnected();
+        $last = CallRecord::max('updated_at');
         $facts = $connected
-            ? ['Webhook secret' => 'Stored encrypted, never shown again', 'Zoom account ID' => \App\Services\Calls\ZoomConnection::accountId() ?? 'Not restricted', 'Calls recorded' => (string) \App\Models\CallRecord::count(),
-                'Last call event' => $last ? \Illuminate\Support\Carbon::parse($last)->diffForHumans() : 'None received yet', 'API credentials (history, recordings)' => \App\Services\Calls\ZoomConnection::hasApi() ? (\App\Models\Setting::get('zoom.api_checked_at') ? 'Zoom issued a token '.\Illuminate\Support\Carbon::parse(\App\Models\Setting::get('zoom.api_checked_at'))->diffForHumans() : 'Saved, not checked with Zoom yet') : 'Not saved',
-                'Last history read' => \App\Models\Setting::get('zoom.last_sync_at') ? \Illuminate\Support\Carbon::parse(\App\Models\Setting::get('zoom.last_sync_at'))->diffForHumans().(\App\Models\Setting::get('zoom.last_sync_error') ? ' (last attempt failed: '.\App\Models\Setting::get('zoom.last_sync_error').')' : '') : 'Never',
-                'Proven against Zoom' => \App\Models\Setting::get('zoom.api_checked_at') ? 'The API credentials were accepted by Zoom. No live call event has been confirmed unless calls appear above.' : 'No. Only signed test events have been processed; no live Zoom account has delivered one.']
+            ? ['Webhook secret' => 'Stored encrypted, never shown again', 'Zoom account ID' => ZoomConnection::accountId() ?? 'Not restricted', 'Calls recorded' => (string) CallRecord::count(),
+                'Last call event' => $last ? Carbon::parse($last)->diffForHumans() : 'None received yet', 'API credentials (history, recordings)' => ZoomConnection::hasApi() ? (Setting::get('zoom.api_checked_at') ? 'Zoom issued a token '.Carbon::parse(Setting::get('zoom.api_checked_at'))->diffForHumans() : 'Saved, not checked with Zoom yet') : 'Not saved',
+                'Last history read' => Setting::get('zoom.last_sync_at') ? Carbon::parse(Setting::get('zoom.last_sync_at'))->diffForHumans().(Setting::get('zoom.last_sync_error') ? ' (last attempt failed: '.Setting::get('zoom.last_sync_error').')' : '') : 'Never',
+                'Proven against Zoom' => Setting::get('zoom.api_checked_at') ? 'The API credentials were accepted by Zoom. No live call event has been confirmed unless calls appear above.' : 'No. Only signed test events have been processed; no live Zoom account has delivered one.']
             : [];
 
         return ['key' => 'zoom', 'name' => 'Zoom Phone', 'state' => $connected ? 'connected' : 'setup',
@@ -177,6 +185,7 @@ class IntegrationStatus
             'needs' => ['A Zoom Phone licence on the Zoom account (not ordinary Zoom Meetings).', 'A Zoom app created in the Zoom App Marketplace with Event Subscriptions on, subscribed to the Zoom Phone call events, with its Secret Token copied here.',
                 'This workspace\'s webhook address pasted into that app as the Event notification endpoint URL, then validated in Zoom.', 'Optional for history and recordings: a Server-to-Server OAuth app with the Phone call history and recording read scopes.', 'A Zoom administrator who owns the app. Zoom may review an app before other accounts can install it.']];
     }
+
     private function calendar(): array
     {
         return ['key' => 'calendar', 'name' => 'Calendars', 'state' => 'notbuilt',

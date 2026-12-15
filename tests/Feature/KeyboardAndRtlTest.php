@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\CallRecord;
 use App\Models\CustomRole;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -39,7 +40,7 @@ class KeyboardAndRtlTest extends TestCase
         $this->actingAs($admin)->get('/settings')->assertOk()->assertSee('Calls from your phone system');
         $this->actingAs($admin)->get('/calls')->assertOk()->assertSee('Calls and call rules')->assertSee('No phone system is connected yet')->assertSee('still opens your own phone')->assertSee($callsLink, false);
 
-        \App\Models\CallRecord::create(['provider' => 'zoom', 'provider_call_id' => 'c1', 'direction' => 'inbound', 'status' => 'ended', 'match_state' => 'none', 'started_at' => now()]);
+        CallRecord::create(['provider' => 'zoom', 'provider_call_id' => 'c1', 'direction' => 'inbound', 'status' => 'ended', 'match_state' => 'none', 'started_at' => now()]);
         $html = $menu();
         $this->assertStringContainsString($callsLink, $html, 'once a call exists, Calls is back');
         $this->assertStringContainsString('grid-cols-6', $html);
@@ -70,7 +71,7 @@ class KeyboardAndRtlTest extends TestCase
         $physical = '/(?<![\w-])(?:ml|mr|pl|pr|left|right|border-l|border-r|rounded-l|rounded-r|rounded-tl|rounded-tr|rounded-bl|rounded-br)-(?:\d|\[|px\b|auto\b|full\b)|(?<![\w-])(?:text-left|text-right|float-left|float-right)(?![\w-])|(?<![\w-])(?:space-x|divide-x)-/';
         $bad = [];
 
-        $files = (new Finder())->files()->in(resource_path('views'))->name('*.blade.php')
+        $files = (new Finder)->files()->in(resource_path('views'))->name('*.blade.php')
             ->notPath('site')->notPath('layouts/site.blade.php')->notPath('components/site');
         foreach ($files as $file) {
             foreach (preg_split('/\R/', $file->getContents()) as $n => $line) {

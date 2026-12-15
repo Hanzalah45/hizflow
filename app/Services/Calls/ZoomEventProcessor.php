@@ -2,17 +2,19 @@
 
 namespace App\Services\Calls;
 
-use App\Support\Say;
 use App\Models\CallIntent;
 use App\Models\CallRecord;
 use App\Models\FollowUp;
 use App\Models\Lead;
 use App\Models\ProviderEvent;
 use App\Support\CallSettings;
+use App\Support\Say;
 use App\Support\WorkspaceTime;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Turns Zoom Phone events into call records, inside one workspace. Event names and fields follow Zoom's Phone event reference as fetched
@@ -174,7 +176,7 @@ class ZoomEventProcessor
         foreach ((array) ($o['recordings'] ?? []) as $r) {
             // Zoom's real recording payload has not been seen yet (the stored id is rejected by its download endpoint), so its field names and
             // the shape of its download address are logged, never their values.
-            \Illuminate\Support\Facades\Log::info('zoom recording payload shape', ['keys' => array_keys((array) $r), 'download_path' => preg_replace('/[0-9a-f]{16,}/i', '{id}', (string) parse_url((string) ($r['download_url'] ?? ''), PHP_URL_PATH))]);
+            Log::info('zoom recording payload shape', ['keys' => array_keys((array) $r), 'download_path' => preg_replace('/[0-9a-f]{16,}/i', '{id}', (string) parse_url((string) ($r['download_url'] ?? ''), PHP_URL_PATH))]);
             $this->upsert(['call_id' => $r['call_id'] ?? null, 'caller_did_number' => $r['caller_number'] ?? null, 'callee_did_number' => $r['callee_number'] ?? null], function (CallRecord $c) use ($r) {
                 $c->has_recording = true;
                 $c->recording_ref = $r['id'] ?? $c->recording_ref;
@@ -309,7 +311,7 @@ class ZoomEventProcessor
     private function claim(string $key): bool
     {
         try {
-            \Illuminate\Support\Facades\DB::transaction(fn () => ProviderEvent::create(['provider' => 'zoom', 'event_key' => $key]));   // a savepoint: PostgreSQL aborts the whole transaction on a duplicate key
+            DB::transaction(fn () => ProviderEvent::create(['provider' => 'zoom', 'event_key' => $key]));   // a savepoint: PostgreSQL aborts the whole transaction on a duplicate key
 
             return true;
         } catch (UniqueConstraintViolationException) {

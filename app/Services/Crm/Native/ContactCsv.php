@@ -5,6 +5,8 @@ namespace App\Services\Crm\Native;
 use App\Models\Contact;
 use App\Services\Billing\Entitlements;
 use App\Support\Countries;
+use App\Support\CsvSafe;
+use App\Support\RecordVisibility;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
@@ -17,7 +19,9 @@ use Illuminate\Validation\Rule;
 class ContactCsv
 {
     public const COLUMNS = ['first_name', 'last_name', 'email', 'phone', 'job_title', 'company', 'country'];
+
     public const MAX_ROWS = 1000;
+
     private const MAX_REPORTED_ERRORS = 25;
 
     public function __construct(private readonly ResolveCompany $companies, private readonly Entitlements $entitlements) {}
@@ -109,7 +113,7 @@ class ContactCsv
 
         // A member limited to their own records cannot read, so cannot overwrite, a contact that belongs to someone else.
         $existing = isset($data['email']) ? Contact::where('email', $data['email'])->first() : Contact::where('phone', $data['phone'])->first();
-        if ($existing && ! app(\App\Support\RecordVisibility::class)->canRead($existing)) {
+        if ($existing && ! app(RecordVisibility::class)->canRead($existing)) {
             $result['skipped']++;
             if (count($result['errors']) < self::MAX_REPORTED_ERRORS) {
                 $result['errors'][] = ['line' => $line, 'message' => 'This email already belongs to a contact you cannot change.'];
@@ -134,7 +138,7 @@ class ContactCsv
         if ($isNew) {
             $contact->source = 'import';
             $contact->created_by = auth()->id();
-            $contact->owner_id = app(\App\Support\RecordVisibility::class)->defaultOwnerId(null);
+            $contact->owner_id = app(RecordVisibility::class)->defaultOwnerId(null);
         }
         $contact->fill($data + ($company ? ['company_id' => $company->id] : []))->save();
         $result[$isNew ? 'created' : 'updated']++;
@@ -144,6 +148,6 @@ class ContactCsv
     {
         $cell = (string) $cell;
 
-        return \App\Support\CsvSafe::risky($cell) ? "'".$cell : $cell;
+        return CsvSafe::risky($cell) ? "'".$cell : $cell;
     }
 }

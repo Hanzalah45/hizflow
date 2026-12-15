@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\TrashItem;
 use App\Services\Crm\Trash;
+use App\Support\Paging;
 use App\Support\RecordVisibility;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,7 +18,7 @@ class TrashController extends Controller
 {
     public function index(Request $request, RecordVisibility $visibility): View
     {
-        $items = $this->visibleTo($request, $visibility)->orderByDesc('deleted_at')->orderByDesc('id')->paginate(\App\Support\Paging::size())->withQueryString();
+        $items = $this->visibleTo($request, $visibility)->orderByDesc('deleted_at')->orderByDesc('id')->paginate(Paging::size())->withQueryString();
 
         return view('trash.index', ['items' => $items, 'days' => TrashItem::DAYS]);
     }

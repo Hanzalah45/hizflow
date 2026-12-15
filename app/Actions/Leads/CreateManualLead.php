@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Services\Billing\Entitlements;
 use App\Services\Crm\CrmSyncService;
 use App\Services\Leads\LeadPipeline;
+use App\Support\RecordVisibility;
 use App\Support\Say;
 
 /**
@@ -46,7 +47,7 @@ class CreateManualLead
         }
 
         // Choosing the owner is a reassignment: a member who may not reassign gets the automatic routing instead. Paused owners cannot be chosen.
-        if (! empty($data['owner_id']) && app(\App\Support\RecordVisibility::class)->canReassign($actor) && in_array($lead->status, [Lead::STATUS_ROUTED, Lead::STATUS_SYNCED, Lead::STATUS_RETRYING, Lead::STATUS_DEAD], true)) {
+        if (! empty($data['owner_id']) && app(RecordVisibility::class)->canReassign($actor) && in_array($lead->status, [Lead::STATUS_ROUTED, Lead::STATUS_SYNCED, Lead::STATUS_RETRYING, Lead::STATUS_DEAD], true)) {
             if ($owner = Owner::where('active', true)->find($data['owner_id'])) {
                 $this->reassign->handle($lead->refresh(), $owner, $actor);
             }

@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Actions\Meetings\ManageMeeting;
 use App\Http\Requests\Meetings\MeetingRequest;
+use App\Http\Requests\Meetings\RescheduleMeetingRequest;
 use App\Models\Lead;
 use App\Models\Meeting;
 use App\Support\IcsBuilder;
+use App\Support\Paging;
 use App\Support\WorkspaceTime;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -33,7 +35,7 @@ class MeetingController extends Controller
             default => $base()->where('status', 'scheduled')->where('ends_at', '>=', now())->orderBy('starts_at'),
         };
 
-        return view('meetings.index', ['tab' => $tab, 'tabs' => self::TABS, 'counts' => $counts, 'rows' => \App\Support\Paging::guard($rows->paginate(\App\Support\Paging::size())->withQueryString()), 'time' => $time]);
+        return view('meetings.index', ['tab' => $tab, 'tabs' => self::TABS, 'counts' => $counts, 'rows' => Paging::guard($rows->paginate(Paging::size())->withQueryString()), 'time' => $time]);
     }
 
     public function store(MeetingRequest $request, Lead $lead, ManageMeeting $manage): RedirectResponse
@@ -43,7 +45,7 @@ class MeetingController extends Controller
         return back()->with('status', __('Meeting planned. It is not sent to anyone and not added to a calendar: download the .ics file to add it.'));
     }
 
-    public function reschedule(\App\Http\Requests\Meetings\RescheduleMeetingRequest $request, Meeting $meeting, ManageMeeting $manage): RedirectResponse
+    public function reschedule(RescheduleMeetingRequest $request, Meeting $meeting, ManageMeeting $manage): RedirectResponse
     {
         $manage->reschedule($meeting, $request->startsAt(), (int) $request->validated('minutes'), $request->validated('reason'), $request->user(), $request->boolean('overlap'));
 

@@ -5,8 +5,8 @@ namespace App\Services\FollowUps;
 use App\Models\FollowUp;
 use App\Models\OutboxMessage;
 use App\Services\Engage\EngageSettings;
-use App\Support\WorkspaceTime;
 use App\Support\Say;
+use App\Support\WorkspaceTime;
 
 /**
  * Run by the scheduler every minute, inside one workspace at a time. Two things happen, each once per follow-up:

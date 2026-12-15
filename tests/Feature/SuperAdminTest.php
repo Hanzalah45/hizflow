@@ -4,9 +4,13 @@ namespace Tests\Feature;
 
 use App\Models\ApiToken;
 use App\Models\AuditLog;
+use App\Models\BillingEvent;
 use App\Models\Lead;
+use App\Models\Subscription;
 use App\Models\User;
+use App\Services\Platform\PlatformReport;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
@@ -17,6 +21,7 @@ class SuperAdminTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $boss;
+
     private User $customer;
 
     protected function setUp(): void
@@ -35,14 +40,14 @@ class SuperAdminTest extends TestCase
         $ws->forceFill(['plan' => 'trial', 'trial_ends_at' => now()->addDays(3)])->save();
         $page = $this->actingAs($this->boss)->get('/superadmin')->assertOk();
         $page->assertSee('Free trials running')->assertSee('end within 7 days')->assertSee('Paying companies')->assertSee('Monthly income')->assertSee('Recent payments and plan changes');
-        $stats = app(\App\Services\Platform\PlatformReport::class)->overview();
+        $stats = app(PlatformReport::class)->overview();
         $this->assertGreaterThanOrEqual(1, $stats['trials_active']);
         $this->assertGreaterThanOrEqual(1, $stats['trials_ending_7_days']);
 
-        \App\Models\Subscription::withoutGlobalScopes()->create(['workspace_id' => $ws->id, 'plan_key' => 'growth', 'status' => 'active', 'provider' => 'stripe', 'current_period_ends_at' => now()->addMonth()]);
-        \App\Models\BillingEvent::record('stripe:invoice.paid', $ws, [], 'evt_test_1');
+        Subscription::withoutGlobalScopes()->create(['workspace_id' => $ws->id, 'plan_key' => 'growth', 'status' => 'active', 'provider' => 'stripe', 'current_period_ends_at' => now()->addMonth()]);
+        BillingEvent::record('stripe:invoice.paid', $ws, [], 'evt_test_1');
         $ws->forceFill(['plan' => 'growth', 'trial_ends_at' => null])->save();
-        $stats = app(\App\Services\Platform\PlatformReport::class)->overview();
+        $stats = app(PlatformReport::class)->overview();
         $this->assertSame(1, $stats['paying']);
         $this->assertEquals(99.0, $stats['monthly_gbp']);
         $this->actingAs($this->boss)->get('/superadmin')->assertSee('Stripe: invoice paid');
@@ -84,7 +89,7 @@ class SuperAdminTest extends TestCase
         $this->actingAs($this->boss)->post($url.'/suspend', ['reason' => 'Unpaid invoice'])->assertSessionHas('status');
         $this->assertSame('suspended', $this->workspace->fresh()->status);
         $this->actingAs($this->customer)->get('/today')->assertForbidden()->assertSee('suspended');
-        $this->assertSame(1, \Illuminate\Support\Facades\DB::table('leads')->count());
+        $this->assertSame(1, DB::table('leads')->count());
         $log = AuditLog::withoutGlobalScope('workspace')->where('action', 'platform.workspace_suspended')->firstOrFail();
         $this->assertSame([$this->workspace->id, $this->boss->id, 'Unpaid invoice'], [$log->workspace_id, $log->user_id, $log->meta['reason']]);
 

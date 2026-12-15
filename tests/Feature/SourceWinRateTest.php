@@ -16,6 +16,7 @@ class SourceWinRateTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private $stages;
+
     private $pipeline;
 
     protected function setUp(): void

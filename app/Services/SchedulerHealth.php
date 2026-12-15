@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Cache;
 class SchedulerHealth
 {
     public const KEY = 'scheduler.last_run';
+
     public const STALE_AFTER_SECONDS = 180;
 
     public static function beat(): void

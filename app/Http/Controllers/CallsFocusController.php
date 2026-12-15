@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\CallRecord;
+use App\Services\Calls\ZoomConnection;
+use App\Support\Paging;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -32,9 +34,9 @@ class CallsFocusController extends Controller
         return view('calls-focus', [
             'tab' => $tab,
             'review' => $review,
-            'rows' => \App\Support\Paging::guard($query->paginate(\App\Support\Paging::size())->withQueryString()),
+            'rows' => Paging::guard($query->paginate(Paging::size())->withQueryString()),
             'counts' => ['all' => $base()->count(), 'unmatched' => $review ? $base()->whereNull('lead_id')->count() : 0, 'unreviewed' => $unreviewed()->count()],
-            'connected' => \App\Services\Calls\ZoomConnection::isConnected(),
+            'connected' => ZoomConnection::isConnected(),
         ]);
     }
 }

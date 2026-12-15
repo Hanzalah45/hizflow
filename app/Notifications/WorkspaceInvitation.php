@@ -2,7 +2,9 @@
 
 namespace App\Notifications;
 
+use App\Models\Invitation;
 use App\Models\Workspace;
+use App\Support\Roles;
 use App\Support\Say;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
@@ -25,8 +27,8 @@ class WorkspaceInvitation extends Notification
         return Say::inLocale($this->locale, fn () => (new MailMessage)
             ->subject(__('You are invited to :workspace on :app', ['workspace' => $this->workspace->name, 'app' => config('app.name')]))
             ->greeting(__('Hello,'))
-            ->line(__(':inviter invited you to join :workspace as :role.', ['inviter' => $this->inviterName, 'workspace' => $this->workspace->name, 'role' => __(\App\Support\Roles::label($this->role))]))
+            ->line(__(':inviter invited you to join :workspace as :role.', ['inviter' => $this->inviterName, 'workspace' => $this->workspace->name, 'role' => __(Roles::label($this->role))]))
             ->action(__('Review the invitation'), route('invitations.show', $this->token))
-            ->line(__('The link works for :days days and only for this email address. If you did not expect this, ignore the message.', ['days' => \App\Models\Invitation::VALID_DAYS])));
+            ->line(__('The link works for :days days and only for this email address. If you did not expect this, ignore the message.', ['days' => Invitation::VALID_DAYS])));
     }
 }

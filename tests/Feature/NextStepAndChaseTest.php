@@ -7,6 +7,7 @@ use App\Models\Lead;
 use App\Models\Message;
 use App\Models\OutboxMessage;
 use App\Models\User;
+use App\Queries\FollowUpBoard;
 use App\Queries\NoNextStep;
 use App\Services\Engage\LeakageReport;
 use App\Services\Messaging\ConversationService;
@@ -128,7 +129,7 @@ class NextStepAndChaseTest extends TestCase
         $this->actingAs($this->admin);
 
         $names = NoNextStep::apply(Lead::query())->pluck('first_name')->all();
-        $board = app(\App\Queries\FollowUpBoard::class)->withoutNextAction()->pluck('first_name')->all();
+        $board = app(FollowUpBoard::class)->withoutNextAction()->pluck('first_name')->all();
 
         $this->assertSame(['Open'], $names);
         $this->assertSame(['Open'], $board);

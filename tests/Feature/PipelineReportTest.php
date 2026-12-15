@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Queries\PipelineReport;
 use App\Services\Crm\Native\PipelineProvisioner;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -118,7 +119,7 @@ class PipelineReportTest extends TestCase
         $touched = $this->deal('Proposal', 2000, ['name' => 'Touched deal']);
         $fresh = $this->deal('Proposal', 3000, ['name' => 'Fresh deal']);
         $closedOld = $this->deal('Won', 4000, ['name' => 'Old won deal']);
-        \Illuminate\Support\Facades\DB::table('deals')->whereIn('id', [$stale->id, $touched->id, $closedOld->id])->update(['updated_at' => now()->subDays(30)]);
+        DB::table('deals')->whereIn('id', [$stale->id, $touched->id, $closedOld->id])->update(['updated_at' => now()->subDays(30)]);
         Activity::create(['deal_id' => $touched->id, 'kind' => 'note', 'body' => 'Called them yesterday']);
 
         $names = app(PipelineReport::class)->build(90)['stalled']->pluck('name')->all();

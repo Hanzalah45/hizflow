@@ -35,13 +35,11 @@ return [
     // null: indexable only when APP_ENV is production. Set SITE_INDEXABLE=false to keep a production-like copy out of search engines.
     'indexable' => env('SITE_INDEXABLE'),
 
-
     // The domain shown in the address bar of the animated hero demo. Change with SITE_APP_DOMAIN when the final domain is bought.
     'app_domain' => env('SITE_APP_DOMAIN', 'hizflow.com'),
 
     // Old domains whose web pages redirect to the APP_URL host, comma separated (for example "hizflow.com,www.hizflow.com").
     'redirect_hosts' => array_values(array_filter(array_map(fn ($h) => strtolower(trim($h)), explode(',', (string) env('SITE_REDIRECT_HOSTS', ''))))),
-
 
     // Real customers only. Both lists are empty on purpose: the sections appear on the home page by themselves once a real, approved entry is added.
     // Never add a logo or a quote that a real customer has not agreed to in writing, and never write one for them.

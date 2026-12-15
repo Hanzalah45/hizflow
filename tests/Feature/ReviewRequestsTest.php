@@ -9,6 +9,8 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Illuminate\Testing\TestResponse;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -18,7 +20,9 @@ class ReviewRequestsTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $admin;
+
     private User $member;
+
     private Lead $lead;
 
     protected function setUp(): void
@@ -40,12 +44,12 @@ class ReviewRequestsTest extends TestCase
             'received_at' => now(), 'sla_status' => 'pending', 'first_response_due_at' => now()->addMinutes(30), 'closed_at' => now(), 'closed_reason' => 'customer']);
     }
 
-    private function draft(string $channel = 'email', ?Lead $lead = null, ?User $as = null): \Illuminate\Testing\TestResponse
+    private function draft(string $channel = 'email', ?Lead $lead = null, ?User $as = null): TestResponse
     {
         return $this->actingAs($as ?? $this->member)->post('/leads/'.($lead ?? $this->lead)->uuid.'/review-draft', ['channel' => $channel]);
     }
 
-    private function save(array $d, ?User $as = null): \Illuminate\Testing\TestResponse
+    private function save(array $d, ?User $as = null): TestResponse
     {
         return $this->actingAs($as ?? $this->admin)->put('/settings/reviews', $d);
     }
@@ -69,7 +73,7 @@ class ReviewRequestsTest extends TestCase
         $this->assertSame('https://g.page/r/bright-dental/review', Setting::get('reviews.link'));
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('badLinks')]
+    #[DataProvider('badLinks')]
     public function test_a_link_that_is_not_a_safe_https_address_is_refused(string $link): void
     {
         $this->save(['link' => $link])->assertSessionHasErrors('link');

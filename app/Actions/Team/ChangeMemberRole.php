@@ -4,8 +4,10 @@ namespace App\Actions\Team;
 
 use App\Exceptions\RuleViolation;
 use App\Models\AuditLog;
+use App\Models\CustomRole;
 use App\Models\User;
 use App\Models\Workspace;
+use App\Support\Access;
 use Illuminate\Auth\Access\AuthorizationException;
 
 class ChangeMemberRole
@@ -29,7 +31,7 @@ class ChangeMemberRole
 
         $custom = null;
         if ($customRoleId !== null) {
-            $custom = \App\Models\CustomRole::findOrFail($customRoleId);   // scoped to this workspace: another workspace's role answers 404
+            $custom = CustomRole::findOrFail($customRoleId);   // scoped to this workspace: another workspace's role answers 404
             $role = $custom->base_role;
             if (Workspace::ROLE_RANK[$role] > $actor->rank()) {
                 throw new AuthorizationException('You cannot give a role that sits above yours.');
@@ -38,7 +40,7 @@ class ChangeMemberRole
 
         $before = $target->customRole?->name ?? $target->role;
         $target->update(['role' => $role, 'custom_role_id' => $custom?->id]);
-        \App\Support\Access::flush();
+        Access::flush();
         AuditLog::record('member.role_changed', $actor, $target, ['user_id' => $target->user_id, 'from' => $before, 'to' => $custom?->name ?? $role]);
     }
 }

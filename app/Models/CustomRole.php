@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToWorkspace;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -11,11 +12,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class CustomRole extends Model
 {
-    use \App\Models\Concerns\BelongsToWorkspace;
+    use BelongsToWorkspace;
 
     public const MAX_PER_WORKSPACE = 20;
+
     public const BASES = ['viewer' => 'Viewer: can read, cannot change anything', 'member' => 'Member: works leads', 'manager' => 'Manager: member, plus exports and call review'];
+
     public const SCOPES = ['own' => 'Only their own leads', 'team' => "Their own and their team's leads", 'all' => 'Every lead'];
+
     /** The switches, in the order they are shown. */
     public const SWITCHES = [
         'can_export' => ['Export records', 'Download leads and contacts as a CSV file.'],

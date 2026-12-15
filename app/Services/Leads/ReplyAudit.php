@@ -87,7 +87,9 @@ class ReplyAudit
                 $neverReplied++;
             } else {
                 $answered[] = $minutes;
-                $buckets[match (true) { $minutes <= 5 => '5 minutes', $minutes <= 60 => '1 hour', $minutes <= 1440 => '1 day', default => 'later' }]++;
+                $buckets[match (true) {
+                    $minutes <= 5 => '5 minutes', $minutes <= 60 => '1 hour', $minutes <= 1440 => '1 day', default => 'later'
+                }]++;
             }
 
             if ($slow) {

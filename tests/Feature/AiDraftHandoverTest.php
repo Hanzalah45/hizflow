@@ -26,6 +26,7 @@ class AiDraftHandoverTest extends TestCase
     private const KEY = 'sk-ant-test-key-should-never-appear-12345';
 
     private User $member;
+
     private Lead $lead;
 
     protected function setUp(): void

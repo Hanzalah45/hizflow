@@ -19,7 +19,9 @@ class MultiplePipelinesTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $admin;
+
     private User $member;
+
     private Pipeline $default;
 
     protected function setUp(): void

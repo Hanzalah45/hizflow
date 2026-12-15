@@ -3,12 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\Company;
-use App\Models\Contact;
 use App\Models\Deal;
 use App\Models\Lead;
 use App\Models\LeadEvent;
 use App\Models\Message;
-use App\Models\Pipeline;
 use App\Models\User;
 use App\Models\Workspace;
 use App\Services\Crm\Native\PipelineProvisioner;

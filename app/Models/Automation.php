@@ -5,12 +5,14 @@ namespace App\Models;
 use App\Models\Concerns\BelongsToWorkspace;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 class Automation extends Model
 {
     use BelongsToWorkspace;
 
     public const MAX_CONDITIONS = 3;
+
     public const MAX_ACTIONS = 3;
 
     /** trigger => label */
@@ -54,7 +56,7 @@ class Automation extends Model
     public function summary(): string
     {
         $fields = Automation::FIELDS[self::subjectOf($this->trigger)] ?? [];
-        $conditions = collect($this->conditions ?? [])->map(fn ($c) => lcfirst(trim(\Illuminate\Support\Str::before($fields[$c['field']] ?? $c['field'], '('))).' '.(self::OPERATORS[$c['op']] ?? $c['op']).' '.$c['value'])->implode(' and ');
+        $conditions = collect($this->conditions ?? [])->map(fn ($c) => lcfirst(trim(Str::before($fields[$c['field']] ?? $c['field'], '('))).' '.(self::OPERATORS[$c['op']] ?? $c['op']).' '.$c['value'])->implode(' and ');
         $actions = collect($this->actions ?? [])->map(fn ($a) => lcfirst(self::ACTIONS[$a['type']] ?? $a['type']))->implode(', then ');
 
         return 'When '.lcfirst(self::TRIGGERS[$this->trigger] ?? $this->trigger).($conditions ? ', and '.$conditions : '').': '.$actions.'.';

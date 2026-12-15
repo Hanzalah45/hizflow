@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\CalendarFeed;
 use App\Models\Lead;
 use App\Models\Meeting;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
@@ -17,6 +18,7 @@ class CalendarFeedAndAppTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $admin;
+
     private User $member;
 
     protected function setUp(): void
@@ -144,7 +146,7 @@ class CalendarFeedAndAppTest extends TestCase
 
     public function test_a_person_sees_only_the_meetings_they_may_open_in_the_app(): void
     {
-        \App\Models\Setting::put('access.member_scope', 'own');
+        Setting::put('access.member_scope', 'own');
         $mine = $this->lead('Mine', ['owner_id' => $this->owner('Mona Member')->id, 'created_by' => $this->member->id]);
         $theirs = $this->lead('Theirs', ['owner_id' => $this->owner('Someone Else')->id]);
         $this->meeting($mine, ['title' => 'My visit']);

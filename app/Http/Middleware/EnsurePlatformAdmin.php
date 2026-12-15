@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -23,7 +24,7 @@ class EnsurePlatformAdmin
 
         // The operator's screens are written in English only, so dates and relative times are too (whatever language the person chose for the product).
         app()->setLocale('en');
-        \Illuminate\Support\Carbon::setLocale('en');
+        Carbon::setLocale('en');
 
         return $next($request);
     }

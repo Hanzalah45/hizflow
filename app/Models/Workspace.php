@@ -2,9 +2,13 @@
 
 namespace App\Models;
 
+use App\Exceptions\RuleViolation;
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 /** A customer's account. Everything they own (leads, owners, sources, rules, settings) hangs off it. */
@@ -13,9 +17,13 @@ class Workspace extends Model
     protected $guarded = ['id', 'uuid', 'plan', 'status', 'is_demo', 'trial_ends_at'];
 
     public const ROLES = ['owner', 'admin', 'manager', 'member', 'viewer'];
+
     public const ROLE_RANK = ['viewer' => 1, 'member' => 2, 'manager' => 3, 'admin' => 4, 'owner' => 5];
+
     public const BUSINESS_TYPES = ['home_services' => 'Home services (repairs, cleaning, trades)', 'healthcare' => 'Clinic or healthcare', 'beauty' => 'Salon, spa or wellness', 'real_estate' => 'Real estate', 'services' => 'Professional services', 'agency' => 'Agency', 'saas' => 'Software / SaaS', 'ecommerce' => 'Retail / e-commerce', 'education' => 'Education', 'other' => 'Other'];
+
     public const TEAM_SIZES = ['1' => 'Just me', '2-5' => '2 to 5', '6-20' => '6 to 20', '21-100' => '21 to 100', '100+' => 'More than 100'];
+
     public const USE_CASES = ['lead_routing' => 'Answer every enquiry on time', 'crm_sync' => 'Keep my CRM in sync', 'whatsapp' => 'Handle WhatsApp leads', 'agency' => 'Manage leads for clients', 'other' => 'Something else'];
 
     protected function casts(): array
@@ -83,7 +91,7 @@ class Workspace extends Model
         return $this->trialExpired() || (bool) (config("plans.plans.{$this->plan}.read_only") ?? false);
     }
 
-    public function subscription(): \Illuminate\Database\Eloquent\Relations\HasOne
+    public function subscription(): HasOne
     {
         return $this->hasOne(Subscription::class);
     }
@@ -113,9 +121,9 @@ class Workspace extends Model
     public function withOwnerLock(callable $work): mixed
     {
         try {
-            return \Illuminate\Support\Facades\Cache::lock('owners:'.$this->id, 10)->block(6, $work);
-        } catch (\Illuminate\Contracts\Cache\LockTimeoutException) {
-            throw \App\Exceptions\RuleViolation::because(__('Several team changes are being made at once. Please try again in a moment.'));
+            return Cache::lock('owners:'.$this->id, 10)->block(6, $work);
+        } catch (LockTimeoutException) {
+            throw RuleViolation::because(__('Several team changes are being made at once. Please try again in a moment.'));
         }
     }
 }

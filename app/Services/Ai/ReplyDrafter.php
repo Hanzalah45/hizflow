@@ -5,6 +5,7 @@ namespace App\Services\Ai;
 use App\Models\Lead;
 use App\Models\User;
 use App\Services\Engage\EngageSettings;
+use App\Services\Integrations\AiConnection;
 
 /**
  * Suggests a reply to a lead. The result is text for a person to read, change and send through the normal email or WhatsApp form:
@@ -22,9 +23,9 @@ class ReplyDrafter
         if ($this->provider) {
             return $this->provider;
         }
-        $ai = \App\Services\Integrations\AiConnection::resolve();
+        $ai = AiConnection::resolve();
 
-        return $ai ? new LlmReplyDraft($ai['driver'], $ai['key'], $ai['model'], $ai['url']) : new TemplateReplyDraft();
+        return $ai ? new LlmReplyDraft($ai['driver'], $ai['key'], $ai['model'], $ai['url']) : new TemplateReplyDraft;
     }
 
     /** @return array{subject:?string, body:string, label:string, is_ai:bool, note:?string} */
@@ -42,13 +43,13 @@ class ReplyDrafter
             $draft = $this->clean($provider->draft($input), $channel);
             if ($provider->isAi() && ($reason = $this->unsafe($draft))) {
                 $note = "The AI draft was discarded because it {$reason}. A plain template is shown instead.";
-                $provider = new TemplateReplyDraft();
+                $provider = new TemplateReplyDraft;
                 $draft = $this->clean($provider->draft($input), $channel);
             }
         } catch (\Throwable $e) {
             report($e);
             $note = 'The AI provider could not be used ('.mb_substr($e->getMessage(), 0, 100).'). A plain template is shown instead.';
-            $provider = new TemplateReplyDraft();
+            $provider = new TemplateReplyDraft;
             $draft = $this->clean($provider->draft($input), $channel);
         }
 

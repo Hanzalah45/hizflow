@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\AuditLog;
+use App\Models\Contact;
 use App\Models\CustomField;
+use App\Models\Deal;
 use App\Models\Lead;
 use App\Services\Leads\CustomValues;
 use Illuminate\Http\RedirectResponse;
@@ -74,7 +76,7 @@ class CustomFieldController extends Controller
                 }
             });
             // The same field also lives on contacts and deals.
-            foreach (['contact' => \App\Models\Contact::class, 'deal' => \App\Models\Deal::class] as $kind => $model) {
+            foreach (['contact' => Contact::class, 'deal' => Deal::class] as $kind => $model) {
                 $model::query()->whereNotNull('custom')->chunkById(500, function ($records) use ($id, $kind, &$elsewhere) {
                     foreach ($records as $record) {
                         $v = $record->custom ?? [];

@@ -4,15 +4,20 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Api\Concerns\UsesMetaApp;
 use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
 use App\Models\Lead;
 use App\Models\Message;
+use App\Models\Owner;
 use App\Models\Setting;
 use App\Models\Workspace;
-use App\Support\CurrentWorkspace;
 use App\Services\Messaging\ConversationService;
+use App\Services\Messaging\InboundMessages;
+use App\Support\CurrentWorkspace;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
 
 /**
  * WhatsApp Business Cloud API webhook.
@@ -108,11 +113,11 @@ class WhatsAppWebhookController extends Controller
 
         // A team member who wrote STOP to the alerts: from now on no WhatsApp alert is sent to them. It is not a lead's message.
         if (in_array(mb_strtolower(trim($text, " \t\n\r.!")), ['stop', 'stop all', 'unsubscribe'], true)) {
-            $member = \App\Models\Owner::where('whatsapp_e164', '+'.$from)->first();
+            $member = Owner::where('whatsapp_e164', '+'.$from)->first();
             if ($member) {
                 if ($member->whatsapp_opted_out_at === null) {
                     $member->update(['whatsapp_opted_out_at' => now()]);
-                    \App\Models\AuditLog::record('owner.whatsapp_stop', null, $member, ['owner' => $member->name]);
+                    AuditLog::record('owner.whatsapp_stop', null, $member, ['owner' => $member->name]);
                 }
 
                 return false;
@@ -122,14 +127,14 @@ class WhatsAppWebhookController extends Controller
         $lead = Lead::where('phone_e164', '+'.$from)->whereNotIn('status', [Lead::STATUS_SPAM, Lead::STATUS_DUPLICATE])->latest('id')->first();
         if (! $lead) {
             // No lead has this number: a person decides, so the message is parked in the inbox instead of being lost.
-            app(\App\Services\Messaging\InboundMessages::class)->park('whatsapp', '+'.$from, null, $text, $id, 'none');
+            app(InboundMessages::class)->park('whatsapp', '+'.$from, null, $text, $id, 'none');
 
             return false;
         }
 
         try {
-            \Illuminate\Support\Facades\DB::transaction(fn () => $conversations->recordInbound($lead, $text, $id));
-        } catch (\Illuminate\Database\UniqueConstraintViolationException) {
+            DB::transaction(fn () => $conversations->recordInbound($lead, $text, $id));
+        } catch (UniqueConstraintViolationException) {
             return false;   // the same delivery reached us twice at once and the other copy won: it is stored once
         }
 

@@ -22,7 +22,9 @@ class MeetingTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $member;
+
     private Lead $lead;
+
     private $sam;
 
     protected function setUp(): void

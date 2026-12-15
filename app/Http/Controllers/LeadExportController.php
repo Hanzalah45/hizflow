@@ -4,9 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Leads\LeadFilterRequest;
 use App\Models\AuditLog;
+use App\Models\CustomField;
 use App\Models\Lead;
 use App\Queries\LeadListQuery;
 use App\Support\CsvSafe;
+use App\Support\CurrentWorkspace;
+use App\Support\XlsxWriter;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
@@ -18,12 +23,12 @@ class LeadExportController extends Controller
     public const COLUMNS = ['lead_id', 'name', 'email', 'phone', 'company', 'job_title', 'country', 'source', 'status', 'calculated_tier', 'score', 'hand_set_temperature',
         'owner', 'received_at', 'first_contact_at', 'response_status', 'crm_contact_id', 'crm_deal_id'];
 
-    public function export(LeadFilterRequest $request, LeadListQuery $list): StreamedResponse|\Illuminate\Http\RedirectResponse
+    public function export(LeadFilterRequest $request, LeadListQuery $list): StreamedResponse|RedirectResponse
     {
         $filters = $request->validated();
         $query = $list->query($filters);
         // "Export selected": only these leads, still limited to what the person may read. Capped so a crafted address cannot ask for everything by id.
-        $ids = collect((array) $request->query('ids', []))->filter(fn ($v) => is_string($v) && \Illuminate\Support\Str::isUuid($v))->unique()->take(500)->values();
+        $ids = collect((array) $request->query('ids', []))->filter(fn ($v) => is_string($v) && Str::isUuid($v))->unique()->take(500)->values();
         if ($request->boolean('selected') && $ids->isEmpty()) {
             return back()->with('error', __('Tick at least one lead to export.'));
         }
@@ -34,19 +39,19 @@ class LeadExportController extends Controller
         $count = (clone $query)->count();
         AuditLog::record('leads.exported', $request->user(), null, ['rows' => $count, 'filters' => array_filter($filters)]);
 
-        $workspace = app(\App\Support\CurrentWorkspace::class)->require();   // the download is written after the request, so it carries its workspace with it
+        $workspace = app(CurrentWorkspace::class)->require();   // the download is written after the request, so it carries its workspace with it
 
         $asExcel = $request->query('format') === 'xlsx';
 
         return response()->streamDownload(function () use ($query, $workspace, $asExcel) {
-            app(\App\Support\CurrentWorkspace::class)->runAs($workspace, function () use ($query, $asExcel) {
+            app(CurrentWorkspace::class)->runAs($workspace, function () use ($query, $asExcel) {
                 // The workspace's own fields follow the standard columns, one column each.
-                $custom = \App\Models\CustomField::orderBy('position')->orderBy('id')->get();
+                $custom = CustomField::orderBy('position')->orderBy('id')->get();
                 $head = CsvSafe::row(array_merge(self::COLUMNS, $custom->map(fn ($f) => 'custom: '.$f->name)->all()));
                 $write = null;
                 $finish = null;
                 if ($asExcel) {
-                    $book = new \App\Support\XlsxWriter();
+                    $book = new XlsxWriter;
                     $write = fn (array $cells) => $book->addRow($cells);
                     $finish = function () use ($book) {
                         $file = tempnam(sys_get_temp_dir(), 'hzo');

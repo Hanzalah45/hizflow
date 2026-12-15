@@ -2,6 +2,7 @@
 
 namespace App\Services\Billing;
 
+use App\Exceptions\RuleViolation;
 use App\Models\User;
 use App\Models\Workspace;
 
@@ -21,13 +22,13 @@ interface BillingProvider
     public function canBuy(string $planKey, string $interval = 'month'): bool;
 
     /** @return string the provider's checkout URL to redirect the customer to
-     *  @throws \App\Exceptions\RuleViolation when checkout is not possible */
+     *  @throws RuleViolation when checkout is not possible */
     public function startCheckout(Workspace $workspace, string $planKey, User $by, string $interval = 'month'): string;
 
     /** Whether the workspace has a billing account the customer can manage (cards, invoices, cancelling) on the provider's page. */
     public function canManage(Workspace $workspace): bool;
 
     /** @return string the provider's hosted page for managing the subscription
-     *  @throws \App\Exceptions\RuleViolation */
+     *  @throws RuleViolation */
     public function managementUrl(Workspace $workspace): string;
 }

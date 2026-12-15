@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Mention;
+use App\Support\Paging;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -15,7 +16,7 @@ class MentionController extends Controller
         $rows = Mention::for($request->user())->with('lead:id,uuid,first_name,last_name,erased_at')->orderByDesc('id');
 
         return view('mentions.index', [
-            'mentions' => \App\Support\Paging::guard($rows->paginate(\App\Support\Paging::size())->withQueryString()),
+            'mentions' => Paging::guard($rows->paginate(Paging::size())->withQueryString()),
             'unread' => Mention::for($request->user())->unread()->count(),
         ]);
     }

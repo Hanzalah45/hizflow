@@ -6,6 +6,8 @@ use App\Models\Activity;
 use App\Models\Contact;
 use App\Models\Deal;
 use App\Models\User;
+use App\Support\WorkspaceTime;
+use Illuminate\Support\Carbon;
 
 class AddActivity
 {
@@ -19,7 +21,7 @@ class AddActivity
             'kind' => $data['kind'],
             'body' => trim($data['body']),
             // The person typed the time in their workspace's time zone; it is stored the way every other time is.
-            'due_at' => $data['kind'] === 'task' && ! empty($data['due_at']) ? app(\App\Support\WorkspaceTime::class)->parse(\Illuminate\Support\Carbon::parse($data['due_at'])->format('Y-m-d\TH:i')) : null,
+            'due_at' => $data['kind'] === 'task' && ! empty($data['due_at']) ? app(WorkspaceTime::class)->parse(Carbon::parse($data['due_at'])->format('Y-m-d\TH:i')) : null,
         ]);
     }
 }

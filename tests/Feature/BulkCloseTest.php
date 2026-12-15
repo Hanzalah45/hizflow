@@ -19,6 +19,7 @@ class BulkCloseTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $member;
+
     private User $viewer;
 
     protected function setUp(): void

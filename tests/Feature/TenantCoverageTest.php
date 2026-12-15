@@ -7,6 +7,7 @@ use App\Models\Invitation;
 use App\Models\User;
 use App\Models\Workspace;
 use App\Support\CurrentWorkspace;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
 use Tests\Support\SetsUpHizFlow;
@@ -38,7 +39,7 @@ class TenantCoverageTest extends TestCase
         $map = [];
         foreach (glob(app_path('Models/*.php')) as $file) {
             $class = 'App\\Models\\'.basename($file, '.php');
-            if (class_exists($class) && is_subclass_of($class, \Illuminate\Database\Eloquent\Model::class)) {
+            if (class_exists($class) && is_subclass_of($class, Model::class)) {
                 $map[(new $class)->getTable()] = $class;
             }
         }

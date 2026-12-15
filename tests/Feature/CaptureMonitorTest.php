@@ -10,6 +10,7 @@ use App\Services\Leads\SourceHealth;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -85,7 +86,7 @@ class CaptureMonitorTest extends TestCase
         $s = $this->source('website');
         Carbon::setTestNow('2026-12-10 12:00:00');
         foreach (range(1, 28) as $i) {   // 4 a day for a week: the last at 06:00 on 10 December
-            Lead::forceCreate(['uuid' => (string) \Illuminate\Support\Str::uuid(), 'lead_source_id' => $s->id, 'status' => 'routed', 'received_at' => now()->subHours($i * 6), 'first_name' => 'L'.$i, 'tier' => 'warm', 'score' => 40]);
+            Lead::forceCreate(['uuid' => (string) Str::uuid(), 'lead_source_id' => $s->id, 'status' => 'routed', 'received_at' => now()->subHours($i * 6), 'first_name' => 'L'.$i, 'tier' => 'warm', 'score' => 40]);
         }
         Carbon::setTestNow('2026-12-11 04:00:00');   // 22 hours of silence: not yet
         $this->assertSame('ok', app(SourceHealth::class)->status($s)['state']);

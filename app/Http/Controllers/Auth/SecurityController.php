@@ -6,10 +6,15 @@ use App\Actions\Auth\ExportAccountData;
 use App\Actions\Auth\TwoFactor;
 use App\Exceptions\RuleViolation;
 use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
 use App\Support\Totp;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -83,7 +88,7 @@ class SecurityController extends Controller
     {
         $request->merge(['new_email' => is_string($request->input('new_email')) ? mb_strtolower(trim($request->input('new_email'))) : $request->input('new_email')]);   // checked the way it is saved, so a different capital letter cannot slip past the unique check
         $data = $request->validate([
-            'new_email' => ['required', 'email:rfc', 'max:190', \Illuminate\Validation\Rule::unique('users', 'email')->ignore($request->user()->id)],
+            'new_email' => ['required', 'email:rfc', 'max:190', Rule::unique('users', 'email')->ignore($request->user()->id)],
             'email_password' => ['required', 'string', 'max:200'],
         ], ['new_email.unique' => __('There is already an account with this email.'), 'new_email.required' => __('Enter the new email address.')], ['new_email' => 'new email', 'email_password' => 'password']);
         $twoFactor->requirePassword($request->user(), $data['email_password'], 'email_password');
@@ -94,7 +99,7 @@ class SecurityController extends Controller
         }
         $request->user()->forceFill(['email' => $new, 'email_verified_at' => null])->save();
         $request->user()->sendEmailVerificationNotification();
-        \App\Models\AuditLog::record('account.email_changed', $request->user(), null, ['to' => $new]);
+        AuditLog::record('account.email_changed', $request->user(), null, ['to' => $new]);
 
         return redirect()->route('verification.notice')->with('status', __('We sent a link to :new. Open it to confirm the new address.', ['new' => $new]));
     }
@@ -104,7 +109,7 @@ class SecurityController extends Controller
     {
         $data = $request->validate(['profile_name' => ['required', 'string', 'min:2', 'max:120']], ['profile_name.required' => __('Enter your name.'), 'profile_name.min' => __('Your name needs at least 2 characters.')], ['profile_name' => 'name']);
         $request->user()->forceFill(['name' => trim($data['profile_name'])])->save();
-        \App\Models\AuditLog::record('account.name_changed', $request->user());
+        AuditLog::record('account.name_changed', $request->user());
 
         return redirect()->route('security.show')->with('status', __('Your name was saved.'));
     }
@@ -114,7 +119,7 @@ class SecurityController extends Controller
     {
         $data = $request->validate([
             'current_password' => ['required', 'string', 'max:200'],
-            'new_password' => ['required', 'confirmed', \Illuminate\Validation\Rules\Password::min(10)->max(72)->letters()->numbers(), 'different:current_password'],
+            'new_password' => ['required', 'confirmed', Password::min(10)->max(72)->letters()->numbers(), 'different:current_password'],
         ], ['new_password.confirmed' => __('The two new passwords do not match.'), 'new_password.different' => 'The new password must be different from the current one.'], ['current_password' => __('current password'), 'new_password' => __('new password')]);
         // The password hash only reads the first 72 bytes, so a password of accented or non-Latin letters must be counted in bytes.
         if (strlen($data['new_password']) > 72) {
@@ -123,11 +128,11 @@ class SecurityController extends Controller
         $user = $request->user();
         $twoFactor->requirePassword($user, $data['current_password'], 'current_password');
 
-        $user->forceFill(['password' => $data['new_password'], 'remember_token' => \Illuminate\Support\Str::random(60)])->save();
+        $user->forceFill(['password' => $data['new_password'], 'remember_token' => Str::random(60)])->save();
         if (config('session.driver') === 'database') {
-            \Illuminate\Support\Facades\DB::table(config('session.table', 'sessions'))->where('user_id', $user->id)->where('id', '!=', $request->session()->getId())->delete();
+            DB::table(config('session.table', 'sessions'))->where('user_id', $user->id)->where('id', '!=', $request->session()->getId())->delete();
         }
-        \App\Models\AuditLog::record('auth.password_changed', $user);
+        AuditLog::record('auth.password_changed', $user);
 
         return redirect()->route('security.show')->with('status', __('Password changed. Other devices were signed out.'));
     }

@@ -2,13 +2,18 @@
 
 namespace App\Actions\Meetings;
 
+use App\Actions\FollowUps\ScheduleFollowUp;
 use App\Exceptions\RuleViolation;
 use App\Models\Lead;
 use App\Models\Meeting;
 use App\Models\User;
+use App\Services\Booking\CustomerMail;
+use App\Support\CurrentWorkspace;
 use App\Support\Say;
 use App\Support\WorkspaceTime;
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * Plans, moves, cancels and closes meetings with a lead. Rules that hold whichever screen asks:
@@ -51,7 +56,7 @@ class ManageMeeting
         $meeting->lead->record('meeting_rescheduled', Say::t(':name moved ":title" from :from to :to.', ['name' => $actor->name, 'title' => $meeting->title, 'from' => $this->time->show($from), 'to' => $this->time->show($startsAt)])->and($reason ? Say::t('Reason: :reason', ['reason' => $reason]) : null),
             ['meeting' => $meeting->uuid, 'from' => $from->toIso8601String(), 'to' => $startsAt->toIso8601String(), 'reason' => $reason]);
         if ($meeting->booked_via === 'page') {   // the customer chose this time themselves, so they are told when it changes
-            app(\App\Services\Booking\CustomerMail::class)->moved($meeting->load('owner'), $meeting->lead);
+            app(CustomerMail::class)->moved($meeting->load('owner'), $meeting->lead);
         }
 
         return $meeting;
@@ -63,7 +68,7 @@ class ManageMeeting
         $meeting->update(['status' => 'cancelled', 'outcome' => $reason ?: null]);
         $meeting->lead->record('meeting_cancelled', Say::t(':name cancelled ":title" (:when).', ['name' => $actor->name, 'title' => $meeting->title, 'when' => $this->time->show($meeting->starts_at)])->and($reason ? Say::t('Reason: :reason', ['reason' => $reason]) : null), ['meeting' => $meeting->uuid]);
         if ($meeting->booked_via === 'page') {
-            app(\App\Services\Booking\CustomerMail::class)->cancelled($meeting->load('owner'), $meeting->lead);
+            app(CustomerMail::class)->cancelled($meeting->load('owner'), $meeting->lead);
         }
 
         return $meeting;
@@ -91,7 +96,7 @@ class ManageMeeting
     private function recoverNoShow(Meeting $meeting, User $actor): void
     {
         try {
-            app(\App\Actions\FollowUps\ScheduleFollowUp::class)->handle($meeting->lead, 'email', now()->addDay(), 'Missed "'.$meeting->title.'". Offer a new time.', $actor);
+            app(ScheduleFollowUp::class)->handle($meeting->lead, 'email', now()->addDay(), 'Missed "'.$meeting->title.'". Offer a new time.', $actor);
         } catch (RuleViolation) {
             // a closed, duplicate or full lead: the no-show stays recorded and nothing else is planned
         }
@@ -99,7 +104,7 @@ class ManageMeeting
 
     private function window(Carbon $startsAt, int $minutes): Carbon
     {
-        if (! in_array($minutes, \App\Models\Meeting::MINUTES, true)) {
+        if (! in_array($minutes, Meeting::MINUTES, true)) {
             throw RuleViolation::because(__('A meeting lasts 15 minutes to 2 hours.'));
         }
         if ($startsAt->lt(now()->subMinute())) {
@@ -112,10 +117,10 @@ class ManageMeeting
     /** The same lock the public booking page takes, so a staff meeting and a customer booking in the same moment cannot both take one time. */
     private function locked(callable $work): mixed
     {
-        $lock = \Illuminate\Support\Facades\Cache::lock('book:'.app(\App\Support\CurrentWorkspace::class)->require()->id, 15);
+        $lock = Cache::lock('book:'.app(CurrentWorkspace::class)->require()->id, 15);
         try {
             return $lock->block(8, $work);
-        } catch (\Illuminate\Contracts\Cache\LockTimeoutException) {
+        } catch (LockTimeoutException) {
             throw RuleViolation::because(__('Several changes are being made at once. Please try again in a moment.'));
         }
     }

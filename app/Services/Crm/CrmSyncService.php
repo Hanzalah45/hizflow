@@ -4,7 +4,10 @@ namespace App\Services\Crm;
 
 use App\Models\CrmSyncAttempt;
 use App\Models\Lead;
+use App\Services\Automation\AutomationRunner;
+use App\Services\Connectors\ConnectorPush;
 use App\Support\Say;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Carbon;
 
 /**
@@ -30,7 +33,7 @@ class CrmSyncService
             return $lead;
         }
         // The built-in CRM can keep a person who gave only a phone number; an outside CRM (the mock one) still needs an email address.
-        $phoneOnlyOk = $this->crm() instanceof \App\Services\Crm\NativeCrmGateway && filled($lead->phone_e164 ?? $lead->phone);
+        $phoneOnlyOk = $this->crm() instanceof NativeCrmGateway && filled($lead->phone_e164 ?? $lead->phone);
         if ($lead->email === null && ! $phoneOnlyOk) {
             return $this->failPermanently($lead, 1, null, 'The lead has no email address, which the CRM requires to create a contact.', 0);
         }
@@ -49,7 +52,7 @@ class CrmSyncService
             return $this->scheduleRetry($lead, $attempt, $e, $this->elapsed($started));
         } catch (CrmPermanentException $e) {
             return $this->failPermanently($lead, $attempt, $e->status, $e->getMessage(), $this->elapsed($started));
-        } catch (\Illuminate\Database\QueryException $e) {
+        } catch (QueryException $e) {
             // The built-in CRM could not store a value (for example one that is too long): the lead goes to "Needs attention" with a reason instead of the request failing and the lead staying stuck.
             report($e);
 
@@ -66,11 +69,11 @@ class CrmSyncService
 
         $lead->refresh();
         try {   // copies to the workspace's own tools are queued; whatever happens there never undoes or blocks saving the lead
-            app(\App\Services\Connectors\ConnectorPush::class)->enqueue($lead);
+            app(ConnectorPush::class)->enqueue($lead);
         } catch (\Throwable $e) {
             report($e);
         }
-        app(\App\Services\Automation\AutomationRunner::class)->dispatch('lead.synced', $lead, "lead:{$lead->id}:synced");
+        app(AutomationRunner::class)->dispatch('lead.synced', $lead, "lead:{$lead->id}:synced");
 
         return $lead;
     }

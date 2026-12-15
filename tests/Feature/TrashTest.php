@@ -16,6 +16,8 @@ use App\Services\Crm\Native\PipelineProvisioner;
 use App\Support\RecordVisibility;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Illuminate\Testing\TestResponse;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -25,10 +27,15 @@ class TrashTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $manager;
+
     private User $ana;
+
     private User $ben;
+
     private Owner $ownerAna;
+
     private Owner $ownerBen;
+
     private $pipeline;
 
     protected function setUp(): void
@@ -65,12 +72,12 @@ class TrashTest extends TestCase
             'company_id' => $company?->id, 'amount_cents' => 250000, 'amount_status' => 'estimated', 'currency' => 'USD', 'status' => 'open']);
     }
 
-    private function del(string $kind, $record, ?User $as = null): \Illuminate\Testing\TestResponse
+    private function del(string $kind, $record, ?User $as = null): TestResponse
     {
         return $this->actingAs($as ?? $this->manager)->delete("/{$kind}/{$record->uuid}");
     }
 
-    private function restore(TrashItem|int $item, ?User $as = null): \Illuminate\Testing\TestResponse
+    private function restore(TrashItem|int $item, ?User $as = null): TestResponse
     {
         return $this->actingAs($as ?? $this->manager)->post('/trash/'.($item instanceof TrashItem ? $item->id : $item).'/restore');
     }
@@ -291,7 +298,7 @@ class TrashTest extends TestCase
         $c = $this->contact();
         $this->del('contacts', $c);
         $item = TrashItem::firstOrFail();
-        DB::table('contacts')->insert(['id' => $c->id, 'workspace_id' => $this->workspace->id, 'uuid' => (string) \Illuminate\Support\Str::uuid(), 'first_name' => 'Squatter', 'created_at' => now(), 'updated_at' => now()]);
+        DB::table('contacts')->insert(['id' => $c->id, 'workspace_id' => $this->workspace->id, 'uuid' => (string) Str::uuid(), 'first_name' => 'Squatter', 'created_at' => now(), 'updated_at' => now()]);
         $this->restore($item)->assertSessionHas('error', fn ($m) => str_contains($m, 'already exists'));
         $this->assertSame('Squatter', Contact::find($c->id)->first_name);
     }

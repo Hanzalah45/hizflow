@@ -2,8 +2,9 @@
 
 namespace App\Services\Ai;
 
-use App\Support\Say;
 use App\Models\Lead;
+use App\Services\Integrations\AiConnection;
+use App\Support\Say;
 
 /**
  * Qualifies a lead's message and stores the answer next to (never instead of) the rule score.
@@ -12,6 +13,7 @@ use App\Models\Lead;
 class LeadQualifier
 {
     public const INTENTS = ['buying', 'researching', 'support', 'partnership', 'job_seeker', 'spam', 'unclear'];
+
     public const INTENT_LABELS = ['buying' => 'Buying', 'researching' => 'Researching', 'support' => 'Existing customer', 'partnership' => 'Partnership', 'job_seeker' => 'Job seeker', 'spam' => 'Spam', 'unclear' => 'Unclear'];
 
     public function __construct(private readonly ?QualificationProvider $provider = null) {}
@@ -21,12 +23,12 @@ class LeadQualifier
         if ($this->provider) {
             return $this->provider;
         }
-        $ai = \App\Services\Integrations\AiConnection::resolve();
+        $ai = AiConnection::resolve();
 
         return match ($ai['driver'] ?? null) {
             'openai' => new OpenAiQualification($ai['key'], $ai['model'], $ai['url']),
             'anthropic' => new AnthropicQualification($ai['key'], $ai['model'], $ai['url']),
-            default => new RuleQualification(),
+            default => new RuleQualification,
         };
     }
 
@@ -48,7 +50,7 @@ class LeadQualifier
         } catch (\Throwable $e) {
             report($e);
             $lead->record('ai_failed', Say::t('The AI provider could not be used (:error). The rule-based reader answered instead.', ['error' => mb_substr($e->getMessage(), 0, 120)]));
-            $provider = new RuleQualification();
+            $provider = new RuleQualification;
             $result = $this->normalise($provider->qualify($input));
             $fallback = true;
         }

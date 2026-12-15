@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Services\Integrations\WorkspaceMail;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
@@ -24,7 +25,7 @@ class LeadEmail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            from: new Address(\App\Services\Integrations\WorkspaceMail::fromAddress(), "{$this->senderName} ({$this->workspaceName})"),
+            from: new Address(WorkspaceMail::fromAddress(), "{$this->senderName} ({$this->workspaceName})"),
             replyTo: [new Address($this->senderEmail, $this->senderName)],
             subject: $this->subjectLine,
         );

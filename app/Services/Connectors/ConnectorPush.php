@@ -18,6 +18,7 @@ use App\Support\Say;
 class ConnectorPush
 {
     public const MAX_ATTEMPTS = 5;
+
     public const BACKOFF_MINUTES = [1, 5, 30, 120];   // wait before attempt 2, 3, 4, 5
 
     public static function adapter(string $kind): Adapter

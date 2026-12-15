@@ -7,7 +7,6 @@ use App\Http\Controllers\InboxFocusController;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Pagination\Paginator;
 use Illuminate\Validation\Rule;
 
 /** Conversations, one per lead, newest first. The screen decides who is waiting, so its list is the one shown here. */

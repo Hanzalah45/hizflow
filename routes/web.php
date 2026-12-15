@@ -1,7 +1,5 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-
 /*
  * Web routes, grouped by who may reach them:
  *   routes/web/site.php      the public marketing website (anyone)

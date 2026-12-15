@@ -6,6 +6,7 @@ use App\Exceptions\RuleViolation;
 use App\Models\AuditLog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 
 class AttemptLogin
@@ -27,7 +28,7 @@ class AttemptLogin
         $provider = Auth::getProvider();
         $candidate = $provider->retrieveByCredentials(['email' => $email]);
         if (! $candidate) {
-            \Illuminate\Support\Facades\Hash::check($password, '$2y$12$abcdefghijklmnopqrstuuJ3Xo4yK9gQy0vYb0yq1m0o5c8k2m7yW');   // same work as a real check, so timing does not reveal unknown addresses
+            Hash::check($password, '$2y$12$abcdefghijklmnopqrstuuJ3Xo4yK9gQy0vYb0yq1m0o5c8k2m7yW');   // same work as a real check, so timing does not reveal unknown addresses
         }
         if ($candidate?->hasTwoFactor() && $provider->validateCredentials($candidate, ['password' => $password])) {
             $request->session()->regenerate();

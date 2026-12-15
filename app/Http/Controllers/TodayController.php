@@ -3,9 +3,18 @@
 namespace App\Http\Controllers;
 
 use App\Models\Lead;
+use App\Models\LeadEvent;
 use App\Models\LeadSource;
 use App\Models\Owner;
+use App\Services\Engage\AlertHealth;
+use App\Services\Leads\SourceHealth;
+use App\Services\Onboarding\SampleData;
+use App\Support\Like;
+use App\Support\Paging;
+use App\Support\WorkspaceTime;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 /**
@@ -45,7 +54,7 @@ class TodayController extends Controller
 
         $matching = (clone $waiting)
             ->when($term !== '', function ($w) use ($term) {
-                \App\Support\Like::any($w, ['first_name', 'last_name', 'email', 'company'], $term);
+                Like::any($w, ['first_name', 'last_name', 'email', 'company'], $term);
             })
             ->when($owner === 'none', fn ($w) => $w->whereNull('owner_id'))
             ->when(ctype_digit($owner), fn ($w) => $w->where('owner_id', (int) $owner))
@@ -55,7 +64,7 @@ class TodayController extends Controller
             ->when($when === 'later', fn ($w) => $w->where('first_response_due_at', '>=', $now->copy()->addMinutes(5)));
 
         // Never more than one page of rows is read: 25 a page by default. NULL deadlines (escalated twice) sort first, then the earliest deadline.
-        $page = \App\Support\Paging::guard((clone $matching)->with(['owner', 'source'])->orderByRaw('first_response_due_at IS NOT NULL')->orderBy('first_response_due_at')->orderBy('id')->paginate(\App\Support\Paging::size())->withQueryString());
+        $page = Paging::guard((clone $matching)->with(['owner', 'source'])->orderByRaw('first_response_due_at IS NOT NULL')->orderBy('first_response_due_at')->orderBy('id')->paginate(Paging::size())->withQueryString());
         $events = $this->recentEvents($page->getCollection()->pluck('id')->all());
 
         $queue = $page->getCollection()->map(fn (Lead $lead) => [
@@ -73,22 +82,22 @@ class TodayController extends Controller
             'queue' => $queue,
             'page' => $page,
             'filtering' => $filtering,
-            'zone' => app(\App\Support\WorkspaceTime::class)->zone(),
-            'zoneLabel' => now(app(\App\Support\WorkspaceTime::class)->zone())->format('T (P)'),
+            'zone' => app(WorkspaceTime::class)->zone(),
+            'zoneLabel' => now(app(WorkspaceTime::class)->zone())->format('T (P)'),
             'waitingTotal' => $waitingTotal,
             'matchTotal' => $page->total(),
             'owners' => Owner::orderBy('name')->get(),
             'sources' => LeadSource::orderBy('name')->get(),
             'actionLine' => $top && $page->currentPage() === 1 ? $this->headline($top) : null,
             'overdue' => (clone $matching)->where($overdueSql)->count(),
-            'contactedToday' => (clone $base)->where('first_response_at', '>=', $now->copy()->setTimezone(app(\App\Support\WorkspaceTime::class)->zone())->startOfDay()->utc())->count(),
+            'contactedToday' => (clone $base)->where('first_response_at', '>=', $now->copy()->setTimezone(app(WorkspaceTime::class)->zone())->startOfDay()->utc())->count(),
             'firstName' => explode(' ', trim((string) $user->name))[0] ?: 'there',
             // Only people who can fix alert delivery are shown the problem: it is theirs to act on.
-            'alertProblems' => $user->can('manage') ? app(\App\Services\Engage\AlertHealth::class)->problems() : [],
+            'alertProblems' => $user->can('manage') ? app(AlertHealth::class)->problems() : [],
             // A workspace that still holds the practice leads says so where the person lands, with the way out.
-            'sourceProblems' => $user->can('manage') ? app(\App\Services\Leads\SourceHealth::class)->problems() : collect(),
+            'sourceProblems' => $user->can('manage') ? app(SourceHealth::class)->problems() : collect(),
             'setup' => $user->can('manage') ? $this->setup() : null,
-            'hasSample' => $user->can('manage') && app(\App\Services\Onboarding\SampleData::class)->exists(),
+            'hasSample' => $user->can('manage') && app(SampleData::class)->exists(),
         ]);
     }
 
@@ -111,11 +120,11 @@ class TodayController extends Controller
         if ($leadIds === []) {
             return [];
         }
-        $ranked = \Illuminate\Support\Facades\DB::table('lead_events')->whereIn('lead_id', $leadIds)
+        $ranked = DB::table('lead_events')->whereIn('lead_id', $leadIds)
             ->selectRaw('id, lead_id, message, meta, created_at, row_number() over (partition by lead_id order by id desc) as rn');
 
-        return \Illuminate\Support\Facades\DB::query()->fromSub($ranked, 'e')->where('rn', '<=', 3)->orderBy('lead_id')->orderByDesc('id')->get()
-            ->map(fn ($row) => (new \App\Models\LeadEvent)->forceFill((array) $row))
+        return DB::query()->fromSub($ranked, 'e')->where('rn', '<=', 3)->orderBy('lead_id')->orderByDesc('id')->get()
+            ->map(fn ($row) => (new LeadEvent)->forceFill((array) $row))
             ->groupBy('lead_id')->map(fn ($g) => $g->all())->all();
     }
 
@@ -123,7 +132,7 @@ class TodayController extends Controller
     private function headline(array $top): string
     {
         $lead = $top['lead'];
-        $due = \Illuminate\Support\Carbon::createFromTimestampMs($top['due_ms']);
+        $due = Carbon::createFromTimestampMs($top['due_ms']);
         $mins = (int) max(0, floor(abs($due->diffInSeconds(now(), false)) / 60));
         $span = $mins >= 1440 ? intdiv($mins, 1440).'d '.intdiv($mins % 1440, 60).'h' : ($mins >= 60 ? intdiv($mins, 60).'h '.($mins % 60).'m' : $mins.'m');
         $owner = $lead->owner?->name ? 'Owner: '.$lead->owner->name.'.' : 'Nobody owns this lead yet.';

@@ -5,6 +5,8 @@ namespace Tests\Feature;
 use App\Actions\Billing\ExpireSubscriptions;
 use App\Actions\Billing\GrantPlan;
 use App\Exceptions\LimitReached;
+use App\Exceptions\RuleViolation;
+use App\Models\AuditLog;
 use App\Models\BillingEvent;
 use App\Models\Contact;
 use App\Models\Invitation;
@@ -12,9 +14,13 @@ use App\Models\Lead;
 use App\Models\LeadSource;
 use App\Models\Subscription;
 use App\Models\User;
+use App\Models\WebhookDelivery;
 use App\Models\Workspace;
+use App\Services\Billing\BillingManager;
 use App\Services\Billing\Entitlements;
+use App\Support\CurrentWorkspace;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Notification;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
@@ -34,7 +40,7 @@ class BillingEntitlementsTest extends TestCase
         // A customer workspace on the free trial (the default test workspace is "internal" and unlimited).
         $this->customer = $this->makeWorkspace('Customer', 'trial');
         $this->customer->forceFill(['trial_ends_at' => now()->addDays(10)])->save();
-        app(\App\Support\CurrentWorkspace::class)->set($this->customer);
+        app(CurrentWorkspace::class)->set($this->customer);
         $this->owner = User::factory()->owner()->create();
         config(['hizflow.crm.driver' => 'native']);
     }
@@ -109,7 +115,7 @@ class BillingEntitlementsTest extends TestCase
         $this->put('/contacts/'.Contact::first()->uuid, ['last_name' => 'Renamed', 'email' => 'one@x.example'])->assertSessionHasNoErrors();
 
         // Import: new rows are skipped with a reason, existing ones can still be updated.
-        $file = \Illuminate\Http\UploadedFile::fake()->createWithContent('c.csv', "email,last_name\none@x.example,Updated\nfour@x.example,Four\n");
+        $file = UploadedFile::fake()->createWithContent('c.csv', "email,last_name\none@x.example,Updated\nfour@x.example,Four\n");
         $this->post('/contacts/import', ['file' => $file])->assertSessionHas('import_result', fn ($r) => $r['updated'] === 1 && $r['created'] === 0 && $r['skipped'] === 1 && str_contains($r['errors'][0]['message'], 'limit'));
 
         // Intake: the lead is stored but ends up "dead" with a clear reason instead of silently missing from the CRM.
@@ -133,7 +139,7 @@ class BillingEntitlementsTest extends TestCase
         $this->webhook($source, $this->goodLead(['email' => 'second@elsewhere.example', 'phone' => '+49 30 5550 5555']))->assertStatus(429)->assertJsonPath('error', 'plan_limit_reached');
 
         $this->assertSame(1, Lead::count());
-        $this->assertTrue(\App\Models\WebhookDelivery::where('outcome', 'plan_limit')->where('http_status', 429)->exists());
+        $this->assertTrue(WebhookDelivery::where('outcome', 'plan_limit')->where('http_status', 429)->exists());
     }
 
     public function test_a_workspace_with_an_expired_plan_is_read_only_but_can_still_be_read(): void
@@ -157,7 +163,7 @@ class BillingEntitlementsTest extends TestCase
         $this->assertSame(25, app(Entitlements::class)->limit('members', $this->customer->fresh()));
         $this->assertSame('INV-1001', $subscription->provider_reference);
         $this->assertTrue(BillingEvent::where('type', 'plan_granted')->exists());
-        $this->assertTrue(\App\Models\AuditLog::withoutGlobalScopes()->where('action', 'billing.plan_granted')->exists());
+        $this->assertTrue(AuditLog::withoutGlobalScopes()->where('action', 'billing.plan_granted')->exists());
     }
 
     public function test_only_real_paid_plans_can_be_granted(): void
@@ -166,11 +172,11 @@ class BillingEntitlementsTest extends TestCase
             try {
                 app(GrantPlan::class)->handle($this->customer, $bad, 30);
                 $this->fail("{$bad} must not be grantable");
-            } catch (\App\Exceptions\RuleViolation $e) {
+            } catch (RuleViolation $e) {
                 $this->assertSame('trial', $this->customer->fresh()->plan);
             }
         }
-        $this->expectException(\App\Exceptions\RuleViolation::class);
+        $this->expectException(RuleViolation::class);
         app(GrantPlan::class)->handle($this->customer, 'starter', 0);
     }
 
@@ -222,7 +228,7 @@ class BillingEntitlementsTest extends TestCase
     {
         config(['plans.provider' => 'stripe-typo']);
 
-        $this->assertFalse(app(\App\Services\Billing\BillingManager::class)->provider()->canCheckout());
+        $this->assertFalse(app(BillingManager::class)->provider()->canCheckout());
     }
 
     public function test_limit_reached_is_a_rule_violation_with_a_helpful_message(): void

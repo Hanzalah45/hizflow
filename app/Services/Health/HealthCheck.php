@@ -6,6 +6,7 @@ use App\Models\BillingEvent;
 use App\Models\Lead;
 use App\Models\ProviderEvent;
 use App\Services\Backup\BackupArchive;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Throwable;
@@ -140,7 +141,7 @@ class HealthCheck
     /** When each channel last brought something in. Information only: a quiet hour is not a fault. */
     private function lastSeen(): array
     {
-        $at = fn ($v) => $v ? \Illuminate\Support\Carbon::parse($v)->toIso8601String() : null;
+        $at = fn ($v) => $v ? Carbon::parse($v)->toIso8601String() : null;
 
         return [
             'ok' => true,

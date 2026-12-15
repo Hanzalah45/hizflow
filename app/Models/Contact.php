@@ -7,10 +7,11 @@ use App\Models\Concerns\HasPublicUuid;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Contact extends Model
 {
-    use BelongsToWorkspace, HasPublicUuid, \App\Models\Concerns\VisibleByOwner;
+    use \App\Models\Concerns\VisibleByOwner, BelongsToWorkspace, HasPublicUuid;
 
     protected $guarded = ['id', 'uuid', 'workspace_id'];
 
@@ -51,7 +52,7 @@ class Contact extends Model
         return collect(preg_split('/\s+/', $this->fullName()))->take(2)->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->implode('');
     }
 
-    public function tags(): \Illuminate\Database\Eloquent\Relations\MorphToMany
+    public function tags(): MorphToMany
     {
         return $this->morphToMany(Tag::class, 'taggable')->orderBy('tags.name');
     }

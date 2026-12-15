@@ -12,12 +12,12 @@ class NextActionTest extends TestCase
 {
     private function lead(array $attrs = []): Lead
     {
-        return (new Lead())->forceFill($attrs + ['status' => 'routed', 'owner_id' => 7, 'sla_status' => 'met', 'first_response_at' => now()->subHour()]);
+        return (new Lead)->forceFill($attrs + ['status' => 'routed', 'owner_id' => 7, 'sla_status' => 'met', 'first_response_at' => now()->subHour()]);
     }
 
     private function followUp(string $due, string $kind = 'call'): FollowUp
     {
-        return (new FollowUp())->forceFill(['kind' => $kind, 'due_at' => now()->modify($due), 'status' => 'open']);
+        return (new FollowUp)->forceFill(['kind' => $kind, 'due_at' => now()->modify($due), 'status' => 'open']);
     }
 
     public function test_an_enquiry_with_no_owner_is_asked_for_one_first(): void

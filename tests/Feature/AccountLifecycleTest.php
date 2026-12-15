@@ -3,15 +3,23 @@
 namespace Tests\Feature;
 
 use App\Models\Lead;
+use App\Models\LeadSource;
+use App\Models\Owner;
+use App\Models\ScoringRule;
+use App\Models\Setting;
 use App\Models\User;
 use App\Models\Workspace;
+use App\Services\Engage\EngageSettings;
 use App\Services\Onboarding\SampleData;
+use App\Support\CurrentWorkspace;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 /** Signup, email verification, password reset, onboarding and the free trial. */
@@ -72,7 +80,7 @@ class AccountLifecycleTest extends TestCase
         $this->actingAs($user)->get('/dashboard')->assertRedirect(route('verification.notice'));
         $this->get('/onboarding')->assertRedirect(route('verification.notice'));
 
-        $url = \Illuminate\Support\Facades\URL::temporarySignedRoute('verification.verify', now()->addHour(), ['id' => $user->id, 'hash' => sha1($user->email)]);
+        $url = URL::temporarySignedRoute('verification.verify', now()->addHour(), ['id' => $user->id, 'hash' => sha1($user->email)]);
         $this->get($url)->assertRedirect();
         $this->assertNotNull($user->fresh()->email_verified_at);
 
@@ -86,7 +94,7 @@ class AccountLifecycleTest extends TestCase
 
         // Both are refused, with a plain message and the way to ask for a new link (not a dead-end 403 page).
         $this->actingAs($user)->get("/verify-email/{$user->id}/".sha1($user->email))->assertRedirect(route('verification.notice'))->assertSessionHas('error');   // unsigned
-        $signedForOther = \Illuminate\Support\Facades\URL::temporarySignedRoute('verification.verify', now()->addHour(), ['id' => $other->id, 'hash' => sha1($other->email)]);
+        $signedForOther = URL::temporarySignedRoute('verification.verify', now()->addHour(), ['id' => $other->id, 'hash' => sha1($other->email)]);
         $this->get($signedForOther)->assertRedirect(route('verification.notice'))->assertSessionHas('error');
         $this->assertNull($user->fresh()->email_verified_at);
         $this->assertNull($other->fresh()->email_verified_at);
@@ -110,7 +118,7 @@ class AccountLifecycleTest extends TestCase
 
     private function scopedRuleCount(Workspace $workspace): int
     {
-        return \App\Models\ScoringRule::withoutGlobalScope('workspace')->where('workspace_id', $workspace->id)->count();
+        return ScoringRule::withoutGlobalScope('workspace')->where('workspace_id', $workspace->id)->count();
     }
 
     public function test_onboarding_validates_its_fields(): void
@@ -142,7 +150,7 @@ class AccountLifecycleTest extends TestCase
 
         $this->assertSame(6, $this->inWorkspace($workspace, fn () => Lead::where('external_id', 'like', 'sample-%')->count()));
 
-        $real = $this->inWorkspace($workspace, fn () => Lead::create(['uuid' => (string) \Illuminate\Support\Str::uuid(), 'lead_source_id' => \App\Models\LeadSource::first()->id, 'first_name' => 'Real', 'email' => 'real@x.example', 'external_id' => 'crm-77', 'status' => 'synced', 'received_at' => now()]));
+        $real = $this->inWorkspace($workspace, fn () => Lead::create(['uuid' => (string) Str::uuid(), 'lead_source_id' => LeadSource::first()->id, 'first_name' => 'Real', 'email' => 'real@x.example', 'external_id' => 'crm-77', 'status' => 'synced', 'received_at' => now()]));
 
         $this->delete('/workspace/sample-data')->assertSessionHas('status');
         $this->assertSame(0, $this->inWorkspace($workspace, fn () => app(SampleData::class)->exists() ? 1 : 0));
@@ -151,7 +159,7 @@ class AccountLifecycleTest extends TestCase
 
     private function inWorkspace(Workspace $workspace, callable $callback): mixed
     {
-        return app(\App\Support\CurrentWorkspace::class)->runAs($workspace, $callback);
+        return app(CurrentWorkspace::class)->runAs($workspace, $callback);
     }
 
     public function test_after_the_trial_ends_the_workspace_is_read_only(): void
@@ -166,7 +174,7 @@ class AccountLifecycleTest extends TestCase
         $this->get('/today')->assertSee('trial has ended');
         $this->get('/leads/list')->assertSee('trial has ended');
         $this->post('/owners', ['name' => 'New', 'email' => 'n@x.example', 'capacity_per_day' => 5])->assertSessionHas('error');
-        $this->assertSame(1, $this->inWorkspace($workspace, fn () => \App\Models\Owner::count()), 'only the person who signed up; the refused owner was not added');
+        $this->assertSame(1, $this->inWorkspace($workspace, fn () => Owner::count()), 'only the person who signed up; the refused owner was not added');
         $this->put('/workspace', ['name' => 'Renamed', 'country' => 'PK', 'timezone' => 'Asia/Karachi', 'business_type' => 'agency'])->assertSessionHas('status');   // account management stays possible
     }
 
@@ -177,10 +185,10 @@ class AccountLifecycleTest extends TestCase
         $workspace = Workspace::firstOrFail();
 
         $this->inWorkspace($workspace, function () use ($user) {
-            $me = \App\Models\Owner::firstOrFail();
+            $me = Owner::firstOrFail();
             $this->assertSame(['Emma Scott', 'emma@clinic.example', $user->id, true], [$me->name, $me->email, $me->user_id, $me->active]);
-            $this->assertSame((string) $me->id, \App\Models\Setting::get('routing.fallback_owner_id'), 'a lead no rule fits goes to them, not to nobody');
-            $this->assertSame('emma@clinic.example', app(\App\Services\Engage\EngageSettings::class)->managerEmail());
+            $this->assertSame((string) $me->id, Setting::get('routing.fallback_owner_id'), 'a lead no rule fits goes to them, not to nobody');
+            $this->assertSame('emma@clinic.example', app(EngageSettings::class)->managerEmail());
         });
     }
 

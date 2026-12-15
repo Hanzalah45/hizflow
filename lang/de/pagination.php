@@ -1,6 +1,6 @@
 <?php
 
-return array (
-  'previous' => '&laquo; Zurück',
-  'next' => 'Weiter &raquo;',
-);
+return [
+    'previous' => '&laquo; Zurück',
+    'next' => 'Weiter &raquo;',
+];

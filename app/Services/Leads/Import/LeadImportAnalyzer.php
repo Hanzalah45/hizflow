@@ -2,9 +2,11 @@
 
 namespace App\Services\Leads\Import;
 
+use App\Models\CustomField;
 use App\Models\Lead;
 use App\Models\LeadImport;
 use App\Models\Owner;
+use App\Services\Leads\CustomValues;
 use App\Services\Leads\LeadNormalizer;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
@@ -19,13 +21,13 @@ class LeadImportAnalyzer
 
     public function __construct(private readonly LeadImportReader $reader, private readonly LeadNormalizer $normalizer) {}
 
-    /** @var \Illuminate\Support\Collection<int,\App\Models\CustomField>|null */
+    /** @var Collection<int,CustomField>|null */
     private ?Collection $customFields = null;
 
     /** The workspace's own fields, read once per import run. @return Collection<int,\App\Models\CustomField> */
     private function customFields(): Collection
     {
-        return $this->customFields ??= \App\Models\CustomField::orderBy('position')->orderBy('id')->get();
+        return $this->customFields ??= CustomField::orderBy('position')->orderBy('id')->get();
     }
 
     private const SYNONYMS = [
@@ -77,6 +79,7 @@ class LeadImportAnalyzer
 
         return $mapping;
     }
+
     /** @param  array<string,string>  $row  @param  array<string,?string>  $mapping target => file column
      * @return array<string,string> target => cell */
     public function mapRow(array $row, array $mapping): array
@@ -153,7 +156,9 @@ class LeadImportAnalyzer
 
         $consent = null;
         if (isset($data['consent'])) {
-            $consent = match (strtolower($data['consent'])) { '1', 'yes', 'y', 'true' => true, '0', 'no', 'n', 'false' => false, default => 'bad' };
+            $consent = match (strtolower($data['consent'])) {
+                '1', 'yes', 'y', 'true' => true, '0', 'no', 'n', 'false' => false, default => 'bad'
+            };
             if ($consent === 'bad') {
                 $issues[] = 'Agreed to be contacted must be yes or no.';
                 $consent = null;
@@ -167,7 +172,7 @@ class LeadImportAnalyzer
                 $rawCustom[(int) substr((string) $key, 7)] = $cell;
             }
         }
-        $custom = \App\Services\Leads\CustomValues::clean($this->customFields(), $rawCustom);
+        $custom = CustomValues::clean($this->customFields(), $rawCustom);
         array_push($issues, ...array_values($custom['errors']));
 
         $payload = array_filter([

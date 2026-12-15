@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\CurrentWorkspace;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -10,7 +11,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use App\Support\CurrentWorkspace;
 
 /**
  * A person with a login. Accounts are global; what a person may do is decided per workspace by their membership role

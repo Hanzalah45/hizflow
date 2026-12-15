@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\Say;
 use App\Models\AuditLog;
 use App\Models\Lead;
 use App\Models\LeadAttachment;
+use App\Support\Say;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -79,7 +79,7 @@ class LeadAttachmentController extends Controller
     {
         $base = pathinfo(str_replace('\\', '/', $original), PATHINFO_FILENAME);
         $base = trim((string) preg_replace('/[\x00-\x1F\x7F<>:"\/\\\\|?*]+/u', ' ', $base));
-        $base = trim((string) preg_replace('/\s+/u', ' ', $base), " .");
+        $base = trim((string) preg_replace('/\s+/u', ' ', $base), ' .');
         $base = mb_substr($base !== '' ? $base : 'file', 0, 120);
 
         return "{$base}.{$ext}";

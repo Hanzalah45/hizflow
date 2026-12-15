@@ -5,6 +5,7 @@ namespace App\Services\Crm;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
+use Illuminate\Support\Facades\Http;
 
 /** Shared HTTP handling for the real-CRM adapters: timeouts and status codes become transient or permanent errors. */
 trait MapsCrmErrors
@@ -13,7 +14,7 @@ trait MapsCrmErrors
 
     protected function http(): PendingRequest
     {
-        return \Illuminate\Support\Facades\Http::acceptJson()->asJson()->timeout((int) config('hizflow.crm.timeout_seconds'));
+        return Http::acceptJson()->asJson()->timeout((int) config('hizflow.crm.timeout_seconds'));
     }
 
     /** Sends a request and returns the response, or throws for anything that is not a 2xx. */

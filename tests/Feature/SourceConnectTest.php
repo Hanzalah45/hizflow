@@ -6,6 +6,7 @@ use App\Models\Lead;
 use App\Models\LeadSource;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -111,7 +112,7 @@ class SourceConnectTest extends TestCase
     public function test_connecting_a_facebook_page_checks_it_with_facebook_and_never_shows_the_token_again(): void
     {
         config(['hizflow.meta.app_secret' => 's', 'hizflow.meta.verify_token' => 'v', 'hizflow.meta.graph_url' => 'https://graph.test/v21.0']);
-        \Illuminate\Support\Facades\Http::fake(['graph.test/v21.0/1122334455/subscribed_apps' => \Illuminate\Support\Facades\Http::response(['success' => true]), 'graph.test/v21.0/1122334455*' => \Illuminate\Support\Facades\Http::response(['name' => 'Acme AC Repair'])]);
+        Http::fake(['graph.test/v21.0/1122334455/subscribed_apps' => Http::response(['success' => true]), 'graph.test/v21.0/1122334455*' => Http::response(['name' => 'Acme AC Repair'])]);
         $token = 'EAAB'.str_repeat('x', 40);
 
         $this->actingAs($this->admin)->put("/sources/{$this->src->id}/meta", ['meta_page_id' => '1122334455', 'meta_token' => $token])->assertRedirect()->assertSessionHas('status');
@@ -130,7 +131,7 @@ class SourceConnectTest extends TestCase
     public function test_a_token_facebook_refuses_is_explained_and_nothing_is_saved(): void
     {
         config(['hizflow.meta.app_secret' => 's', 'hizflow.meta.verify_token' => 'v', 'hizflow.meta.graph_url' => 'https://graph.test/v21.0']);
-        \Illuminate\Support\Facades\Http::fake(['graph.test/*' => \Illuminate\Support\Facades\Http::response(['error' => ['code' => 190, 'message' => 'Invalid OAuth access token.']], 400)]);
+        Http::fake(['graph.test/*' => Http::response(['error' => ['code' => 190, 'message' => 'Invalid OAuth access token.']], 400)]);
 
         $page = $this->actingAs($this->admin)->from("/sources/{$this->src->id}/connect")->followingRedirects()
             ->put("/sources/{$this->src->id}/meta", ['meta_page_id' => '1122334455', 'meta_token' => str_repeat('b', 30)])->assertOk();

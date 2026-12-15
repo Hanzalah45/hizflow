@@ -19,8 +19,11 @@ class MergeAnotherLeadTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $member;
+
     private User $viewer;
+
     private Lead $stays;
+
     private Lead $other;
 
     protected function setUp(): void

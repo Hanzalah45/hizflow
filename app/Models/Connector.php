@@ -15,6 +15,7 @@ class Connector extends Model
     use BelongsToWorkspace, HasPublicUuid;
 
     public const KINDS = ['hubspot' => 'HubSpot', 'pipedrive' => 'Pipedrive', 'webhook' => 'Web address (Zapier, Make, Google Sheet)'];
+
     public const MAX_PER_WORKSPACE = 5;
 
     protected $guarded = ['id', 'uuid', 'workspace_id'];

@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Lead;
 use App\Models\User;
+use App\Models\Workspace;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
@@ -13,7 +14,7 @@ class TodayScreenTest extends TestCase
 {
     use RefreshDatabase, SetsUpHizFlow;
 
-    private function member(\App\Models\Workspace $workspace): User
+    private function member(Workspace $workspace): User
     {
         $user = User::factory()->create();
         $workspace->addMember($user, 'admin');
@@ -74,6 +75,7 @@ class TodayScreenTest extends TestCase
 
         $this->actingAs($this->member($other))->get('/today')->assertOk()->assertDontSee('Private Pia')->assertSee('Everyone has been answered');
     }
+
     public function test_the_filters_narrow_the_list_and_say_how_many_are_shown(): void
     {
         $this->seedScoring();
@@ -94,6 +96,7 @@ class TodayScreenTest extends TestCase
         $this->get('/today?q=nobody-by-this-name')->assertOk()->assertSee('No lead matches these filters.')->assertSee('Clear');
         $this->get('/today?owner[]=1&when[]=x&q[]=y')->assertOk()->assertSee('Late Leah');
     }
+
     public function test_the_menu_badge_counts_every_overdue_lead_even_when_the_list_is_filtered(): void
     {
         $this->seedScoring();
@@ -108,6 +111,7 @@ class TodayScreenTest extends TestCase
         $this->assertStringContainsString('text-late">2</span>', $html);
         $this->assertStringContainsString('Showing 1 of 2', $html);
     }
+
     public function test_filters_are_our_own_dropdowns_and_the_active_one_is_marked(): void
     {
         $this->seedScoring();

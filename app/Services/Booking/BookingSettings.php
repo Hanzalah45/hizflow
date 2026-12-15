@@ -9,9 +9,13 @@ use App\Models\Setting;
 class BookingSettings
 {
     public const DAYS = ['mon' => 'Monday', 'tue' => 'Tuesday', 'wed' => 'Wednesday', 'thu' => 'Thursday', 'fri' => 'Friday', 'sat' => 'Saturday', 'sun' => 'Sunday'];
+
     public const DEFAULT_HOURS = ['mon' => ['09:00', '17:00'], 'tue' => ['09:00', '17:00'], 'wed' => ['09:00', '17:00'], 'thu' => ['09:00', '17:00'], 'fri' => ['09:00', '17:00'], 'sat' => null, 'sun' => null];
+
     public const NOTICE_HOURS = [1, 2, 4, 12, 24, 48];
+
     public const DAYS_AHEAD = [7, 14, 21, 30, 60];
+
     public const MAX_CAPACITY = 10;
 
     public function enabled(): bool

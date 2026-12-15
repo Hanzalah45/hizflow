@@ -5,11 +5,14 @@ namespace Tests\Feature;
 use App\Models\AuditLog;
 use App\Models\Lead;
 use App\Models\LeadSource;
-use App\Models\Owner;
 use App\Models\OutboxMessage;
+use App\Models\Owner;
+use App\Models\Setting;
 use App\Models\User;
 use App\Models\Workspace;
+use App\Services\Engage\EngageSettings;
 use App\Services\Webhooks\SignatureVerifier;
+use App\Support\CurrentWorkspace;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
@@ -60,9 +63,9 @@ class UserJourneyTest extends TestCase
         // 5. The first screen: practice leads are labelled as such, and she is already set up as an owner, the backup owner and the manager address.
         $today = $this->get('/today')->assertOk();
         $today->assertSee('You are looking at practice leads')->assertSee('Emma')->assertSee('Free trial');
-        $this->assertSame('emma@clinic.example', $this->inWorkspace($workspace, fn () => app(\App\Services\Engage\EngageSettings::class)->managerEmail()));
+        $this->assertSame('emma@clinic.example', $this->inWorkspace($workspace, fn () => app(EngageSettings::class)->managerEmail()));
         $me = $this->inWorkspace($workspace, fn () => Owner::where('user_id', $user->id)->firstOrFail());
-        $this->assertSame((string) $me->id, $this->inWorkspace($workspace, fn () => \App\Models\Setting::get('routing.fallback_owner_id')));
+        $this->assertSame((string) $me->id, $this->inWorkspace($workspace, fn () => Setting::get('routing.fallback_owner_id')));
 
         // 6. She removes the practice leads and starts clean.
         $this->delete('/workspace/sample-data')->assertSessionHas('status');
@@ -148,6 +151,6 @@ class UserJourneyTest extends TestCase
 
     private function inWorkspace(Workspace $workspace, callable $callback): mixed
     {
-        return app(\App\Support\CurrentWorkspace::class)->runAs($workspace, $callback);
+        return app(CurrentWorkspace::class)->runAs($workspace, $callback);
     }
 }

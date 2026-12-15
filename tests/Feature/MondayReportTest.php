@@ -6,12 +6,15 @@ use App\Models\Deal;
 use App\Models\FollowUp;
 use App\Models\Lead;
 use App\Models\LeadSource;
+use App\Models\Message;
 use App\Models\OutboxMessage;
 use App\Models\Owner;
 use App\Models\PipelineStage;
 use App\Models\User;
+use App\Services\Crm\Native\PipelineProvisioner;
 use App\Services\Engage\LeakageReport;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\Support\SetsUpHizFlow;
@@ -95,7 +98,7 @@ class MondayReportTest extends TestCase
     public function test_an_automatic_reply_is_never_counted_as_first_contact(): void
     {
         $lead = $this->lead(['sla_status' => 'pending', 'first_response_due_at' => now()->addHour()]);
-        \App\Models\Message::create(['lead_id' => $lead->id, 'channel' => 'whatsapp', 'direction' => 'out', 'kind' => 'auto', 'sender' => 'HizFlow', 'body' => 'Thanks for contacting us', 'status' => 'sent']);
+        Message::create(['lead_id' => $lead->id, 'channel' => 'whatsapp', 'direction' => 'out', 'kind' => 'auto', 'sender' => 'HizFlow', 'body' => 'Thanks for contacting us', 'status' => 'sent']);
 
         $r = $this->report();
 
@@ -168,7 +171,7 @@ class MondayReportTest extends TestCase
 
     public function test_a_contacted_lead_whose_deal_is_already_won_is_not_a_leak(): void
     {
-        app(\App\Services\Crm\Native\PipelineProvisioner::class)->ensureDefault();
+        app(PipelineProvisioner::class)->ensureDefault();
         $stage = PipelineStage::where('kind', 'won')->first();
         $deal = Deal::create(['name' => 'Won deal', 'stage_id' => $stage->id, 'pipeline_id' => $stage->pipeline_id, 'status' => 'won', 'currency' => 'USD']);
         $lead = $this->lead(['first_name' => 'WonLead', 'sla_status' => 'met', 'first_response_at' => now()->subDays(6), 'received_at' => now()->subDays(6), 'crm_deal_id' => $deal->uuid]);
@@ -179,7 +182,7 @@ class MondayReportTest extends TestCase
 
     public function test_untouched_open_deals_are_counted_per_currency_without_converting_and_without_calling_it_lost(): void
     {
-        app(\App\Services\Crm\Native\PipelineProvisioner::class)->ensureDefault();
+        app(PipelineProvisioner::class)->ensureDefault();
         $stage = PipelineStage::where('kind', 'open')->first();
         $make = fn (string $name, ?int $cents, string $cur, string $status = 'open', int $age = 30) => tap(Deal::create(['name' => $name, 'stage_id' => $stage->id, 'pipeline_id' => $stage->pipeline_id, 'amount_cents' => $cents, 'currency' => $cur, 'status' => $status]), fn ($d) => $d->forceFill(['created_at' => now()->subDays($age)])->save());
         $make('Old USD', 100000, 'USD');
@@ -226,13 +229,13 @@ class MondayReportTest extends TestCase
 
         $this->travelTo(now()->next('Wednesday')->setTime(9, 0));
         $this->lead(['sla_status' => 'breached', 'first_response_due_at' => now()->subHour(), 'received_at' => now()->subDay()]);
-        \Illuminate\Support\Facades\Artisan::call('report:monday');
+        Artisan::call('report:monday');
         $this->assertSame(0, OutboxMessage::where('recipient', 'boss@example.test')->count(), 'not Monday');
 
         $this->travelTo(now()->next('Monday')->setTime(9, 0));
         $this->lead(['sla_status' => 'breached', 'first_response_due_at' => now()->subHour(), 'received_at' => now()->subDay()]);
-        \Illuminate\Support\Facades\Artisan::call('report:monday');
-        \Illuminate\Support\Facades\Artisan::call('report:monday');
+        Artisan::call('report:monday');
+        Artisan::call('report:monday');
 
         $mail = OutboxMessage::where('recipient', 'boss@example.test')->get();
         $this->assertCount(1, $mail, 'once a week, not once per run');
@@ -243,7 +246,7 @@ class MondayReportTest extends TestCase
 
         $this->travelTo(now()->addWeek());
         Lead::query()->delete();
-        \Illuminate\Support\Facades\Artisan::call('report:monday');
+        Artisan::call('report:monday');
         $this->assertSame(1, OutboxMessage::where('recipient', 'boss@example.test')->count(), 'a quiet week sends nothing');
     }
 

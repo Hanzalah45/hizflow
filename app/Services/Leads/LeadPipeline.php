@@ -2,15 +2,20 @@
 
 namespace App\Services\Leads;
 
+use App\Models\ContactBlock;
 use App\Models\Lead;
 use App\Models\LeadSource;
 use App\Models\OutboxMessage;
 use App\Services\Ai\LeadQualifier;
+use App\Services\Engage\AlertDispatcher;
 use App\Services\Engage\SlaService;
 use App\Services\Messaging\ConversationService;
+use App\Support\CurrentWorkspace;
+use App\Support\Say;
+use Illuminate\Contracts\Cache\LockTimeoutException;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use App\Support\Say;
 
 /**
  * Inbound lead pipeline: store -> spam check -> consent -> duplicate check -> score -> route -> notify.
@@ -39,10 +44,10 @@ class LeadPipeline
         $n = $this->normalizer->normalise($payload);
         $person = $n['email_normalized'] ?: $n['phone_e164'];
         if ($person) {
-            $lock = \Illuminate\Support\Facades\Cache::lock('intake:'.(app(\App\Support\CurrentWorkspace::class)->id() ?? 0).':'.sha1((string) $person), 20);
+            $lock = Cache::lock('intake:'.(app(CurrentWorkspace::class)->id() ?? 0).':'.sha1((string) $person), 20);
             try {
                 $lead = $lock->block(10, fn () => $this->store($source, $payload, $externalId, $live));
-            } catch (\Illuminate\Contracts\Cache\LockTimeoutException) {
+            } catch (LockTimeoutException) {
                 $lead = $this->store($source, $payload, $externalId, $live);   // never lose a lead because a lock was slow
             }
         } else {
@@ -98,7 +103,7 @@ class LeadPipeline
                 return $lead;
             }
 
-            if (\App\Models\ContactBlock::matches($n['email_normalized'], $n['phone_e164'])) {
+            if (ContactBlock::matches($n['email_normalized'], $n['phone_e164'])) {
                 $lead->update(['status' => Lead::STATUS_HELD, 'consent' => false]);
                 $lead->record('held', Say::t('This person is on your do-not-contact list, so the enquiry is stored but not routed, alerted or sent anywhere.'));
 
@@ -117,8 +122,8 @@ class LeadPipeline
                 $lead->record('duplicate', Say::t('Duplicate of lead #:id (:name). Not sent again.', ['id' => $original->id, 'name' => $original->fullName()]), ['original' => $original->uuid]);
                 $original->record('duplicate_seen', Say::t('Another submission arrived from the same person (lead #:id).', ['id' => $lead->id]));
                 if ($live && $original->owner?->email) {   // the person is writing again: the owner who is working this lead should know
-                    \App\Models\OutboxMessage::create(['lead_id' => $original->id, 'channel' => 'email', 'recipient' => $original->owner->email, 'kind' => 'arrived',
-                        'subject' => "{$original->fullName()} wrote again", 'body' => 'A new message came in from the same person: '.\Illuminate\Support\Str::limit((string) $lead->message, 200)]);
+                    OutboxMessage::create(['lead_id' => $original->id, 'channel' => 'email', 'recipient' => $original->owner->email, 'kind' => 'arrived',
+                        'subject' => "{$original->fullName()} wrote again", 'body' => 'A new message came in from the same person: '.Str::limit((string) $lead->message, 200)]);
                 }
 
                 return $lead;
@@ -160,6 +165,6 @@ class LeadPipeline
     /** Records the alerts the workspace chose for a new lead (see Alerts in settings). The delivery job turns them into real email and Slack posts. */
     private function notify(Lead $lead): void
     {
-        app(\App\Services\Engage\AlertDispatcher::class)->arrived($lead);
+        app(AlertDispatcher::class)->arrived($lead);
     }
 }

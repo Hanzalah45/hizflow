@@ -14,7 +14,7 @@ final class NextAction
 {
     /**
      * @param  Collection<int, FollowUp>  $openFollowUps  the lead's open follow-ups
-     * @return array{text: string, urgent: bool}|null  null when nothing is waiting (a closed, spam, duplicate or erased enquiry)
+     * @return array{text: string, urgent: bool}|null null when nothing is waiting (a closed, spam, duplicate or erased enquiry)
      */
     public static function for(Lead $lead, Collection $openFollowUps): ?array
     {

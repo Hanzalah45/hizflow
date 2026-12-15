@@ -9,9 +9,13 @@ namespace App\Services\Webhooks;
 class SignatureVerifier
 {
     public const OK = 'ok';
+
     public const MISSING = 'missing';
+
     public const MALFORMED = 'malformed';
+
     public const EXPIRED = 'expired';
+
     public const MISMATCH = 'mismatch';
 
     public function sign(string $secret, string $body, ?int $timestamp = null): string

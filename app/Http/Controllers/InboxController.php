@@ -9,7 +9,6 @@ use App\Models\UnmatchedMessage;
 use App\Services\Messaging\InboundMessages;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
 
 /**
  * One place to see who wrote last, across email and WhatsApp. A lead appears once, by its most recent message. Only leads the person may read

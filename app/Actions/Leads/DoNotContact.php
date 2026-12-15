@@ -9,6 +9,7 @@ use App\Models\FollowUp;
 use App\Models\Lead;
 use App\Models\User;
 use App\Support\Say;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -98,7 +99,7 @@ class DoNotContact
     }
 
     /** Every lead of the same person (same email or phone). @return \Illuminate\Support\Collection<int,Lead> */
-    private function leadsOf(Lead $lead): \Illuminate\Support\Collection
+    private function leadsOf(Lead $lead): Collection
     {
         return Lead::query()->whereNull('erased_at')->where(function ($q) use ($lead) {
             $q->orWhere('id', $lead->id);

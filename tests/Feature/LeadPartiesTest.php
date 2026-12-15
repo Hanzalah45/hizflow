@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Lead;
 use App\Models\LeadParty;
 use App\Models\User;
+use App\Services\Privacy\PersonData;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
@@ -82,7 +83,7 @@ class LeadPartiesTest extends TestCase
         $this->actingAs($u)->post(route('leads.parties.store', $lead->uuid), ['role' => 'landlord', 'name' => 'Priya Shah', 'phone' => '07700 900456']);
         $this->actingAs($u)->post(route('leads.property', $lead->uuid), ['property_address' => '14 Elm Road']);
 
-        $svc = app(\App\Services\Privacy\PersonData::class);
+        $svc = app(PersonData::class);
         $id = $svc->parse($lead->email);
         $found = $svc->find($id);
         $this->assertSame(1, $found['counts']['parties']);

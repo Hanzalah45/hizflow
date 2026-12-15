@@ -35,7 +35,7 @@ class ContactController extends Controller
 
     public function create(): View
     {
-        return view('crm.contacts.form', $this->formData(new Contact()));
+        return view('crm.contacts.form', $this->formData(new Contact));
     }
 
     public function store(ContactRequest $request, SaveContact $save): RedirectResponse

@@ -10,6 +10,7 @@ use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -39,8 +40,8 @@ class MorningDigestTest extends TestCase
         $this->webhook($this->source(), $this->goodLead(['message' => 'Burst pipe in the kitchen']))->assertCreated();
         $lead = Lead::latest('id')->first();
         $this->assertSame($sam->id, $lead->owner_id);
-        FollowUp::forceCreate(['uuid' => (string) \Illuminate\Support\Str::uuid(), 'lead_id' => $lead->id, 'owner_id' => $sam->id, 'kind' => 'call', 'due_at' => '2026-12-15 15:00:00', 'status' => 'open']);
-        Meeting::forceCreate(['uuid' => (string) \Illuminate\Support\Str::uuid(), 'lead_id' => $lead->id, 'owner_id' => $sam->id, 'title' => 'Boiler visit', 'starts_at' => '2026-12-16 14:00:00', 'ends_at' => '2026-12-16 15:00:00', 'status' => 'scheduled']);
+        FollowUp::forceCreate(['uuid' => (string) Str::uuid(), 'lead_id' => $lead->id, 'owner_id' => $sam->id, 'kind' => 'call', 'due_at' => '2026-12-15 15:00:00', 'status' => 'open']);
+        Meeting::forceCreate(['uuid' => (string) Str::uuid(), 'lead_id' => $lead->id, 'owner_id' => $sam->id, 'title' => 'Boiler visit', 'starts_at' => '2026-12-16 14:00:00', 'ends_at' => '2026-12-16 15:00:00', 'status' => 'scheduled']);
 
         $this->artisan('leads:morning-digest')->assertSuccessful();
         $this->assertSame(0, OutboxMessage::where('kind', 'digest')->count(), 'not before 07:00');

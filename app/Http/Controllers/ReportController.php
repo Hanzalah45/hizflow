@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Deal;
 use App\Models\Lead;
 use App\Models\LeadSource;
+use App\Services\Engage\LeakageReport;
 use App\Services\Engage\SlaMetrics;
 use App\Support\SqlDialect;
 use Illuminate\Http\Request;
@@ -12,7 +14,7 @@ use Illuminate\View\View;
 class ReportController extends Controller
 {
     /** The Monday report: where enquiries went missing, with the leads to open and the people to ask. */
-    public function leakage(Request $request, \App\Services\Engage\LeakageReport $report): View
+    public function leakage(Request $request, LeakageReport $report): View
     {
         $days = in_array((int) $request->query('days'), [7, 14, 30], true) ? (int) $request->query('days') : 7;
 
@@ -41,7 +43,7 @@ class ReportController extends Controller
         ]))->get()->keyBy('lead_source_id');
 
         // Deals finished in this period, counted per source. A deal's source is the one recorded on its contact (the same rule as the pipeline report).
-        $finished = \App\Models\Deal::visible()->with('contact:id,source')->whereIn('status', ['won', 'lost'])->where('closed_at', '>=', $since)
+        $finished = Deal::visible()->with('contact:id,source')->whereIn('status', ['won', 'lost'])->where('closed_at', '>=', $since)
             ->orderByDesc('id')->limit((int) config('hizflow.report_max_deals', 5000))->get(['id', 'contact_id', 'status'])
             ->groupBy(fn ($d) => $d->contact?->source ?? 'unknown')->map(fn ($g) => ['won' => $g->where('status', 'won')->count(), 'lost' => $g->where('status', 'lost')->count()]);
 

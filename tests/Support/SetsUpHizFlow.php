@@ -6,8 +6,9 @@ use App\Models\LeadSource;
 use App\Models\Owner;
 use App\Models\Setting;
 use App\Models\Workspace;
-use App\Support\CurrentWorkspace;
+use App\Services\Messaging\WhatsAppConnection;
 use App\Services\Webhooks\SignatureVerifier;
+use App\Support\CurrentWorkspace;
 use Database\Seeders\ScoringRuleSeeder;
 use Illuminate\Testing\TestResponse;
 
@@ -43,7 +44,7 @@ trait SetsUpHizFlow
     /** Connects the current workspace's own WhatsApp number (phone number id "1"), as the connect screen will. */
     protected function connectWhatsApp(string $phoneNumberId = '1', string $token = 't'): void
     {
-        \App\Services\Messaging\WhatsAppConnection::save($phoneNumberId, $token);
+        WhatsAppConnection::save($phoneNumberId, $token);
     }
 
     protected function seedScoring(): void

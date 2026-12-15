@@ -20,7 +20,9 @@ class MentionsTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $mona;
+
     private User $mia;
+
     private Lead $lead;
 
     protected function setUp(): void

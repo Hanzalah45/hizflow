@@ -11,6 +11,7 @@ use App\Services\Engage\SlaService;
 use App\Services\Leads\LeadOutcomes;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -68,7 +69,7 @@ class LeadOutcomesTest extends TestCase
         Carbon::setTestNow('2026-12-16 10:07:00');
         app(SlaService::class)->markContacted($lead->fresh(), 'Sam', 'call');
         $this->message($lead, 'in', 'inbound', '2026-12-16 10:20:00');
-        Meeting::forceCreate(['uuid' => (string) \Illuminate\Support\Str::uuid(), 'lead_id' => $lead->id, 'title' => 'Visit', 'starts_at' => '2026-12-18 11:00:00', 'ends_at' => '2026-12-18 12:00:00', 'status' => 'scheduled', 'created_at' => '2026-12-16 10:25:00', 'updated_at' => '2026-12-16 10:25:00']);
+        Meeting::forceCreate(['uuid' => (string) Str::uuid(), 'lead_id' => $lead->id, 'title' => 'Visit', 'starts_at' => '2026-12-18 11:00:00', 'ends_at' => '2026-12-18 12:00:00', 'status' => 'scheduled', 'created_at' => '2026-12-16 10:25:00', 'updated_at' => '2026-12-16 10:25:00']);
 
         $s = app(LeadOutcomes::class)->forLead($lead->fresh());
         $this->assertSame('10:00:05', $s['auto']->format('H:i:s'));
@@ -80,9 +81,9 @@ class LeadOutcomesTest extends TestCase
     public function test_a_call_marked_as_a_real_conversation_counts_as_an_answer_and_meeting_agreed_as_booked(): void
     {
         $lead = $this->lead();
-        CallRecord::forceCreate(['uuid' => (string) \Illuminate\Support\Str::uuid(), 'provider_call_id' => 'c1', 'lead_id' => $lead->id, 'direction' => 'outbound', 'status' => 'connected', 'outcome' => 'meeting_booked', 'outcome_at' => '2026-12-16 10:30:00', 'started_at' => '2026-12-16 10:28:00']);
+        CallRecord::forceCreate(['uuid' => (string) Str::uuid(), 'provider_call_id' => 'c1', 'lead_id' => $lead->id, 'direction' => 'outbound', 'status' => 'connected', 'outcome' => 'meeting_booked', 'outcome_at' => '2026-12-16 10:30:00', 'started_at' => '2026-12-16 10:28:00']);
         $connectedOnly = $this->lead(['email' => 'c@example.test', 'phone' => '+44 20 7946 0123']);
-        CallRecord::forceCreate(['uuid' => (string) \Illuminate\Support\Str::uuid(), 'provider_call_id' => 'c2', 'lead_id' => $connectedOnly->id, 'direction' => 'outbound', 'status' => 'connected', 'started_at' => '2026-12-16 10:28:00']);
+        CallRecord::forceCreate(['uuid' => (string) Str::uuid(), 'provider_call_id' => 'c2', 'lead_id' => $connectedOnly->id, 'direction' => 'outbound', 'status' => 'connected', 'started_at' => '2026-12-16 10:28:00']);
 
         $both = app(LeadOutcomes::class)->forLeads(collect([$lead->fresh(), $connectedOnly->fresh()]));
         $this->assertNotNull($both[$lead->id]['answered']);

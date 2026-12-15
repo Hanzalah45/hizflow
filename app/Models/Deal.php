@@ -7,10 +7,11 @@ use App\Models\Concerns\HasPublicUuid;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Deal extends Model
 {
-    use BelongsToWorkspace, HasPublicUuid, \App\Models\Concerns\VisibleByOwner;
+    use \App\Models\Concerns\VisibleByOwner, BelongsToWorkspace, HasPublicUuid;
 
     /** Amounts are whole units and never converted, so any currency with a three-letter code is safe to offer. */
     public const CURRENCIES = ['USD', 'EUR', 'GBP', 'AED', 'SAR', 'QAR', 'PKR', 'INR', 'BDT', 'CAD', 'AUD', 'NZD', 'SGD', 'MYR', 'IDR', 'PHP', 'JPY', 'CNY', 'CHF', 'SEK', 'NOK', 'DKK', 'TRY', 'ZAR', 'NGN', 'KES', 'EGP', 'BRL', 'MXN'];
@@ -68,7 +69,7 @@ class Deal extends Model
         return $this->status === 'open';
     }
 
-    public function tags(): \Illuminate\Database\Eloquent\Relations\MorphToMany
+    public function tags(): MorphToMany
     {
         return $this->morphToMany(Tag::class, 'taggable')->orderBy('tags.name');
     }

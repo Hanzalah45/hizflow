@@ -2,6 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Models\CustomRole;
+use App\Models\Lead;
+use App\Models\Team;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -79,9 +82,9 @@ class BadInputNeverCrashesTest extends TestCase
         $owner = User::factory()->owner()->create();
         // A real lead brings its contact, company and deal with it. Then a team, a role and a follow-up, so most handlers have something to act on.
         $this->webhook($source, $this->goodLead())->assertCreated();
-        \App\Models\Team::create(['name' => 'North']);
-        \App\Models\CustomRole::create(['name' => 'Front desk', 'base_role' => 'member', 'scope' => 'own']);
-        $lead = \App\Models\Lead::firstOrFail();
+        Team::create(['name' => 'North']);
+        CustomRole::create(['name' => 'Front desk', 'base_role' => 'member', 'scope' => 'own']);
+        $lead = Lead::firstOrFail();
         $this->actingAs($owner)->post("/leads/{$lead->uuid}/follow-ups", ['kind' => 'call', 'due_at' => now()->addDay()->format('Y-m-d\TH:i')]);
 
         $routes = [];

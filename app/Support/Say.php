@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\User;
 use Stringable;
 
 /**
@@ -55,7 +56,7 @@ final class Say implements Stringable
     /** The language of the person with this email address (case-insensitive), or the application's own language when they have no account or no choice. */
     public static function localeForEmail(string $email): string
     {
-        $locale = \App\Models\User::whereRaw('lower(email) = ?', [mb_strtolower(trim($email))])->value('locale');
+        $locale = User::whereRaw('lower(email) = ?', [mb_strtolower(trim($email))])->value('locale');
 
         return Locales::isSupported($locale) ? $locale : (string) config('app.locale');
     }

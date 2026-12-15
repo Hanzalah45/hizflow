@@ -13,6 +13,7 @@ use Illuminate\Support\Carbon;
 class ZoomHistorySync
 {
     public const FIRST_WINDOW_DAYS = 7;
+
     public const MAX_WINDOW_DAYS = 30;
 
     public function __construct(private readonly ZoomApi $api, private readonly ZoomEventProcessor $processor) {}

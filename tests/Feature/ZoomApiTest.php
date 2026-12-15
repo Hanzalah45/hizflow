@@ -11,6 +11,7 @@ use App\Services\Calls\ZoomApi;
 use App\Services\Calls\ZoomConnection;
 use App\Services\Calls\ZoomHistorySync;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Factory;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
@@ -23,6 +24,7 @@ class ZoomApiTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private const PHONE = '+14155550142';
+
     private const CLIENT_SECRET = 'client-secret-value-ZZZ-9876543210';
 
     protected function setUp(): void
@@ -138,7 +140,7 @@ class ZoomApiTest extends TestCase
         $this->artisan('zoom:sync')->assertSuccessful();
         $this->assertSame(1, CallRecord::count());
 
-        Http::swap(new \Illuminate\Http\Client\Factory());   // earlier fakes would otherwise still answer first
+        Http::swap(new Factory);   // earlier fakes would otherwise still answer first
         Http::fake(['zoom.us/oauth/token*' => Http::response(['reason' => 'bad'], 401)]);
         Cache::flush();
         $this->artisan('zoom:sync')->assertSuccessful();
@@ -220,6 +222,7 @@ class ZoomApiTest extends TestCase
 
         $this->assertSame(1, AuditLog::where('action', 'call.recording_played')->count(), 'a seek is not a second play');
     }
+
     public function test_a_recording_address_that_is_not_zoom_is_never_fetched_with_the_token(): void
     {
         $this->lead();
@@ -258,6 +261,7 @@ class ZoomApiTest extends TestCase
 
         $this->actingAs(User::factory()->manager()->create())->get("/calls/{$call->uuid}/recording")->assertNotFound();
     }
+
     public function test_without_api_credentials_there_is_no_player_and_the_route_says_not_found(): void
     {
         $this->lead();

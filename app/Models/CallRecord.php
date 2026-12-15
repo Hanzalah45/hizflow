@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\BelongsToWorkspace;
 use App\Models\Concerns\HasPublicUuid;
+use App\Support\RecordVisibility;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -76,7 +77,7 @@ class CallRecord extends Model
     {
         $user = auth()->user();
         // Managers see every call, unless their role limits which leads they may read: then they see the calls of those leads only.
-        if ($user && $user->rank() >= Workspace::ROLE_RANK['manager'] && ! app(\App\Support\RecordVisibility::class)->restricted($user)) {
+        if ($user && $user->rank() >= Workspace::ROLE_RANK['manager'] && ! app(RecordVisibility::class)->restricted($user)) {
             return $query;
         }
 

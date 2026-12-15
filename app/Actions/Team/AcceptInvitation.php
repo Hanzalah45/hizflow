@@ -2,6 +2,7 @@
 
 namespace App\Actions\Team;
 
+use App\Exceptions\RuleViolation;
 use App\Models\AuditLog;
 use App\Models\Invitation;
 use App\Models\User;
@@ -25,7 +26,7 @@ class AcceptInvitation
 
         // A person who already works in this workspace keeps the role they have: an invitation must never change or lower it.
         if ($invitation->workspace->membershipOf($user)) {
-            throw \App\Exceptions\RuleViolation::because(__('You are already a member of :name. Your role there stays as it is.', ['name' => $invitation->workspace->name]));
+            throw RuleViolation::because(__('You are already a member of :name. Your role there stays as it is.', ['name' => $invitation->workspace->name]));
         }
 
         $won = DB::transaction(function () use ($invitation, $user) {

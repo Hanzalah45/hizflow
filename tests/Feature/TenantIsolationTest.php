@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\AuditLog;
 use App\Models\Lead;
 use App\Models\LeadSource;
 use App\Models\Owner;
@@ -10,6 +11,7 @@ use App\Models\User;
 use App\Models\Workspace;
 use App\Support\CurrentWorkspace;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -97,7 +99,7 @@ class TenantIsolationTest extends TestCase
             $source->setSecret('s');
             $source->save();
 
-            return Lead::create(['uuid' => (string) \Illuminate\Support\Str::uuid(), 'lead_source_id' => $source->id, 'first_name' => 'Bee', 'email' => 'bee@b.example', 'status' => 'synced', 'received_at' => now()]);
+            return Lead::create(['uuid' => (string) Str::uuid(), 'lead_source_id' => $source->id, 'first_name' => 'Bee', 'email' => 'bee@b.example', 'status' => 'synced', 'received_at' => now()]);
         });
 
         // Assigning workspace A's owner to workspace B's lead fails validation (and never leaks that the id exists).
@@ -136,7 +138,7 @@ class TenantIsolationTest extends TestCase
 
     public function test_the_audit_log_shows_only_this_workspaces_entries(): void
     {
-        $this->inWorkspace($this->workspace, fn () => \App\Models\AuditLog::record('member.invited', null, null, ['email' => 'only-in-a@x.example']));
+        $this->inWorkspace($this->workspace, fn () => AuditLog::record('member.invited', null, null, ['email' => 'only-in-a@x.example']));
 
         $this->actingAs($this->bAdmin)->get('/audit-log')->assertOk()->assertDontSee('only-in-a@x.example');
     }

@@ -9,7 +9,6 @@ use App\Models\Lead;
 use App\Models\Tag;
 use App\Support\Like;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 /**

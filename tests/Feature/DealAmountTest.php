@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\AuditLog;
+use App\Models\Contact;
 use App\Models\Deal;
 use App\Models\DealAmountChange;
 use App\Models\User;
@@ -171,7 +172,7 @@ class DealAmountTest extends TestCase
 
         $deal = Deal::firstOrFail();
         $this->assertNull($deal->amount_cents, 'a figure mentioned in a message is never copied into the pipeline');
-        $this->assertSame('manual', \App\Models\Contact::firstOrFail()->source, 'the hidden Manual source shows as plain "manual" in the CRM');
+        $this->assertSame('manual', Contact::firstOrFail()->source, 'the hidden Manual source shows as plain "manual" in the CRM');
         $this->assertSame('Not set', $deal->amountLabel());
     }
 

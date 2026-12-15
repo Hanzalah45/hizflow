@@ -9,10 +9,11 @@ use App\Models\Deal;
 use App\Models\Lead;
 use App\Models\Owner;
 use App\Models\Pipeline;
+use App\Models\PipelineStage;
 use App\Models\User;
-use App\Models\Workspace;
 use App\Queries\DealBoard;
 use App\Services\Crm\Native\PipelineProvisioner;
+use App\Services\Crm\NativeCrmGateway;
 use App\Support\Money;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Support\SetsUpHizFlow;
@@ -33,7 +34,7 @@ class NativeCrmTest extends TestCase
         $this->member = User::factory()->agent()->create();
     }
 
-    private function stage(string $name): \App\Models\PipelineStage
+    private function stage(string $name): PipelineStage
     {
         return app(PipelineProvisioner::class)->ensureDefault()->stages->firstWhere('name', $name);
     }
@@ -90,7 +91,7 @@ class NativeCrmTest extends TestCase
     public function test_deal_creation_is_idempotent(): void
     {
         $lead = $this->intake();
-        $gateway = app(\App\Services\Crm\NativeCrmGateway::class);
+        $gateway = app(NativeCrmGateway::class);
 
         $again = $gateway->createDeal($lead->refresh(), $lead->crm_contact_id);
 
@@ -312,7 +313,7 @@ class NativeCrmTest extends TestCase
     {
         $contact = Contact::create(['last_name' => 'Buyer', 'email' => 'b@x.example', 'created_by' => $this->member->id]);
         $deal = Deal::create(['pipeline_id' => app(PipelineProvisioner::class)->ensureDefault()->id, 'stage_id' => $this->stage('New')->id, 'contact_id' => $contact->id, 'name' => 'Keep me', 'status' => 'open']);
-        $note = \App\Models\Activity::create(['deal_id' => $deal->id, 'contact_id' => $contact->id, 'kind' => 'note', 'body' => 'Spoke to the buyer']);
+        $note = Activity::create(['deal_id' => $deal->id, 'contact_id' => $contact->id, 'kind' => 'note', 'body' => 'Spoke to the buyer']);
 
         // A member can delete what they created; a record someone else made is for a manager.
         $other = Contact::create(['last_name' => 'Not mine', 'email' => 'n@x.example']);

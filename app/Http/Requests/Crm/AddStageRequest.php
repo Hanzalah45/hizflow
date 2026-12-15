@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Crm;
 
 use App\Models\PipelineStage;
+use App\Services\Crm\Native\PipelineProvisioner;
 use Illuminate\Foundation\Http\FormRequest;
 
 class AddStageRequest extends FormRequest
@@ -15,7 +16,7 @@ class AddStageRequest extends FormRequest
     public function withValidator($validator): void
     {
         $validator->after(function ($v) {
-            $pipelineId = app(\App\Services\Crm\Native\PipelineProvisioner::class)->resolve($this->input('pipeline'))->id;
+            $pipelineId = app(PipelineProvisioner::class)->resolve($this->input('pipeline'))->id;
             if (PipelineStage::where('pipeline_id', $pipelineId)->whereRaw('lower(name) = ?', [mb_strtolower((string) $this->input('name'))])->exists()) {
                 $v->errors()->add('name', 'A stage with this name already exists. Choose a different name.');
             }

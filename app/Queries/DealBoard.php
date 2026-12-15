@@ -14,7 +14,9 @@ use Illuminate\Support\Collection;
 class DealBoard
 {
     private const CLOSED_LIMIT = 12;
+
     public const PAGE = 20;      // cards a column shows to start with, and how many "Show more" adds
+
     public const MAX = 100;      // most cards one column ever shows; past that the owner filter narrows it
 
     /**

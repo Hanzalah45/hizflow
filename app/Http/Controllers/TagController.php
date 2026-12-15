@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AuditLog;
 use App\Models\Tag;
+use App\Support\Paging;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -15,7 +16,7 @@ class TagController extends Controller
     public function index(): View
     {
         return view('tags.index', [
-            'tags' => Tag::withCount(['leads', 'contacts', 'companies', 'deals'])->orderBy('name')->paginate(\App\Support\Paging::size())->withQueryString(),
+            'tags' => Tag::withCount(['leads', 'contacts', 'companies', 'deals'])->orderBy('name')->paginate(Paging::size())->withQueryString(),
             'total' => Tag::count(),
         ]);
     }

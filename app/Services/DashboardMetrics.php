@@ -5,8 +5,11 @@ namespace App\Services;
 use App\Models\CrmSyncAttempt;
 use App\Models\Lead;
 use App\Models\LeadSource;
+use App\Services\Engage\SlaMetrics;
 use App\Support\SqlDialect;
+use App\Support\WorkspaceTime;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 
 /** Numbers for the dashboard. Everything is computed from stored leads, nothing is estimated. */
 class DashboardMetrics
@@ -21,7 +24,7 @@ class DashboardMetrics
     public function build(): array
     {
         // Days and "today" are the workspace's days, not the server's: a lead at 02:00 in Karachi belongs to that Karachi day.
-        $zone = app(\App\Support\WorkspaceTime::class)->zone();
+        $zone = app(WorkspaceTime::class)->zone();
         $this->localStart = now($zone)->subDays(self::DAYS - 1)->startOfDay();
         $this->offset = $this->localStart->offset;
         $since = $this->localStart->copy()->utc();
@@ -81,7 +84,7 @@ class DashboardMetrics
                 ['label' => 'Routed to an owner', 'value' => $routed],
                 ['label' => 'Saved in the CRM', 'value' => $synced],
             ],
-            'sla' => app(\App\Services\Engage\SlaMetrics::class)->summary(self::DAYS),
+            'sla' => app(SlaMetrics::class)->summary(self::DAYS),
             'tiers' => $this->tiers($series),
             'sources' => $this->sources($since),
             'attempts' => $this->attempts(),
@@ -94,7 +97,7 @@ class DashboardMetrics
     {
         // Per-day counts come from the database (one grouped query), never from loading every lead of the window.
         $day = SqlDialect::day('received_at', $this->offset);
-        $rows = Lead::visible()->where('received_at', '>=', $since)->toBase()->groupBy(\Illuminate\Support\Facades\DB::raw($day))->selectRaw(implode(', ', [
+        $rows = Lead::visible()->where('received_at', '>=', $since)->toBase()->groupBy(DB::raw($day))->selectRaw(implode(', ', [
             "{$day} as d", 'COUNT(*) as total',
             SqlDialect::countIf("tier = 'hot'").' as hot', SqlDialect::countIf("tier = 'warm'").' as warm',
             SqlDialect::countIf("tier = 'cold'").' as cold', SqlDialect::countIf("tier = 'spam'").' as other',
@@ -118,7 +121,7 @@ class DashboardMetrics
     private function syncedPerDay(Carbon $since): array
     {
         $day = SqlDialect::day('synced_at', $this->offset);
-        $rows = Lead::visible()->whereNotNull('synced_at')->where('synced_at', '>=', $since)->toBase()->groupBy(\Illuminate\Support\Facades\DB::raw($day))
+        $rows = Lead::visible()->whereNotNull('synced_at')->where('synced_at', '>=', $since)->toBase()->groupBy(DB::raw($day))
             ->selectRaw("{$day} as d, COUNT(*) as c")->pluck('c', 'd');
 
         return collect(range(0, self::DAYS - 1))->map(fn ($i) => (int) ($rows[$this->localStart->copy()->addDays($i)->format('Y-m-d')] ?? 0))->all();

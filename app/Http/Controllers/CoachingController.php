@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\CallScore;
 use App\Models\Owner;
+use App\Support\Paging;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -27,7 +28,7 @@ class CoachingController extends Controller
         return view('coaching.index', [
             'view' => $view,
             'canReview' => $canReview,
-            'rows' => \App\Support\Paging::guard($rows->paginate(\App\Support\Paging::size())->withQueryString()),
+            'rows' => Paging::guard($rows->paginate(Paging::size())->withQueryString()),
             'unread' => $mine->isEmpty() ? 0 : CallScore::whereIn('coachee_owner_id', $mine)->whereNotNull('coaching_note')->whereNull('coaching_seen_at')->count(),
             'linked' => $mine->isNotEmpty(),
         ]);

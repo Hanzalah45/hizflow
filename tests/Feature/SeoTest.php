@@ -4,7 +4,11 @@ namespace Tests\Feature;
 
 use App\Site\PageCatalog;
 use App\Site\Seo;
+use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Testing\TestResponse;
 use Tests\TestCase;
 
 /** Search-engine behaviour: what may be indexed, canonical URLs, structured data, sitemap and robots, and that private pages stay private. */
@@ -24,11 +28,11 @@ class SeoTest extends TestCase
         return array_merge(['/'], array_map(fn ($slug) => "/{$slug}", array_keys(PageCatalog::all())), ['/contact', '/resources'], array_map(fn ($a) => "/resources/{$a['slug']}", config('site.resources')));
     }
 
-    private function raw(string $uri): \Illuminate\Testing\TestResponse
+    private function raw(string $uri): TestResponse
     {
-        $kernel = $this->app->make(\Illuminate\Contracts\Http\Kernel::class);
+        $kernel = $this->app->make(Kernel::class);
 
-        return \Illuminate\Testing\TestResponse::fromBaseResponse($kernel->handle(\Illuminate\Http\Request::create($uri, 'GET')));
+        return TestResponse::fromBaseResponse($kernel->handle(Request::create($uri, 'GET')));
     }
 
     private function meta(string $html, string $pattern): ?string
@@ -88,7 +92,7 @@ class SeoTest extends TestCase
     public function test_every_authenticated_route_refuses_a_guest_whatever_robots_says(): void
     {
         $checked = 0;
-        foreach (\Illuminate\Support\Facades\Route::getRoutes() as $route) {
+        foreach (Route::getRoutes() as $route) {
             $middleware = $route->gatherMiddleware();
             if (! in_array('GET', $route->methods(), true) || ! in_array('auth', $middleware, true)) {
                 continue;

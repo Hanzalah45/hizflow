@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\Say;
 use App\Models\Lead;
 use App\Models\Tag;
+use App\Support\Say;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 

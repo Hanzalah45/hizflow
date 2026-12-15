@@ -18,8 +18,11 @@ class AssignmentPageTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $admin;
+
     private User $agent;
+
     private Owner $sam;
+
     private Owner $dan;
 
     protected function setUp(): void

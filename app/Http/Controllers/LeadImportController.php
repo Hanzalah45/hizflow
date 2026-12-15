@@ -13,6 +13,7 @@ use App\Services\Leads\Import\LeadImportAnalyzer;
 use App\Services\Leads\Import\LeadImportReader;
 use App\Services\Leads\Import\LeadImportRunner;
 use App\Support\CurrentWorkspace;
+use App\Support\Paging;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
@@ -27,7 +28,7 @@ class LeadImportController extends Controller
     public function index(): View
     {
         return view('leads.import.index', [
-            'imports' => \App\Support\Paging::guard(LeadImport::visible()->with('user')->latest('id')->paginate(\App\Support\Paging::size())->withQueryString()),
+            'imports' => Paging::guard(LeadImport::visible()->with('user')->latest('id')->paginate(Paging::size())->withQueryString()),
             'owners' => Owner::orderBy('name')->get(),
             'sources' => LeadSource::where('kind', 'webhook')->orderBy('name')->get(),
             'maxRows' => LeadImportReader::MAX_ROWS,

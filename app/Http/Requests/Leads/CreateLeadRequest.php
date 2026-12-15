@@ -4,6 +4,8 @@ namespace App\Http\Requests\Leads;
 
 use App\Http\Requests\Concerns\ScopesToWorkspace;
 use App\Models\Lead;
+use App\Support\Countries;
+use App\Support\CurrentWorkspace;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -24,13 +26,13 @@ class CreateLeadRequest extends FormRequest
             'name' => ['required', 'string', 'min:2', 'max:160'],
             'email' => ['nullable', 'email:rfc', 'max:190', 'required_without:phone'],
             'phone' => ['nullable', 'string', 'max:40', 'regex:/^(?=(?:\D*\d){6,15}\D*$)[+0-9 ().-]{6,40}$/', 'required_without:email'],
-            'country' => ['nullable', Rule::in(array_keys(\App\Support\Countries::all()))],
+            'country' => ['nullable', Rule::in(array_keys(Countries::all()))],
             'company' => ['nullable', 'string', 'max:190'],
             'job_title' => ['nullable', 'string', 'max:190'],
             'postcode' => ['nullable', 'string', 'max:12', 'regex:/^[A-Za-z0-9 -]{2,12}$/'],
             'message' => ['nullable', 'string', 'max:4000'],
             'consent' => ['nullable', 'boolean'],
-            'owner_id' => ['nullable', Rule::exists('owners', 'id')->where('workspace_id', app(\App\Support\CurrentWorkspace::class)->id())->where('active', true)],
+            'owner_id' => ['nullable', Rule::exists('owners', 'id')->where('workspace_id', app(CurrentWorkspace::class)->id())->where('active', true)],
             'temperature' => ['nullable', Rule::in(Lead::TEMPERATURES)],
             'temperature_reason' => ['nullable', 'string', 'max:200', 'prohibited_unless:temperature,hot,warm,cold'],
         ];

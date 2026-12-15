@@ -7,6 +7,7 @@ use App\Models\AuditLog;
 use App\Models\ContactBlock;
 use App\Models\Lead;
 use App\Services\Leads\LeadNormalizer;
+use App\Support\Paging;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -17,7 +18,7 @@ class ContactBlockController extends Controller
     public function index(): View
     {
         return view('contact-blocks.index', [
-            'blocks' => ContactBlock::orderByDesc('id')->paginate(\App\Support\Paging::size())->withQueryString(),
+            'blocks' => ContactBlock::orderByDesc('id')->paginate(Paging::size())->withQueryString(),
             'total' => ContactBlock::count(),
         ]);
     }

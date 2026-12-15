@@ -14,6 +14,7 @@ use App\Models\User;
 use App\Queries\PipelineReport;
 use App\Services\Crm\Native\PipelineProvisioner;
 use App\Services\Messaging\InboundMessages;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Tests\Support\SetsUpHizFlow;
@@ -54,7 +55,7 @@ class OpenItemsClosedTest extends TestCase
         $membershipId = $this->workspace->membershipOf($owner)->id;
 
         // an admin has a lower rank than the owner, so the rank rule already stops this
-        $this->expectException(\Illuminate\Auth\Access\AuthorizationException::class);
+        $this->expectException(AuthorizationException::class);
         $this->app->make(RemoveMember::class)->handle($this->workspace, $admin, $membershipId);
     }
 
@@ -119,12 +120,12 @@ class OpenItemsClosedTest extends TestCase
         }
 
         config(['hizflow.report_max_deals' => 3]);
-        $report = (new PipelineReport())->build(30);
+        $report = (new PipelineReport)->build(30);
         $this->assertSame(['limit' => 3, 'open' => 5, 'closed' => 0], $report['capped']);
         $this->assertSame(3, $report['open']['count']);
 
         config(['hizflow.report_max_deals' => 100]);
-        $this->assertNull((new PipelineReport())->build(30)['capped']);
+        $this->assertNull((new PipelineReport)->build(30)['capped']);
     }
 
     public function test_the_form_and_script_screens_no_longer_oversell_their_protection(): void

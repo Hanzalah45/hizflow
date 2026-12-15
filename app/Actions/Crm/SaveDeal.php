@@ -3,11 +3,15 @@
 namespace App\Actions\Crm;
 
 use App\Models\AuditLog;
+use App\Models\Company;
+use App\Models\Contact;
 use App\Models\Deal;
 use App\Models\DealAmountChange;
 use App\Models\PipelineStage;
 use App\Models\User;
 use App\Services\Crm\Native\PipelineProvisioner;
+use App\Support\RecordVisibility;
+use Illuminate\Validation\ValidationException;
 
 class SaveDeal
 {
@@ -20,12 +24,12 @@ class SaveDeal
         $lostReason = $data['lost_reason'] ?? null;
         unset($data['stage_id'], $data['lost_reason']);
 
-        $visibility = app(\App\Support\RecordVisibility::class);
+        $visibility = app(RecordVisibility::class);
         $data['owner_id'] = $visibility->defaultOwnerId(array_key_exists('owner_id', $data) || ! $deal?->exists ? ($data['owner_id'] ?? null) : $deal->owner_id, null, $deal?->owner_id);
         // A deal may only point at a contact or company the person may read, so it cannot be used to reach someone else's records.
-        foreach (['contact_id' => \App\Models\Contact::class, 'company_id' => \App\Models\Company::class] as $field => $model) {
+        foreach (['contact_id' => Contact::class, 'company_id' => Company::class] as $field => $model) {
             if (! empty($data[$field]) && $visibility->restricted() && ! $model::visible()->whereKey($data[$field])->exists()) {
-                throw \Illuminate\Validation\ValidationException::withMessages([$field => 'That record was not found.']);
+                throw ValidationException::withMessages([$field => 'That record was not found.']);
             }
         }
 

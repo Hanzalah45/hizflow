@@ -4,6 +4,7 @@ namespace App\Queries;
 
 use App\Models\Deal;
 use App\Support\DealValue;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
 /**
@@ -82,7 +83,7 @@ class PipelineReport
             $deals = collect($deals);
             $label = match ($key) {
                 'none' => 'No expected date', 'overdue' => 'Past the expected date',
-                default => \Illuminate\Support\Carbon::createFromFormat('!Y-m', $key)->format('F Y'),
+                default => Carbon::createFromFormat('!Y-m', $key)->format('F Y'),
             };
             $rows[] = [
                 'key' => $key, 'label' => $label, 'count' => $deals->count(), 'totals' => DealValue::byCurrency($deals->whereNotNull('amount_cents')),
@@ -90,7 +91,9 @@ class PipelineReport
             ];
         }
 
-        $rank = fn (string $key) => match ($key) { 'overdue' => '0', 'none' => '9', default => '1'.$key };
+        $rank = fn (string $key) => match ($key) {
+            'overdue' => '0', 'none' => '9', default => '1'.$key
+        };
         usort($rows, fn ($a, $b) => strcmp($rank($a['key']), $rank($b['key'])));
 
         return $rows;
@@ -119,14 +122,14 @@ class PipelineReport
         $cutoff = now()->subDays(self::STALLED_DAYS);
 
         return $open->map(function (Deal $d) {
-            $d->last_touch = collect([$d->updated_at, $d->activities_max_created_at ? \Illuminate\Support\Carbon::parse($d->activities_max_created_at) : null])->filter()->max();
+            $d->last_touch = collect([$d->updated_at, $d->activities_max_created_at ? Carbon::parse($d->activities_max_created_at) : null])->filter()->max();
 
             return $d;
         })->filter(fn (Deal $d) => $d->last_touch->lt($cutoff))->sortBy('last_touch')->take(10)->values();
     }
 
     /** Which lead sources turn into won deals. The source is the one recorded on the deal's contact. */
-    private function bySource(\Illuminate\Support\Carbon $since, Collection $closed): array
+    private function bySource(Carbon $since, Collection $closed): array
     {
         $created = Deal::visible()->with('contact')->where('created_at', '>=', $since)->get();
         $sources = $created->merge($closed)->unique('id')->groupBy(fn (Deal $d) => $d->contact?->source ?? 'unknown');

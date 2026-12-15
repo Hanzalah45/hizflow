@@ -18,6 +18,7 @@ class MonthCalendarTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $member;
+
     private Lead $lead;
 
     protected function setUp(): void

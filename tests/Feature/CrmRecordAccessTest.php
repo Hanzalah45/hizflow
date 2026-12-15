@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Activity;
 use App\Models\Company;
 use App\Models\Contact;
 use App\Models\Deal;
@@ -22,15 +23,25 @@ class CrmRecordAccessTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $ana;
+
     private User $ben;
+
     private Owner $ownerAna;
+
     private Owner $ownerBen;
+
     private Company $coAna;
+
     private Company $coBen;
+
     private Contact $ctAna;
+
     private Contact $ctBen;
+
     private Deal $dealAna;
+
     private Deal $dealBen;
+
     private $pipeline;
 
     protected function setUp(): void
@@ -93,7 +104,7 @@ class CrmRecordAccessTest extends TestCase
 
     public function test_a_task_on_someone_elses_record_cannot_be_completed(): void
     {
-        $task = \App\Models\Activity::create(['deal_id' => $this->dealBen->id, 'contact_id' => $this->ctBen->id, 'user_id' => $this->ben->id, 'kind' => 'task', 'body' => 'Call Zelda', 'due_at' => now()->addDay()]);
+        $task = Activity::create(['deal_id' => $this->dealBen->id, 'contact_id' => $this->ctBen->id, 'user_id' => $this->ben->id, 'kind' => 'task', 'body' => 'Call Zelda', 'due_at' => now()->addDay()]);
         $this->actingAs($this->ana)->post("/activities/{$task->id}/toggle")->assertNotFound();
         $this->assertNull($task->refresh()->completed_at);
         $this->actingAs($this->ben)->post("/activities/{$task->id}/toggle")->assertRedirect();

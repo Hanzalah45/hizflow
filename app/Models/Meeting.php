@@ -14,6 +14,7 @@ class Meeting extends Model
     use BelongsToWorkspace, HasPublicUuid;
 
     public const STATUSES = ['scheduled' => 'Scheduled', 'done' => 'Held', 'no_show' => 'No show', 'cancelled' => 'Cancelled'];
+
     public const MINUTES = [15, 30, 45, 60, 90, 120];
 
     protected $guarded = ['id', 'uuid', 'workspace_id'];

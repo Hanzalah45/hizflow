@@ -16,6 +16,7 @@ class AlertHealthTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $admin;
+
     private User $agent;
 
     protected function setUp(): void

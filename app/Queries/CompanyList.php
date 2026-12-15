@@ -3,6 +3,9 @@
 namespace App\Queries;
 
 use App\Models\Company;
+use App\Models\Tag;
+use App\Support\Like;
+use App\Support\Paging;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class CompanyList
@@ -13,13 +16,13 @@ class CompanyList
         $query = Company::visible()->with('owner')->withCount(['contacts' => fn ($q) => $q->visible(), 'deals' => fn ($q) => $q->visible()])->orderByRaw('lower(name) asc');
 
         if ($term = trim((string) ($filters['q'] ?? ''))) {
-            \App\Support\Like::any($query, ['name', 'domain', 'industry'], $term);
+            Like::any($query, ['name', 'domain', 'industry'], $term);
         }
 
         if ($tag = trim((string) ($filters['tag'] ?? ''))) {
-            $query->whereHas('tags', fn ($t) => $t->where('tags.slug', \App\Models\Tag::slugOf($tag)));
+            $query->whereHas('tags', fn ($t) => $t->where('tags.slug', Tag::slugOf($tag)));
         }
 
-        return \App\Support\Paging::guard($query->paginate($perPage ?? \App\Support\Paging::size())->withQueryString());
+        return Paging::guard($query->paginate($perPage ?? Paging::size())->withQueryString());
     }
 }

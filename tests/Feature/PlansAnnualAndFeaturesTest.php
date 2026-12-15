@@ -3,12 +3,14 @@
 namespace Tests\Feature;
 
 use App\Models\CustomRole;
+use App\Models\OutboxMessage;
 use App\Models\Owner;
 use App\Models\Subscription;
 use App\Models\User;
 use App\Services\Billing\Entitlements;
 use App\Services\Billing\StripeBillingProvider;
 use App\Services\Messaging\WhatsAppConnection;
+use App\Services\Notifications\OutboxDelivery;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Tests\Support\SetsUpHizFlow;
@@ -20,6 +22,7 @@ class PlansAnnualAndFeaturesTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private const SECRET = 'whsec_test_secret_0123456789';
+
     private const KEY = 'sk_test_never_appears_anywhere_12345';
 
     protected function setUp(): void
@@ -217,10 +220,10 @@ class PlansAnnualAndFeaturesTest extends TestCase
         $sam = $this->whatsappSetUp();
         $sam->update(['whatsapp_e164' => '+971455501881', 'whatsapp_consent_at' => now(), 'whatsapp_consent_by' => 1]);
         Http::fake(['graph.facebook.com/*' => Http::response(['messages' => [['id' => 'wamid.X']]], 200)]);
-        $row = \App\Models\OutboxMessage::create(['channel' => 'whatsapp', 'recipient' => '+971455501881', 'subject' => 'WhatsApp alert', 'body' => 'A lead was assigned to you']);
+        $row = OutboxMessage::create(['channel' => 'whatsapp', 'recipient' => '+971455501881', 'subject' => 'WhatsApp alert', 'body' => 'A lead was assigned to you']);
 
         $this->onPlan('starter');
-        app(\App\Services\Notifications\OutboxDelivery::class)->run(10);
+        app(OutboxDelivery::class)->run(10);
 
         $this->assertSame('skipped', $row->refresh()->status);
         Http::assertNothingSent();

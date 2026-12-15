@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\Say;
 use App\Exceptions\RuleViolation;
 use App\Models\Meeting;
 use App\Models\OutboxMessage;
@@ -11,7 +10,9 @@ use App\Services\Booking\BookCustomer;
 use App\Services\Booking\BookingSettings;
 use App\Services\Booking\CustomerMail;
 use App\Services\Booking\Slots;
+use App\Services\Engage\EngageSettings;
 use App\Support\CurrentWorkspace;
+use App\Support\Say;
 use App\Support\WorkspaceTime;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -56,7 +57,7 @@ class PublicBookingController extends Controller
             }
 
             return response()->view('book.page', ['w' => $w, 'slug' => $slug, 'settings' => $settings, 'days' => app(Slots::class)->open(), 'time' => app(WorkspaceTime::class),
-                'brand' => app(\App\Services\Engage\EngageSettings::class)->brand()])->withHeaders($this->headers());
+                'brand' => app(EngageSettings::class)->brand()])->withHeaders($this->headers());
         });
     }
 
@@ -100,7 +101,7 @@ class PublicBookingController extends Controller
     public function manage(Request $request, string $meeting): Response
     {
         return $this->withMeeting($meeting, function (Meeting $m, Workspace $w) use ($request) {
-            return response()->view('book.manage', ['m' => $m, 'w' => $w, 'time' => app(WorkspaceTime::class), 'brand' => app(\App\Services\Engage\EngageSettings::class)->brand(),
+            return response()->view('book.manage', ['m' => $m, 'w' => $w, 'time' => app(WorkspaceTime::class), 'brand' => app(EngageSettings::class)->brand(),
                 'cancelUrl' => URL::signedRoute('book.cancel', ['meeting' => $m->uuid]), 'booked' => (bool) $request->session()->get('booked'), 'slug' => $w->slug,
                 'canCancel' => $m->isOpen() && $m->starts_at->isFuture()])->withHeaders($this->headers());
         });

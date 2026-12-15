@@ -8,12 +8,11 @@ use App\Actions\Crm\SaveDeal;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Crm\DealRequest;
 use App\Http\Requests\Crm\MoveDealRequest;
-use App\Models\Company;
 use App\Models\Contact;
 use App\Models\Deal;
 use App\Models\Owner;
 use App\Models\PipelineStage;
-use App\Queries\DealBoard;
+use App\Models\User;
 use App\Services\Crm\Native\PipelineProvisioner;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -29,7 +28,7 @@ class DealController extends Controller
 
         return view('crm.deals.show', [
             'deal' => $deal,
-            'amountSetBy' => $deal->amount_set_by ? \App\Models\User::find($deal->amount_set_by)?->name : null,
+            'amountSetBy' => $deal->amount_set_by ? User::find($deal->amount_set_by)?->name : null,
             'changes' => $deal->amountChanges()->with('user')->limit(15)->get(),
         ]);
     }

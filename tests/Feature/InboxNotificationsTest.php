@@ -13,8 +13,10 @@ use App\Models\User;
 use App\Services\Email\InboundEmailConnection;
 use App\Services\Notifications\OutboxDelivery;
 use App\Services\Notifications\SlackConnection;
+use App\Services\Webhooks\SignatureVerifier;
 use App\Support\RecordVisibility;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Factory;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
@@ -27,10 +29,13 @@ class InboxNotificationsTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private const SECRET = 'inbound-signing-secret-0123456789';
+
     private const SLACK = 'https://hooks.slack.com/services/T000/B000/XXXXXXXXXXXXXXXX';
 
     private string $key;
+
     private Lead $lead;
+
     private $sam = null;
 
     protected function setUp(): void
@@ -92,7 +97,7 @@ class InboxNotificationsTest extends TestCase
     {
         $this->lead('Tom', 'Becker', 'tom@example.test');
         $raw = json_encode($this->mail(['from' => 'tom@example.test', 'message_id' => '<ts-1@example.test>']));
-        $signer = app(\App\Services\Webhooks\SignatureVerifier::class);
+        $signer = app(SignatureVerifier::class);
         $send = fn (string $sig) => $this->call('POST', "/api/v1/email/inbound/{$this->key}", [], [], [], ['HTTP_X_HIZFLOW_SIGNATURE' => $sig, 'HTTP_ACCEPT' => 'application/json', 'CONTENT_TYPE' => 'application/json'], $raw);
 
         $send($signer->sign(self::SECRET, $raw, time() - 600))->assertStatus(401);
@@ -339,7 +344,7 @@ class InboxNotificationsTest extends TestCase
         Http::fake(['hooks.slack.com/*' => Http::response('ok')]);
         $this->actingAs($admin)->post('/settings/integrations/slack/test')->assertSessionHas('status');
         $this->actingAs($admin)->get('/settings/integrations')->assertSee('Accepted');
-        Http::swap(new \Illuminate\Http\Client\Factory());   // earlier fakes would otherwise still answer first
+        Http::swap(new Factory);   // earlier fakes would otherwise still answer first
         Http::fake(['hooks.slack.com/*' => Http::response('no', 404)]);
         $this->actingAs($admin)->post('/settings/integrations/slack/test')->assertSessionHas('error');
 

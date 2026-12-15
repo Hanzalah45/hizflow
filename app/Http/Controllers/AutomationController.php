@@ -10,8 +10,10 @@ use App\Models\Automation;
 use App\Models\AutomationRun;
 use App\Models\Owner;
 use App\Services\Crm\Native\PipelineProvisioner;
+use App\Support\Paging;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
 /** Everyone in the workspace can read automations and their runs; admins and owners change them (route-level "manage" gate). */
@@ -21,7 +23,7 @@ class AutomationController extends Controller
     {
         return view('automations.index', [
             'automations' => Automation::orderBy('name')->get(),
-            'runs' => \App\Support\Paging::guard(AutomationRun::with('automation')->latest('id')->paginate(\App\Support\Paging::size())->withQueryString()),
+            'runs' => Paging::guard(AutomationRun::with('automation')->latest('id')->paginate(Paging::size())->withQueryString()),
         ]);
     }
 
@@ -64,7 +66,7 @@ class AutomationController extends Controller
     }
 
     /** Every stage of every pipeline; with more than one pipeline the label says which ("Renewals: Won"). */
-    private function allStages(PipelineProvisioner $pipelines): \Illuminate\Support\Collection
+    private function allStages(PipelineProvisioner $pipelines): Collection
     {
         $all = $pipelines->all();
 

@@ -2,9 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Models\Contact;
 use App\Models\Deal;
 use App\Models\Lead;
 use App\Models\PipelineStage;
+use App\Models\ScoringRule;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Support\SetsUpHizFlow;
@@ -160,7 +162,7 @@ class UiRealUseTest extends TestCase
 
     public function test_a_bad_scoring_value_names_its_rule_and_marks_the_field(): void
     {
-        $rule = \App\Models\ScoringRule::firstOrFail();
+        $rule = ScoringRule::firstOrFail();
         $page = $this->actingAs($this->admin)->from('/scoring')->followingRedirects()->put('/scoring', ['rules' => [$rule->id => ['points' => '500', 'active' => '1']]])->assertOk();
 
         $page->assertSee($rule->label.': Points must be between -100 and 100.', false)->assertDontSee('Fix the rules marked below');
@@ -190,7 +192,7 @@ class UiRealUseTest extends TestCase
 
     public function test_a_repeated_contact_email_offers_a_link_to_the_contact_that_exists(): void
     {
-        $existing = \App\Models\Contact::create(['first_name' => 'Lucy', 'last_name' => 'Wilson', 'email' => 'lucy@example.test']);
+        $existing = Contact::create(['first_name' => 'Lucy', 'last_name' => 'Wilson', 'email' => 'lucy@example.test']);
 
         $page = $this->actingAs($this->admin)->from('/contacts/new')->followingRedirects()->post('/contacts', ['first_name' => 'Lucy', 'email' => 'lucy@example.test'])->assertOk();
 

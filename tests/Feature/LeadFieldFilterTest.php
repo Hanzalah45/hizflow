@@ -17,12 +17,19 @@ class LeadFieldFilterTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $member;
+
     private CustomField $service;
+
     private CustomField $postcode;
+
     private CustomField $budget;
+
     private CustomField $pets;
+
     private Lead $heating;
+
     private Lead $electric;
+
     private Lead $none;
 
     protected function setUp(): void

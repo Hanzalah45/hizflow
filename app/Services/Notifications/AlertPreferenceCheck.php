@@ -18,7 +18,9 @@ use App\Support\WorkspaceTime;
 class AlertPreferenceCheck
 {
     public const SEND = 'send';
+
     public const MUTE = 'mute';
+
     public const WAIT = 'wait';
 
     /** @return array{0:string,1:?string}  [action, reason] */

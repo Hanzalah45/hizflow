@@ -2,8 +2,16 @@
 
 namespace App\Support;
 
+use App\Models\ConnectorDelivery;
+use App\Models\FollowUp;
 use App\Models\Lead;
+use App\Models\Meeting;
+use App\Models\OutboxMessage;
+use App\Models\Setting;
 use App\Models\Workspace;
+use App\Services\Booking\CustomerReminders;
+use App\Services\FollowUps\FollowUpMonitor;
+use App\Services\Meetings\MeetingReminders;
 use Illuminate\Database\Eloquent\Builder;
 
 /**
@@ -42,42 +50,42 @@ class Tenancy
     /** Workspaces with a follow-up that is due and not yet reminded, or overdue past the grace period and not yet escalated. */
     public static function withDueFollowUps(int $limit = 25): array
     {
-        $grace = \App\Services\FollowUps\FollowUpMonitor::graceMinutes();
+        $grace = FollowUpMonitor::graceMinutes();
 
-        return self::pick(\App\Models\FollowUp::withoutGlobalScope('workspace')->where('status', 'open')->where('due_at', '<=', now())
+        return self::pick(FollowUp::withoutGlobalScope('workspace')->where('status', 'open')->where('due_at', '<=', now())
             ->where(fn ($q) => $q->whereNull('reminded_at')->orWhere(fn ($w) => $w->whereNull('escalated_at')->where('due_at', '<=', now()->subMinutes($grace)))), 'due_at', $limit);
     }
 
     /** Workspaces with a lead copy to an outside tool that is due to be sent. */
     public static function withDueConnectorDeliveries(int $limit = 100): array
     {
-        return self::pick(\App\Models\ConnectorDelivery::withoutGlobalScope('workspace')->where(fn ($q) => $q->where('status', 'pending')->where('next_attempt_at', '<=', now())
+        return self::pick(ConnectorDelivery::withoutGlobalScope('workspace')->where(fn ($q) => $q->where('status', 'pending')->where('next_attempt_at', '<=', now())
             ->orWhere(fn ($w) => $w->where('status', 'sending')->where('updated_at', '<', now()->subMinutes(10)))), 'COALESCE(next_attempt_at, updated_at)', $limit);
     }
 
     /** Workspaces with a meeting starting within the reminder window that was not yet announced. */
     public static function withMeetingsSoon(int $limit = 100): array
     {
-        return self::pick(\App\Models\Meeting::withoutGlobalScope('workspace')->where('status', 'scheduled')->whereNull('reminded_at')->where('starts_at', '>', now())
-            ->where('starts_at', '<=', now()->addMinutes(\App\Services\Meetings\MeetingReminders::leadMinutes())), 'starts_at', $limit);
+        return self::pick(Meeting::withoutGlobalScope('workspace')->where('status', 'scheduled')->whereNull('reminded_at')->where('starts_at', '>', now())
+            ->where('starts_at', '<=', now()->addMinutes(MeetingReminders::leadMinutes())), 'starts_at', $limit);
     }
 
     /** Workspaces whose customers who booked on the public page are due a reminder email. */
     public static function withBookingReminders(int $limit = 100): array
     {
-        return self::pick(\App\Services\Booking\CustomerReminders::due()->withoutGlobalScope('workspace'), 'starts_at', $limit);
+        return self::pick(CustomerReminders::due()->withoutGlobalScope('workspace'), 'starts_at', $limit);
     }
 
     /** Workspaces with a notification waiting to be delivered. */
     public static function withPendingOutbox(int $limit = 100): array
     {
-        return self::pick(\App\Models\OutboxMessage::withoutGlobalScope('workspace')->where('status', 'pending'), 'created_at', $limit);
+        return self::pick(OutboxMessage::withoutGlobalScope('workspace')->where('status', 'pending'), 'created_at', $limit);
     }
 
     /** Workspaces that stored Zoom API credentials, so their call history can be read. */
     public static function withZoomApi(int $limit = 100): array
     {
-        return self::pick(\App\Models\Setting::withoutGlobalScope('workspace')->where('key', 'zoom.client_id')->whereNotNull('value')->where('value', '!=', ''), 'id', $limit);
+        return self::pick(Setting::withoutGlobalScope('workspace')->where('key', 'zoom.client_id')->whereNotNull('value')->where('value', '!=', ''), 'id', $limit);
     }
 
     /**

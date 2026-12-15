@@ -12,6 +12,7 @@ use App\Support\CallingCodes;
 use App\Support\Countries;
 use App\Support\CurrentWorkspace;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -118,7 +119,7 @@ class PhoneCountryAndPhoneOnlyLeadsTest extends TestCase
     public function test_a_lead_with_neither_email_nor_phone_is_still_refused_clearly(): void
     {
         $this->seedScoring();
-        $lead = Lead::create(['uuid' => (string) \Illuminate\Support\Str::uuid(), 'lead_source_id' => $this->source()->id, 'first_name' => 'Nobody', 'consent' => true, 'score' => 1, 'tier' => 'cold',
+        $lead = Lead::create(['uuid' => (string) Str::uuid(), 'lead_source_id' => $this->source()->id, 'first_name' => 'Nobody', 'consent' => true, 'score' => 1, 'tier' => 'cold',
             'status' => 'routed', 'received_at' => now(), 'sla_status' => 'pending']);
         $saved = app(CrmSyncService::class)->sync($lead);
         $this->assertSame('dead', $saved->status);

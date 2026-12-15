@@ -7,6 +7,7 @@ use App\Models\Message;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -32,7 +33,7 @@ class IdempotencyGuardTest extends TestCase
     }
 
     /** @dataProvider rules */
-    #[\PHPUnit\Framework\Attributes\DataProvider('rules')]
+    #[DataProvider('rules')]
     public function test_the_unique_rule_exists(string $table, array $columns): void
     {
         $found = collect(Schema::getIndexes($table))->contains(fn ($i) => $i['unique'] && $i['columns'] === $columns);

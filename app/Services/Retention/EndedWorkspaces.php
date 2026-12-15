@@ -5,8 +5,11 @@ namespace App\Services\Retention;
 use App\Models\OutboxMessage;
 use App\Models\Workspace;
 use App\Support\CurrentWorkspace;
+use Illuminate\Database\QueryException;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * What happens to a workspace after its trial or paid period is over: it stays readable and exportable for 30 days, the owners are
@@ -61,16 +64,16 @@ class EndedWorkspaces
         return $out;
     }
 
-    private function endedOn(Workspace $workspace): \Illuminate\Support\Carbon
+    private function endedOn(Workspace $workspace): Carbon
     {
         $date = $workspace->trialExpired() ? $workspace->trial_ends_at : DB::table('subscriptions')->where('workspace_id', $workspace->id)->max('current_period_ends_at');
 
-        $date = $date ? \Illuminate\Support\Carbon::parse($date) : now();
+        $date = $date ? Carbon::parse($date) : now();
 
         return $date->isFuture() ? now() : $date;
     }
 
-    private function warn(Workspace $workspace, \Illuminate\Support\Carbon $deleteOn): void
+    private function warn(Workspace $workspace, Carbon $deleteOn): void
     {
         $owners = $workspace->memberships()->whereIn('role', ['owner', 'admin'])->where('status', 'active')->with('user')->get()->pluck('user.email')->filter()->unique();
 
@@ -79,7 +82,7 @@ class EndedWorkspaces
                 OutboxMessage::create(['channel' => 'email', 'kind' => 'retention', 'recipient' => $email, 'created_at' => now(),
                     'subject' => 'Your workspace data will be deleted on '.$deleteOn->format('j F Y'),
                     'body' => "The trial or paid period of \"{$workspace->name}\" has ended. After {$deleteOn->format('j F Y')} we delete all of its data: leads, contacts, deals, messages and settings.\n\n"
-                        ."Until then you can still read everything and download it from Settings > Privacy requests. To keep your data, choose a plan under Plan and usage before that date.", ]);
+                        .'Until then you can still read everything and download it from Settings > Privacy requests. To keep your data, choose a plan under Plan and usage before that date.', ]);
             }
         });
 
@@ -92,7 +95,7 @@ class EndedWorkspaces
         $rows = 0;
         $peopleIds = DB::table('workspace_user')->where('workspace_id', $workspace->id)->pluck('user_id')->all();
         $leadIds = DB::table('leads')->where('workspace_id', $workspace->id)->pluck('id');
-        \Illuminate\Support\Facades\Storage::disk('local')->deleteDirectory('attachments/'.$workspace->id);   // the files kept on its leads
+        Storage::disk('local')->deleteDirectory('attachments/'.$workspace->id);   // the files kept on its leads
 
         DB::transaction(function () use ($workspace, $leadIds, &$rows) {
             // The few tables that hang off a lead and carry no workspace column of their own.
@@ -112,7 +115,7 @@ class EndedWorkspaces
                 foreach ($pending as $table) {
                     try {
                         $rows += DB::transaction(fn () => DB::table($table)->where('workspace_id', $workspace->id)->delete());
-                    } catch (\Illuminate\Database\QueryException $e) {
+                    } catch (QueryException $e) {
                         $next[] = $table;
                     }
                 }

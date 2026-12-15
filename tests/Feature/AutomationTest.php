@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Activity;
+use App\Models\AuditLog;
 use App\Models\Automation;
 use App\Models\AutomationRun;
 use App\Models\Contact;
@@ -10,6 +11,7 @@ use App\Models\Deal;
 use App\Models\Lead;
 use App\Models\Owner;
 use App\Models\User;
+use App\Services\Automation\AutomationRunner;
 use App\Services\Automation\ConditionEvaluator;
 use App\Services\Crm\Native\PipelineProvisioner;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -92,7 +94,7 @@ class AutomationTest extends TestCase
         $automation = $this->automation();
         $lead = $this->intake();
 
-        app(\App\Services\Automation\AutomationRunner::class)->dispatch('lead.synced', $lead->refresh(), "lead:{$lead->id}:synced");
+        app(AutomationRunner::class)->dispatch('lead.synced', $lead->refresh(), "lead:{$lead->id}:synced");
 
         $this->assertSame(1, AutomationRun::where('automation_id', $automation->id)->count());
         $this->assertSame(1, Activity::where('kind', 'task')->count());
@@ -115,7 +117,7 @@ class AutomationTest extends TestCase
         $lead = $this->intake();   // saved natively, so we point the lead at records that do not exist
         $lead->update(['crm_contact_id' => 'gone', 'crm_deal_id' => 'gone']);
 
-        app(\App\Services\Automation\AutomationRunner::class)->dispatch('lead.escalated', $lead->refresh(), "lead:{$lead->id}:escalated:1");
+        app(AutomationRunner::class)->dispatch('lead.escalated', $lead->refresh(), "lead:{$lead->id}:escalated:1");
 
         $this->assertSame('skipped', AutomationRun::sole()->status);
     }
@@ -196,7 +198,7 @@ class AutomationTest extends TestCase
         $this->delete("/automations/{$automation->id}");
         $this->assertSame(0, Automation::count());
         foreach (['created', 'updated', 'disabled', 'deleted'] as $what) {
-            $this->assertTrue(\App\Models\AuditLog::where('action', "automation.{$what}")->exists(), "audit: {$what}");
+            $this->assertTrue(AuditLog::where('action', "automation.{$what}")->exists(), "audit: {$what}");
         }
     }
 

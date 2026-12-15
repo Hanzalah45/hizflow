@@ -5,6 +5,7 @@ namespace App\Services\Leads;
 use App\Models\Lead;
 use App\Models\LeadSource;
 use App\Models\WebhookDelivery;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
 /**
@@ -43,7 +44,7 @@ class SourceHealth
         }
 
         $lastLead = Lead::where('lead_source_id', $s->id)->max('received_at');
-        $lastLead = $lastLead ? \Illuminate\Support\Carbon::parse($lastLead) : null;
+        $lastLead = $lastLead ? Carbon::parse($lastLead) : null;
 
         if ($s->last_failed_at && $s->last_failed_at->gt(now()->subDays(7)) && (! $s->last_used_at || $s->last_failed_at->gt($s->last_used_at))) {
             return ['state' => 'broken', 'text' => $this->failureText($s), 'problem' => true];
@@ -71,7 +72,7 @@ class SourceHealth
         $usual = Lead::where('lead_source_id', $s->id)->where('received_at', '>=', $lastLead->copy()->subDays(28))->where('received_at', '<=', $lastLead)->count();
         if ($usual >= self::BUSY_LEADS) {
             // the span the leads really cover (at least a week), so a source that started two weeks ago is not read as half as busy
-            $first = \Illuminate\Support\Carbon::parse(Lead::where('lead_source_id', $s->id)->where('received_at', '>=', $lastLead->copy()->subDays(28))->min('received_at'));
+            $first = Carbon::parse(Lead::where('lead_source_id', $s->id)->where('received_at', '>=', $lastLead->copy()->subDays(28))->min('received_at'));
             $gapHours = max(7 * 24, $first->diffInHours($lastLead)) / $usual;
             $quietHours = (int) min(self::QUIET_HOURS, max(24, ceil($gapHours * 3)));
             if ($lastLead->lt(now()->subHours($quietHours))) {

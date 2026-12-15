@@ -2,14 +2,18 @@
 
 namespace App\Services\Messaging;
 
+use App\Models\FollowUp;
 use App\Models\Lead;
 use App\Models\Message;
 use App\Models\OutboxMessage;
 use App\Services\Ai\LeadQualifier;
+use App\Services\Automation\AutomationRunner;
 use App\Services\Engage\EngageSettings;
+use App\Services\Engage\HandoverDetector;
 use App\Services\Engage\SlaService;
-use Illuminate\Support\Str;
+use App\Services\FollowUps\ChaseStopper;
 use App\Support\Say;
+use Illuminate\Support\Str;
 
 /**
  * The lead's conversation: an instant first reply, replies from the lead, and messages from agents.
@@ -79,7 +83,7 @@ class ConversationService
             $lead->record('message_recorded', Say::t('Message from :name was recorded but not delivered: WhatsApp is not connected, so nothing was sent. It does not count as first contact.', ['name' => $by]));
         } else {
             $this->sla->markContacted($lead->refresh(), $by, 'whatsapp', 'sent a WhatsApp message');
-            \App\Services\Engage\HandoverDetector::clear($lead->refresh(), $by);
+            HandoverDetector::clear($lead->refresh(), $by);
         }
 
         return $message;
@@ -95,7 +99,7 @@ class ConversationService
         ]);
         if (self::isOptOut($body)) {   // a plain STOP is a withdrawal of consent: nothing more is sent, and the planned reminders are cancelled
             $lead->forceFill(['consent' => false])->save();
-            $cancelled = \App\Models\FollowUp::where('lead_id', $lead->id)->where('status', 'open')->update(['status' => 'cancelled', 'completed_at' => now(), 'outcome' => 'The person asked us to stop.']);
+            $cancelled = FollowUp::where('lead_id', $lead->id)->where('status', 'open')->update(['status' => 'cancelled', 'completed_at' => now(), 'outcome' => 'The person asked us to stop.']);
             $lead->record('opted_out', Say::t('The lead replied ":reply" on WhatsApp, which means stop. Consent is withdrawn: no more messages or emails will be sent to them.', ['reply' => Str::limit($body, 40)])
                 ->and($cancelled ? ($cancelled === 1 ? Say::t('1 planned follow-up was cancelled.') : Say::t(':count planned follow-ups were cancelled.', ['count' => $cancelled])) : null));
             if ($lead->owner?->email) {
@@ -105,13 +109,13 @@ class ConversationService
             return $message;
         }
         $lead->record('customer_replied', Say::t('The lead replied on WhatsApp: :text', ['text' => Str::limit($body, 110)]));
-        \App\Services\FollowUps\ChaseStopper::onReply($lead, 'WhatsApp');
-        app(\App\Services\Automation\AutomationRunner::class)->dispatch('lead.replied', $lead->refresh(), "lead:{$lead->id}:replied:{$message->id}");
+        ChaseStopper::onReply($lead, 'WhatsApp');
+        app(AutomationRunner::class)->dispatch('lead.replied', $lead->refresh(), "lead:{$lead->id}:replied:{$message->id}");
 
         $replies = $lead->messages()->where('direction', 'in')->pluck('body')->all();
         $this->qualifier->qualify($lead->refresh(), $replies);
 
-        if (app(\App\Services\Engage\HandoverDetector::class)->check($lead->refresh(), $body)) {
+        if (app(HandoverDetector::class)->check($lead->refresh(), $body)) {
             return $message;   // the owner was alerted with the reason, which replaces the plain "replied" note
         }
 
@@ -135,10 +139,10 @@ class ConversationService
         $lead->record('customer_replied', $subject
             ? Say::t('The lead replied by email: :subject :text', ['subject' => $subject, 'text' => Str::limit(trim($body), 90)])
             : Say::t('The lead replied by email. :text', ['text' => Str::limit(trim($body), 90)]), ['channel' => 'email']);
-        \App\Services\FollowUps\ChaseStopper::onReply($lead, 'email');
-        app(\App\Services\Automation\AutomationRunner::class)->dispatch('lead.replied', $lead->refresh(), "lead:{$lead->id}:replied:{$message->id}");
+        ChaseStopper::onReply($lead, 'email');
+        app(AutomationRunner::class)->dispatch('lead.replied', $lead->refresh(), "lead:{$lead->id}:replied:{$message->id}");
 
-        if (! app(\App\Services\Engage\HandoverDetector::class)->check($lead->refresh(), $body) && $lead->owner) {
+        if (! app(HandoverDetector::class)->check($lead->refresh(), $body) && $lead->owner) {
             OutboxMessage::create(['lead_id' => $lead->id, 'channel' => 'email', 'recipient' => $lead->owner->email, 'subject' => "{$lead->fullName()} replied by email", 'body' => Str::limit(trim($body), 200)]);
         }
 

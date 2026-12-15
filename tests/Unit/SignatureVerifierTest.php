@@ -77,7 +77,7 @@ class SignatureVerifierTest extends TestCase
     public function test_any_matching_v1_value_is_accepted_to_allow_secret_rotation(): void
     {
         $good = explode('v1=', $this->v->sign('new', 'b', 1_700_000_000))[1];
-        $header = "t=1700000000,v1=".str_repeat('0', 64).",v1={$good}";
+        $header = 't=1700000000,v1='.str_repeat('0', 64).",v1={$good}";
 
         $this->assertSame('ok', $this->v->verify('new', 'b', $header, 1_700_000_001, 300));
     }

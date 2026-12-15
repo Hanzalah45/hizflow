@@ -14,6 +14,7 @@ use App\Models\Owner;
 use App\Models\TrashItem;
 use App\Models\User;
 use App\Services\Crm\Native\PipelineProvisioner;
+use App\Services\Crm\Trash;
 use App\Services\Privacy\PersonData;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -27,8 +28,11 @@ class PrivacyRequestsTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $admin;
+
     private Lead $lead;
+
     private Contact $contact;
+
     private $pipeline;
 
     protected function setUp(): void
@@ -64,7 +68,7 @@ class PrivacyRequestsTest extends TestCase
         DB::table('crm_sync_attempts')->insert(['lead_id' => $l->id, 'attempt' => 1, 'outcome' => 'failed', 'error' => 'bad email emma@bright.example', 'created_at' => now()]);
 
         // The person was deleted once (a copy sits in the trash) and added again later, so a live record and a trashed one both exist.
-        app(\App\Services\Crm\Trash::class)->put($this->contact, $this->admin);
+        app(Trash::class)->put($this->contact, $this->admin);
         $this->contact->delete();
         $this->contact = Contact::create(['first_name' => 'Emma', 'last_name' => 'Anderson', 'email' => 'emma@bright.example', 'phone' => '+1 (415) 555-0123']);
 

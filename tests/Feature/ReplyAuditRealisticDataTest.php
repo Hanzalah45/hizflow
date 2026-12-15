@@ -8,6 +8,7 @@ use App\Services\Leads\ReplyAudit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\FakeLeadFile;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
@@ -53,7 +54,7 @@ class ReplyAuditRealisticDataTest extends TestCase
         return $out;
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('businesses')]
+    #[DataProvider('businesses')]
     public function test_the_numbers_match_the_truth_for_every_kind_of_business_and_file_style(string $profile, string $style, string $delimiter): void
     {
         foreach ([1, 2] as $seed) {

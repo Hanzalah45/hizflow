@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Lead;
 use App\Models\LeadSource;
+use App\Services\Leads\SourceHealth;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
@@ -74,7 +75,7 @@ class GoogleAdsLeadTest extends TestCase
 
         $this->assertSame(0, Lead::count());
         $this->assertNull($this->src->fresh()->last_failed_at, 'a stranger with a wrong key must not raise a false alarm');
-        $this->assertSame('notice', app(\App\Services\Leads\SourceHealth::class)->status($this->src->fresh())['state']);
+        $this->assertSame('notice', app(SourceHealth::class)->status($this->src->fresh())['state']);
     }
 
     public function test_rotating_the_secret_changes_the_key(): void

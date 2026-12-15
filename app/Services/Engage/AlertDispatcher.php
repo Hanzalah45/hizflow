@@ -3,10 +3,11 @@
 namespace App\Services\Engage;
 
 use App\Models\Lead;
-use App\Models\Owner;
 use App\Models\OutboxMessage;
+use App\Models\Owner;
 use App\Services\Messaging\WhatsAppConnection;
 use App\Support\CurrentWorkspace;
+use App\Support\Locales;
 use App\Support\Say;
 use Illuminate\Support\Str;
 
@@ -347,7 +348,7 @@ class AlertDispatcher
         $workspace = app(CurrentWorkspace::class)->get();
         $owner = $workspace?->users()->wherePivot('role', 'owner')->orderBy('users.id')->first(['users.locale']);
 
-        return \App\Support\Locales::isSupported($owner?->locale) ? $owner->locale : (string) config('app.locale');
+        return Locales::isSupported($owner?->locale) ? $owner->locale : (string) config('app.locale');
     }
 
     /** The same alert for the same lead is queued once, even if the step that creates it runs twice. */

@@ -5,6 +5,7 @@ namespace App\Services\Leads\Import;
 use App\Actions\Leads\ReassignLead;
 use App\Actions\Leads\SetLeadTemperature;
 use App\Models\AuditLog;
+use App\Models\CustomField;
 use App\Models\Lead;
 use App\Models\LeadImport;
 use App\Models\LeadSource;
@@ -13,9 +14,11 @@ use App\Services\Billing\Entitlements;
 use App\Services\Crm\CrmSyncService;
 use App\Services\Leads\LeadPipeline;
 use App\Support\CsvSafe;
+use App\Support\Postcode;
+use App\Support\RecordVisibility;
+use App\Support\Say;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\Storage;
-use App\Support\Say;
 
 /**
  * Runs a confirmed import, row by row, inside the current workspace. Every row ends up created, updated, skipped or failed, and every row that
@@ -51,7 +54,7 @@ class LeadImportRunner
         $policy = $options['duplicates'] ?? 'skip';
         $defaultOwner = ! empty($options['owner_id']) ? Owner::where('active', true)->find($options['owner_id']) : null;
         // Naming an owner in the file or the options is a reassignment: only people who may reassign leads can do it by import.
-        $mayAssign = app(\App\Support\RecordVisibility::class)->canReassign($import->user ?? null);
+        $mayAssign = app(RecordVisibility::class)->canReassign($import->user ?? null);
         if (! $mayAssign) {
             $defaultOwner = null;
         }
@@ -169,7 +172,7 @@ class LeadImportRunner
             return false;
         }
         $map = ['company' => 'company', 'job_title' => 'job_title', 'country' => 'country', 'message' => 'message'];
-        if (isset($payload['postcode']) && blank($lead->postcode) && ($pc = \App\Support\Postcode::normalise($payload['postcode']))) {
+        if (isset($payload['postcode']) && blank($lead->postcode) && ($pc = Postcode::normalise($payload['postcode']))) {
             $payload['postcode'] = $pc;
             $map['postcode'] = 'postcode';
         }
@@ -188,7 +191,7 @@ class LeadImportRunner
         $newCustom = array_diff_key($custom, array_filter($mine, fn ($v) => $v !== null && $v !== ''));   // their value only where the lead has none
         if ($newCustom !== []) {
             $lead->forceFill(['custom' => $mine + $newCustom])->save();
-            $names = \App\Models\CustomField::whereIn('id', array_keys($newCustom))->pluck('name')->all();
+            $names = CustomField::whereIn('id', array_keys($newCustom))->pluck('name')->all();
         }
         if ($changes === []) {
             if ($newCustom !== []) {

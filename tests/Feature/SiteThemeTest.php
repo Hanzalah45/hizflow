@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -16,7 +17,7 @@ class SiteThemeTest extends TestCase
         return [['/'], ['/platform'], ['/pricing'], ['/solutions'], ['/integrations'], ['/security'], ['/about'], ['/contact'], ['/resources'], ['/terms']];
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('pages')]
+    #[DataProvider('pages')]
     public function test_every_public_page_carries_the_theme_button_the_early_script_and_both_logos(string $url): void
     {
         $html = $this->get($url)->assertOk()->getContent();
@@ -44,9 +45,9 @@ class SiteThemeTest extends TestCase
         $this->assertNotNull($css, 'the website stylesheet is built (run npm run build)');
         $text = (string) file_get_contents(public_path('build/'.$css));
 
-        $this->assertStringContainsString("html[data-theme=dark]", str_replace(['"', "'"], '', $text), 'dark chosen by the visitor');
+        $this->assertStringContainsString('html[data-theme=dark]', str_replace(['"', "'"], '', $text), 'dark chosen by the visitor');
         $this->assertStringContainsString('prefers-color-scheme:dark', str_replace(' ', '', $text), 'dark by the system setting');
-        $this->assertStringContainsString("html:not([data-theme=light])", str_replace(['"', "'"], '', $text), 'a visitor who chose light is never switched');
+        $this->assertStringContainsString('html:not([data-theme=light])', str_replace(['"', "'"], '', $text), 'a visitor who chose light is never switched');
         $this->assertStringContainsString('.hz-hero', $text, 'the light theme is still there');
     }
 }

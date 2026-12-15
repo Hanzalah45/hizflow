@@ -2,9 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Owner;
+use App\Models\Setting;
 use App\Services\Engage\EngageSettings;
+use App\Support\CurrentWorkspace;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 /** Response SLA (deadlines, business hours, escalation) and instant-reply settings. Only admins can change them. */
@@ -26,8 +31,8 @@ class EngageSettingsController extends Controller
                 'enabled' => $settings->emergencyEnabled(), 'minutes' => $settings->emergencyMinutes(),
                 'words' => implode("\n", $settings->emergencyWords()), 'on_duty' => $settings->onDutyOwnerId(),
             ],
-            'areaDeadlines' => (string) \App\Models\Setting::get('sla.area_deadlines'),
-            'owners' => \App\Models\Owner::where('active', true)->orderBy('name')->get(['id', 'name']),
+            'areaDeadlines' => (string) Setting::get('sla.area_deadlines'),
+            'owners' => Owner::where('active', true)->orderBy('name')->get(['id', 'name']),
         ]);
     }
 
@@ -45,6 +50,7 @@ class EngageSettingsController extends Controller
         foreach (preg_split('/[\s,;]+/', trim((string) $request->input('closed_dates', '')), -1, PREG_SPLIT_NO_EMPTY) as $day) {
             if (! preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $day, $m) || ! checkdate((int) $m[2], (int) $m[3], (int) $m[1])) {
                 $extra['closed_dates'] ??= "“{$day}” is not a date. Write each closed day as YYYY-MM-DD, for example 2026-12-25.";
+
                 continue;
             }
             $closed[$day] = $day;
@@ -63,6 +69,7 @@ class EngageSettingsController extends Controller
             }
             if (mb_strlen($word) < 2 || mb_strlen($word) > 40 || ! preg_match("/^[\\p{L}\\p{N}][\\p{L}\\p{N} '’-]*$/u", $word)) {
                 $extra['emergency_words'] ??= "“{$word}” cannot be used. Write one word or short phrase per line, 2 to 40 letters, numbers, spaces, hyphens or apostrophes.";
+
                 continue;
             }
             $words[$word] = $word;
@@ -79,18 +86,21 @@ class EngageSettingsController extends Controller
             }
             if (! preg_match('/^\s*([A-Za-z0-9 ,]+?)\s*=\s*(\d{1,5})\s*$/', $line, $m)) {
                 $extra['area_deadlines'] ??= 'Line '.($n + 1).' is not a rule. Write areas, then = and the minutes, for example: M, SK4 = 10';
+
                 continue;
             }
             $areas = array_values(array_filter(array_map(fn ($a) => strtoupper(preg_replace('/\s+/', '', $a)), explode(',', $m[1]))));
             foreach ($areas as $a) {
                 if (! preg_match('/^[A-Z0-9]{1,8}$/', $a)) {
                     $extra['area_deadlines'] ??= "“{$a}” on line ".($n + 1).' is not a postcode area. Use letters and digits only, up to 8, for example M or SK4.';
+
                     continue 2;
                 }
             }
             $minutes = (int) $m[2];
             if ($areas === [] || $minutes < 1 || $minutes > 10080) {
                 $extra['area_deadlines'] ??= 'Line '.($n + 1).' needs at least one area and 1 to 10,080 minutes.';
+
                 continue;
             }
             foreach ($areas as $a) {
@@ -110,7 +120,7 @@ class EngageSettingsController extends Controller
             $extra['emergency_words'] ??= 'Add at least one word, or switch emergencies off.';
         }
 
-        $validator = \Illuminate\Support\Facades\Validator::make($request->all(), [
+        $validator = Validator::make($request->all(), [
             'minutes_hot' => ['required', 'integer', 'min:1', 'max:1440'], 'minutes_warm' => ['required', 'integer', 'min:1', 'max:2880', 'gte:minutes_hot'],
             'minutes_cold' => ['required', 'integer', 'min:1', 'max:10080', 'gte:minutes_warm'], 'fast_track_minutes' => ['required', 'integer', 'min:1', 'max:240', 'lte:minutes_hot'],
             'second_level_minutes' => ['required', 'integer', 'min:1', 'max:1440'], 'manager_email' => ['required', 'email', 'max:190'],
@@ -121,7 +131,7 @@ class EngageSettingsController extends Controller
             'emergency_minutes' => ['nullable', 'integer', 'min:1', 'max:60'],
             'area_deadlines' => ['nullable', 'string', 'max:3000'],
             'emergency_words' => ['nullable', 'string', 'max:3000'],
-            'on_duty_owner_id' => ['nullable', 'integer', \Illuminate\Validation\Rule::exists('owners', 'id')->where('workspace_id', app(\App\Support\CurrentWorkspace::class)->id())],
+            'on_duty_owner_id' => ['nullable', 'integer', Rule::exists('owners', 'id')->where('workspace_id', app(CurrentWorkspace::class)->id())],
         ], [
             'hours_end.after' => 'The end of the working day must be after the start.',
             'minutes_warm.gte' => 'The warm deadline cannot be shorter than the hot one.',

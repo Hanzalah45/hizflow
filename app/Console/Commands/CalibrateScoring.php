@@ -5,8 +5,8 @@ namespace App\Console\Commands;
 use App\Models\Lead;
 use App\Models\ScoringRule;
 use App\Models\Workspace;
-use App\Support\CurrentWorkspace;
 use App\Services\Leads\LeadNormalizer;
+use App\Support\CurrentWorkspace;
 use Illuminate\Console\Command;
 
 /**

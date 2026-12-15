@@ -4,6 +4,10 @@ namespace App\Services\Leads;
 
 use App\Models\Lead;
 use App\Models\Owner;
+use App\Models\Setting;
+use App\Services\Engage\EngageSettings;
+use App\Support\Postcode;
+use App\Support\WorkspaceTime;
 
 /**
  * Picks the owner for a lead.
@@ -24,7 +28,7 @@ class LeadRouter
     {
         // An emergency goes to the on-duty person first, whatever their region or daily load, as long as they are working (active and
         // not away). If they miss the deadline they are excluded here, and the normal rules pick the next person.
-        if ($lead->emergency && ($id = app(\App\Services\Engage\EngageSettings::class)->onDutyOwnerId()) && ! in_array($id, $exclude, true)) {
+        if ($lead->emergency && ($id = app(EngageSettings::class)->onDutyOwnerId()) && ! in_array($id, $exclude, true)) {
             $onDuty = Owner::find($id);
             if ($onDuty && $onDuty->active && ! $onDuty->isAway()) {
                 return ['owner' => $onDuty, 'reason' => "Emergency, so it went to the on-duty person, {$onDuty->name}."];
@@ -49,7 +53,7 @@ class LeadRouter
     /** The backup owner as chosen under Owners, whether or not they can take a lead right now. */
     public function configuredCatchAll(): ?Owner
     {
-        $id = \App\Models\Setting::get('routing.fallback_owner_id');
+        $id = Setting::get('routing.fallback_owner_id');
 
         return filled($id) && ctype_digit((string) $id) ? Owner::find((int) $id) : null;
     }
@@ -67,7 +71,7 @@ class LeadRouter
     {
         $segment = $this->segment($lead);
 
-        $load = Lead::whereNotNull('owner_id')->where('routed_at', '>=', app(\App\Support\WorkspaceTime::class)->startOfToday())
+        $load = Lead::whereNotNull('owner_id')->where('routed_at', '>=', app(WorkspaceTime::class)->startOfToday())
             ->selectRaw('owner_id, count(*) as total')->groupBy('owner_id')->pluck('total', 'owner_id');
 
         $pool = Owner::where('active', true)->orderBy('id')->get()
@@ -80,16 +84,16 @@ class LeadRouter
         // Area rules come first: with a known postcode, owners whose areas include it are the candidates, and owners tied to other
         // areas are left out. Owners with no areas are the fallback, through the country and customer type steps below.
         if ($lead->postcode) {
-            $byArea = $pool->filter(fn (Owner $o) => collect($o->areaList())->contains(fn ($a) => \App\Support\Postcode::inArea($lead->postcode, $a)));
+            $byArea = $pool->filter(fn (Owner $o) => collect($o->areaList())->contains(fn ($a) => Postcode::inArea($lead->postcode, $a)));
             if ($byArea->isNotEmpty()) {
                 $owner = $byArea->sort(fn (Owner $a, Owner $b) => [$load[$a->id] ?? 0, $a->id] <=> [$load[$b->id] ?? 0, $b->id])->first();
-                $area = collect($owner->areaList())->first(fn ($a) => \App\Support\Postcode::inArea($lead->postcode, $a));
+                $area = collect($owner->areaList())->first(fn ($a) => Postcode::inArea($lead->postcode, $a));
 
-                return ['owner' => $owner, 'reason' => "{$owner->name}: covers area {$area} (postcode ".\App\Support\Postcode::display($lead->postcode)."), {$this->loadNote($load[$owner->id] ?? 0)}."];
+                return ['owner' => $owner, 'reason' => "{$owner->name}: covers area {$area} (postcode ".Postcode::display($lead->postcode)."), {$this->loadNote($load[$owner->id] ?? 0)}."];
             }
             $pool = $pool->filter(fn (Owner $o) => $o->areaList() === []);
             if ($pool->isEmpty()) {
-                return ['owner' => null, 'reason' => "No owner covers postcode ".\App\Support\Postcode::display($lead->postcode).'.'];
+                return ['owner' => null, 'reason' => 'No owner covers postcode '.Postcode::display($lead->postcode).'.'];
             }
         }
 

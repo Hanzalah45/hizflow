@@ -84,7 +84,9 @@ class TeamMetrics
                 'label' => $stage->name,
                 'value' => (int) $mine->sum('c'),
                 'note' => $mine->filter(fn ($r) => $r->cents > 0)->map(fn ($r) => $r->currency.' '.number_format($r->cents / 100))->implode(', '),
-                'color' => match ($stage->kind) { 'won' => 'bg-ok', 'lost' => 'bg-ink-3', default => 'bg-chart-1' },
+                'color' => match ($stage->kind) {
+                    'won' => 'bg-ok', 'lost' => 'bg-ink-3', default => 'bg-chart-1'
+                },
             ];
         })->values()->all();
     }

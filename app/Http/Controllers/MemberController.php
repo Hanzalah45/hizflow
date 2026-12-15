@@ -9,6 +9,7 @@ use App\Actions\Team\RemoveMember;
 use App\Actions\Team\RevokeInvitation;
 use App\Http\Requests\Team\ChangeRoleRequest;
 use App\Http\Requests\Team\InviteMemberRequest;
+use App\Models\CustomRole;
 use App\Models\Invitation;
 use App\Queries\TeamDirectory;
 use App\Support\CurrentWorkspace;
@@ -32,7 +33,7 @@ class MemberController extends Controller
             'members' => $team->members($workspace),
             'invitations' => $team->invitations($workspace),
             'assignable' => Roles::assignableBy($rank),
-            'customRoles' => \App\Models\CustomRole::whereIn('base_role', Roles::assignableBy($rank))->orderBy('name')->get(),
+            'customRoles' => CustomRole::whereIn('base_role', Roles::assignableBy($rank))->orderBy('name')->get(),
             'myRank' => $rank,
         ]);
     }

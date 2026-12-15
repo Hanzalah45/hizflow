@@ -93,6 +93,7 @@ class LeadFocusTest extends TestCase
 
         $this->assertStringContainsString('Nobody owns this lead yet.', ActionLine::for($lead, now()->subMinutes(5)));
     }
+
     public function test_a_note_is_saved_and_shown_in_the_activity(): void
     {
         $lead = $this->lead();

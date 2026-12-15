@@ -5,8 +5,12 @@ namespace App\Services\Notifications;
 use App\Actions\Leads\SendLeadEmail;
 use App\Mail\NotificationEmail;
 use App\Models\OutboxMessage;
+use App\Models\Owner;
+use App\Services\Integrations\WorkspaceMail;
 use App\Services\Messaging\WhatsAppConnection;
 use App\Services\Messaging\WhatsAppStaffSender;
+use App\Support\Say;
+use App\Support\WorkspaceTime;
 use Illuminate\Support\Facades\Http;
 
 /**
@@ -61,7 +65,7 @@ class OutboxDelivery
             }
             try {
                 // The text was written in the recipient's language when the alert was queued; the fixed lines around it are written in it now.
-                \App\Support\Say::inLocale(\App\Support\Say::localeForEmail((string) $row->recipient), fn () => \App\Services\Integrations\WorkspaceMail::to($row->recipient)->send(new NotificationEmail($row->subject, $row->body)));
+                Say::inLocale(Say::localeForEmail((string) $row->recipient), fn () => WorkspaceMail::to($row->recipient)->send(new NotificationEmail($row->subject, $row->body)));
 
                 return $this->finish($row, 'sent');
             } catch (\Throwable $e) {
@@ -102,7 +106,7 @@ class OutboxDelivery
         if (! WhatsAppConnection::alertsReady()) {
             return $this->finish($row, 'skipped', 'WhatsApp is not connected with an alert template, so this was not sent.');
         }
-        $owner = \App\Models\Owner::where('whatsapp_e164', $row->recipient)->first();
+        $owner = Owner::where('whatsapp_e164', $row->recipient)->first();
         if (! $owner) {
             return $this->finish($row, 'skipped', 'No team member has this WhatsApp number any more.');
         }
@@ -112,7 +116,7 @@ class OutboxDelivery
         $limit = (int) config('hizflow.whatsapp_alerts_per_person_per_day', 20);
         // Only real lead alerts count towards the limit: a "Send a test alert" press has no lead and must not use it up.
         $today = OutboxMessage::where('channel', 'whatsapp')->where('recipient', $row->recipient)->where('status', 'sent')->whereNotNull('lead_id')
-            ->where('sent_at', '>=', app(\App\Support\WorkspaceTime::class)->startOfToday())->count();
+            ->where('sent_at', '>=', app(WorkspaceTime::class)->startOfToday())->count();
         if ($today >= $limit) {
             return $this->finish($row, 'skipped', "{$owner->name} already got {$limit} WhatsApp alerts today, the daily limit. Email was used.");
         }

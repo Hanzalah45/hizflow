@@ -8,6 +8,7 @@ use App\Services\Leads\LeadNormalizer;
 use App\Services\Leads\LeadRouter;
 use App\Services\Leads\LeadScorer;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -98,7 +99,7 @@ class ScoringAndRoutingTest extends TestCase
 
     private function lead(array $attrs): Lead
     {
-        return Lead::create($attrs + ['uuid' => (string) \Illuminate\Support\Str::uuid(), 'lead_source_id' => $this->source()->id, 'status' => 'received']);
+        return Lead::create($attrs + ['uuid' => (string) Str::uuid(), 'lead_source_id' => $this->source()->id, 'status' => 'received']);
     }
 
     public function test_routing_prefers_the_owner_covering_the_country_and_segment(): void

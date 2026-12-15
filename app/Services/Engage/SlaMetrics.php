@@ -4,6 +4,7 @@ namespace App\Services\Engage;
 
 use App\Models\Lead;
 use App\Support\SqlDialect;
+use Illuminate\Database\Eloquent\Builder;
 
 /** Speed-to-lead numbers, computed from stored leads only. */
 class SlaMetrics
@@ -29,7 +30,7 @@ class SlaMetrics
      * The same numbers for any set of leads, worked out inside the database: a few counts and one row for the middle value,
      * so a workspace with hundreds of thousands of leads costs the same memory as one with ten.
      *
-     * @param  \Illuminate\Database\Eloquent\Builder<Lead>  $leads
+     * @param  Builder<Lead>  $leads
      */
     public function summarise($leads): array
     {

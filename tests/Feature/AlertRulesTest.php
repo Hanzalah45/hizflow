@@ -2,10 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Models\AuditLog;
 use App\Models\Lead;
 use App\Models\OutboxMessage;
+use App\Models\Owner;
 use App\Models\Setting;
 use App\Models\User;
+use App\Models\WorkspaceUser;
+use App\Services\Engage\AlertDispatcher;
 use App\Services\Engage\SlaService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
@@ -18,6 +22,7 @@ class AlertRulesTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $admin;
+
     private User $agent;
 
     protected function setUp(): void
@@ -180,7 +185,7 @@ class AlertRulesTest extends TestCase
 
     public function test_an_owner_with_no_login_can_be_picked_to_be_told(): void
     {
-        $dan = \App\Models\Owner::where('name', 'Dan Cole')->firstOrFail();
+        $dan = Owner::where('name', 'Dan Cole')->firstOrFail();
         $this->save(['arrived' => ['assignee' => 0, 'owners' => [$dan->id], 'slack' => 'off']]);
 
         $this->actingAs($this->admin)->get('/alerts')->assertOk()->assertSee('Dan Cole')->assertSee('Gets leads, no sign-in')
@@ -238,7 +243,7 @@ class AlertRulesTest extends TestCase
 
     public function test_when_everyone_chosen_is_gone_the_manager_address_is_told_and_the_history_says_so(): void
     {
-        $dan = \App\Models\Owner::where('name', 'Dan Cole')->firstOrFail();
+        $dan = Owner::where('name', 'Dan Cole')->firstOrFail();
         $this->save(['reassign' => 0, 'missed_first' => ['assignee' => 0, 'manager' => 0, 'owners' => [$dan->id], 'slack' => 'off']]);
         $lead = $this->lead();
         $dan->update(['active' => false]);   // paused after being chosen
@@ -253,7 +258,7 @@ class AlertRulesTest extends TestCase
 
     public function test_with_no_other_owner_the_person_who_keeps_the_lead_is_still_told(): void
     {
-        \App\Models\Owner::where('name', 'Dan Cole')->firstOrFail()->update(['active' => false]);
+        Owner::where('name', 'Dan Cole')->firstOrFail()->update(['active' => false]);
         $lead = $this->lead();
         $this->miss();
 
@@ -280,7 +285,7 @@ class AlertRulesTest extends TestCase
         $lead = $this->lead();
         $before = OutboxMessage::where('lead_id', $lead->id)->count();
 
-        app(\App\Services\Engage\AlertDispatcher::class)->arrived($lead->refresh());
+        app(AlertDispatcher::class)->arrived($lead->refresh());
 
         $this->assertSame($before, OutboxMessage::where('lead_id', $lead->id)->count());
     }
@@ -288,7 +293,7 @@ class AlertRulesTest extends TestCase
     public function test_an_owner_of_another_workspace_can_be_neither_picked_nor_told(): void
     {
         $other = $this->makeWorkspace();
-        $stranger = $this->inWorkspace($other, fn () => \App\Models\Owner::create(['name' => 'Stranger Sue', 'email' => 'sue@other.example', 'capacity_per_day' => 5, 'active' => true]));
+        $stranger = $this->inWorkspace($other, fn () => Owner::create(['name' => 'Stranger Sue', 'email' => 'sue@other.example', 'capacity_per_day' => 5, 'active' => true]));
 
         $this->actingAs($this->admin)->put('/alerts', $this->payload(['arrived' => ['owners' => [$stranger->id]]]))->assertSessionHasErrors('arrived.owners.0');
 
@@ -310,7 +315,7 @@ class AlertRulesTest extends TestCase
     public function test_a_person_who_left_is_flagged_and_dropped_when_saved(): void
     {
         $this->save(['arrived' => ['users' => [$this->agent->id]]]);
-        \App\Models\WorkspaceUser::where('user_id', $this->agent->id)->update(['status' => 'revoked']);
+        WorkspaceUser::where('user_id', $this->agent->id)->update(['status' => 'revoked']);
 
         $this->actingAs($this->admin)->get('/alerts')->assertOk()->assertSee('who left the workspace or were paused');
         $this->lead();
@@ -321,7 +326,7 @@ class AlertRulesTest extends TestCase
     {
         $this->save();
 
-        $this->assertSame(1, \App\Models\AuditLog::where('action', 'alerts.updated')->count());
+        $this->assertSame(1, AuditLog::where('action', 'alerts.updated')->count());
         $this->actingAs($this->admin)->get(route('audit.index'))->assertOk();
     }
 

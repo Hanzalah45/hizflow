@@ -3,10 +3,9 @@
 namespace Tests\Feature;
 
 use App\Actions\Leads\MergeDuplicate;
-use App\Exceptions\RuleViolation;
 use App\Models\AuditLog;
-use App\Models\CustomField;
 use App\Models\Lead;
+use App\Models\Owner;
 use App\Models\Setting;
 use App\Models\Tag;
 use App\Models\User;
@@ -23,7 +22,9 @@ class MergeDuplicateTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $member;
+
     private User $viewer;
+
     private Lead $original;
 
     protected function setUp(): void
@@ -171,7 +172,7 @@ class MergeDuplicateTest extends TestCase
         $this->assertNotNull(Lead::find($dup->id));
 
         // The member sees only their own leads: they own the duplicate but not the earlier lead.
-        $mine = \App\Models\Owner::create(['name' => 'Mona Member', 'email' => 'mona@x.example', 'capacity_per_day' => 20, 'active' => true, 'user_id' => $this->member->id, 'crm_owner_id' => 'own_mon']);
+        $mine = Owner::create(['name' => 'Mona Member', 'email' => 'mona@x.example', 'capacity_per_day' => 20, 'active' => true, 'user_id' => $this->member->id, 'crm_owner_id' => 'own_mon']);
         $dup->update(['owner_id' => $mine->id]);
         Setting::put(RecordVisibility::SCOPE_KEY, 'own');
         app(RecordVisibility::class)->flush();

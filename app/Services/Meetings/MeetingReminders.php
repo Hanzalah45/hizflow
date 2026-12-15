@@ -4,8 +4,8 @@ namespace App\Services\Meetings;
 
 use App\Models\Meeting;
 use App\Models\OutboxMessage;
-use App\Support\WorkspaceTime;
 use App\Support\Say;
+use App\Support\WorkspaceTime;
 
 /** Run by the scheduler, inside one workspace. Once per meeting (again after it is moved), the owner gets an alert shortly before it starts. */
 class MeetingReminders

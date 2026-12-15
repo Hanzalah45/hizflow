@@ -2,6 +2,7 @@
 
 namespace App\Services\Ai;
 
+use App\Support\AiBudget;
 use Illuminate\Support\Facades\Http;
 
 /** Anthropic or OpenAI as the drafter. Written from the public API docs and tested with faked responses only. The lead's text is untrusted data. */
@@ -27,7 +28,7 @@ TXT;
 
     public function draft(array $input): array
     {
-        \App\Support\AiBudget::spend('drafts');
+        AiBudget::spend('drafts');
         $user = $this->userPrompt($input + ['name' => '', 'message' => null])."channel: {$input['channel']}\nsender: {$input['sender']}\nbrand: {$input['brand']}\nintent: ".($input['intent'] ?? 'unclear')."\n";
 
         if ($this->driver === 'anthropic') {

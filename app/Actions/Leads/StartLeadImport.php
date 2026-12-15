@@ -8,6 +8,7 @@ use App\Models\LeadImport;
 use App\Models\User;
 use App\Services\Leads\Import\LeadImportAnalyzer;
 use App\Services\Leads\Import\LeadImportReader;
+use App\Services\Leads\Import\XlsxToCsv;
 use App\Support\CurrentWorkspace;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -29,7 +30,7 @@ class StartLeadImport
             $path = $dir.'/'.$uuid.'.csv';
             $full = Storage::disk('local')->path($path);
             try {
-                app(\App\Services\Leads\Import\XlsxToCsv::class)->convert($file->getRealPath(), $full);
+                app(XlsxToCsv::class)->convert($file->getRealPath(), $full);
             } catch (\RuntimeException $e) {
                 Storage::disk('local')->delete($path);
 

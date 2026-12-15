@@ -4,6 +4,7 @@ namespace App\Services\Engage;
 
 use App\Actions\Leads\SendLeadEmail;
 use App\Models\OutboxMessage;
+use App\Services\Leads\LeadRouter;
 use App\Services\Notifications\SlackConnection;
 use Illuminate\Support\Str;
 
@@ -24,7 +25,7 @@ class AlertHealth
         }
 
         // A backup owner who is paused or away silently stops catching the leads nobody else can take: say so.
-        $router = app(\App\Services\Leads\LeadRouter::class);
+        $router = app(LeadRouter::class);
         $backup = $router->configuredCatchAll();
         if ($backup && ! $router->catchAll()) {
             $out[] = ['text' => "The backup owner, {$backup->name}, is ".($backup->active ? 'away' : 'paused').', so a lead nobody else can take will stay unassigned.', 'href' => route('owners.index'), 'link' => 'Choose another'];

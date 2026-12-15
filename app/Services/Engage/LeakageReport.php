@@ -5,6 +5,8 @@ namespace App\Services\Engage;
 use App\Models\Deal;
 use App\Models\Lead;
 use App\Models\Owner;
+use App\Queries\NoNextStep;
+use App\Services\Leads\LeadOutcomes;
 use App\Support\SqlDialect;
 use Illuminate\Support\Collection;
 
@@ -43,7 +45,7 @@ class LeakageReport
 
         $noNext = $this->noNextStep($base(), $since);
 
-        $outcomes = app(\App\Services\Leads\LeadOutcomes::class)->summary($base()->where('received_at', '>=', $since)->with('source:id,name')->orderByDesc('id')->limit(5000)->get(['id', 'lead_source_id', 'first_response_at']));
+        $outcomes = app(LeadOutcomes::class)->summary($base()->where('received_at', '>=', $since)->with('source:id,name')->orderByDesc('id')->limit(5000)->get(['id', 'lead_source_id', 'first_response_at']));
 
         return [
             'outcomes' => $outcomes,
@@ -108,7 +110,7 @@ class LeakageReport
      */
     private function noNextStep($base, $since): array
     {
-        $q = \App\Queries\NoNextStep::apply($base->where('received_at', '>=', $since->copy()->min(now()->subDays(30))), self::NO_NEXT_STEP_DAYS);
+        $q = NoNextStep::apply($base->where('received_at', '>=', $since->copy()->min(now()->subDays(30))), self::NO_NEXT_STEP_DAYS);
 
         return ['total' => (int) (clone $q)->count(), 'leads' => (clone $q)->with('owner')->orderBy('first_response_at')->limit(10)->get()];
     }

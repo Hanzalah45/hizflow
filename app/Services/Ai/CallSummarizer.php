@@ -6,6 +6,8 @@ use App\Exceptions\RuleViolation;
 use App\Models\AuditLog;
 use App\Models\CallRecord;
 use App\Models\User;
+use App\Services\Integrations\AiConnection;
+use App\Support\AiBudget;
 use Illuminate\Support\Facades\Http;
 
 /**
@@ -40,7 +42,7 @@ TXT;
 
         [$driver, $key, $model, $url] = $cfg;
         try {
-            \App\Support\AiBudget::spend('summaries');
+            AiBudget::spend('summaries');
         } catch (\RuntimeException $e) {
             throw RuleViolation::because($e->getMessage());
         }
@@ -71,7 +73,7 @@ TXT;
     /** @return array{0:string,1:string,2:string,3:string}|null */
     private function settings(): ?array
     {
-        $ai = \App\Services\Integrations\AiConnection::resolve();
+        $ai = AiConnection::resolve();
 
         return $ai ? [$ai['driver'], $ai['key'], $ai['model'], $ai['url']] : null;
     }

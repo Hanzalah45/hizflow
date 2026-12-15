@@ -3,6 +3,7 @@
 namespace App\Services\Billing;
 
 use App\Exceptions\LimitReached;
+use App\Models\Automation;
 use App\Models\Contact;
 use App\Models\Invitation;
 use App\Models\Lead;
@@ -54,7 +55,7 @@ class Entitlements
             'leads_per_month' => Lead::where('received_at', '>=', now()->startOfMonth())->whereNotIn('status', [Lead::STATUS_DUPLICATE, Lead::STATUS_SPAM, Lead::STATUS_HELD])->count(),
             'sources' => LeadSource::where('kind', 'webhook')->count(),   // the hidden Manual source is not an endpoint the plan limits
             'contacts' => Contact::count(),
-            'automations' => \App\Models\Automation::count(),
+            'automations' => Automation::count(),
             default => 0,
         });
     }

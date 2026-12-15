@@ -2,6 +2,7 @@
 
 namespace App\Services\Connectors;
 
+use App\Models\CustomField;
 use App\Models\Lead;
 
 /** What a connector may send about a lead: the enquiry itself and where it stands, never private notes, calls, other customers or internal ids. */
@@ -29,7 +30,7 @@ class LeadPayload
             'tier' => $lead->tier,
             'owner' => $lead->owner?->name,
             'tags' => $lead->tags->pluck('name')->all(),
-            'custom' => (object) \App\Models\CustomField::orderBy('position')->orderBy('id')->get()
+            'custom' => (object) CustomField::orderBy('position')->orderBy('id')->get()
                 ->mapWithKeys(fn ($f) => [$f->name => $f->show(($lead->custom ?? [])[(string) $f->id] ?? null)])->filter(fn ($v) => filled($v))->all(),
             'hizflow_url' => route('leads.show', $lead->uuid),
         ];

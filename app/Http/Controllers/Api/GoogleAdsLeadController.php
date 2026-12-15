@@ -43,6 +43,7 @@ class GoogleAdsLeadController extends Controller
         }
         if (! hash_equals($src->googleKey(), (string) ($data['google_key'] ?? ''))) {
             WebhookDelivery::create(['lead_source_id' => $src->id, 'source_slug' => $src->slug, 'ip' => $request->ip(), 'outcome' => 'google_wrong_key', 'http_status' => 401, 'payload_sha256' => hash('sha256', $body), 'payload_bytes' => strlen($body), 'error' => 'The key did not match']);
+
             // Not marked as a broken source on purpose: anyone could send a wrong key. It shows as a quiet notice on the Lead sources page.
             return response()->json(['error' => 'wrong_key'], 401);
         }

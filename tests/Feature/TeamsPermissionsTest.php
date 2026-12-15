@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\AuditLog;
+use App\Models\CallRecord;
 use App\Models\Lead;
 use App\Models\Owner;
 use App\Models\Setting;
@@ -21,8 +22,11 @@ class TeamsPermissionsTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $ana;
+
     private Owner $ownerAna;
+
     private Owner $ownerBen;
+
     private Owner $ownerCia;
 
     protected function setUp(): void
@@ -150,7 +154,7 @@ class TeamsPermissionsTest extends TestCase
         $this->actingAs($manager)->get('/leads/export')->assertForbidden();
         $this->actingAs($admin)->get('/leads/export')->assertOk();
         $this->actingAs($manager)->get('/calls?tab=unmatched')->assertOk();   // the page is readable; acting on calls is the gated part
-        $call = \App\Models\CallRecord::create(['provider' => 'zoom', 'provider_call_id' => 'c1', 'direction' => 'outbound', 'status' => 'ended', 'match_state' => 'none']);
+        $call = CallRecord::create(['provider' => 'zoom', 'provider_call_id' => 'c1', 'direction' => 'outbound', 'status' => 'ended', 'match_state' => 'none']);
         $this->actingAs($manager)->post("/calls/{$call->uuid}/review", ['note' => 'x'])->assertForbidden();
         $this->actingAs($admin)->post("/calls/{$call->uuid}/review", ['note' => 'x'])->assertForbidden();
 

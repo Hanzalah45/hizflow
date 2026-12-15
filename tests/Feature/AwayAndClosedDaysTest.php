@@ -19,7 +19,9 @@ class AwayAndClosedDaysTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $admin;
+
     private Owner $sam;
+
     private Owner $dan;
 
     protected function setUp(): void

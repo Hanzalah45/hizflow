@@ -1,5 +1,11 @@
 <?php
 
+use App\Http\Controllers\Api\FormController;
+use App\Http\Controllers\ApiDocsController;
+use App\Http\Controllers\CalendarFeedController;
+use App\Http\Controllers\DocsController;
+use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\PublicBookingController;
 use App\Http\Controllers\Site\ContactController;
 use App\Http\Controllers\Site\HomeController;
 use App\Http\Controllers\Site\PageController;
@@ -37,23 +43,23 @@ Route::middleware(CanonicalUrl::class)->group(function () {
 });
 
 // A person's private calendar feed. The secret in the address is the key; anything wrong answers a plain 404.
-Route::get('/calendar/{token}.ics', [\App\Http\Controllers\CalendarFeedController::class, 'feed'])->where('token', '[A-Za-z0-9]{48}')->middleware('throttle:120,1')->name('calendar.feed');
+Route::get('/calendar/{token}.ics', [CalendarFeedController::class, 'feed'])->where('token', '[A-Za-z0-9]{48}')->middleware('throttle:120,1')->name('calendar.feed');
 
 // The public booking page and a customer's own booking. Anyone with the link may pick a free time; a booking is managed only through the signed link in its email.
-Route::get('/book/manage/{meeting}', [\App\Http\Controllers\PublicBookingController::class, 'manage'])->where('meeting', '[0-9a-f\-]{36}')->middleware('signed')->name('book.manage');
-Route::post('/book/manage/{meeting}/cancel', [\App\Http\Controllers\PublicBookingController::class, 'cancel'])->where('meeting', '[0-9a-f\-]{36}')->middleware(['signed', 'throttle:10,1'])->name('book.cancel');
-Route::get('/book/{slug}', [\App\Http\Controllers\PublicBookingController::class, 'show'])->where('slug', '[a-z0-9\-]+')->middleware('throttle:60,1')->name('book.page');
-Route::post('/book/{slug}', [\App\Http\Controllers\PublicBookingController::class, 'store'])->where('slug', '[a-z0-9\-]+')->middleware('throttle:10,1')->name('book.store');
+Route::get('/book/manage/{meeting}', [PublicBookingController::class, 'manage'])->where('meeting', '[0-9a-f\-]{36}')->middleware('signed')->name('book.manage');
+Route::post('/book/manage/{meeting}/cancel', [PublicBookingController::class, 'cancel'])->where('meeting', '[0-9a-f\-]{36}')->middleware(['signed', 'throttle:10,1'])->name('book.cancel');
+Route::get('/book/{slug}', [PublicBookingController::class, 'show'])->where('slug', '[a-z0-9\-]+')->middleware('throttle:60,1')->name('book.page');
+Route::post('/book/{slug}', [PublicBookingController::class, 'store'])->where('slug', '[a-z0-9\-]+')->middleware('throttle:10,1')->name('book.store');
 
 // The language buttons (website and app): remembers the choice in a cookie and, when signed in, on the account.
-Route::post('/locale', [\App\Http\Controllers\LocaleController::class, 'update'])->middleware('throttle:60,1')->name('locale.update');
+Route::post('/locale', [LocaleController::class, 'update'])->middleware('throttle:60,1')->name('locale.update');
 
 // The hosted "thank you" page a website form sends a visitor to when the site has no thank-you page of its own.
-Route::get('/f/{slug}/thanks', [\App\Http\Controllers\Api\FormController::class, 'thanks'])->where('slug', '[a-z0-9\-]+')->name('forms.thanks');
+Route::get('/f/{slug}/thanks', [FormController::class, 'thanks'])->where('slug', '[a-z0-9\-]+')->name('forms.thanks');
 
 // The API reference: Swagger UI and the OpenAPI description behind it.
 // The written API documentation (guides and reference); /api/docs below is the live "try it" console.
-Route::controller(\App\Http\Controllers\DocsController::class)->middleware('throttle:240,1')->group(function () {
+Route::controller(DocsController::class)->middleware('throttle:240,1')->group(function () {
     Route::get('/docs', 'page')->name('docs');
     Route::get('/docs/search.json', 'search')->name('docs.search');
     Route::get('/docs/reference', 'reference')->name('docs.reference');
@@ -61,5 +67,5 @@ Route::controller(\App\Http\Controllers\DocsController::class)->middleware('thro
     Route::get('/docs/{page}.md', 'markdown')->where('page', '[a-z0-9\-]+')->name('docs.markdown');
     Route::get('/docs/{page}', 'page')->where('page', '[a-z0-9\-]+')->name('docs.page');
 });
-Route::get('/api/docs', [\App\Http\Controllers\ApiDocsController::class, 'page'])->name('api-docs');
-Route::get('/api/openapi.json', [\App\Http\Controllers\ApiDocsController::class, 'spec'])->middleware('throttle:60,1')->name('api-docs.spec');
+Route::get('/api/docs', [ApiDocsController::class, 'page'])->name('api-docs');
+Route::get('/api/openapi.json', [ApiDocsController::class, 'spec'])->middleware('throttle:60,1')->name('api-docs.spec');

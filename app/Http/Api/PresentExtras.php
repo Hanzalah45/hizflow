@@ -12,6 +12,7 @@ use App\Models\Mention;
 use App\Models\Message;
 use App\Models\Tag;
 use App\Models\Team;
+use Illuminate\Support\Collection;
 
 /** What the API shows of automations, tags, fields, teams, calls, roles and the rest. Only the listed fields ever leave the system. */
 final class PresentExtras
@@ -75,7 +76,7 @@ final class PresentExtras
         ];
     }
 
-    /** @param  array<string,array{0:int,1:\Illuminate\Support\Collection}>  $results  as the search screen builds them */
+    /** @param  array<string,array{0:int,1:Collection}>  $results  as the search screen builds them */
     public static function search(string $q, array $results): array
     {
         $shape = [

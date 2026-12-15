@@ -4,16 +4,19 @@ namespace Tests\Feature;
 
 use App\Models\FollowUp;
 use App\Models\Lead;
+use App\Models\LeadSource;
 use App\Models\OutboxMessage;
 use App\Models\Setting;
 use App\Models\User;
 use App\Queries\FollowUpBoard;
 use App\Services\FollowUps\FollowUpMonitor;
+use App\Support\CurrentWorkspace;
 use App\Support\RecordVisibility;
 use App\Support\WorkspaceTime;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
+use Illuminate\Testing\TestResponse;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -23,6 +26,7 @@ class FollowUpTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $member;
+
     private Lead $lead;
 
     protected function setUp(): void
@@ -30,7 +34,7 @@ class FollowUpTest extends TestCase
         parent::setUp();
         $this->seedScoring();
         $this->workspace->forceFill(['timezone' => 'Asia/Karachi'])->save();   // UTC+5, so a stored UTC time and a shown local time differ
-        app(\App\Support\CurrentWorkspace::class)->set($this->workspace->refresh());
+        app(CurrentWorkspace::class)->set($this->workspace->refresh());
         $this->member = User::factory()->agent()->create(['name' => 'Mona Member']);
         $owner = $this->owner('Sam Turner');
         $this->lead = $this->lead('Emma', 'Anderson', $owner);
@@ -47,7 +51,7 @@ class FollowUpTest extends TestCase
         return now('Asia/Karachi')->addDay()->format('Y-m-d').'T'.$at;
     }
 
-    private function schedule(?Lead $lead = null, array $data = [], ?User $as = null): \Illuminate\Testing\TestResponse
+    private function schedule(?Lead $lead = null, array $data = [], ?User $as = null): TestResponse
     {
         return $this->actingAs($as ?? $this->member)->post('/leads/'.($lead ?? $this->lead)->uuid.'/follow-ups', $data + ['kind' => 'call', 'due_at' => $this->tomorrow(), 'note' => 'Ask about the demo']);
     }
@@ -208,7 +212,7 @@ class FollowUpTest extends TestCase
         $this->open(['due_at' => now()->subMinutes(5)]);
         $other = $this->makeWorkspace('Other customer');
         $theirs = $this->inWorkspace($other, function () {
-            $src = new \App\Models\LeadSource(['name' => 'Other site', 'slug' => 'other-site', 'active' => true]);
+            $src = new LeadSource(['name' => 'Other site', 'slug' => 'other-site', 'active' => true]);
             $src->setSecret('x');
             $src->save();
             $lead = Lead::create(['uuid' => (string) Str::uuid(), 'lead_source_id' => $src->id, 'first_name' => 'Their', 'last_name' => 'Lead', 'score' => 1, 'tier' => 'cold', 'status' => 'synced', 'owner_id' => $this->owner('Their Owner')->id, 'received_at' => now()]);

@@ -6,7 +6,6 @@ use App\Models\Company;
 use App\Models\Contact;
 use App\Models\Deal;
 use App\Models\Lead;
-use App\Models\Owner;
 use App\Models\SavedView;
 use App\Models\Setting;
 use App\Models\Tag;
@@ -24,6 +23,7 @@ class TagsViewsSearchTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $member;
+
     private User $manager;
 
     protected function setUp(): void
@@ -281,7 +281,7 @@ class TagsViewsSearchTest extends TestCase
         $page = $this->actingAs($this->member)->get('/search?q='.urlencode('<script>alert(1)</script>'))->assertOk();
         $page->assertDontSee('<script>alert(1)</script>', false)->assertSee('&lt;script&gt;', false);
         $this->actingAs($this->member)->get('/search?q='.str_repeat('x', 500))->assertOk();
-        $this->actingAs($this->member)->get('/search?q='.urlencode("Zoë Müller 你好 ñ"))->assertOk();
+        $this->actingAs($this->member)->get('/search?q='.urlencode('Zoë Müller 你好 ñ'))->assertOk();
     }
 
     public function test_search_shows_the_first_eight_and_says_there_are_more(): void

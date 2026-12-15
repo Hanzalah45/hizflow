@@ -2,23 +2,28 @@
 
 namespace Database\Seeders;
 
+use App\Models\Activity;
+use App\Models\Automation;
+use App\Models\Deal;
 use App\Models\Lead;
+use App\Models\LeadEvent;
 use App\Models\LeadSource;
+use App\Models\Message;
 use App\Models\Owner;
 use App\Models\Setting;
 use App\Models\User;
-use App\Models\Workspace;
-use App\Support\CurrentWorkspace;
 use App\Models\WebhookDelivery;
-use App\Models\LeadEvent;
-use App\Models\Message;
+use App\Models\Workspace;
+use App\Services\Automation\AutomationRunner;
 use App\Services\Crm\CrmClient;
 use App\Services\Crm\CrmSyncService;
 use App\Services\Crm\CrmTransport;
+use App\Services\Crm\Native\PipelineProvisioner;
 use App\Services\Engage\SlaClock;
 use App\Services\Engage\SlaService;
-use App\Services\Messaging\ConversationService;
 use App\Services\Leads\LeadPipeline;
+use App\Services\Messaging\ConversationService;
+use App\Support\CurrentWorkspace;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -167,7 +172,6 @@ class DatabaseSeeder extends Seeder
         $this->crm('reject', 1);
         $this->deliver($pipeline, $sync, $sources['typeform'], ['first_name' => 'Laura', 'last_name' => 'Bennett', 'email' => 'laura.bennett@trattoria-nonna.example', 'company' => 'Trattoria Nonna', 'job_title' => 'Owner', 'country' => 'IT', 'message' => 'Interested in a quote for reservation leads.', 'consent' => true], now()->subHours(5));
 
-
         $this->engageHistory();
 
         // Rejected deliveries, so the delivery log shows what a hostile or misconfigured sender looks like.
@@ -237,12 +241,12 @@ class DatabaseSeeder extends Seeder
      */
     private function crmDemo(): void
     {
-        $pipeline = app(\App\Services\Crm\Native\PipelineProvisioner::class)->ensureDefault();
+        $pipeline = app(PipelineProvisioner::class)->ensureDefault();
         $stages = $pipeline->stages->keyBy('name');
         $pattern = ['New', 'Qualified', 'Proposal', 'New', 'Won', 'Negotiation', 'Qualified', 'Lost', 'Proposal', 'Won', 'Qualified', 'Negotiation', 'New', 'Proposal'];
         $amounts = [4800, 9600, 14400, 24000, 36000, 60000, 7200, 18000];
 
-        foreach (\App\Models\Deal::with('contact')->orderBy('id')->get() as $i => $deal) {
+        foreach (Deal::with('contact')->orderBy('id')->get() as $i => $deal) {
             $stage = $stages[$pattern[$i % count($pattern)]];
             $closed = $stage->isClosed();
             $deal->forceFill([
@@ -254,14 +258,14 @@ class DatabaseSeeder extends Seeder
             ])->saveQuietly();
 
             if ($i % 3 === 0 && $deal->contact) {
-                \App\Models\Activity::create(['contact_id' => $deal->contact_id, 'deal_id' => $deal->id, 'kind' => 'note', 'body' => 'Discussed scope and timing on a call.']);
+                Activity::create(['contact_id' => $deal->contact_id, 'deal_id' => $deal->id, 'kind' => 'note', 'body' => 'Discussed scope and timing on a call.']);
             }
             if ($i % 4 === 1 && ! $closed) {
-                \App\Models\Activity::create(['contact_id' => $deal->contact_id, 'deal_id' => $deal->id, 'kind' => 'task', 'body' => 'Send the proposal and book a follow-up.', 'due_at' => now()->addDays(($i % 3) - 1)]);
+                Activity::create(['contact_id' => $deal->contact_id, 'deal_id' => $deal->id, 'kind' => 'task', 'body' => 'Send the proposal and book a follow-up.', 'due_at' => now()->addDays(($i % 3) - 1)]);
             }
         }
 
-        \App\Models\Automation::create([
+        Automation::create([
             'name' => 'Call hot leads within 2 hours', 'enabled' => true, 'trigger' => 'lead.synced',
             'conditions' => [['field' => 'tier', 'op' => 'eq', 'value' => 'hot']],
             'actions' => [['type' => 'create_task', 'body' => 'Call this lead and offer a demo', 'due_in_hours' => 2]],
@@ -269,7 +273,7 @@ class DatabaseSeeder extends Seeder
 
         // Let it run on a few existing hot leads through the real runner, so the run history is genuine.
         foreach (Lead::where('tier', 'hot')->where('status', Lead::STATUS_SYNCED)->orderBy('id')->limit(4)->get() as $lead) {
-            app(\App\Services\Automation\AutomationRunner::class)->dispatch('lead.synced', $lead, "lead:{$lead->id}:synced");
+            app(AutomationRunner::class)->dispatch('lead.synced', $lead, "lead:{$lead->id}:synced");
         }
     }
 
@@ -342,4 +346,5 @@ class DatabaseSeeder extends Seeder
     private function backdateNewEvents(Lead $lead, Carbon $at): void
     {
         DB::table('lead_events')->where('lead_id', $lead->id)->where('type', 'contacted')->update(['created_at' => $at]);
-    }}
+    }
+}

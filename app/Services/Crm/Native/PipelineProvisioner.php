@@ -4,6 +4,7 @@ namespace App\Services\Crm\Native;
 
 use App\Models\Pipeline;
 use App\Models\PipelineStage;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /** Every workspace gets one default sales pipeline the first time the CRM is touched. Admins can rename its stages later. */
@@ -40,7 +41,7 @@ class PipelineProvisioner
     }
 
     /** Every pipeline of the workspace, the default first. @return \Illuminate\Support\Collection<int,Pipeline> */
-    public function all(): \Illuminate\Support\Collection
+    public function all(): Collection
     {
         $this->ensureDefault();
 

@@ -3,6 +3,7 @@
 namespace App\Queries;
 
 use App\Models\AuditLog;
+use App\Support\Paging;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class AuditTrail
@@ -18,7 +19,7 @@ class AuditTrail
                 : $query->where('action', 'like', $prefix.'.%');
         }
 
-        return \App\Support\Paging::guard($query->paginate($perPage ?? \App\Support\Paging::size())->withQueryString());
+        return Paging::guard($query->paginate($perPage ?? Paging::size())->withQueryString());
     }
 
     public function prefix(string $area): string

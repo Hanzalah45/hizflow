@@ -2,12 +2,17 @@
 
 namespace App\Services\Engage;
 
+use App\Models\FollowUp;
 use App\Models\Lead;
+use App\Services\Automation\AutomationRunner;
 use App\Services\Crm\CrmException;
 use App\Services\Crm\CrmGateway;
 use App\Services\Leads\LeadRouter;
-use Illuminate\Support\Carbon;
 use App\Support\Say;
+use App\Support\WorkspaceTime;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Speed to lead. The clock starts when a lead is routed to an owner and stops at the first contact a person records.
@@ -79,7 +84,7 @@ class SlaService
     /** A moment in the workspace's own time zone, for sentences people read on the lead's history. */
     private function when(Carbon $moment): string
     {
-        return app(\App\Support\WorkspaceTime::class)->show($moment, 'j M, H:i');
+        return app(WorkspaceTime::class)->show($moment, 'j M, H:i');
     }
 
     /** Starts the first-response clock for a routed lead. $restart resets a clock that is already running. */
@@ -150,7 +155,7 @@ class SlaService
             // One escalation at a time per lead, and the lead is read again under the lock: if a person made contact, or another run
             // escalated it, between the list above and now, nothing happens. So two overlapping runs cannot alert twice or move a lead
             // that was just answered.
-            $lock = \Illuminate\Support\Facades\Cache::lock("sla-escalate:{$candidate->id}", 60);
+            $lock = Cache::lock("sla-escalate:{$candidate->id}", 60);
             if (! $lock->get()) {
                 continue;
             }
@@ -163,7 +168,7 @@ class SlaService
                 $lead->escalation_level === 0 ? $this->firstEscalation($lead, $now) : $this->managerEscalation($lead, $now);
                 $lead->refresh();
                 $done++;
-                app(\App\Services\Automation\AutomationRunner::class)->dispatch('lead.escalated', $lead, "lead:{$lead->id}:escalated:{$lead->escalation_level}");
+                app(AutomationRunner::class)->dispatch('lead.escalated', $lead, "lead:{$lead->id}:escalated:{$lead->escalation_level}");
             } finally {
                 $lock->release();
             }
@@ -192,10 +197,10 @@ class SlaService
 
         // The new deadline, the history and the queued alerts are written together: a crash in between cannot leave a lead marked as
         // escalated with no alert behind it (the next run would never retry it).
-        \Illuminate\Support\Facades\DB::transaction(function () use ($lead, $previous, $newOwner, $choice, $reassignOn, $minutes, $window, $next, $now) {
+        DB::transaction(function () use ($lead, $previous, $newOwner, $choice, $reassignOn, $minutes, $window, $next, $now) {
             $lead->update(['sla_status' => 'breached', 'escalation_level' => 1, 'escalated_at' => $now, 'first_response_due_at' => $next, 'owner_id' => $newOwner?->id ?? $lead->owner_id]);
             if ($newOwner) {   // reminders already planned for this lead go to the person who now has it, not to the one who just missed the deadline
-                \App\Models\FollowUp::where('lead_id', $lead->id)->where('status', 'open')->update(['owner_id' => $newOwner->id]);
+                FollowUp::where('lead_id', $lead->id)->where('status', 'open')->update(['owner_id' => $newOwner->id]);
             }
 
             if ($newOwner) {
@@ -222,9 +227,9 @@ class SlaService
         // A lead that is STILL nobody's gets one more try: someone may be back from leave, or newly added. They get it with a fresh
         // deadline, exactly as if it had just arrived.
         if (! $lead->owner_id && ($choice = $this->router->choose($lead))['owner'] !== null) {
-            \Illuminate\Support\Facades\DB::transaction(function () use ($lead, $choice, $now) {
+            DB::transaction(function () use ($lead, $choice, $now) {
                 $lead->update(['owner_id' => $choice['owner']->id, 'routed_at' => $now]);
-                \App\Models\FollowUp::where('lead_id', $lead->id)->where('status', 'open')->update(['owner_id' => $choice['owner']->id]);
+                FollowUp::where('lead_id', $lead->id)->where('status', 'open')->update(['owner_id' => $choice['owner']->id]);
                 $lead->record('routed', Say::t('Nobody had this lead until now. :reason', ['reason' => $choice['reason']]));
                 $this->start($lead->refresh(), $now, true);
                 $this->alerts->arrived($lead->refresh());
@@ -234,7 +239,7 @@ class SlaService
             return;
         }
 
-        \Illuminate\Support\Facades\DB::transaction(function () use ($lead, $now) {
+        DB::transaction(function () use ($lead, $now) {
             $lead->update(['escalation_level' => 2, 'first_response_due_at' => null, 'escalated_at' => $now]);
             $lead->record('escalated_manager', $lead->owner
                 ? Say::t('Still no first contact after the second deadline. The lead stays with :name.', ['name' => $lead->owner->name])
@@ -261,5 +266,4 @@ class SlaService
             $lead->record('crm_owner_update_failed', Say::t('Owner changed here, but the CRM update failed: :error', ['error' => $e->getMessage()]));
         }
     }
-
 }

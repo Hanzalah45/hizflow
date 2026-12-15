@@ -30,7 +30,7 @@ class CompanyController extends Controller
 
     public function create(): View
     {
-        return view('crm.companies.form', $this->formData(new Company()));
+        return view('crm.companies.form', $this->formData(new Company));
     }
 
     public function store(CompanyRequest $request, SaveCompany $save): RedirectResponse

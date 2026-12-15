@@ -2,10 +2,18 @@
 
 namespace App\Queries;
 
+use App\Models\CustomField;
 use App\Models\Lead;
+use App\Models\Tag;
+use App\Support\Like;
+use App\Support\Paging;
+use App\Support\SqlDialect;
+use App\Support\WorkspaceTime;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 /** The filters on the Leads page. Every query runs inside the current workspace through the Lead model's scope. */
 class LeadListQuery
@@ -13,7 +21,7 @@ class LeadListQuery
     /** @param  array<string,mixed>  $filters  status, tier, source, owner, sla, q */
     public function page(array $filters, ?int $perPage = null): LengthAwarePaginator
     {
-        return \App\Support\Paging::guard($this->filtered($filters)->orderByDesc('received_at')->orderByDesc('id')->paginate($perPage ?? \App\Support\Paging::size())->withQueryString());
+        return Paging::guard($this->filtered($filters)->orderByDesc('received_at')->orderByDesc('id')->paginate($perPage ?? Paging::size())->withQueryString());
     }
 
     /** @return Collection<string,int> lead count per status */
@@ -40,13 +48,13 @@ class LeadListQuery
      */
     private function customField(Builder $q, string $fieldId, string $value): void
     {
-        $field = ctype_digit($fieldId) ? \App\Models\CustomField::find((int) $fieldId) : null;
+        $field = ctype_digit($fieldId) ? CustomField::find((int) $fieldId) : null;
         if (! $field) {
             $q->whereRaw('1 = 0');
 
             return;
         }
-        $expr = \App\Support\SqlDialect::jsonText('leads.custom', '"'.$field->id.'"');
+        $expr = SqlDialect::jsonText('leads.custom', '"'.$field->id.'"');
         if ($value === '') {
             $q->whereRaw("{$expr} IS NOT NULL AND {$expr} <> ''");
 
@@ -54,8 +62,8 @@ class LeadListQuery
         }
         match ($field->kind) {
             'text' => $q->whereRaw("lower({$expr}) LIKE ? ESCAPE '!'", ['%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], mb_strtolower($value)).'%']),
-            'number' => is_numeric($value) ? $q->whereRaw(\App\Support\SqlDialect::number($expr).' = '.\App\Support\SqlDialect::number('?'), [$value]) : $q->whereRaw('1 = 0'),
-            'yes_no' => in_array(strtolower($value), ['yes', '1', 'true'], true) ? $q->whereRaw("{$expr} IN (".(\App\Support\SqlDialect::isPgsql() ? '' : '1, ')."'1', 'true')") : $q->whereRaw("{$expr} IN (".(\App\Support\SqlDialect::isPgsql() ? '' : '0, ')."'0', 'false')"),
+            'number' => is_numeric($value) ? $q->whereRaw(SqlDialect::number($expr).' = '.SqlDialect::number('?'), [$value]) : $q->whereRaw('1 = 0'),
+            'yes_no' => in_array(strtolower($value), ['yes', '1', 'true'], true) ? $q->whereRaw("{$expr} IN (".(SqlDialect::isPgsql() ? '' : '1, ')."'1', 'true')") : $q->whereRaw("{$expr} IN (".(SqlDialect::isPgsql() ? '' : '0, ')."'0', 'false')"),
             default => $q->whereRaw("{$expr} = ?", [$value]),
         };
     }
@@ -66,9 +74,9 @@ class LeadListQuery
 
         if ($tag = trim((string) ($f['tag'] ?? ''))) {
             // A tag that does not exist (any more) matches nothing, rather than being ignored: the list must not quietly show everything.
-            $tagId = \App\Models\Tag::where('slug', \App\Models\Tag::slugOf($tag))->value('id');
+            $tagId = Tag::where('slug', Tag::slugOf($tag))->value('id');
             $tagId
-                ? $q->whereIn('leads.id', \Illuminate\Support\Facades\DB::table('lead_tag')->where('tag_id', $tagId)->select('lead_id'))
+                ? $q->whereIn('leads.id', DB::table('lead_tag')->where('tag_id', $tagId)->select('lead_id'))
                 : $q->whereRaw('1 = 0');
         }
         if (($fieldId = $f['field'] ?? null) !== null && $fieldId !== '') {
@@ -77,7 +85,7 @@ class LeadListQuery
         if ($since = $f['since'] ?? null) {
             $days = ['today' => 1, '7' => 7, '30' => 30][$since] ?? null;
             if ($days) {
-                $q->where('received_at', '>=', app(\App\Support\WorkspaceTime::class)->startOfToday()->subDays($days - 1));   // the workspace's days, counting today
+                $q->where('received_at', '>=', app(WorkspaceTime::class)->startOfToday()->subDays($days - 1));   // the workspace's days, counting today
             }
         }
 
@@ -94,10 +102,10 @@ class LeadListQuery
         }
         if ($from = $f['from'] ?? null) {
             // A day means the workspace's day, not the server's.
-            $q->where('received_at', '>=', app(\App\Support\WorkspaceTime::class)->parse(\Illuminate\Support\Carbon::parse($from)->format('Y-m-d').'T00:00'));
+            $q->where('received_at', '>=', app(WorkspaceTime::class)->parse(Carbon::parse($from)->format('Y-m-d').'T00:00'));
         }
         if ($to = $f['to'] ?? null) {
-            $q->where('received_at', '<=', app(\App\Support\WorkspaceTime::class)->parse(\Illuminate\Support\Carbon::parse($to)->format('Y-m-d').'T23:59')->endOfMinute());
+            $q->where('received_at', '<=', app(WorkspaceTime::class)->parse(Carbon::parse($to)->format('Y-m-d').'T23:59')->endOfMinute());
         }
         if ($source = $f['source'] ?? null) {
             ctype_digit((string) $source) ? $q->where('lead_source_id', $source) : $q->whereRaw('1 = 0');   // text in an id filter matches nothing, on every database
@@ -114,7 +122,7 @@ class LeadListQuery
             };
         }
         if ($term = trim((string) ($f['q'] ?? ''))) {
-            \App\Support\Like::any($q, ['first_name', 'last_name', 'email', 'company', 'uuid'], $term);
+            Like::any($q, ['first_name', 'last_name', 'email', 'company', 'uuid'], $term);
         }
 
         return $q;

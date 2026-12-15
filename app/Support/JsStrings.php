@@ -38,8 +38,8 @@ class JsStrings
         'Move this deal to ":name"? This closes the deal.',
         'overdue',
         'left, due soon',
-        'left to reply'
-];
+        'left to reply',
+    ];
 
     /** @return array<string,string> only the sentences whose translation differs from the English, so English pages send nothing */
     public static function forPage(): array

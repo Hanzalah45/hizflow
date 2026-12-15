@@ -56,6 +56,7 @@ class DealRequest extends FormRequest
             'owner_id.exists' => __('Choose an owner from the list.'),
         ];
     }
+
     /** @return array<string,mixed> attributes ready to store (amount in cents) */
     public function dealAttributes(): array
     {

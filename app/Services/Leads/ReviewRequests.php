@@ -11,7 +11,9 @@ use App\Services\Engage\EngageSettings;
 class ReviewRequests
 {
     public const FIELDS = ['first_name' => "The customer's first name (or \"there\")", 'my_name' => 'Your first name', 'business' => 'Your business name', 'link' => 'Your review link (required)'];
+
     public const DEFAULT_MESSAGE = "Hi {first_name}, thank you for choosing {business}. If you were happy with our work, would you leave us a short review? It takes a minute: {link}\n\nThank you, {my_name}";
+
     /** Do not ask the same customer again within this many days. */
     public const REPEAT_DAYS = 30;
 

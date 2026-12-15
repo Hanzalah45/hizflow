@@ -7,6 +7,7 @@ use App\Services\Connectors\SafeUrl;
 use App\Support\CurrentWorkspace;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Contracts\Mail\Mailer;
+use Illuminate\Mail\PendingMail;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Mail;
 
@@ -101,7 +102,7 @@ class WorkspaceMail
     }
 
     /** Start an email of this workspace: through the company's own account when one is saved, else the platform's service. */
-    public static function to(mixed $address): \Illuminate\Mail\PendingMail
+    public static function to(mixed $address): PendingMail
     {
         return self::configured() ? self::mailer()->to($address) : Mail::to($address);
     }

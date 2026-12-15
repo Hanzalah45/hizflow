@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToWorkspace;
+use App\Services\Privacy\ConsentLedger;
 use Illuminate\Database\Eloquent\Model;
 
 /** An email address or phone number on the workspace's do-not-contact list. */
 class ContactBlock extends Model
 {
-    use \App\Models\Concerns\BelongsToWorkspace;
+    use BelongsToWorkspace;
 
     public $timestamps = false;
 
@@ -19,7 +21,7 @@ class ContactBlock extends Model
         static::created(function (self $block) {
             $key = $block->kind === 'email' ? 'email:'.mb_strtolower((string) $block->value) : 'phone:'.preg_replace('/\D+/', '', (string) $block->value);
             if ($key !== 'email:' && $key !== 'phone:') {
-                app(\App\Services\Privacy\ConsentLedger::class)->record($key, \App\Models\ConsentLog::WITHDRAWN, 'do_not_contact');
+                app(ConsentLedger::class)->record($key, ConsentLog::WITHDRAWN, 'do_not_contact');
             }
         });
     }

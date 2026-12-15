@@ -9,6 +9,7 @@ use App\Http\Requests\Crm\ActivityRequest;
 use App\Models\Activity;
 use App\Models\Contact;
 use App\Models\Deal;
+use App\Support\RecordVisibility;
 use Illuminate\Http\RedirectResponse;
 
 class ActivityController extends Controller
@@ -32,7 +33,7 @@ class ActivityController extends Controller
         // A task belongs to a contact or a deal; a member who may not read either may not complete it.
         $readable = ($activity->deal_id && Deal::visible()->whereKey($activity->deal_id)->exists())
             || ($activity->contact_id && Contact::visible()->whereKey($activity->contact_id)->exists())
-            || (! $activity->deal_id && ! $activity->contact_id && ! app(\App\Support\RecordVisibility::class)->restricted());
+            || (! $activity->deal_id && ! $activity->contact_id && ! app(RecordVisibility::class)->restricted());
         abort_unless($readable, 404);
 
         $task = $toggle->handle($activity);

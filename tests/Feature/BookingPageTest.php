@@ -12,10 +12,12 @@ use App\Models\Setting;
 use App\Models\User;
 use App\Services\Booking\CustomerMail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
+use Illuminate\Testing\TestResponse;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -25,7 +27,9 @@ class BookingPageTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $admin;
+
     private User $member;
+
     private string $slug;
 
     protected function setUp(): void
@@ -56,7 +60,7 @@ class BookingPageTest extends TestCase
         }
     }
 
-    private function book(string $slot = '2026-11-17T09:00:00Z', array $o = []): \Illuminate\Testing\TestResponse
+    private function book(string $slot = '2026-11-17T09:00:00Z', array $o = []): TestResponse
     {
         return $this->post('/book/'.$this->slug, $o + ['slot' => $slot, 'name' => 'Emma Anderson', 'email' => 'emma@bright.example', 'phone' => '+14155550123', 'note' => 'Back gate is blue', 'agree' => '1']);
     }
@@ -220,7 +224,7 @@ class BookingPageTest extends TestCase
 
     public function test_odd_and_hostile_input_never_crashes_or_stores_anything(): void
     {
-        $this->withoutMiddleware(\Illuminate\Routing\Middleware\ThrottleRequests::class);
+        $this->withoutMiddleware(ThrottleRequests::class);
         foreach (['not a time', '2026-11-17', '2026-11-17 09:00:00', '2026-11-17T09:00:00+02:00', '2026-13-45T99:99:99Z', str_repeat('9', 200)] as $slot) {
             $this->book($slot)->assertSessionHasErrors('slot');
         }

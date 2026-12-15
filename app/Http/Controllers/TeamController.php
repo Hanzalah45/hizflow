@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\AuditLog;
 use App\Models\Owner;
 use App\Models\Team;
+use App\Support\Paging;
 use App\Support\RecordVisibility;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 /** Teams for the "members see their team's leads" setting. Admins and owners only (route-level "manage" gate). */
@@ -17,7 +19,7 @@ class TeamController extends Controller
 
     public function index(): View
     {
-        return view('teams.index', ['teams' => Team::withCount('owners')->orderBy('name')->get(), 'owners' => \App\Support\Paging::guard(Owner::with('team')->orderBy('name')->orderBy('id')->paginate(\App\Support\Paging::size())->withQueryString()), 'scope' => app(RecordVisibility::class)->memberScope()]);
+        return view('teams.index', ['teams' => Team::withCount('owners')->orderBy('name')->get(), 'owners' => Paging::guard(Owner::with('team')->orderBy('name')->orderBy('id')->paginate(Paging::size())->withQueryString()), 'scope' => app(RecordVisibility::class)->memberScope()]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -36,7 +38,7 @@ class TeamController extends Controller
     {
         try {
             $name = $this->name($request, $team);
-        } catch (\Illuminate\Validation\ValidationException $e) {
+        } catch (ValidationException $e) {
             // The problem belongs to the row that was renamed, so it is said as a message, not under the add-team box.
             return back()->with('error', __('Team ":name" was not renamed. :first', ['name' => $team->name, 'first' => $e->validator->errors()->first()]));
         }
@@ -74,7 +76,7 @@ class TeamController extends Controller
     {
         $name = trim((string) $request->validate(['name' => ['required', 'string', 'min:2', 'max:80']])['name']);
         if (Team::where('name', $name)->when($except, fn ($q) => $q->where('id', '!=', $except->id))->exists()) {
-            throw \Illuminate\Validation\ValidationException::withMessages(['name' => 'A team with this name already exists.']);
+            throw ValidationException::withMessages(['name' => 'A team with this name already exists.']);
         }
 
         return $name;

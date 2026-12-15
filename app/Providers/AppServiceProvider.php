@@ -3,21 +3,31 @@
 namespace App\Providers;
 
 use App\Models\Lead;
+use App\Models\Mention;
 use App\Models\User;
-use App\Services\Crm\CrmClient;
+use App\Services\Crm\CrmConnection;
 use App\Services\Crm\CrmGateway;
 use App\Services\Crm\CrmTransport;
+use App\Services\Crm\HttpTransport;
+use App\Services\Crm\InProcessMockTransport;
 use App\Services\Messaging\MessageChannel;
 use App\Services\Messaging\SimulatedChannel;
 use App\Services\Messaging\WhatsAppCloudChannel;
-use App\Services\Crm\HttpTransport;
-use App\Services\Crm\InProcessMockTransport;
+use App\Services\Messaging\WhatsAppConnection;
 use App\Services\MockCrm\MockCrmApi;
+use App\Support\Access;
+use App\Support\CurrentWorkspace;
+use App\Support\Permissions;
+use App\Support\RecordVisibility;
+use App\Support\Validation\SafeValidator;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -25,22 +35,22 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->app->singleton(\App\Support\CurrentWorkspace::class);
-        $this->app->singleton(\App\Support\RecordVisibility::class);
-        $this->app->singleton(\App\Support\Access::class);
+        $this->app->singleton(CurrentWorkspace::class);
+        $this->app->singleton(RecordVisibility::class);
+        $this->app->singleton(Access::class);
 
-        $this->app->bind(CrmGateway::class, fn () => \App\Services\Crm\CrmConnection::gateway());   // this workspace's own CRM, else the Mock CRM
+        $this->app->bind(CrmGateway::class, fn () => CrmConnection::gateway());   // this workspace's own CRM, else the Mock CRM
 
         // Messages are only recorded unless the WhatsApp Cloud API is configured (never in the public demo).
         $this->app->bind(MessageChannel::class, function () {
             // Messages are only recorded unless THIS workspace connected its own WhatsApp Business account (never in the public demo).
-            if (config('hizflow.messaging.driver') !== 'cloud' || config('hizflow.public_demo') || ! \App\Services\Messaging\WhatsAppConnection::isConnected()) {
-                return new SimulatedChannel();
+            if (config('hizflow.messaging.driver') !== 'cloud' || config('hizflow.public_demo') || ! WhatsAppConnection::isConnected()) {
+                return new SimulatedChannel;
             }
-            $template = \App\Services\Messaging\WhatsAppConnection::template();
+            $template = WhatsAppConnection::template();
 
             return new WhatsAppCloudChannel(
-                \App\Services\Messaging\WhatsAppConnection::token(), \App\Services\Messaging\WhatsAppConnection::phoneNumberId(),
+                WhatsAppConnection::token(), WhatsAppConnection::phoneNumberId(),
                 config('hizflow.messaging.whatsapp.api_url'), $template['name'] ?? null, $template['language'] ?? 'en',
             );
         });
@@ -58,14 +68,14 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrapFive();
 
-        \Illuminate\Support\Facades\Validator::resolver(fn ($translator, $data, $rules, $messages, $attributes) => new \App\Support\Validation\SafeValidator($translator, $data, $rules, $messages, $attributes));
+        Validator::resolver(fn ($translator, $data, $rules, $messages, $attributes) => new SafeValidator($translator, $data, $rules, $messages, $attributes));
 
         // In production every link the app builds (password reset, invitation, verification, billing return) uses the configured address,
         // never whatever Host or X-Forwarded-Host header a request happened to carry.
         if (app()->environment('production') && filled(config('app.url'))) {
-            \Illuminate\Support\Facades\URL::forceRootUrl(config('app.url'));
+            URL::forceRootUrl(config('app.url'));
             if (str_starts_with((string) config('app.url'), 'https://')) {
-                \Illuminate\Support\Facades\URL::forceScheme('https');
+                URL::forceScheme('https');
             }
         }
 
@@ -98,14 +108,14 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('manage', fn (User $user) => $user->isAdmin());                       // owner or admin
         Gate::define('act', fn (User $user) => $user->canAct());                            // member and above; viewers are read-only
         Gate::define('own', fn (User $user) => $user->roleIn() === 'owner');
-        Gate::define('review', fn (User $user) => \App\Support\Permissions::allows($user, 'review'));   // managers, admins and owners review calls and place unmatched ones
-        Gate::define('export', fn (User $user) => \App\Support\Permissions::allows($user, 'export'));   // managers, admins and owners may take records out                // owners only
+        Gate::define('review', fn (User $user) => Permissions::allows($user, 'review'));   // managers, admins and owners review calls and place unmatched ones
+        Gate::define('export', fn (User $user) => Permissions::allows($user, 'export'));   // managers, admins and owners may take records out                // owners only
 
         // The red number on "Today" in the new menu: leads still waiting for a first reply whose deadline has passed. Same on every page, never filtered.
         // Counted at most once every 15 seconds per person: it runs on every page, and on a workspace with a very large lead table that scan is the slowest part of a page.
-        View::composer('layouts.shell', fn ($view) => $view->with('navMentions', auth()->check() && app(\App\Support\CurrentWorkspace::class)->get() ? \App\Models\Mention::for(auth()->user())->unread()->count() : 0));
+        View::composer('layouts.shell', fn ($view) => $view->with('navMentions', auth()->check() && app(CurrentWorkspace::class)->get() ? Mention::for(auth()->user())->unread()->count() : 0));
         View::composer('layouts.shell', fn ($view) => $view->with('navOverdue', auth()->check()
-            ? \Illuminate\Support\Facades\Cache::remember('nav-overdue:'.auth()->id().':'.(app(\App\Support\CurrentWorkspace::class)->get()?->id ?? 0), app()->environment('testing') ? 0 : 15, fn () => Lead::visible()->whereNull('first_response_at')->whereNotIn('status', [Lead::STATUS_SPAM, Lead::STATUS_DUPLICATE, Lead::STATUS_HELD])
+            ? Cache::remember('nav-overdue:'.auth()->id().':'.(app(CurrentWorkspace::class)->get()?->id ?? 0), app()->environment('testing') ? 0 : 15, fn () => Lead::visible()->whereNull('first_response_at')->whereNotIn('status', [Lead::STATUS_SPAM, Lead::STATUS_DUPLICATE, Lead::STATUS_HELD])
                 ->where(fn ($q) => $q->where('first_response_due_at', '<', now())->orWhere(fn ($x) => $x->whereNull('first_response_due_at')->where('escalation_level', '>=', 2)))->count())
             : 0));
 

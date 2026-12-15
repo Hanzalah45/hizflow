@@ -7,6 +7,8 @@ use App\Models\Setting;
 use App\Models\User;
 use App\Models\Workspace;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Which leads the signed-in person may read.
@@ -23,6 +25,7 @@ use Illuminate\Database\Eloquent\Builder;
 class RecordVisibility
 {
     public const SCOPE_KEY = 'access.member_scope';
+
     public const REASSIGN_KEY = 'access.member_reassign';
 
     /** @var array<string,?int> */
@@ -57,7 +60,9 @@ class RecordVisibility
 
     public function memberScope(): string
     {
-        return match (Setting::get(self::SCOPE_KEY)) { 'own' => 'own', 'team' => 'team', default => 'all' };
+        return match (Setting::get(self::SCOPE_KEY)) {
+            'own' => 'own', 'team' => 'team', default => 'all'
+        };
     }
 
     /** A delete cannot be undone: managers and above may delete any record they can read; a member only what they created or own. */
@@ -168,14 +173,15 @@ class RecordVisibility
             return $requested;
         }
 
-        throw \Illuminate\Validation\ValidationException::withMessages(['owner_id' => 'You can only keep this record for yourself.']);
+        throw ValidationException::withMessages(['owner_id' => 'You can only keep this record for yourself.']);
     }
 
     /** Whether the signed-in person may read this record. Used before a record is linked to another one. */
-    public function canRead(\Illuminate\Database\Eloquent\Model $model): bool
+    public function canRead(Model $model): bool
     {
         return ! $this->restricted() || $model::query()->visible()->whereKey($model->getKey())->exists();
     }
+
     public function flush(): void
     {
         $this->ownerIds = [];

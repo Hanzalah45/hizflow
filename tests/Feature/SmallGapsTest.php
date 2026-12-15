@@ -7,9 +7,11 @@ use App\Models\Lead;
 use App\Models\LeadImport;
 use App\Models\Meeting;
 use App\Models\Owner;
+use App\Models\Setting;
 use App\Models\User;
 use App\Models\WorkspaceUser;
 use App\Services\Leads\Import\XlsxToCsv;
+use App\Support\RecordVisibility;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -33,7 +35,7 @@ class SmallGapsTest extends TestCase
     private function xlsx(array $parts = []): string
     {
         $path = tempnam(sys_get_temp_dir(), 'x').'.xlsx';
-        $zip = new ZipArchive();
+        $zip = new ZipArchive;
         $zip->open($path, ZipArchive::CREATE | ZipArchive::OVERWRITE);
         $zip->addFromString('[Content_Types].xml', '<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"/>');
         $zip->addFromString('xl/workbook.xml', $parts['workbook'] ?? '<?xml version="1.0"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheets><sheet name="Leads" sheetId="1" r:id="rId1" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/></sheets></workbook>');
@@ -124,8 +126,8 @@ class SmallGapsTest extends TestCase
         // A member cannot export, so no export button; they may give leads to someone while the workspace allows it, which needs the same ticks.
         $member = User::factory()->agent()->create();
         $this->actingAs($member)->get('/leads/list')->assertSee('name="ids[]"', false)->assertDontSee('Export selected')->assertSee('Give selected to someone');
-        \App\Models\Setting::put(\App\Support\RecordVisibility::REASSIGN_KEY, '0');
-        app(\App\Support\RecordVisibility::class)->flush();
+        Setting::put(RecordVisibility::REASSIGN_KEY, '0');
+        app(RecordVisibility::class)->flush();
         // The ticks are still there because they can close leads; only the export and hand-over buttons are gone.
         $this->actingAs($member)->get('/leads/list')->assertSee('name="ids[]"', false)->assertSee('Close selected')->assertDontSee('Export selected')->assertDontSee('Give selected to someone');
         // A viewer can do none of the three, so nothing to tick.

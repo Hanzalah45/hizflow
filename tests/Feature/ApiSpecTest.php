@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Http\Api\OpenApi\Spec;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
@@ -64,7 +65,7 @@ class ApiSpecTest extends TestCase
         $this->assertStringNotContainsString((string) config('app.key'), $spec->getContent());
         $this->assertStringNotContainsString('/admin/', $spec->getContent(), 'the operator\'s endpoints are not listed for everyone');
 
-        $boss = \App\Models\User::factory()->create();
+        $boss = User::factory()->create();
         $boss->forceFill(['is_platform_admin' => true])->save();
         $this->assertStringContainsString('/admin/overview', $this->actingAs($boss)->getJson('/api/openapi.json')->getContent());
     }

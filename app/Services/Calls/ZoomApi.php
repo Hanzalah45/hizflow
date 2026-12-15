@@ -3,10 +3,12 @@
 namespace App\Services\Calls;
 
 use App\Support\CurrentWorkspace;
+use Carbon\Carbon;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\Client\PendingRequest;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Psr\Http\Message\StreamInterface;
 
 /**
  * The Zoom REST client for one workspace, using a Server-to-Server OAuth app (account id, client id, client secret): no redirect, no user sign-in.
@@ -16,6 +18,7 @@ use Illuminate\Support\Facades\Http;
 class ZoomApi
 {
     public const TOKEN_URL = 'https://zoom.us/oauth/token';
+
     public const BASE = 'https://api.zoom.us/v2';
 
     public function configured(): bool
@@ -84,7 +87,7 @@ class ZoomApi
      */
     public function recording(string $recordingId, ?\DateTimeInterface $near = null, ?string $callId = null): ?array
     {
-        $near = $near ? \Carbon\CarbonImmutable::instance(\Carbon\Carbon::instance($near)) : \Carbon\CarbonImmutable::now();
+        $near = $near ? CarbonImmutable::instance(Carbon::instance($near)) : CarbonImmutable::now();
         $next = null;
         $pages = 0;
         do {
@@ -142,7 +145,7 @@ class ZoomApi
     }
 
     /** Streams one recording's bytes. The download address needs the same bearer token. Only the host Zoom itself uses is followed. */
-    public function download(string $url): \Psr\Http\Message\StreamInterface
+    public function download(string $url): StreamInterface
     {
         $host = parse_url($url, PHP_URL_HOST) ?: '';
         if (! preg_match('/(^|\.)zoom\.us$/i', $host) || parse_url($url, PHP_URL_SCHEME) !== 'https') {

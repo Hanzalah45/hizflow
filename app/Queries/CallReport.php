@@ -26,9 +26,9 @@ class CallReport
             ->whereIn('call_records.status', ['ended', 'missed', 'rejected', 'voicemail'])
             ->toBase()
             ->select('call_records.id', 'call_records.direction', 'call_records.status', 'call_records.answered_at', 'call_records.talk_seconds')
-            ->selectRaw("(SELECT owners.name FROM leads JOIN owners ON owners.id = leads.owner_id WHERE leads.id = call_records.lead_id) AS owner_name")
-            ->selectRaw("(SELECT COUNT(*) FROM call_scores WHERE call_scores.call_record_id = call_records.id) AS score_n")
-            ->selectRaw("(SELECT COALESCE(SUM(call_scores.percent), 0) FROM call_scores WHERE call_scores.call_record_id = call_records.id) AS score_sum")
+            ->selectRaw('(SELECT owners.name FROM leads JOIN owners ON owners.id = leads.owner_id WHERE leads.id = call_records.lead_id) AS owner_name')
+            ->selectRaw('(SELECT COUNT(*) FROM call_scores WHERE call_scores.call_record_id = call_records.id) AS score_n')
+            ->selectRaw('(SELECT COALESCE(SUM(call_scores.percent), 0) FROM call_scores WHERE call_scores.call_record_id = call_records.id) AS score_sum')
             ->selectRaw("CASE WHEN call_records.direction = 'inbound' AND call_records.status = 'missed' THEN (SELECT MIN(COALESCE(o.started_at, o.created_at)) FROM call_records o WHERE o.lead_id = call_records.lead_id AND o.direction = 'outbound' AND o.workspace_id = call_records.workspace_id AND COALESCE(o.started_at, o.created_at) > {$when}) END AS next_out")
             ->selectRaw("{$when} AS at");
 

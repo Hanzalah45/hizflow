@@ -68,6 +68,7 @@ final class Postcode
         if (ctype_alpha($a)) {   // letters only, and the postcode is a short UK form ("M14") or not UK at all
             return preg_match('/^([A-Z]{1,2})\d/', $p, $m) === 1 && $m[1] === $a;
         }
+
         // A short UK district typed in a form ("SK4"), or a postcode from another country: compare from the start.
         return $p === $a || (str_starts_with($p, $a) && (ctype_digit($a) || ! ctype_digit(substr($p, strlen($a), 1)) || ctype_digit($p)));
     }

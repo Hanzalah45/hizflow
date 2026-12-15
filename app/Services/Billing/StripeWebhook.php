@@ -11,6 +11,7 @@ use App\Models\WorkspaceUser;
 use App\Support\CurrentWorkspace;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Verifies and applies Stripe webhooks. Signature scheme as documented by Stripe: header "t=<unix>,v1=<hex>[,v1=...]" where each v1 is
@@ -75,7 +76,7 @@ class StripeWebhook
         }
         // Recording the event id and applying it are one unit: if applying fails, the record is rolled back, so Stripe's retry is processed instead of being thrown away as a duplicate.
         try {
-            \Illuminate\Support\Facades\DB::transaction(function () use ($type, $workspace, $obj, $id) {
+            DB::transaction(function () use ($type, $workspace, $obj, $id) {
                 BillingEvent::record('stripe:'.$type, $workspace, ['object' => $obj['id'] ?? null], $id);
 
                 app(CurrentWorkspace::class)->runAs($workspace, fn () => match ($type) {

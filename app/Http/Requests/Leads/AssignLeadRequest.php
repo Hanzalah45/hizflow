@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Leads;
 
 use App\Support\CurrentWorkspace;
+use App\Support\RecordVisibility;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -11,7 +12,7 @@ class AssignLeadRequest extends FormRequest
     /** Managers, admins and owners always may. A member may only when the workspace allows it. */
     public function authorize(): bool
     {
-        return app(\App\Support\RecordVisibility::class)->canReassign($this->user());
+        return app(RecordVisibility::class)->canReassign($this->user());
     }
 
     public function rules(): array

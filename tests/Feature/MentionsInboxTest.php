@@ -20,9 +20,13 @@ class MentionsInboxTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $mona;
+
     private User $mia;
+
     private User $ben;
+
     private User $miaTwo;
+
     private Lead $lead;
 
     protected function setUp(): void

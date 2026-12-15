@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Company;
 use App\Models\Contact;
 use App\Models\Lead;
+use App\Support\Like;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -22,7 +23,7 @@ class LookupController extends Controller
         if (mb_strlen($term) < 2) {
             return response()->json(['options' => [], 'more' => false]);
         }
-        $in = fn ($query, array $columns) => \App\Support\Like::any($query, $columns, $term);
+        $in = fn ($query, array $columns) => Like::any($query, $columns, $term);
 
         $rows = match ($kind) {
             'contacts' => $in(Contact::visible()->with('company'), ['first_name', 'last_name', 'email', 'phone'])

@@ -8,6 +8,7 @@ use App\Models\Lead;
 use App\Models\LeadMerge;
 use App\Models\User;
 use App\Support\Say;
+use App\Support\WorkspaceTime;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -23,10 +24,13 @@ class MergeLeads
 {
     /** Columns copied onto the lead that stays only where it has nothing. */
     private const FILL = ['phone', 'phone_e164', 'company', 'company_domain', 'job_title', 'country'];
+
     /** Tables whose rows move to the lead that stays. */
     public const MOVE = ['lead_events', 'messages', 'follow_ups', 'meetings', 'call_records', 'outbox_messages', 'call_intents', 'lead_attachments'];
+
     /** Tables whose rows are deleted with the lead by the database; they are copied so an undo can bring them back. */
     public const COPY = ['crm_sync_attempts', 'connector_deliveries'];
+
     /** Tables whose rows only lose their link when the lead goes; an undo gives the link back. */
     public const RELINK = ['webhook_deliveries', 'unmatched_messages'];
 
@@ -89,7 +93,7 @@ class MergeLeads
             }
 
             // What they wrote is kept, not discarded.
-            $when = app(\App\Support\WorkspaceTime::class)->show($other->received_at, 'j M Y, H:i') ?? 'earlier';
+            $when = app(WorkspaceTime::class)->show($other->received_at, 'j M Y, H:i') ?? 'earlier';
             $created = [];
             if (filled($other->message)) {
                 $said = trim((string) $other->message);

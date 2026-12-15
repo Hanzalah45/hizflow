@@ -10,9 +10,11 @@ use App\Models\Lead;
 use App\Models\Owner;
 use App\Models\TrashItem;
 use App\Models\User;
+use App\Services\Crm\CrmSyncService;
 use App\Services\Crm\Native\PipelineProvisioner;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -22,10 +24,15 @@ class CrmCustomFieldsTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private User $manager;
+
     private User $viewer;
+
     private Owner $owner;
+
     private $pipeline;
+
     private CustomField $service;
+
     private CustomField $budget;
 
     protected function setUp(): void
@@ -56,7 +63,7 @@ class CrmCustomFieldsTest extends TestCase
         return ['contact' => ['contacts', 'contact'], 'deal' => ['deals', 'deal']];
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('kinds')]
+    #[DataProvider('kinds')]
     public function test_the_fields_show_on_the_page_and_can_be_saved_and_cleared(string $base, string $kind): void
     {
         $r = $this->$kind();
@@ -73,7 +80,7 @@ class CrmCustomFieldsTest extends TestCase
         $this->assertNull($r->fresh()->custom, 'empty clears every value');
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('kinds')]
+    #[DataProvider('kinds')]
     public function test_a_wrong_value_saves_nothing_at_all(string $base, string $kind): void
     {
         $r = $this->$kind();
@@ -85,7 +92,7 @@ class CrmCustomFieldsTest extends TestCase
         $this->assertSame([(string) $this->service->id => 'Electric'], $r->fresh()->custom);
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('kinds')]
+    #[DataProvider('kinds')]
     public function test_a_viewer_reads_the_values_but_cannot_change_them(string $base, string $kind): void
     {
         $r = $this->$kind();
@@ -105,7 +112,7 @@ class CrmCustomFieldsTest extends TestCase
         $lead = Lead::create(['uuid' => (string) Str::uuid(), 'lead_source_id' => $this->source()->id, 'first_name' => 'Emma', 'last_name' => 'Anderson', 'email' => 'emma@bright.example', 'email_normalized' => 'emma@bright.example',
             'consent' => true, 'score' => 80, 'tier' => 'hot', 'status' => Lead::STATUS_ROUTED, 'received_at' => now(), 'sla_status' => 'pending', 'owner_id' => $this->owner->id,
             'custom' => [(string) $this->service->id => 'Heating', (string) $this->budget->id => '900']]);
-        app(\App\Services\Crm\CrmSyncService::class)->sync($lead);
+        app(CrmSyncService::class)->sync($lead);
 
         $this->assertSame([(string) $this->service->id => 'Electric', (string) $this->budget->id => '900'], $existing->fresh()->custom, 'the contact keeps its own answer and gains the missing one');
         $this->assertSame([(string) $this->service->id => 'Heating', (string) $this->budget->id => '900'], Deal::firstOrFail()->custom, 'a new deal starts from what the lead said');

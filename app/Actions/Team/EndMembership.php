@@ -7,6 +7,7 @@ use App\Models\Lead;
 use App\Models\Owner;
 use App\Models\WorkspaceUser;
 use App\Support\CurrentWorkspace;
+use App\Support\RecordVisibility;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -30,7 +31,7 @@ class EndMembership
                 $owner->update(['active' => false, 'user_id' => null]);
                 $waiting = Lead::where('owner_id', $owner->id)->whereNotIn('status', [Lead::STATUS_SPAM, Lead::STATUS_DUPLICATE])->count();
                 AuditLog::record('owner.paused_on_removal', null, $owner, ['leads_waiting' => $waiting]);
-                app(\App\Support\RecordVisibility::class)->flush();
+                app(RecordVisibility::class)->flush();
             });
         });
     }

@@ -5,7 +5,10 @@ namespace App\Services\Privacy;
 use App\Exceptions\RuleViolation;
 use App\Models\AuditLog;
 use App\Models\Contact;
+use App\Models\CustomField;
 use App\Models\Lead;
+use App\Models\LeadAttachment;
+use App\Models\LeadMerge;
 use App\Models\MockCrmContact;
 use App\Models\Owner;
 use App\Models\TrashItem;
@@ -72,7 +75,7 @@ class PersonData
         })->get();
         $trash = $this->trashFor($id, $contacts);
         // The saved copies that let a lead merge be undone: of a lead merged away that was this person, or of a merge into one of their leads.
-        $merges = \App\Models\LeadMerge::query()->where(function ($q) use ($id, $leadIds) {
+        $merges = LeadMerge::query()->where(function ($q) use ($id, $leadIds) {
             $id['email'] ? $q->where('email_normalized', $id['email']) : $q->whereIn('phone_e164', $id['phones'] ?: ['-']);
             if ($leadIds) {
                 $q->orWhereIn('survivor_id', $leadIds);
@@ -100,7 +103,7 @@ class PersonData
     public function export(array $id, array $found): array
     {
         $leadIds = $found['leads']->pluck('id')->all();
-        $fields = \App\Models\CustomField::orderBy('position')->orderBy('id')->get();
+        $fields = CustomField::orderBy('position')->orderBy('id')->get();
         $rows = fn (string $table, string $col, array $ids, array $cols) => $ids ? DB::table($table)->whereIn($col, $ids)->orderBy('id')->get($cols)->map(fn ($r) => (array) $r)->all() : [];
 
         return [
@@ -128,7 +131,7 @@ class PersonData
     /**
      * Erases what identifies the person. Everything happens in one transaction: either all of it or none.
      *
-     * @return array<string,int>  what was changed, by kind
+     * @return array<string,int> what was changed, by kind
      */
     public function erase(array $id, array $found, ?User $actor, ?string $reference = null): array
     {
@@ -138,12 +141,12 @@ class PersonData
         $identifiers = array_values(array_filter([$id['email'], ...$id['phones']]));
         $done = [];
 
-        DB::transaction(function () use ($id, $found, $leadIds, $contactIds, $names, $identifiers, &$done) {
+        DB::transaction(function () use ($found, $leadIds, $contactIds, $names, $identifiers, &$done) {
             $now = now();
 
             // Files kept on their leads (the file and its row) go with the person.
             if ($leadIds) {
-                foreach (\App\Models\LeadAttachment::whereIn('lead_id', $leadIds)->get() as $file) {
+                foreach (LeadAttachment::whereIn('lead_id', $leadIds)->get() as $file) {
                     $file->destroyWithFile();
                 }
             }
@@ -219,7 +222,7 @@ class PersonData
 
             // The saved copies that let a lead merge be undone hold the person's data too.
             if ($found['merges']->isNotEmpty()) {
-                \App\Models\LeadMerge::whereIn('id', $found['merges']->pluck('id'))->delete();
+                LeadMerge::whereIn('id', $found['merges']->pluck('id'))->delete();
                 $done['merge_copies'] = $found['merges']->count();
             }
 

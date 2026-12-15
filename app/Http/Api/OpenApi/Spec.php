@@ -43,10 +43,10 @@ final class Spec
                 'title' => config('app.name').' API',
                 'version' => '1.0.0',
                 'description' => "REST API for your workspace: leads, follow-ups, meetings, CRM records, settings and reports.\n\n"
-                    ."**Authentication.** Every request needs `Authorization: Bearer hz_...`. Make a token under *Settings > API tokens* (owners and admins). "
+                    .'**Authentication.** Every request needs `Authorization: Bearer hz_...`. Make a token under *Settings > API tokens* (owners and admins). '
                     ."A token acts as the person who made it and never does more than their role. Super admin endpoints need a super admin token.\n\n"
                     ."**Limits.** 120 requests a minute per token. **Errors** always look like `{\"error\": {\"code\", \"message\", \"fields\"}}`.\n\n"
-                    ."Use the **Authorize** button above, then *Try it out* on any endpoint: it calls this server for real.",
+                    .'Use the **Authorize** button above, then *Try it out* on any endpoint: it calls this server for real.',
             ],
             'servers' => [['url' => rtrim($serverUrl, '/').'/api/v1', 'description' => 'This server']],
             'security' => [['bearerAuth' => []]],

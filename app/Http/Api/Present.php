@@ -7,13 +7,15 @@ use App\Models\Lead;
 use App\Models\LeadEvent;
 use App\Models\Meeting;
 use App\Models\Message;
+use App\Support\Postcode;
+use Illuminate\Support\Carbon;
 
 /** What the API shows of each record. Only the listed fields ever leave the system. */
 final class Present
 {
     public static function time(mixed $t): ?string
     {
-        return $t ? \Illuminate\Support\Carbon::parse($t)->toIso8601ZuluString() : null;
+        return $t ? Carbon::parse($t)->toIso8601ZuluString() : null;
     }
 
     public static function lead(Lead $l): array
@@ -27,7 +29,7 @@ final class Present
             'source' => $l->source ? ['id' => $l->source->id, 'name' => $l->source->name] : null,
             'owner' => $l->owner ? ['id' => $l->owner->id, 'name' => $l->owner->name] : null,
             'tags' => $l->relationLoaded('tags') ? $l->tags->pluck('name')->values()->all() : [],
-            'sla_status' => $l->sla_status, 'fast_track' => (bool) $l->fast_track, 'emergency' => (bool) $l->emergency, 'emergency_reason' => $l->emergency_reason, 'postcode' => $l->postcode ? \App\Support\Postcode::display($l->postcode) : null,
+            'sla_status' => $l->sla_status, 'fast_track' => (bool) $l->fast_track, 'emergency' => (bool) $l->emergency, 'emergency_reason' => $l->emergency_reason, 'postcode' => $l->postcode ? Postcode::display($l->postcode) : null,
             'property_address' => $l->property_address, 'enquirer_role' => $l->enquirer_role,
             'received_at' => self::time($l->received_at), 'first_response_due_at' => self::time($l->first_response_due_at), 'first_response_at' => self::time($l->first_response_at),
             'closed_at' => self::time($l->closed_at), 'closed_reason' => $l->closed_reason,

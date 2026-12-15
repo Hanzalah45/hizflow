@@ -2,7 +2,6 @@
 
 namespace App\Services\Booking;
 
-use App\Support\Say;
 use App\Exceptions\RuleViolation;
 use App\Models\Lead;
 use App\Models\LeadSource;
@@ -11,7 +10,9 @@ use App\Models\OutboxMessage;
 use App\Services\Billing\Entitlements;
 use App\Services\Leads\LeadPipeline;
 use App\Support\CurrentWorkspace;
+use App\Support\Say;
 use App\Support\WorkspaceTime;
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 
@@ -42,7 +43,7 @@ class BookCustomer
         $lock = Cache::lock('book:'.$workspace->id, 15);
         try {
             return $lock->block(8, fn () => $this->create($start, $who));
-        } catch (\Illuminate\Contracts\Cache\LockTimeoutException) {
+        } catch (LockTimeoutException) {
             throw RuleViolation::because(__('Several people are booking at once. Please try again in a moment.'));
         }
     }

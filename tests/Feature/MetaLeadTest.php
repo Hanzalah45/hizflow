@@ -6,7 +6,9 @@ use App\Jobs\FetchMetaLead;
 use App\Models\Lead;
 use App\Models\LeadSource;
 use App\Models\WebhookDelivery;
+use App\Services\Leads\Meta\MetaLeadProcessor;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Factory;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
 use Tests\Support\SetsUpHizFlow;
@@ -38,7 +40,7 @@ class MetaLeadTest extends TestCase
         return $this->call('POST', '/api/v1/meta/leads', [], [], [], ['CONTENT_TYPE' => 'application/json', 'HTTP_X_HUB_SIGNATURE_256' => $signature ?? 'sha256='.hash_hmac('sha256', $body, 'appsecret')], $body);
     }
 
-    private function fakeLead(array $fields = null, int $status = 200, array $error = []): void
+    private function fakeLead(?array $fields = null, int $status = 200, array $error = []): void
     {
         Http::fake(['graph.test/*' => $status === 200
             ? Http::response(['field_data' => $fields ?? [
@@ -131,9 +133,9 @@ class MetaLeadTest extends TestCase
         Queue::assertPushed(FetchMetaLead::class);
         $this->assertSame('meta_retry', WebhookDelivery::latest('id')->first()->outcome);
 
-        Http::swap(new \Illuminate\Http\Client\Factory);   // Meta is back: a fresh fake that answers properly
+        Http::swap(new Factory);   // Meta is back: a fresh fake that answers properly
         $this->fakeLead();
-        (new FetchMetaLead($this->src->id, ['leadgen_id' => 'lg-9001', 'page_id' => '1122334455'], '{}'))->handle(app(\App\Services\Leads\Meta\MetaLeadProcessor::class));
+        (new FetchMetaLead($this->src->id, ['leadgen_id' => 'lg-9001', 'page_id' => '1122334455'], '{}'))->handle(app(MetaLeadProcessor::class));
         $this->assertSame(1, Lead::count());
     }
 

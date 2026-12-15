@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Support\HumanEvent;
+use App\Support\Say;
 use Illuminate\Database\Eloquent\Model;
 
 class LeadEvent extends Model
@@ -20,13 +22,13 @@ class LeadEvent extends Model
     {
         $say = $this->meta['say'] ?? null;
 
-        return is_array($say) ? \App\Support\Say::fromArray($say)->render() : (string) $this->message;
+        return is_array($say) ? Say::fromArray($say)->render() : (string) $this->message;
     }
 
     /** The plain-language version used on the Today and lead screens: HumanEvent softens English lines, a translated line is shown as it is. */
     public function friendly(): string
     {
-        return is_array($this->meta['say'] ?? null) && app()->getLocale() !== 'en' ? $this->text() : \App\Support\HumanEvent::text((string) $this->message);
+        return is_array($this->meta['say'] ?? null) && app()->getLocale() !== 'en' ? $this->text() : HumanEvent::text((string) $this->message);
     }
 
     public function lead()

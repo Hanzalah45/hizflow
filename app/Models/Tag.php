@@ -2,16 +2,20 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToWorkspace;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 /** A short label on leads. "VIP" and "vip" are the same tag (the slug is the lower-case name). */
 class Tag extends Model
 {
-    use \App\Models\Concerns\BelongsToWorkspace;
+    use BelongsToWorkspace;
 
     public const MAX_PER_WORKSPACE = 100;
+
     public const MAX_PER_LEAD = 10;
+
     public const PATTERN = '/^[\p{L}\p{N}#][\p{L}\p{N} _\-&.+#\/]*$/u';
 
     public $timestamps = false;
@@ -28,17 +32,17 @@ class Tag extends Model
         return $this->belongsToMany(Lead::class, 'lead_tag');
     }
 
-    public function contacts(): \Illuminate\Database\Eloquent\Relations\MorphToMany
+    public function contacts(): MorphToMany
     {
         return $this->morphedByMany(Contact::class, 'taggable');
     }
 
-    public function companies(): \Illuminate\Database\Eloquent\Relations\MorphToMany
+    public function companies(): MorphToMany
     {
         return $this->morphedByMany(Company::class, 'taggable');
     }
 
-    public function deals(): \Illuminate\Database\Eloquent\Relations\MorphToMany
+    public function deals(): MorphToMany
     {
         return $this->morphedByMany(Deal::class, 'taggable');
     }

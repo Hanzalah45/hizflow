@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Services\Integrations\WorkspaceMail;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
@@ -15,7 +16,7 @@ class BookingEmail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            from: new Address(\App\Services\Integrations\WorkspaceMail::fromAddress(), $this->workspaceName),
+            from: new Address(WorkspaceMail::fromAddress(), $this->workspaceName),
             replyTo: $this->replyAddress ? [new Address($this->replyAddress, $this->workspaceName)] : [],
             subject: $this->subjectLine,
         );

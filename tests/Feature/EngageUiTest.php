@@ -17,6 +17,7 @@ class EngageUiTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow, \Tests\Support\BindsSentWhatsApp;
 
     private User $admin;
+
     private User $agent;
 
     protected function setUp(): void

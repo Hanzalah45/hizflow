@@ -3,8 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\Lead;
+use App\Models\Owner;
 use App\Models\Setting;
 use App\Models\User;
+use App\Services\Engage\EngageSettings;
 use App\Services\Engage\SlaService;
 use App\Support\Postcode;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -94,7 +96,7 @@ class AreaRulesTest extends TestCase
         $this->assertTrue($both->events()->where('type', 'sla_started')->where('message', 'like', '%area M%')->exists());
 
         $far = $this->lead(['postcode' => 'EH1 1AA', 'email' => 'far@example.test', 'phone' => '+44 20 7946 0009']);
-        $this->assertSame(app(\App\Services\Engage\EngageSettings::class)->slaMinutes($far->tier), app(SlaService::class)->minutesFor($far));
+        $this->assertSame(app(EngageSettings::class)->slaMinutes($far->tier), app(SlaService::class)->minutesFor($far));
     }
 
     public function test_settings_and_owner_forms_validate_areas_under_the_field(): void
@@ -115,7 +117,7 @@ class AreaRulesTest extends TestCase
             ->assertSessionHasErrors(['postcode' => 'Use letters, numbers, spaces and hyphens only, for example M14 5RT.']);
 
         $this->actingAs($admin)->post('/owners', ['name' => 'Mia Clarke', 'email' => 'mia@acme.example', 'capacity_per_day' => 10, 'areas' => 'm, sk4 ,WA14'])->assertRedirect();
-        $this->assertSame('M, SK4, WA14', \App\Models\Owner::where('email', 'mia@acme.example')->value('areas'));
+        $this->assertSame('M, SK4, WA14', Owner::where('email', 'mia@acme.example')->value('areas'));
         $this->actingAs($admin)->post('/owners', ['name' => 'Bad Area', 'email' => 'bad@acme.example', 'capacity_per_day' => 10, 'areas' => 'M; DROP'])->assertSessionHasErrors('areas');
     }
 }

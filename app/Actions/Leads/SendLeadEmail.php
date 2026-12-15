@@ -7,9 +7,12 @@ use App\Mail\LeadEmail;
 use App\Models\Lead;
 use App\Models\Message;
 use App\Models\User;
+use App\Services\Engage\HandoverDetector;
 use App\Services\Engage\SlaService;
+use App\Services\Integrations\WorkspaceMail;
 use App\Support\CurrentWorkspace;
 use App\Support\Say;
+use Illuminate\Support\Facades\RateLimiter;
 
 /**
  * A person writes an email to a lead from the lead page. What the record says is exactly what happened:
@@ -34,7 +37,7 @@ class SendLeadEmail
 
     public static function delivers(): bool
     {
-        return \App\Services\Integrations\WorkspaceMail::delivers();
+        return WorkspaceMail::delivers();
     }
 
     public function handle(Lead $lead, string $subject, string $body, User $actor): Message
@@ -48,16 +51,16 @@ class SendLeadEmail
         if (self::delivers()) {
             // A workspace in its first day is held to a small number, so a throw-away sign-up cannot be used to send bulk mail.
             $limit = $this->workspace->get()?->created_at?->gt(now()->subDay()) ? self::NEW_WORKSPACE_LIMIT : self::DAILY_LIMIT;
-            if (\Illuminate\Support\Facades\RateLimiter::tooManyAttempts($limitKey, $limit)) {
+            if (RateLimiter::tooManyAttempts($limitKey, $limit)) {
                 throw RuleViolation::because(($limit === self::NEW_WORKSPACE_LIMIT ? __('This workspace reached its limit of :limit emails a day (new workspaces start with a lower limit). Try again tomorrow.', ['limit' => $limit]) : __('This workspace reached its limit of :limit emails a day. Try again tomorrow.', ['limit' => $limit])));
             }
-            \Illuminate\Support\Facades\RateLimiter::hit($limitKey, 86400);
+            RateLimiter::hit($limitKey, 86400);
         }
 
         $status = self::delivers() ? 'sent' : 'recorded';
         $error = null;
         try {
-            \App\Services\Integrations\WorkspaceMail::to($lead->email)->send(new LeadEmail($subject, $body, $actor->name, $actor->email, $this->workspace->require()->name));
+            WorkspaceMail::to($lead->email)->send(new LeadEmail($subject, $body, $actor->name, $actor->email, $this->workspace->require()->name));
         } catch (\Throwable $e) {
             report($e);
             $status = 'failed';
@@ -76,7 +79,7 @@ class SendLeadEmail
         } else {
             $lead->record('email_sent', Say::t(':name emailed :email: :subject', ['name' => $actor->name, 'email' => (string) $lead->email, 'subject' => $subject]), ['message' => $message->id]);
             $this->sla->markContacted($lead->refresh(), $actor->name, 'email', 'sent an email');
-            \App\Services\Engage\HandoverDetector::clear($lead->refresh(), $actor->name);
+            HandoverDetector::clear($lead->refresh(), $actor->name);
         }
 
         return $message;

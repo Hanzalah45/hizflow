@@ -3,6 +3,9 @@
 namespace App\Services\Messaging;
 
 use App\Models\Setting;
+use App\Services\Billing\Entitlements;
+use App\Support\CurrentWorkspace;
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
@@ -68,7 +71,7 @@ class WhatsAppConnection
     /** Whether the workspace's plan includes WhatsApp alerts to the team. */
     public static function planAllows(): bool
     {
-        return app(\App\Services\Billing\Entitlements::class)->allows('whatsapp_alerts');
+        return app(Entitlements::class)->allows('whatsapp_alerts');
     }
 
     /** True when alerts to team members can really be sent: the plan includes them, the number is connected and an approved alert template is named. */
@@ -84,7 +87,7 @@ class WhatsAppConnection
         try {
             Cache::lock('whatsapp-claim:'.sha1($phoneNumberId), 10)->block(5, function () use ($phoneNumberId, $token, $template, $language) {
                 $taken = Setting::withoutGlobalScope('workspace')->where('key', 'whatsapp.phone_number_id')->where('value', $phoneNumberId)
-                    ->where('workspace_id', '!=', app(\App\Support\CurrentWorkspace::class)->require()->id)->exists();
+                    ->where('workspace_id', '!=', app(CurrentWorkspace::class)->require()->id)->exists();
                 if ($taken) {
                     throw new \DomainException('That WhatsApp phone number is already connected to another workspace.');
                 }
@@ -95,7 +98,7 @@ class WhatsAppConnection
                 Setting::put('whatsapp.template', $template);
                 Setting::put('whatsapp.template_language', $language);
             });
-        } catch (\Illuminate\Contracts\Cache\LockTimeoutException) {
+        } catch (LockTimeoutException) {
             throw new \DomainException('Another change to this WhatsApp number is in progress. Try again in a moment.');
         }
     }

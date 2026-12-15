@@ -43,6 +43,7 @@ class BookingSettingsController extends Controller
             $row = $data['hours'][$d] ?? [];
             if (empty($row['on'])) {
                 $hours[$d] = null;
+
                 continue;
             }
             $open = (string) ($row['open'] ?? '');

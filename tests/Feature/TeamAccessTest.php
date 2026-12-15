@@ -7,6 +7,7 @@ use App\Models\Invitation;
 use App\Models\Lead;
 use App\Models\User;
 use App\Models\Workspace;
+use App\Models\WorkspaceUser;
 use App\Notifications\WorkspaceInvitation;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
@@ -26,7 +27,7 @@ class TeamAccessTest extends TestCase
         $this->owner = User::factory()->owner()->create(['email' => 'owner@acme.example']);
     }
 
-    private function membershipOf(User $user): ?\App\Models\WorkspaceUser
+    private function membershipOf(User $user): ?WorkspaceUser
     {
         return $this->workspace->membershipOf($user);
     }

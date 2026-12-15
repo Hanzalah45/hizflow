@@ -10,6 +10,7 @@ use App\Models\WebhookDelivery;
 use App\Services\Leads\SourceHealth;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Str;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
 
@@ -33,7 +34,7 @@ class ConnectionWatchTest extends TestCase
     private function leadsAt(int $n, $at): void
     {
         for ($i = 0; $i < $n; $i++) {
-            Lead::create(['uuid' => (string) \Illuminate\Support\Str::uuid(), 'lead_source_id' => $this->src->id, 'first_name' => 'L'.$i, 'email' => uniqid().'@example.test', 'status' => 'routed', 'received_at' => $at, 'score' => 10, 'tier' => 'cold']);
+            Lead::create(['uuid' => (string) Str::uuid(), 'lead_source_id' => $this->src->id, 'first_name' => 'L'.$i, 'email' => uniqid().'@example.test', 'status' => 'routed', 'received_at' => $at, 'score' => 10, 'tier' => 'cold']);
         }
     }
 

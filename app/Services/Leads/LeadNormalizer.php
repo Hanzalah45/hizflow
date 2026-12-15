@@ -2,6 +2,10 @@
 
 namespace App\Services\Leads;
 
+use App\Support\CallingCodes;
+use App\Support\Countries;
+use App\Support\CurrentWorkspace;
+use App\Support\Postcode;
 use Illuminate\Support\Str;
 
 /**
@@ -56,12 +60,12 @@ class LeadNormalizer
     private function postcode(array $in): ?string
     {
         foreach (['postcode', 'post_code', 'postal_code', 'postalcode', 'zip', 'zipcode', 'zip_code'] as $key) {
-            if ($p = \App\Support\Postcode::normalise($in[$key] ?? null)) {
+            if ($p = Postcode::normalise($in[$key] ?? null)) {
                 return $p;
             }
         }
 
-        return \App\Support\Postcode::fromText(is_string($in['message'] ?? null) ? $in['message'] : null);
+        return Postcode::fromText(is_string($in['message'] ?? null) ? $in['message'] : null);
     }
 
     /** Lower-cases, strips +tags and (for Gmail) dots so one person is one key. */
@@ -94,7 +98,7 @@ class LeadNormalizer
             $number = substr($digits, 2);
         } else {
             // A number typed without a country code is read in the lead's own country, else the workspace's country (set at sign-up), else the platform default.
-            $code = \App\Support\CallingCodes::for($country ?? app(\App\Support\CurrentWorkspace::class)->get()?->country ?? config('hizflow.default_country'));
+            $code = CallingCodes::for($country ?? app(CurrentWorkspace::class)->get()?->country ?? config('hizflow.default_country'));
             if ($code === null) {
                 return null;                                   // national number with an unknown country: do not guess
             }
@@ -147,7 +151,7 @@ class LeadNormalizer
 
         $key = strtolower($value);
 
-        return self::COUNTRY_NAMES[$key] ?? (array_search($key, array_map('strtolower', \App\Support\Countries::all()), true) ?: null);
+        return self::COUNTRY_NAMES[$key] ?? (array_search($key, array_map('strtolower', Countries::all()), true) ?: null);
     }
 
     private function text(mixed $value, int $max): ?string

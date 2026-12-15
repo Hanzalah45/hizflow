@@ -5,11 +5,11 @@ namespace Tests\Feature;
 use App\Models\CallIntent;
 use App\Models\CallRecord;
 use App\Models\Lead;
+use App\Models\Setting;
 use App\Models\User;
 use App\Services\Calls\ZoomConnection;
 use App\Services\Calls\ZoomWebhookVerifier;
 use App\Support\CallSettings;
-use App\Models\Setting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Tests\Support\SetsUpHizFlow;
@@ -21,9 +21,11 @@ class ZoomDialerTest extends TestCase
     use RefreshDatabase, SetsUpHizFlow;
 
     private const PHONE = '+14155550142';
+
     private const SECRET = 'zoom-secret-token-abc123XYZ';
 
     private Lead $lead;
+
     private int $n = 0;
 
     protected function setUp(): void
@@ -53,7 +55,7 @@ class ZoomDialerTest extends TestCase
             'caller' => ['phone_number' => '+442071234567', 'extension_number' => '1001'], 'callee' => ['phone_number' => $to]]]]);
         $ts = (string) time();
         $this->call('POST', "/api/v1/zoom/webhook/{$key}", [], [], [], ['CONTENT_TYPE' => 'application/json', 'HTTP_ACCEPT' => 'application/json', 'HTTP_X_ZM_REQUEST_TIMESTAMP' => $ts,
-            'HTTP_X_ZM_SIGNATURE' => (new ZoomWebhookVerifier())->sign(self::SECRET, $ts, $raw)], $raw)->assertOk();
+            'HTTP_X_ZM_SIGNATURE' => (new ZoomWebhookVerifier)->sign(self::SECRET, $ts, $raw)], $raw)->assertOk();
     }
 
     public function test_the_dialer_is_off_by_default_and_the_page_loads_nothing_from_zoom(): void
@@ -74,7 +76,7 @@ class ZoomDialerTest extends TestCase
         $this->assertStringContainsString("frame-ancestors 'none'", $csp, 'HizFlow itself still cannot be framed');
         $this->assertStringNotContainsString('unsafe-eval', $csp);
         $this->assertMatchesRegularExpression('/<script nonce="[A-Za-z0-9_-]+">\s*\(\(\) => \{\s*const ORIGIN/', $page->getContent(), 'the dialer script carries the page nonce');
-        $this->assertStringContainsString("e.origin !== ORIGIN || e.source !== frame.contentWindow", $page->getContent(), 'only Zoom\'s own frame may send messages');
+        $this->assertStringContainsString('e.origin !== ORIGIN || e.source !== frame.contentWindow', $page->getContent(), 'only Zoom\'s own frame may send messages');
     }
 
     public function test_it_is_not_offered_to_a_viewer_when_zoom_is_not_connected_or_on_the_sign_in_page(): void

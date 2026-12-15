@@ -2,11 +2,18 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToWorkspace;
+use App\Services\Privacy\ConsentLedger;
+use App\Support\RecordVisibility;
+use App\Support\Say;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Lead extends Model
 {
-    use \App\Models\Concerns\BelongsToWorkspace;
+    use BelongsToWorkspace;
 
     protected $guarded = [];
 
@@ -37,9 +44,9 @@ class Lead extends Model
 
     /** What people should see as the lead's temperature: the person's choice if there is one, otherwise the calculated tier. */
     /** Only the leads the signed-in person may read (everything for owners, admins, managers and viewers). See RecordVisibility. */
-    public function scopeVisible(\Illuminate\Database\Eloquent\Builder $query): \Illuminate\Database\Eloquent\Builder
+    public function scopeVisible(Builder $query): Builder
     {
-        return app(\App\Support\RecordVisibility::class)->apply($query);
+        return app(RecordVisibility::class)->apply($query);
     }
 
     /** A lead that a person may not read answers 404, exactly like a lead that does not exist. */
@@ -47,7 +54,8 @@ class Lead extends Model
     {
         return $this->newQuery()->visible()->where($field ?? $this->getRouteKeyName(), $value)->first();
     }
-    public function followUps(): \Illuminate\Database\Eloquent\Relations\HasMany
+
+    public function followUps(): HasMany
     {
         return $this->hasMany(FollowUp::class);
     }
@@ -58,12 +66,19 @@ class Lead extends Model
     }
 
     public const STATUS_RECEIVED = 'received';
+
     public const STATUS_HELD = 'held';             // no consent: stored, never sent anywhere
+
     public const STATUS_DUPLICATE = 'duplicate';
+
     public const STATUS_SPAM = 'spam';
+
     public const STATUS_ROUTED = 'routed';         // owner chosen, CRM sync pending
+
     public const STATUS_SYNCED = 'synced';
+
     public const STATUS_RETRYING = 'retrying';     // a sync failed, next attempt scheduled
+
     public const STATUS_DEAD = 'dead';             // retries exhausted or permanent CRM error: needs a person
 
     public const STATUSES = [
@@ -74,10 +89,10 @@ class Lead extends Model
     protected static function booted(): void
     {
         // Proof of consent: a lead that arrives with a yes or no, or whose answer changes, is written to the consent log.
-        static::created(fn (self $lead) => app(\App\Services\Privacy\ConsentLedger::class)->fromLead($lead));
+        static::created(fn (self $lead) => app(ConsentLedger::class)->fromLead($lead));
         static::updated(function (self $lead) {
             if ($lead->wasChanged('consent')) {
-                app(\App\Services\Privacy\ConsentLedger::class)->fromLead($lead, 'edited');
+                app(ConsentLedger::class)->fromLead($lead, 'edited');
             }
         });
     }
@@ -131,12 +146,12 @@ class Lead extends Model
     }
 
     /** Other people on the same job (tenant, landlord, contractor). */
-    public function parties(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function parties(): HasMany
     {
         return $this->hasMany(LeadParty::class)->orderBy('id');
     }
 
-    public function tags(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    public function tags(): BelongsToMany
     {
         return $this->belongsToMany(Tag::class, 'lead_tag')->orderBy('tags.name');
     }
@@ -159,9 +174,9 @@ class Lead extends Model
     }
 
     /** $message is plain English text, or a Say that is stored as English and shown in each reader's language (see LeadEvent::text()). */
-    public function record(string $type, string|\App\Support\Say $message, array $meta = []): LeadEvent
+    public function record(string $type, string|Say $message, array $meta = []): LeadEvent
     {
-        if ($message instanceof \App\Support\Say) {
+        if ($message instanceof Say) {
             $meta['say'] = $message->toArray();
         }
 

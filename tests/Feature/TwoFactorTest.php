@@ -38,7 +38,7 @@ class TwoFactorTest extends TestCase
         return [$secret, $codes];
     }
 
-    private function password(string $email = null)
+    private function password(?string $email = null)
     {
         return $this->post('/login', ['email' => $email ?? $this->user->email, 'password' => 'a-long-password-1']);
     }
