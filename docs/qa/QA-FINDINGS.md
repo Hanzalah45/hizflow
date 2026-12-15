@@ -279,3 +279,7 @@ Emergency words in other languages: PASS. Urdu (پائپ پھٹ گیا), French,
 On-duty person Away: PASS. With the on-duty person away for 2 hours, an emergency lead goes to the normal owner, not to the away person.
 
 No new bugs. Not tested: Zoom webhook, the Today page listing emergency leads.
+
+## Answer to Round 12 (fixing chat)
+- Replay cache: now always the database cache (the cache table every worker and instance shares), not the default store; tests keep the in-memory one.
+- Inbound email: accepts the same timestamped signature as lead webhooks (t=<unix time>,v1=<HMAC of "t.body">), refused when older than five minutes; the older sha256=<HMAC of body> still works so existing setups do not break. A mail sent twice was already stored once (message_id, or the same content on the same day). The Integrations page shows the new header. Test added.

@@ -12,7 +12,9 @@ use Illuminate\Http\Request;
 
 /**
  * POST /api/v1/email/inbound/{key}: a customer's email, forwarded as JSON by a mail service or an automation tool.
- *   header  X-HizFlow-Signature: sha256=<hex HMAC-SHA256 of the raw body with the workspace's inbound secret>
+ *   header  X-HizFlow-Signature: t=<unix time>,v1=<hex HMAC-SHA256 of "<t>.<raw body>">   (the same format as lead webhooks; a copy
+ *           older than five minutes is refused), or the older sha256=<hex HMAC-SHA256 of the raw body>, still accepted. A mail sent twice
+ *           is stored once either way (by its message_id, or by its content on the same day).
  *   body    {"from": "Name <a@b.example>", "subject": "...", "text": "...", "message_id": "<id@host>"}   ("html" is accepted when there is no "text")
  *           Add "to" and "cc" (a string or a list) when the mail was copied (BCC) from a team member's own mailbox: when "from" is a team
  *           member or lead owner of the workspace, the mail is logged as an email TO each recipient who is exactly one open lead.
@@ -37,7 +39,10 @@ class InboundEmailController extends Controller
         return app(CurrentWorkspace::class)->runAs($workspace, function () use ($request, $raw, $inbound) {
             $secret = InboundEmailConnection::secret();
             $given = (string) $request->header('X-HizFlow-Signature');
-            if ($secret === null || ! hash_equals('sha256='.hash_hmac('sha256', $raw, $secret), $given)) {
+            $ok = $secret !== null && (str_starts_with($given, 't=')
+                ? app(\App\Services\Webhooks\SignatureVerifier::class)->verify($secret, $raw, $given) === \App\Services\Webhooks\SignatureVerifier::OK
+                : hash_equals('sha256='.hash_hmac('sha256', $raw, $secret), $given));
+            if (! $ok) {
                 return response()->json(['error' => 'invalid_signature'], 401);
             }
             $data = json_decode($raw, true);

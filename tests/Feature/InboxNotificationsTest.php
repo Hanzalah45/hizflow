@@ -88,6 +88,17 @@ class InboxNotificationsTest extends TestCase
         $this->assertSame(0, Message::count() + UnmatchedMessage::count());
     }
 
+    public function test_the_timestamped_signature_works_and_an_old_one_is_refused(): void
+    {
+        $this->lead('Tom', 'Becker', 'tom@example.test');
+        $raw = json_encode($this->mail(['from' => 'tom@example.test', 'message_id' => '<ts-1@example.test>']));
+        $signer = app(\App\Services\Webhooks\SignatureVerifier::class);
+        $send = fn (string $sig) => $this->call('POST', "/api/v1/email/inbound/{$this->key}", [], [], [], ['HTTP_X_HIZFLOW_SIGNATURE' => $sig, 'HTTP_ACCEPT' => 'application/json', 'CONTENT_TYPE' => 'application/json'], $raw);
+
+        $send($signer->sign(self::SECRET, $raw, time() - 600))->assertStatus(401);
+        $send($signer->sign(self::SECRET, $raw))->assertOk();
+    }
+
     public function test_another_workspace_s_key_and_secret_cannot_post_into_this_one(): void
     {
         $other = $this->makeWorkspace('Other customer');

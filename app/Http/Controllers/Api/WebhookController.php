@@ -129,7 +129,9 @@ class WebhookController extends Controller
         // with the first lead, not stored again, even without an external id. The signature covers the time and the body, so two real
         // submissions always differ.
         $replayKey = 'webhook-replay:'.$src->id.':'.hash('sha256', (string) $request->header('X-HizFlow-Signature'));
-        if (! $externalId && ($seen = \Illuminate\Support\Facades\Cache::get($replayKey)) && ($existing = Lead::where('uuid', $seen)->first())) {
+        // Kept in the database cache, which every web worker and every instance shares (tests use the in-memory one).
+        $replays = \Illuminate\Support\Facades\Cache::store(config('cache.default') === 'array' ? 'array' : 'database');
+        if (! $externalId && ($seen = $replays->get($replayKey)) && ($existing = Lead::where('uuid', $seen)->first())) {
             $log('duplicate_delivery', 200, $src, $existing);
 
             return response()->json($this->present($existing, true), 200);
@@ -148,7 +150,7 @@ class WebhookController extends Controller
             $lead = $crm->sync($lead);
         }
 
-        \Illuminate\Support\Facades\Cache::put($replayKey, $lead->uuid, now()->addMinutes(10));
+        $replays->put($replayKey, $lead->uuid, now()->addMinutes(10));
         $log('accepted', 201, $src, $lead);
 
         return response()->json($this->present($lead, false), 201);
