@@ -668,3 +668,12 @@ Test data left on the live site by Ishtiaq: 6 leads and their deals, one follow-
 - 46: "job" alone no longer marks a job seeker; it needs "looking for a job", "apply for", "vacancy", "CV attached", "are you hiring" and similar.
 - 49: a shared web domain only joins a company when the names agree; another name on the same domain becomes its own company.
 - 48: sample names kept as they are (UK teams have these names); the owner can change this later.
+
+## Round 19 part 13: screenshot from Areeb (live, phone, lead history, 15 Dec 21:22 PKT)
+
+Areeb (workspace Pioneer Technologies) planned a chase and two WhatsApp follow-ups on a lead. Both work: the history shows "planned a chase: 1 whatsapp message reminder", "scheduled a whatsapp message for 16 Dec 2026, 09:00. Note: Chase 1 of 1. It stops by itself if they reply." and "scheduled a whatsapp message for 20 Dec 2026, 11:00. Note: Follow up scheduled".
+
+50. **Low: a lead can be "moved" to the owner it already has.** The history reads "Moved from Sample: Mia Clarke to Sample: Mia Clarke by Areeb Malik.." The lead stayed with the sample owner, and the reassign was saved and logged as if something changed. `ReassignLead` has no check for the same owner. If the new owner is the same, save nothing, write no history line and say "This lead already belongs to X."
+51. **Low: double full stop and a wrong word in that line.** `HumanEvent.php` line 33 rewrites "Reassigned from X to Y by Areeb Malik." to "Moved from $1 to $2." and the lazy match puts "by Areeb Malik." into the new owner's name, so the line ends with ".." and reads as if the person is part of the name. Match "to (.+?) by (.+?)\.$" and write "Moved from X to Y by Areeb Malik."
+52. **Info: a chase for one day reads "(16 Dec to 16 Dec)".** Show a single date when both are the same.
+53. **Info: same as 40 again.** Areeb's lead still belongs to a sample owner (Mia Clarke) and the follow-ups were planned for it. Reminders for it go to the practice address. This is the fourth workspace where it shows (Waleed, Simran, Ishtiaq, Areeb).
