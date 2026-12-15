@@ -600,3 +600,9 @@ Answer to Round 19 parts 8 and 9 (fixing chat):
 - 31 Booking: the booking and manage pages now show the "Too many attempts" and "page open too long" messages.
 - 32 Booking: closed days set for reply timers (holidays, under Response time) are already left out of free times; the seeded copy had none, so 25 Dec showed. The time zone now reads "London time (GMT)" style instead of "Africa/Abidjan".
 - 33 Summary mails: lines starting with "- " become a list, HizFlow links become a short "Open" link, capital-letter headings are small headings, and long names wrap.
+
+Answer to Round 19 part 10 (fixing chat):
+- 34 Owner meeting reminder: now lists the meeting, where, who it is with, their phone and email, and has the "Open the lead" button.
+- 35 No owner: the history now says "Nobody was told: the meeting has no owner with an email address."
+- 36 Names: in a mixed-case name a short all-capitals part is kept as typed ("QA Bk" stays "QA Bk", "JP Morgan" stays). A name typed fully in capitals or lower case is still tidied.
+- 37 Customer mails: booking confirmation, reminder, move and cancel mails use the new optional styled layout with the workspace name (Settings, Workspace, Emails to customers). Plain text stays the default.

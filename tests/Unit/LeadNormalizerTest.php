@@ -21,6 +21,7 @@ class LeadNormalizerTest extends TestCase
         $this->assertSame(['Anna', 'McDonald'], [$b['first_name'], $b['last_name']]);
 
         $this->assertSame('Ethan', $this->n(['full_name' => 'ethan x'])['first_name']);
+        $this->assertSame(['QA', 'Bk'], array_values(array_intersect_key($this->n(['name' => 'QA Bk']), array_flip(['first_name', 'last_name']))));
     }
 
     public function test_email_is_lowercased_and_validated(): void

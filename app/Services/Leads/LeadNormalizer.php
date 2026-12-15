@@ -130,7 +130,14 @@ class LeadNormalizer
             $last = $parts[1] ?? null;
         }
 
-        return [$first ? $this->titleCase($first) : null, $last ? $this->titleCase($last) : null];
+        // A name typed in capitals or in lower case is tidied ("JOHN SMITH", "john smith"), but in a mixed-case name a short all-capitals part
+        // is kept as typed, because it is usually initials ("QA Bk", "JP Morgan").
+        $whole = trim(($first ?? '').' '.($last ?? ''));
+        $shout = $whole !== '' && ($whole === mb_strtoupper($whole) || $whole === mb_strtolower($whole));
+
+        $fix = fn (string $part) => ($shout || mb_strlen($part) > 3) ? $this->titleCase($part) : $part;   // short capitals in a mixed name are initials
+
+        return [$first ? $fix($first) : null, $last ? $fix($last) : null];
     }
 
     private function titleCase(string $name): string

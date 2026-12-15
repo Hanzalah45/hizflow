@@ -22,10 +22,21 @@ class MeetingReminders
         $count = 0;
         Meeting::with(['lead', 'owner'])->where('status', 'scheduled')->whereNull('reminded_at')->where('starts_at', '>', now())->where('starts_at', '<=', now()->addMinutes(self::leadMinutes()))->limit(200)->get()->each(function (Meeting $m) use (&$count) {
             $m->update(['reminded_at' => now()]);
-            $m->lead->record('meeting_reminder', Say::t('":title" starts at :time.', ['title' => $m->title, 'time' => $this->time->show($m->starts_at, 'H:i')])->and(Say::t('The owner was told (recorded in the outbox).')));
-            if ($m->owner?->email) {
-                OutboxMessage::create(['lead_id' => $m->lead_id, 'channel' => 'email', 'recipient' => $m->owner->email, 'subject' => "Meeting soon: {$m->lead->fullName()}",
-                    'body' => "\"{$m->title}\" starts at ".$this->time->show($m->starts_at).'.'.($m->location ? " Where: {$m->location}" : '')]);
+            $told = (bool) $m->owner?->email;
+            $m->lead->record('meeting_reminder', Say::t('":title" starts at :time.', ['title' => $m->title, 'time' => $this->time->show($m->starts_at, 'H:i')])
+                ->and($told ? Say::t('The owner was told (recorded in the outbox).') : Say::t('Nobody was told: the meeting has no owner with an email address.')));
+            if ($told) {
+                $lead = $m->lead;
+                $lines = array_filter([
+                    "\"{$m->title}\" starts at ".$this->time->show($m->starts_at).'.',
+                    $m->location ? "Where: {$m->location}" : null,
+                    '',
+                    'With: '.$lead->fullName(),
+                    $lead->phone ? 'Phone: '.$lead->phone : null,
+                    $lead->email ? 'Email: '.$lead->email : null,
+                    'Open: '.route('leads.focus', $lead->uuid),
+                ], fn ($l) => $l !== null);
+                OutboxMessage::create(['lead_id' => $m->lead_id, 'channel' => 'email', 'recipient' => $m->owner->email, 'subject' => "Meeting soon: {$lead->fullName()}", 'body' => implode("\n", $lines)]);
             }
             $count++;
         });
