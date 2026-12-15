@@ -26,4 +26,7 @@ fi
 # CRM retries every minute, and the daily reset at 03:00, both need the scheduler.
 php artisan schedule:work --no-interaction >/dev/null 2>&1 &
 
-exec php artisan serve --host=0.0.0.0 --port="$PORT" --no-reload
+# PHP's built-in server with several workers, so one slow request does not hold up the rest, and a router that sends the
+# hashed build files with a long cache header (see docker/router.php).
+export PHP_CLI_SERVER_WORKERS="${PHP_CLI_SERVER_WORKERS:-3}"
+exec php -d variables_order=EGPCS -S 0.0.0.0:"$PORT" -t public docker/router.php

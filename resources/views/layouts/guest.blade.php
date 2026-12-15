@@ -44,12 +44,12 @@
 </main>
 @if (session('status'))
     {{-- A success message is a small dialog, not a strip on the form. Focus goes to the button; Escape or the backdrop closes it. --}}
-    <div x-data="{ open: true }" x-show="open" x-cloak x-init="$nextTick(() => $refs.ok?.focus())" @keydown.escape.window="open = false" class="fixed inset-0 z-50 grid place-items-center bg-black/45 px-5">
-        <div role="dialog" aria-modal="true" aria-labelledby="done-title" @click.outside="open = false" class="w-full max-w-sm rounded-2xl border border-line bg-surface p-6 shadow-pop">
+    <div x-data="flash" x-show="shown" data-ms="0" @keydown.escape.window="hide" @click.self="hide" class="fixed inset-0 z-50 grid place-items-center bg-black/45 px-5">
+        <div role="dialog" aria-modal="true" aria-labelledby="done-title" class="w-full max-w-sm rounded-2xl border border-line bg-surface p-6 shadow-pop">
             <span class="grid size-10 place-items-center rounded-full bg-ok-soft text-ok" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
             <h2 id="done-title" class="mt-4 text-[17px] font-semibold" role="status">{{ __('Done') }}</h2>
             <p class="mt-1.5 text-[14px] leading-6 text-ink-2">{{ session('status') }}</p>
-            <button type="button" x-ref="ok" @click="open = false" class="mt-5 h-10 w-full rounded-xl bg-accent text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover">{{ __('OK') }}</button>
+            <button type="button" x-ref="ok" @click="hide" class="mt-5 h-10 w-full rounded-xl bg-accent text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover">{{ __('OK') }}</button>
         </div>
     </div>
 @endif
