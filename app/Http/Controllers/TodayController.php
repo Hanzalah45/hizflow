@@ -91,6 +91,10 @@ class TodayController extends Controller
                 $abbr = $now->format('T');
                 $city = str_replace('_', ' ', Str::afterLast($zone, '/'));
 
+                if (in_array($abbr, ['UTC', 'GMT'], true) && $now->format('P') === '+00:00') {
+                    return $abbr;
+                }
+
                 return preg_match('/^[A-Z]{2,5}$/', $abbr) ? $abbr.' (UTC'.$now->format('P').')' : $city.', UTC'.$now->format('P');
             })(),
             'waitingTotal' => $waitingTotal,

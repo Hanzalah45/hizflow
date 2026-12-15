@@ -13,6 +13,7 @@ use App\Support\CurrentWorkspace;
 use App\Support\HumanEvent;
 use App\Support\ReservedAddress;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
 
 /** QA round 19 part 11: no mail to practice addresses, the alert email card, and the time zone that follows the country. */
@@ -95,5 +96,17 @@ class QaRound19Part11Test extends TestCase
     public function test_history_line_for_a_move_reads_once_with_one_full_stop(): void
     {
         $this->assertSame('Moved from Sample: Mia Clarke to Areeb Malik by Areeb Malik.', HumanEvent::text('Reassigned from Sample: Mia Clarke to Areeb Malik by Areeb Malik.'));
+    }
+
+    public function test_after_verifying_the_email_a_person_without_a_workspace_goes_to_create_one(): void
+    {
+        $user = User::factory()->unverified()->create();
+        $url = URL::temporarySignedRoute('verification.verify', now()->addHour(), ['id' => $user->id, 'hash' => sha1($user->email)]);
+        $this->actingAs($user)->get($url)->assertRedirect(route('onboarding.create'));
+    }
+
+    public function test_a_one_reminder_chase_shows_one_date(): void
+    {
+        $this->assertStringContainsString('(:on)', json_decode(file_get_contents(base_path('lang/_source.json')), true)[':name planned a chase: 1 :kind reminder (:on).']);
     }
 }
