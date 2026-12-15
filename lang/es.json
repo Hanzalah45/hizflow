@@ -3665,10 +3665,8 @@
  "Area deadlines": "Plazos por zona",
  "A shorter deadline for enquiries from some postcode areas, for example where you have a van nearby. The postcode comes from the form, or from a UK postcode written in the message. Who takes each area is set on each owner.": "Un plazo más corto para las consultas de algunas zonas postales, por ejemplo donde tienes una furgoneta cerca. El código postal viene del formulario o de un código postal británico escrito en el mensaje. Quién atiende cada zona se configura en cada responsable.",
  "Rules": "Reglas",
- "One rule per line: postcode areas, then = and the minutes. “M” covers every Manchester postcode, “SK4” one district. The shortest deadline that applies wins.": "Una regla por línea: zonas postales, luego = y los minutos. «M» cubre todos los códigos postales de Manchester, «SK4» un distrito. Gana el plazo más corto que se aplique.",
  "Use postcode areas or districts separated by commas, for example M, SK4, WA14.": "Usa zonas o distritos postales separados por comas, por ejemplo M, SK4, WA14.",
  "Postcode areas": "Zonas postales",
- "Optional. Enquiries with a postcode in these areas go to this person first; enquiries from other areas do not. “M” covers every Manchester postcode, “SK4” one district. Leave empty to take any area.": "Opcional. Las consultas con un código postal de estas zonas van primero a esta persona; las de otras zonas no. «M» cubre todos los códigos postales de Manchester, «SK4» un distrito. Déjalo vacío para atender cualquier zona.",
  "Postcode": "Código postal",
  "A lead owner is a person new leads are given to. HizFlow checks the postcode area, then the country, then the customer type, then who has the fewest leads today.": "Un responsable es una persona a la que se asignan las consultas nuevas. HizFlow mira la zona postal, luego el país, luego el tipo de cliente y luego quién tiene menos consultas hoy.",
  "Areas": "Zonas",
@@ -3679,5 +3677,8 @@
  "Reply due in :time": "Respuesta en :time",
  "Missed deadline": "Plazo incumplido",
  "Emergencies:": "Emergencias:",
- "a message with an emergency word gets the emergency deadline around the clock and goes to the on-duty person first. A miss moves it on the same way, with the shorter of the two windows.": "un mensaje con una palabra de emergencia recibe el plazo de emergencia a cualquier hora y va primero a la persona de guardia. Si se incumple, pasa al siguiente igual, con la más corta de las dos ventanas."
+ "a message with an emergency word gets the emergency deadline around the clock and goes to the on-duty person first. A miss moves it on the same way, with the shorter of the two windows.": "un mensaje con una palabra de emergencia recibe el plazo de emergencia a cualquier hora y va primero a la persona de guardia. Si se incumple, pasa al siguiente igual, con la más corta de las dos ventanas.",
+ "One rule per line: postcode areas, then = and the minutes. Letters alone cover the whole area (“M” is every postcode starting M, but not MK); “SK4” is one district. Each area in one rule only. The shortest deadline that applies wins.": "Una regla por línea: zonas postales, luego = y los minutos. Solo letras cubren toda la zona («M» es cada código que empieza por M, pero no MK); «SK4» es un distrito. Cada zona en una sola regla. Gana el plazo más corto que se aplique.",
+ "Optional. Enquiries with a postcode in these areas go to this person first; enquiries from other areas do not. Letters alone cover the whole area (“M” is every postcode starting M, but not MK); “SK4” is one district. Leave empty to take any area.": "Opcional. Las consultas con un código postal de estas zonas van primero a esta persona; las de otras zonas no. Solo letras cubren toda la zona («M» es cada código que empieza por M, pero no MK); «SK4» es un distrito. Déjalo vacío para atender cualquier zona.",
+ "Optional. Used for area rules.": "Opcional. Se usa para las reglas por zona."
 }

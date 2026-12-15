@@ -3665,10 +3665,8 @@
  "Area deadlines": "علاقے کے لحاظ سے آخری حد",
  "A shorter deadline for enquiries from some postcode areas, for example where you have a van nearby. The postcode comes from the form, or from a UK postcode written in the message. Who takes each area is set on each owner.": "کچھ پوسٹ کوڈ علاقوں کی انکوائریوں کے لیے کم وقت، مثلاً جہاں آپ کی گاڑی قریب ہو۔ پوسٹ کوڈ فارم سے آتا ہے، یا پیغام میں لکھے برطانوی پوسٹ کوڈ سے۔ کون سا علاقہ کون لے گا یہ ہر ذمہ دار پر طے ہوتا ہے۔",
  "Rules": "اصول",
- "One rule per line: postcode areas, then = and the minutes. “M” covers every Manchester postcode, “SK4” one district. The shortest deadline that applies wins.": "ہر لائن میں ایک اصول: پوسٹ کوڈ علاقے، پھر = اور منٹ۔ “M” مانچسٹر کے ہر پوسٹ کوڈ کو، “SK4” ایک ڈسٹرکٹ کو کور کرتا ہے۔ جو سب سے کم وقت لاگو ہو وہی مانا جاتا ہے۔",
  "Use postcode areas or districts separated by commas, for example M, SK4, WA14.": "پوسٹ کوڈ علاقے یا ڈسٹرکٹ کوما سے الگ لکھیں، مثلاً M, SK4, WA14۔",
  "Postcode areas": "پوسٹ کوڈ علاقے",
- "Optional. Enquiries with a postcode in these areas go to this person first; enquiries from other areas do not. “M” covers every Manchester postcode, “SK4” one district. Leave empty to take any area.": "اختیاری۔ ان علاقوں کے پوسٹ کوڈ والی انکوائریاں پہلے اس شخص کو جاتی ہیں؛ دوسرے علاقوں کی نہیں۔ “M” مانچسٹر کے ہر پوسٹ کوڈ کو، “SK4” ایک ڈسٹرکٹ کو کور کرتا ہے۔ ہر علاقہ لینے کے لیے خالی چھوڑ دیں۔",
  "Postcode": "پوسٹ کوڈ",
  "A lead owner is a person new leads are given to. HizFlow checks the postcode area, then the country, then the customer type, then who has the fewest leads today.": "لیڈ کا ذمہ دار وہ شخص ہے جسے نئی لیڈز دی جاتی ہیں۔ HizFlow پہلے پوسٹ کوڈ علاقہ، پھر ملک، پھر گاہک کی قسم، پھر یہ دیکھتا ہے کہ آج کس کے پاس سب سے کم لیڈز ہیں۔",
  "Areas": "علاقے",
@@ -3679,5 +3677,8 @@
  "Reply due in :time": "جواب :time میں",
  "Missed deadline": "آخری حد گزر گئی",
  "Emergencies:": "ایمرجنسی:",
- "a message with an emergency word gets the emergency deadline around the clock and goes to the on-duty person first. A miss moves it on the same way, with the shorter of the two windows.": "ایمرجنسی لفظ والے پیغام کو دن رات ایمرجنسی کی آخری حد ملتی ہے اور یہ پہلے ڈیوٹی والے شخص کو جاتا ہے۔ وقت گزرنے پر یہ اسی طرح آگے جاتا ہے، دونوں میں سے کم وقت کے ساتھ۔"
+ "a message with an emergency word gets the emergency deadline around the clock and goes to the on-duty person first. A miss moves it on the same way, with the shorter of the two windows.": "ایمرجنسی لفظ والے پیغام کو دن رات ایمرجنسی کی آخری حد ملتی ہے اور یہ پہلے ڈیوٹی والے شخص کو جاتا ہے۔ وقت گزرنے پر یہ اسی طرح آگے جاتا ہے، دونوں میں سے کم وقت کے ساتھ۔",
+ "One rule per line: postcode areas, then = and the minutes. Letters alone cover the whole area (“M” is every postcode starting M, but not MK); “SK4” is one district. Each area in one rule only. The shortest deadline that applies wins.": "ہر لائن میں ایک اصول: پوسٹ کوڈ علاقے، پھر = اور منٹ۔ صرف حروف پورے علاقے کو کور کرتے ہیں (“M” ہر وہ پوسٹ کوڈ جو M سے شروع ہو، مگر MK نہیں)؛ “SK4” ایک ڈسٹرکٹ ہے۔ ہر علاقہ صرف ایک اصول میں۔ جو سب سے کم وقت لاگو ہو وہی مانا جاتا ہے۔",
+ "Optional. Enquiries with a postcode in these areas go to this person first; enquiries from other areas do not. Letters alone cover the whole area (“M” is every postcode starting M, but not MK); “SK4” is one district. Leave empty to take any area.": "اختیاری۔ ان علاقوں کے پوسٹ کوڈ والی انکوائریاں پہلے اس شخص کو جاتی ہیں؛ دوسرے علاقوں کی نہیں۔ صرف حروف پورے علاقے کو کور کرتے ہیں (“M” ہر وہ پوسٹ کوڈ جو M سے شروع ہو، مگر MK نہیں)؛ “SK4” ایک ڈسٹرکٹ ہے۔ ہر علاقہ لینے کے لیے خالی چھوڑ دیں۔",
+ "Optional. Used for area rules.": "اختیاری۔ علاقے کے اصولوں کے لیے استعمال ہوتا ہے۔"
 }

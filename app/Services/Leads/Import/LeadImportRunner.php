@@ -169,6 +169,10 @@ class LeadImportRunner
             return false;
         }
         $map = ['company' => 'company', 'job_title' => 'job_title', 'country' => 'country', 'message' => 'message'];
+        if (isset($payload['postcode']) && blank($lead->postcode) && ($pc = \App\Support\Postcode::normalise($payload['postcode']))) {
+            $payload['postcode'] = $pc;
+            $map['postcode'] = 'postcode';
+        }
         $changes = [];
         foreach ($map as $payloadKey => $column) {
             if (isset($payload[$payloadKey]) && blank($lead->{$column})) {

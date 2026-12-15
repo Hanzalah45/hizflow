@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\Validator;
  */
 class FormController extends Controller
 {
-    private const FIELDS = ['name', 'first_name', 'last_name', 'email', 'phone', 'company', 'message', 'country', 'job_title', 'consent'];
+    private const FIELDS = ['name', 'first_name', 'last_name', 'email', 'phone', 'company', 'message', 'country', 'job_title', 'consent', 'postcode', 'post_code', 'postal_code', 'zip', 'zipcode', 'zip_code'];
 
     public function preflight(Request $request, string $slug): Response
     {

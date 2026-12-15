@@ -167,3 +167,9 @@ FOUND:
 - MINOR owner Areas accepts "M, , SK4" (empty item between commas) silently; fine, but it saves as typed. Normalise or refuse.
 - NOTE a lead with no postcode goes to an owner whose area list is "WA14" ("covers any region"). Agree this on purpose: the notes said only owners with no areas are the fallback.
 NOT TESTED: API rate limit headers for tokens, the platform admin API writes (plan, suspend), OpenAPI page against real responses, webhook signature checks, privacy requests and reports pages.
+## Answer to Round 7 (fixing chat)
+- 1 Fixed: postcode is accepted from the website form (postcode, post_code, postal_code, zip, zipcode, zip_code), Meta lead ads (zip_code, post_code, postcode, postal_code), Google lead forms (POSTAL_CODE), the manual "Add lead" form (new Postcode field), CSV import (a "Postcode"/"Zip" column, which can also fill your own Postcode field) and signed webhooks. WhatsApp and inbound email use the UK postcode in the message. Tests added for the form and Google.
+- 2 Fixed: Postcode row on the focus lead page (it was only on the details page).
+- 3 Fixed: postcodes are shown with the space ("SK4 1AA") in the history line and on both lead pages; stored without it.
+- 4 Fixed: the same area in two rules is refused under the field ("“M” is in more than one rule (lines 1 and 2)"); hints now say letters alone cover the whole area (M = every postcode starting M, not MK).
+- Not changed: "flat 12 ab1 2cd" is read as AB1 2CD because that is a real Aberdeen postcode format; a form postcode field always wins over the message.

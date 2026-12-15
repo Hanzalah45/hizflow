@@ -32,7 +32,7 @@ class CreateManualLead
 
         $payload = array_filter([
             'name' => $data['name'], 'email' => $data['email'] ?? null, 'phone' => $data['phone'] ?? null, 'country' => $data['country'] ?? null,
-            'company' => $data['company'] ?? null, 'job_title' => $data['job_title'] ?? null, 'message' => $data['message'] ?? null,
+            'company' => $data['company'] ?? null, 'job_title' => $data['job_title'] ?? null, 'postcode' => $data['postcode'] ?? null, 'message' => $data['message'] ?? null,
             // Ticked means consent is on record. Unticked means nothing is recorded (not a refusal), so the lead is still worked.
             'consent' => ! empty($data['consent']) ? true : null,
         ], fn ($v) => $v !== null && $v !== '');

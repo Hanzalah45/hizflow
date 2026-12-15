@@ -14,7 +14,7 @@ class LeadImport extends Model
 
     public const TARGETS = [
         'name' => 'Full name', 'first_name' => 'First name', 'last_name' => 'Last name', 'email' => 'Email', 'phone' => 'Phone', 'country' => 'Country',
-        'company' => 'Company', 'job_title' => 'Job title', 'message' => 'Notes or message', 'temperature' => 'Hot, Warm or Cold',
+        'company' => 'Company', 'job_title' => 'Job title', 'postcode' => 'Postcode', 'message' => 'Notes or message', 'temperature' => 'Hot, Warm or Cold',
         'owner_email' => 'Owner email', 'consent' => 'Agreed to be contacted',
     ];
 

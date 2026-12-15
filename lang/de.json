@@ -3665,10 +3665,8 @@
  "Area deadlines": "Fristen nach Gebiet",
  "A shorter deadline for enquiries from some postcode areas, for example where you have a van nearby. The postcode comes from the form, or from a UK postcode written in the message. Who takes each area is set on each owner.": "Eine kürzere Frist für Anfragen aus bestimmten Postleitzahlgebieten, zum Beispiel wo ein Wagen in der Nähe ist. Die Postleitzahl kommt aus dem Formular oder aus einer britischen Postleitzahl in der Nachricht. Wer welches Gebiet übernimmt, wird bei jeder zuständigen Person festgelegt.",
  "Rules": "Regeln",
- "One rule per line: postcode areas, then = and the minutes. “M” covers every Manchester postcode, “SK4” one district. The shortest deadline that applies wins.": "Eine Regel pro Zeile: Postleitzahlgebiete, dann = und die Minuten. „M“ deckt jede Postleitzahl in Manchester ab, „SK4“ einen Bezirk. Die kürzeste passende Frist gilt.",
  "Use postcode areas or districts separated by commas, for example M, SK4, WA14.": "Verwenden Sie Postleitzahlgebiete oder Bezirke, durch Kommas getrennt, zum Beispiel M, SK4, WA14.",
  "Postcode areas": "Postleitzahlgebiete",
- "Optional. Enquiries with a postcode in these areas go to this person first; enquiries from other areas do not. “M” covers every Manchester postcode, “SK4” one district. Leave empty to take any area.": "Optional. Anfragen mit einer Postleitzahl in diesen Gebieten gehen zuerst an diese Person, Anfragen aus anderen Gebieten nicht. „M“ deckt jede Postleitzahl in Manchester ab, „SK4“ einen Bezirk. Leer lassen, um jedes Gebiet zu übernehmen.",
  "Postcode": "Postleitzahl",
  "A lead owner is a person new leads are given to. HizFlow checks the postcode area, then the country, then the customer type, then who has the fewest leads today.": "Eine zuständige Person bekommt neue Leads. HizFlow prüft das Postleitzahlgebiet, dann das Land, dann den Kundentyp, dann wer heute die wenigsten Leads hat.",
  "Areas": "Gebiete",
@@ -3679,5 +3677,8 @@
  "Reply due in :time": "Antwort fällig in :time",
  "Missed deadline": "Frist verpasst",
  "Emergencies:": "Notfälle:",
- "a message with an emergency word gets the emergency deadline around the clock and goes to the on-duty person first. A miss moves it on the same way, with the shorter of the two windows.": "Eine Nachricht mit einem Notfall-Wort bekommt die Notfall-Frist rund um die Uhr und geht zuerst an die Person im Bereitschaftsdienst. Bei einer verpassten Frist geht es genauso weiter, mit dem kürzeren der beiden Zeitfenster."
+ "a message with an emergency word gets the emergency deadline around the clock and goes to the on-duty person first. A miss moves it on the same way, with the shorter of the two windows.": "Eine Nachricht mit einem Notfall-Wort bekommt die Notfall-Frist rund um die Uhr und geht zuerst an die Person im Bereitschaftsdienst. Bei einer verpassten Frist geht es genauso weiter, mit dem kürzeren der beiden Zeitfenster.",
+ "One rule per line: postcode areas, then = and the minutes. Letters alone cover the whole area (“M” is every postcode starting M, but not MK); “SK4” is one district. Each area in one rule only. The shortest deadline that applies wins.": "Eine Regel pro Zeile: Postleitzahlgebiete, dann = und die Minuten. Nur Buchstaben decken das ganze Gebiet ab („M“ ist jede Postleitzahl mit M, aber nicht MK); „SK4“ ist ein Bezirk. Jedes Gebiet nur in einer Regel. Die kürzeste passende Frist gilt.",
+ "Optional. Enquiries with a postcode in these areas go to this person first; enquiries from other areas do not. Letters alone cover the whole area (“M” is every postcode starting M, but not MK); “SK4” is one district. Leave empty to take any area.": "Optional. Anfragen mit einer Postleitzahl in diesen Gebieten gehen zuerst an diese Person, Anfragen aus anderen Gebieten nicht. Nur Buchstaben decken das ganze Gebiet ab („M“ ist jede Postleitzahl mit M, aber nicht MK); „SK4“ ist ein Bezirk. Leer lassen, um jedes Gebiet zu übernehmen.",
+ "Optional. Used for area rules.": "Optional. Wird für Gebietsregeln genutzt."
 }

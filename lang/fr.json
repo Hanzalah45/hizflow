@@ -3665,10 +3665,8 @@
  "Area deadlines": "Délais par zone",
  "A shorter deadline for enquiries from some postcode areas, for example where you have a van nearby. The postcode comes from the form, or from a UK postcode written in the message. Who takes each area is set on each owner.": "Un délai plus court pour les demandes de certaines zones postales, par exemple là où vous avez une camionnette à proximité. Le code postal vient du formulaire, ou d’un code postal britannique écrit dans le message. Qui prend chaque zone se règle sur chaque responsable.",
  "Rules": "Règles",
- "One rule per line: postcode areas, then = and the minutes. “M” covers every Manchester postcode, “SK4” one district. The shortest deadline that applies wins.": "Une règle par ligne : les zones postales, puis = et les minutes. « M » couvre tous les codes postaux de Manchester, « SK4 » un district. Le délai le plus court qui s’applique l’emporte.",
  "Use postcode areas or districts separated by commas, for example M, SK4, WA14.": "Indiquez des zones ou districts postaux séparés par des virgules, par exemple M, SK4, WA14.",
  "Postcode areas": "Zones postales",
- "Optional. Enquiries with a postcode in these areas go to this person first; enquiries from other areas do not. “M” covers every Manchester postcode, “SK4” one district. Leave empty to take any area.": "Facultatif. Les demandes avec un code postal dans ces zones vont d’abord à cette personne ; celles des autres zones non. « M » couvre tous les codes postaux de Manchester, « SK4 » un district. Laissez vide pour prendre toutes les zones.",
  "Postcode": "Code postal",
  "A lead owner is a person new leads are given to. HizFlow checks the postcode area, then the country, then the customer type, then who has the fewest leads today.": "Un responsable est une personne à qui les nouvelles demandes sont confiées. HizFlow vérifie la zone postale, puis le pays, puis le type de client, puis qui a le moins de demandes aujourd’hui.",
  "Areas": "Zones",
@@ -3679,5 +3677,8 @@
  "Reply due in :time": "Réponse attendue dans :time",
  "Missed deadline": "Délai dépassé",
  "Emergencies:": "Urgences :",
- "a message with an emergency word gets the emergency deadline around the clock and goes to the on-duty person first. A miss moves it on the same way, with the shorter of the two windows.": "un message avec un mot d’urgence reçoit le délai d’urgence jour et nuit et va d’abord à la personne de permanence. Un dépassement le fait avancer de la même façon, avec la plus courte des deux fenêtres."
+ "a message with an emergency word gets the emergency deadline around the clock and goes to the on-duty person first. A miss moves it on the same way, with the shorter of the two windows.": "un message avec un mot d’urgence reçoit le délai d’urgence jour et nuit et va d’abord à la personne de permanence. Un dépassement le fait avancer de la même façon, avec la plus courte des deux fenêtres.",
+ "One rule per line: postcode areas, then = and the minutes. Letters alone cover the whole area (“M” is every postcode starting M, but not MK); “SK4” is one district. Each area in one rule only. The shortest deadline that applies wins.": "Une règle par ligne : les zones postales, puis = et les minutes. Des lettres seules couvrent toute la zone (« M » couvre chaque code postal commençant par M, mais pas MK) ; « SK4 » est un district. Chaque zone dans une seule règle. Le délai le plus court qui s’applique l’emporte.",
+ "Optional. Enquiries with a postcode in these areas go to this person first; enquiries from other areas do not. Letters alone cover the whole area (“M” is every postcode starting M, but not MK); “SK4” is one district. Leave empty to take any area.": "Facultatif. Les demandes avec un code postal dans ces zones vont d’abord à cette personne ; celles des autres zones non. Des lettres seules couvrent toute la zone (« M » couvre chaque code postal commençant par M, mais pas MK) ; « SK4 » est un district. Laissez vide pour prendre toutes les zones.",
+ "Optional. Used for area rules.": "Facultatif. Utilisé pour les règles par zone."
 }

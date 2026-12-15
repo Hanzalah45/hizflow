@@ -23,6 +23,14 @@ final class Postcode
         return strlen($p) >= 2 && strlen($p) <= 10 ? $p : null;
     }
 
+    /** For people: a full UK postcode gets its space back ("SK41AA" reads "SK4 1AA"); anything else is shown as stored. */
+    public static function display(?string $postcode): string
+    {
+        $p = (string) $postcode;
+
+        return preg_match(self::UK, $p, $m) ? $m[1].$m[2].' '.$m[3] : $p;
+    }
+
     /** A full UK postcode written in a message ("... at M14 5RT, can you come today?"), or null. */
     public static function fromText(?string $text): ?string
     {

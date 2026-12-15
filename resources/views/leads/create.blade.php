@@ -9,6 +9,7 @@
     <x-ui.f-input name="email" label="{{ __('Email') }}" type="email" maxlength="190" hint="{{ __('Give an email or a phone number: at least one of the two.') }}"/>
     <x-ui.f-input name="phone" label="{{ __('Phone (with country code)') }}" type="tel" inputmode="tel" maxlength="40" placeholder="+971 4 555 0188"/>
     <x-ui.f-input name="job_title" label="{{ __('Job title') }}" maxlength="190"/>
+    <x-ui.f-input name="postcode" label="{{ __('Postcode') }}" maxlength="12" autocomplete="postal-code" hint="{{ __('Optional. Used for area rules.') }}"/>
     <x-ui.f-select name="country" label="{{ __('Country') }}"><option value="">{{ __('Not set') }}</option>@foreach ($countries as $code => $label)<option value="{{ $code }}" @selected(old('country') === $code)>{{ $label }}</option>@endforeach</x-ui.f-select>
     <x-ui.f-area name="message" label="{{ __('Notes') }}" rows="3" maxlength="4000" hint="{{ __('What they asked for, up to 4,000 characters. HizFlow reads it to judge how ready they are to buy.') }}"/>
     @if (app(\App\Support\RecordVisibility::class)->canReassign())<x-ui.f-select name="owner_id" label="{{ __('Owner') }}"><option value="">{{ __('Choose by the routing rules') }}</option>@foreach ($owners as $o)<option value="{{ $o->id }}" @selected((string) old('owner_id') === (string) $o->id)>{{ $o->name }}</option>@endforeach</x-ui.f-select>@endif

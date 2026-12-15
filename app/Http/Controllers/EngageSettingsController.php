@@ -72,6 +72,7 @@ class EngageSettingsController extends Controller
         }
         // Area deadlines: one rule per line, "M, SK4 = 10". Areas are postcode areas or districts (letters and digits, up to 8), minutes 1 to 10,080.
         $areaRules = [];
+        $seenAreas = [];
         foreach (preg_split('/\R/u', (string) $request->input('area_deadlines', '')) as $n => $line) {
             if (trim($line) === '') {
                 continue;
@@ -91,6 +92,12 @@ class EngageSettingsController extends Controller
             if ($areas === [] || $minutes < 1 || $minutes > 10080) {
                 $extra['area_deadlines'] ??= 'Line '.($n + 1).' needs at least one area and 1 to 10,080 minutes.';
                 continue;
+            }
+            foreach ($areas as $a) {
+                if (isset($seenAreas[$a])) {
+                    $extra['area_deadlines'] ??= "“{$a}” is in more than one rule (lines {$seenAreas[$a]} and ".($n + 1).'). Keep each area in one rule.';
+                }
+                $seenAreas[$a] ??= $n + 1;
             }
             $areaRules[] = implode(', ', $areas).' = '.$minutes;
         }

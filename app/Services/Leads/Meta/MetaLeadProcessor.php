@@ -13,6 +13,7 @@ class MetaLeadProcessor
     private const FIELDS = [
         'full_name' => 'name', 'first_name' => 'first_name', 'last_name' => 'last_name', 'email' => 'email', 'phone_number' => 'phone',
         'work_email' => 'email', 'work_phone_number' => 'phone', 'company_name' => 'company', 'job_title' => 'job_title', 'country' => 'country',
+        'zip_code' => 'postcode', 'post_code' => 'postcode', 'postcode' => 'postcode', 'postal_code' => 'postcode',
     ];
 
     public function __construct(private readonly MetaGraph $graph, private readonly ChannelIntake $intake) {}

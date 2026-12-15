@@ -53,6 +53,12 @@ class GoogleAdsLeadTest extends TestCase
         $this->assertNotNull($this->src->fresh()->last_used_at);
     }
 
+    public function test_the_google_postal_code_is_kept(): void
+    {
+        $this->google(['user_column_data' => [['column_id' => 'FULL_NAME', 'string_value' => 'Ryan Moore'], ['column_id' => 'EMAIL', 'string_value' => 'ryan@example.test'], ['column_id' => 'POSTAL_CODE', 'string_value' => 'SK4 1AA']]])->assertOk();
+        $this->assertSame('SK41AA', Lead::firstOrFail()->postcode);
+    }
+
     public function test_the_same_google_lead_is_never_stored_twice(): void
     {
         $this->google()->assertOk();

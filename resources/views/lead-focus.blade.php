@@ -240,7 +240,7 @@
 
             <h2 class="mt-8 text-[13px] font-semibold text-ink">{{ __('About') }}</h2>
             <dl class="mt-4 grid gap-4 text-[13.5px]">
-                @foreach ([['phone', 'Phone', $lead->phone, true], ['mail', 'Email', $lead->email, false], ['building', 'Company', $lead->company, false], ['pin', 'Country', $lead->country ? \App\Support\Countries::all()[strtoupper($lead->country)] ?? $lead->country : null, false], ['clock', 'Received', app(\App\Support\WorkspaceTime::class)->show($lead->received_at, 'j M Y, H:i'), false], ['user', 'Owner', $lead->owner?->name, false]] as [$icon, $label, $value, $mono])
+                @foreach ([['phone', 'Phone', $lead->phone, true], ['mail', 'Email', $lead->email, false], ['building', 'Company', $lead->company, false], ['pin', 'Country', $lead->country ? \App\Support\Countries::all()[strtoupper($lead->country)] ?? $lead->country : null, false], ['pin', 'Postcode', $lead->postcode ? \App\Support\Postcode::display($lead->postcode) : null, true], ['clock', 'Received', app(\App\Support\WorkspaceTime::class)->show($lead->received_at, 'j M Y, H:i'), false], ['user', 'Owner', $lead->owner?->name, false]] as [$icon, $label, $value, $mono])
                     <div class="flex items-start gap-3">
                         <svg viewBox="0 0 24 24" class="mt-0.5 size-4 shrink-0 text-ink-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $ic[$icon] }}"/></svg>
                         <div class="min-w-0 flex-1">

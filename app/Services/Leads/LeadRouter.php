@@ -85,11 +85,11 @@ class LeadRouter
                 $owner = $byArea->sort(fn (Owner $a, Owner $b) => [$load[$a->id] ?? 0, $a->id] <=> [$load[$b->id] ?? 0, $b->id])->first();
                 $area = collect($owner->areaList())->first(fn ($a) => \App\Support\Postcode::inArea($lead->postcode, $a));
 
-                return ['owner' => $owner, 'reason' => "{$owner->name}: covers area {$area} (postcode {$lead->postcode}), {$this->loadNote($load[$owner->id] ?? 0)}."];
+                return ['owner' => $owner, 'reason' => "{$owner->name}: covers area {$area} (postcode ".\App\Support\Postcode::display($lead->postcode)."), {$this->loadNote($load[$owner->id] ?? 0)}."];
             }
             $pool = $pool->filter(fn (Owner $o) => $o->areaList() === []);
             if ($pool->isEmpty()) {
-                return ['owner' => null, 'reason' => "No owner covers postcode {$lead->postcode}."];
+                return ['owner' => null, 'reason' => "No owner covers postcode ".\App\Support\Postcode::display($lead->postcode).'.'];
             }
         }
 

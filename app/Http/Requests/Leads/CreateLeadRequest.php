@@ -27,6 +27,7 @@ class CreateLeadRequest extends FormRequest
             'country' => ['nullable', Rule::in(array_keys(\App\Support\Countries::all()))],
             'company' => ['nullable', 'string', 'max:190'],
             'job_title' => ['nullable', 'string', 'max:190'],
+            'postcode' => ['nullable', 'string', 'max:12', 'regex:/^[A-Za-z0-9 -]{2,12}$/'],
             'message' => ['nullable', 'string', 'max:4000'],
             'consent' => ['nullable', 'boolean'],
             'owner_id' => ['nullable', Rule::exists('owners', 'id')->where('workspace_id', app(\App\Support\CurrentWorkspace::class)->id())->where('active', true)],

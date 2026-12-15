@@ -54,6 +54,14 @@ class WebsiteFormTest extends TestCase
         $this->assertSame('form_accepted', WebhookDelivery::latest('id')->first()->outcome);
     }
 
+    public function test_a_form_postcode_is_kept_for_area_rules(): void
+    {
+        foreach (['postcode', 'zip', 'postal_code'] as $i => $key) {
+            $this->formJson($this->visitor([$key => 'm14 5rt', 'email' => "pc{$i}@example.test", 'phone' => '+44 20 7946 010'.$i]))->assertCreated();
+            $this->assertSame('M145RT', Lead::latest('id')->first()->postcode, $key);
+        }
+    }
+
     public function test_a_plain_browser_form_post_is_sent_to_the_thank_you_page(): void
     {
         $r = $this->formPost($this->visitor());

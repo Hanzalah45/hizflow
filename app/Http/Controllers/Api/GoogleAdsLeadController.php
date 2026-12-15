@@ -21,7 +21,7 @@ class GoogleAdsLeadController extends Controller
     /** Google's column ids and where they go. Anything else becomes a line in the message so no answer is lost. */
     private const COLUMNS = [
         'FULL_NAME' => 'name', 'FIRST_NAME' => 'first_name', 'LAST_NAME' => 'last_name', 'EMAIL' => 'email', 'PHONE_NUMBER' => 'phone',
-        'COMPANY_NAME' => 'company', 'JOB_TITLE' => 'job_title', 'COUNTRY' => 'country',
+        'COMPANY_NAME' => 'company', 'JOB_TITLE' => 'job_title', 'COUNTRY' => 'country', 'POSTAL_CODE' => 'postcode',
     ];
 
     public function __invoke(Request $request, string $slug, ChannelIntake $intake): JsonResponse

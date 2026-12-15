@@ -37,6 +37,7 @@ class LeadImportAnalyzer
         'country' => ['country', 'country code'],
         'company' => ['company', 'company name', 'organisation', 'organization', 'business', 'account'],
         'job_title' => ['job title', 'title', 'position', 'role', 'designation'],
+        'postcode' => ['postcode', 'post code', 'postal code', 'zip', 'zip code', 'zipcode'],
         'message' => ['message', 'notes', 'note', 'comments', 'enquiry', 'inquiry', 'requirement', 'requirements'],
         'temperature' => ['temperature', 'hot warm cold', 'priority', 'rating'],
         'owner_email' => ['owner', 'owner email', 'assigned to', 'agent', 'agent email'],
@@ -68,7 +69,7 @@ class LeadImportAnalyzer
         foreach ($this->customFields() as $field) {
             $wanted = trim(preg_replace('/[^a-z0-9]+/', ' ', strtolower($field->name)));
             foreach ($headers as $header) {
-                if (! isset($mapping['custom_'.$field->id]) && $wanted !== '' && trim(preg_replace('/[^a-z0-9]+/', ' ', strtolower($header))) === $wanted && ! in_array($header, $mapping, true)) {
+                if (! isset($mapping['custom_'.$field->id]) && $wanted !== '' && trim(preg_replace('/[^a-z0-9]+/', ' ', strtolower($header))) === $wanted && ! in_array($header, array_diff_key($mapping, ['postcode' => true]), true)) {   // a postcode column may also fill your own Postcode field
                     $mapping['custom_'.$field->id] = $header;
                 }
             }
@@ -171,7 +172,7 @@ class LeadImportAnalyzer
 
         $payload = array_filter([
             'name' => $name, 'email' => $data['email'] ?? null, 'phone' => $data['phone'] ?? null, 'country' => $data['country'] ?? null,
-            'company' => $data['company'] ?? null, 'job_title' => $data['job_title'] ?? null, 'message' => $data['message'] ?? null, 'consent' => $consent,
+            'company' => $data['company'] ?? null, 'job_title' => $data['job_title'] ?? null, 'postcode' => $data['postcode'] ?? null, 'message' => $data['message'] ?? null, 'consent' => $consent,
         ], fn ($v) => $v !== null && $v !== '');
 
         return ['payload' => $payload, 'custom' => $custom['values'], 'issues' => $issues, 'email' => $n['email_normalized'], 'phone' => $n['phone_e164'], 'temperature' => $temperature, 'owner' => $owner];

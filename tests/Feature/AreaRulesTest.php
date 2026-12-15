@@ -59,7 +59,8 @@ class AreaRulesTest extends TestCase
         $a = $this->lead(['postcode' => 'm14 5rt']);
         $this->assertSame('M145RT', $a->postcode);
         $this->assertSame($manchester->id, $a->owner_id);
-        $this->assertTrue($a->events()->where('message', 'like', '%covers area M%')->exists());
+        $this->assertTrue($a->events()->where('message', 'like', '%covers area M (postcode M14 5RT)%')->exists());
+        $this->actingAs(User::factory()->admin()->create())->get('/leads/'.$a->uuid)->assertOk()->assertSee('M14 5RT');
 
         $b = $this->lead(['message' => 'Boiler service please, we are at SK4 1AA', 'email' => 'b@example.test', 'phone' => '+44 20 7946 0002']);
         $this->assertSame('SK41AA', $b->postcode);
@@ -98,6 +99,8 @@ class AreaRulesTest extends TestCase
         $this->actingAs($admin)->put('/response-sla', $form + ['area_deadlines' => 'M = fast'])->assertSessionHasErrors('area_deadlines');
         $this->actingAs($admin)->put('/response-sla', $form + ['area_deadlines' => 'M = 0'])->assertSessionHasErrors('area_deadlines');
         $this->actingAs($admin)->put('/response-sla', $form + ['area_deadlines' => 'M<b> = 5'])->assertSessionHasErrors('area_deadlines');
+
+        $this->actingAs($admin)->put('/response-sla', $form + ['area_deadlines' => "M = 5\nSK4, M = 9"])->assertSessionHasErrors('area_deadlines');
 
         $this->actingAs($admin)->post('/owners', ['name' => 'Mia Clarke', 'email' => 'mia@acme.example', 'capacity_per_day' => 10, 'areas' => 'm, sk4 ,WA14'])->assertRedirect();
         $this->assertSame('M, SK4, WA14', \App\Models\Owner::where('email', 'mia@acme.example')->value('areas'));
