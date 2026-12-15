@@ -46,6 +46,9 @@ class AreaRulesTest extends TestCase
         $this->assertTrue(Postcode::inArea('10115', '101'));
         $this->assertSame('M145RT', Postcode::fromText('Leak at flat 2, m14 5rt, today please'));
         $this->assertNull(Postcode::fromText('Call me on 07700 900123'));
+        $this->assertNull(Postcode::normalise('ZIP BAD <b>'), 'not cleaned into a postcode');
+        $this->assertNull(Postcode::normalise('London'));
+        $this->assertTrue(Postcode::inArea('SK4 1AA', 'SK'));
     }
 
     public function test_the_owner_who_covers_the_area_gets_the_enquiry_and_others_tied_to_areas_do_not(): void
@@ -107,6 +110,9 @@ class AreaRulesTest extends TestCase
         $this->actingAs($admin)->put('/response-sla', $form + ['area_deadlines' => 'M<b> = 5'])->assertSessionHasErrors('area_deadlines');
 
         $this->actingAs($admin)->put('/response-sla', $form + ['area_deadlines' => "M = 5\nSK4, M = 9"])->assertSessionHasErrors('area_deadlines');
+
+        $this->actingAs($admin)->post('/leads', ['name' => 'Pat Post', 'email' => 'pat@example.test', 'postcode' => 'M1 <b>'])
+            ->assertSessionHasErrors(['postcode' => 'Use letters, numbers, spaces and hyphens only, for example M14 5RT.']);
 
         $this->actingAs($admin)->post('/owners', ['name' => 'Mia Clarke', 'email' => 'mia@acme.example', 'capacity_per_day' => 10, 'areas' => 'm, sk4 ,WA14'])->assertRedirect();
         $this->assertSame('M, SK4, WA14', \App\Models\Owner::where('email', 'mia@acme.example')->value('areas'));

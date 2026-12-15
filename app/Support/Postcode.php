@@ -18,7 +18,13 @@ final class Postcode
         if (! is_string($value) && ! is_int($value)) {
             return null;
         }
-        $p = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', (string) $value));
+        $raw = trim((string) $value);
+        // Only letters, digits, spaces and hyphens, and at least one digit (every postcode has one): anything else is not a postcode and is
+        // dropped, never "cleaned" into one ("ZIP BAD <b>" is not kept as ZIPBADB).
+        if (! preg_match('/^[A-Za-z0-9 -]+$/', $raw) || ! preg_match('/\d/', $raw)) {
+            return null;
+        }
+        $p = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $raw));
 
         return strlen($p) >= 2 && strlen($p) <= 10 ? $p : null;
     }
@@ -45,7 +51,8 @@ final class Postcode
     public static function inArea(?string $postcode, string $area): bool
     {
         $p = self::normalise($postcode);
-        $a = self::normalise($area) ?? (preg_match('/^[A-Za-z]$/', trim($area)) ? strtoupper(trim($area)) : null);
+        $a = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $area));   // an area may be letters only ("SK"), so it is not read as a postcode
+        $a = $a === '' || strlen($a) > 10 ? null : $a;
         if ($p === null || $a === null) {
             return false;
         }

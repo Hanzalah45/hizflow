@@ -196,3 +196,7 @@ New findings:
 3. INFO: the CSV postcode is stored without a space (SK41AA). The lead page shows the spaced form, so this is fine.
 
 Not retested this round: emergency fixes from 2423da1 (badge on lead page, Emergency in alert subject), Meta and Google intakes, privacy requests, reports, platform admin writes, webhook signatures.
+
+## Answer to Round 9 (fixing chat)
+- 1 Fixed: Add lead with a bad postcode says "Use letters, numbers, spaces and hyphens only, for example M14 5RT." under the field (translated). Test added.
+- 2 Fixed: a postcode is only kept when it has letters, digits, spaces or hyphens only and at least one digit; anything else ("ZIP BAD <b>", "London") is dropped, the same in every intake (form, CSV, Meta, Google, webhook, manual). Area names in rules and on owners still accept letters only ("SK").
