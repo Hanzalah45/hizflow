@@ -44,3 +44,8 @@ Repo: routewise-lead-automation, branch main. 6 local commits NOT pushed (25c777
 - MEDIUM Hashed files under /build/assets (site-*.css, site-*.js) come with NO Cache-Control header and Cloudflare says cf-cache-status DYNAMIC, so browsers and Cloudflare do not cache them. Add `Cache-Control: public, max-age=31536000, immutable` for /build/assets/* (public/.htaccess or the Render/Cloudflare rule).
 - MINOR Every public page answers `Cache-Control: no-cache, private` and sets XSRF-TOKEN and hizflow-session cookies on first visit, so Cloudflare cannot cache marketing pages. Consider no session cookie on static marketing pages.
 - Numbers (from a cloud machine, so only a guide): TTFB about 0.5 s, HTML 18-25 KB, FCP about 1.0 s on mobile for the home page, full load about 1.5 s. Fine.
+
+## Tablet 820 app check (13:25, light and dark, 26 screens)
+- 0 console errors, no page overflow. Deals board scrolls sideways by design.
+- MEDIUM /billing at 820 wide: the plans table scrolls sideways and the "Choose" buttons (the main action) are off screen with no hint that it scrolls. Show Choose under each plan name, or stack the plans as cards below 1024px.
+- MINOR /billing alignment: "Usage" rows start 12px left of the other headings and text (x=253 vs x=265). Same left edge everywhere.
