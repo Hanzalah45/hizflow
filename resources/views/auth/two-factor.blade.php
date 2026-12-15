@@ -8,7 +8,6 @@
         @csrf
         <x-ui.field name="code" label="{{ __('Code') }}" autocomplete="one-time-code" inputmode="text" autocapitalize="none" spellcheck="false" maxlength="40" :autofocus="true" hint="{{ __('6 digits from your app, or a recovery code such as abcd-123456.') }}"/>
         <x-ui.button>{{ __('Continue') }}</x-ui.button>
-        <p class="text-[12.5px] text-ink-3"><span class="text-err">*</span> {{ __('Required') }}</p>
     </form>
     <p class="mt-6 text-[13.5px]"><a href="{{ route('login') }}" class="font-medium text-accent hover:underline">{{ __('Back to sign in') }}</a></p>
 @endsection

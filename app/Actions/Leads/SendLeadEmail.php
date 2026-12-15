@@ -11,6 +11,7 @@ use App\Services\Engage\HandoverDetector;
 use App\Services\Engage\SlaService;
 use App\Services\Integrations\WorkspaceMail;
 use App\Support\CurrentWorkspace;
+use App\Support\ReservedAddress;
 use App\Support\Say;
 use Illuminate\Support\Facades\RateLimiter;
 
@@ -57,10 +58,13 @@ class SendLeadEmail
             RateLimiter::hit($limitKey, 86400);
         }
 
-        $status = self::delivers() ? 'sent' : 'recorded';
+        $practice = ReservedAddress::is($lead->email);   // a practice address: recorded, never sent
+        $status = self::delivers() && ! $practice ? 'sent' : 'recorded';
         $error = null;
         try {
-            WorkspaceMail::to($lead->email)->send(new LeadEmail($subject, $body, $actor->name, $actor->email, $this->workspace->require()->name));
+            if (! $practice) {
+                WorkspaceMail::to($lead->email)->send(new LeadEmail($subject, $body, $actor->name, $actor->email, $this->workspace->require()->name));
+            }
         } catch (\Throwable $e) {
             report($e);
             $status = 'failed';

@@ -3847,5 +3847,7 @@
  "Your Google account has no confirmed email address, so it cannot be used here.": "Votre compte Google n’a pas d’adresse e-mail confirmée, il ne peut donc pas être utilisé ici.",
  "No account uses this Google address. Ask your admin for an invitation.": "Aucun compte n’utilise cette adresse Google. Demandez une invitation à votre admin.",
  "Show password": "Afficher le mot de passe",
- "Hide password": "Masquer le mot de passe"
+ "Hide password": "Masquer le mot de passe",
+ "A follow-up is a next step with a date. Open a lead and use “Add follow-up”. Calls and meetings you log are history; they do not appear here.": "Un suivi est une prochaine étape datée. Ouvrez un lead et utilisez « Add follow-up ». Les appels et rendez-vous enregistrés sont de l’historique et n’apparaissent pas ici.",
+ "Your open deals have no amount yet, so the value cards are empty. Open a deal and add an amount and an expected close date to see value and the forecast here.": "Vos affaires ouvertes n’ont pas encore de montant, les cartes de valeur sont donc vides. Ouvrez une affaire et ajoutez un montant et une date de clôture prévue pour voir la valeur et la prévision."
 }

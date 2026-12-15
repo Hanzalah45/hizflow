@@ -3847,5 +3847,7 @@
  "Your Google account has no confirmed email address, so it cannot be used here.": "आपके Google खाते में पुष्ट ईमेल नहीं है, इसलिए यहाँ इस्तेमाल नहीं हो सकता।",
  "No account uses this Google address. Ask your admin for an invitation.": "कोई खाता यह Google पता इस्तेमाल नहीं करता। अपने एडमिन से निमंत्रण माँगें।",
  "Show password": "पासवर्ड दिखाएँ",
- "Hide password": "पासवर्ड छिपाएँ"
+ "Hide password": "पासवर्ड छिपाएँ",
+ "A follow-up is a next step with a date. Open a lead and use “Add follow-up”. Calls and meetings you log are history; they do not appear here.": "फ़ॉलो-अप तारीख वाला अगला कदम है। लीड खोलें और “Add follow-up” इस्तेमाल करें। दर्ज कॉल और मीटिंग इतिहास हैं, यहाँ नहीं दिखते।",
+ "Your open deals have no amount yet, so the value cards are empty. Open a deal and add an amount and an expected close date to see value and the forecast here.": "आपकी खुली डील में अभी राशि नहीं है, इसलिए वैल्यू कार्ड खाली हैं। डील खोलें और राशि और अपेक्षित बंद होने की तारीख डालें ताकि वैल्यू और अनुमान दिखे।"
 }

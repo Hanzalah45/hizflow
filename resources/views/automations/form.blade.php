@@ -72,7 +72,6 @@
             <label class="flex min-h-10 cursor-pointer items-center gap-2.5 text-[14px] md:min-h-0"><input type="checkbox" name="enabled" value="1" class="size-4 accent-[var(--accent)]" @checked(old('enabled', $automation->enabled))>Turned on</label>
         </div>
 
-        <p class="mt-6 max-w-4xl text-[12.5px] text-ink-3"><span class="text-err">*</span> {{ __('Required') }}</p>
         <div class="mt-4 flex max-w-4xl items-center gap-3">
             <button type="submit" class="h-10 rounded-xl bg-accent px-6 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Save automation') }}</button>
             <a href="{{ $back }}" class="h-10 content-center rounded-xl px-4 text-[14px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Cancel') }}</a>

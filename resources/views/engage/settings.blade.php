@@ -95,7 +95,6 @@
                 @if ($admin)
                     <div class="flex items-center gap-4 border-t border-line px-5 py-5 md:px-8">
                         <button type="submit" class="h-10 rounded-xl bg-accent px-6 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Save settings') }}</button>
-                        <p class="text-[12.5px] text-ink-3"><span class="text-err">*</span> {{ __('Required') }}</p>
                     </div>
                 @endif
             </fieldset>

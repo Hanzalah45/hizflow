@@ -299,6 +299,14 @@ Alpine.data('zoneGuess', () => ({
             const guess = aliases[raw] || raw;
             const el = this.$el;
             if (guess && el.dataset.chosen !== '1' && [...el.options].some((o) => o.value === guess)) el.value = guess;
+            // Choosing the country moves the time zone to that country's main zone, until the person picks a zone themselves.
+            let touched = el.dataset.chosen === '1';
+            el.addEventListener('change', () => { touched = true; });
+            const country = el.form?.querySelector('select[name="country"]');
+            country?.addEventListener('change', () => {
+                const tz = country.selectedOptions[0]?.dataset.tz;
+                if (!touched && tz && [...el.options].some((o) => o.value === tz)) el.value = tz;
+            });
         } catch (e) { /* the saved default stays */ }
     },
 }));

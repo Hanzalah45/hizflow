@@ -3847,5 +3847,7 @@
  "Your Google account has no confirmed email address, so it cannot be used here.": "حساب Google الخاص بك ليس فيه بريد مؤكد، لذا لا يمكن استخدامه هنا.",
  "No account uses this Google address. Ask your admin for an invitation.": "لا يوجد حساب يستخدم عنوان Google هذا. اطلب دعوة من المسؤول.",
  "Show password": "إظهار كلمة المرور",
- "Hide password": "إخفاء كلمة المرور"
+ "Hide password": "إخفاء كلمة المرور",
+ "A follow-up is a next step with a date. Open a lead and use “Add follow-up”. Calls and meetings you log are history; they do not appear here.": "المتابعة خطوة تالية لها تاريخ. افتح عميلًا محتملًا واستخدم “Add follow-up”. المكالمات والاجتماعات المسجلة سجلّ ولا تظهر هنا.",
+ "Your open deals have no amount yet, so the value cards are empty. Open a deal and add an amount and an expected close date to see value and the forecast here.": "صفقاتك المفتوحة ليس لها مبلغ بعد، لذلك بطاقات القيمة فارغة. افتح صفقة وأضف مبلغًا وتاريخ إغلاق متوقعًا لترى القيمة والتوقع هنا."
 }

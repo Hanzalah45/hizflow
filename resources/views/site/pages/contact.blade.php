@@ -72,7 +72,6 @@
                             @error('consent')<div class="invalid-feedback d-block" id="consent-err">{{ $message }}</div>@enderror
                         </div>
                         <button class="btn btn-primary btn-lg" type="submit" data-loading-text="Sending"><span class="spinner" aria-hidden="true"></span><span class="label-text">{{ __('Send message') }}</span></button>
-                        <p class="small muted mt-3 mb-0"><span class="text-error">*</span> {{ __('Required') }}</p>
                     </form>
             </div>
             <aside class="contact-side">

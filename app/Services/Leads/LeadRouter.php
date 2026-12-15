@@ -7,6 +7,7 @@ use App\Models\Owner;
 use App\Models\Setting;
 use App\Services\Engage\EngageSettings;
 use App\Support\Postcode;
+use App\Support\ReservedAddress;
 use App\Support\WorkspaceTime;
 
 /**
@@ -70,12 +71,15 @@ class LeadRouter
     private function chooseByRules(Lead $lead, array $exclude): array
     {
         $segment = $this->segment($lead);
+        $practice = str_starts_with((string) $lead->external_id, 'sample-');
 
         $load = Lead::whereNotNull('owner_id')->where('routed_at', '>=', app(WorkspaceTime::class)->startOfToday())
             ->selectRaw('owner_id, count(*) as total')->groupBy('owner_id')->pluck('total', 'owner_id');
 
         $pool = Owner::where('active', true)->orderBy('id')->get()
-            ->filter(fn (Owner $o) => ! in_array($o->id, $exclude, true) && ! $o->isAway() && ($load[$o->id] ?? 0) < $o->capacity_per_day);
+            ->filter(fn (Owner $o) => ! in_array($o->id, $exclude, true) && ! $o->isAway() && ($load[$o->id] ?? 0) < $o->capacity_per_day)
+            // The practice team (sample owners) only ever takes practice leads, never a real enquiry.
+            ->filter(fn (Owner $o) => $practice || ! ReservedAddress::is($o->email));
 
         if ($pool->isEmpty()) {
             return ['owner' => null, 'reason' => 'Nobody is available right now (paused, away, or at the daily limit).'];

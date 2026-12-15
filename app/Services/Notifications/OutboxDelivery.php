@@ -10,6 +10,7 @@ use App\Models\Owner;
 use App\Services\Integrations\WorkspaceMail;
 use App\Services\Messaging\WhatsAppConnection;
 use App\Services\Messaging\WhatsAppStaffSender;
+use App\Support\ReservedAddress;
 use App\Support\Say;
 use App\Support\WorkspaceTime;
 use Illuminate\Support\Facades\Http;
@@ -63,6 +64,9 @@ class OutboxDelivery
             }
             if (! filter_var($row->recipient, FILTER_VALIDATE_EMAIL)) {
                 return $this->finish($row, 'skipped', 'The recipient is not a valid email address.');
+            }
+            if (ReservedAddress::is($row->recipient)) {
+                return $this->finish($row, 'skipped', 'A practice address that cannot receive mail, so nothing was sent.');
             }
             try {
                 // The text was written in the recipient's language when the alert was queued; the fixed lines around it are written in it now.

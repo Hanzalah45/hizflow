@@ -10,6 +10,7 @@ use App\Models\Message;
 use App\Services\Engage\EngageSettings;
 use App\Services\Integrations\WorkspaceMail;
 use App\Support\CurrentWorkspace;
+use App\Support\ReservedAddress;
 use App\Support\Say;
 use App\Support\WorkspaceTime;
 use Illuminate\Support\Facades\RateLimiter;
@@ -89,11 +90,14 @@ class CustomerMail
             }
             RateLimiter::hit($limitKey, 86400);
         }
-        $status = SendLeadEmail::delivers() ? 'sent' : 'recorded';
+        $practice = ReservedAddress::is($lead->email);   // a practice address: recorded, never sent
+        $status = SendLeadEmail::delivers() && ! $practice ? 'sent' : 'recorded';
         $error = null;
         $replyTo = $meeting->owner?->email;
         try {
-            WorkspaceMail::to($lead->email)->send(new BookingEmail($subject, $body, $this->engage->brand(), $replyTo));
+            if (! $practice) {
+                WorkspaceMail::to($lead->email)->send(new BookingEmail($subject, $body, $this->engage->brand(), $replyTo));
+            }
         } catch (\Throwable $e) {
             report($e);
             $status = 'failed';

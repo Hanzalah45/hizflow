@@ -96,7 +96,7 @@
                     @error('rubric')<p class="mt-1.5 text-[12.5px] text-err">{{ $message }}</p>@enderror
                     <p class="mt-1.5 text-[12.5px] text-ink-3">One per line: description | weight (1 to 100), up to {{ \App\Support\CallSettings::MAX_CRITERIA }} lines, for example <span class="clock">{{ __('Asked what the lead needs | 30') }}</span>{{ __('. Old scores keep the criteria they were given.') }}</p>
                 </div>
-                <div class="flex items-center gap-4 lg:col-span-2"><button type="submit" class="h-10 rounded-xl bg-accent px-6 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Save call settings') }}</button><p class="text-[12.5px] text-ink-3"><span class="text-err">*</span> {{ __('Required') }}</p></div>
+                <div class="flex items-center gap-4 lg:col-span-2"><button type="submit" class="h-10 rounded-xl bg-accent px-6 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Save call settings') }}</button></div>
             </form>
         </section>
     @endif

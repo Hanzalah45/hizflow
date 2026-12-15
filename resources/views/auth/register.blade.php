@@ -16,7 +16,6 @@
             @error('terms')<p class="mt-1.5 text-[12.5px] text-err">{{ $message }}</p>@enderror
         </div>
         <x-ui.button>{{ __('Create account') }}</x-ui.button>
-        <p class="text-[12.5px] text-ink-3"><span class="text-err">*</span> {{ __('Required') }}</p>
     </form>
     <p class="mt-6 text-[13.5px] text-ink-2">{{ __('Already have an account?') }} <a href="{{ route('login') }}" class="font-medium text-accent hover:underline">{{ __('Sign in') }}</a></p>
 @endsection

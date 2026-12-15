@@ -52,7 +52,7 @@
                     @endif
                     </li>
                 @empty
-                    <li class="px-6 py-20 text-center"><p class="text-[15px] font-medium">@if ($tab === 'overdue')Nothing is overdue.@elseif ($tab === 'done')Nothing was completed in the last 30 days.@else Nothing here.@endif</p></li>
+                    <li class="px-6 py-20 text-center"><p class="text-[15px] font-medium">@if ($tab === 'overdue')Nothing is overdue.@elseif ($tab === 'done')Nothing was completed in the last 30 days.@else Nothing here.@endif</p><p class="mx-auto mt-2 max-w-md text-[13.5px] text-ink-3">{{ __('A follow-up is a next step with a date. Open a lead and use “Add follow-up”. Calls and meetings you log are history; they do not appear here.') }}</p></li>
                 @endforelse
             </ul>
         @endif
