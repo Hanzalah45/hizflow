@@ -142,7 +142,7 @@
             @if ($lead->sla_status !== 'none')
                 @php($due = $lead->first_response_due_at)
                 <section class="px-5 py-6 lg:px-6" aria-label="{{ __('Speed to lead') }}">
-                    <div class="flex items-center justify-between gap-2"><h2 class="{{ $h }}">{{ __('Speed to lead') }}</h2>@if ($lead->fast_track)<span class="{{ $chip }} bg-warn-soft text-warn">{{ __('Fast track') }}</span>@endif</div>
+                    <div class="flex items-center justify-between gap-2"><h2 class="{{ $h }}">{{ __('Speed to lead') }}</h2>@if ($lead->emergency)<span class="{{ $chip }} bg-late-soft text-late" title="{{ __('The message says “:word”', ['word' => $lead->emergency_reason]) }}">{{ __('Emergency') }}</span>@elseif ($lead->fast_track)<span class="{{ $chip }} bg-warn-soft text-warn">{{ __('Fast track') }}</span>@endif</div>
                     @if ($lead->first_response_at)
                         <p class="mt-3 text-[22px] font-semibold {{ $lead->sla_status === 'met' ? 'text-ok' : 'text-late' }}">{{ \App\Services\Engage\SlaMetrics::human((int) $lead->received_at->diffInSeconds($lead->first_response_at, true)) }}</p>
                         <p class="text-[13px] text-ink-2">to first contact by {{ $lead->first_response_by }} ({{ $lead->first_response_channel }}), {{ $lead->sla_status === 'met' ? 'within the deadline' : 'after the deadline' }}</p>

@@ -44,7 +44,7 @@ class AlertDispatcher
 
         $subject = fn () => __('New :tier lead assigned: :name', ['tier' => __((string) $lead->tier), 'name' => $name()]);
         $toYou = fn () => $this->withCompany($lead, ':name from :company was assigned to you (score :score).', ':name was assigned to you (score :score).');
-        if ($p['assignee'] && $owner) {
+        if ($p['assignee'] && $owner && ! $lead->emergency) {   // an emergency gets its own, sharper email below
             $this->email($lead, $owner->email, $subject, $toYou, $r, $owner->name, 'arrived');
         }
         $others = fn () => $owner
@@ -58,6 +58,20 @@ class AlertDispatcher
                 $this->whatsapp($lead, $owner, $toYou, $r);
             }
             $this->whatsappNamed($lead, $p, $others, $r);
+        }
+
+        // An emergency is always told to the person who has it and to the manager, whatever was ticked, plus the hot-lead Slack channel
+        // when Slack is connected: minutes matter more than inbox tidiness. A message already queued above is not sent twice.
+        if ($lead->emergency) {
+            $word = (string) $lead->emergency_reason;
+            $urgentSubject = fn () => __('Emergency enquiry: :name', ['name' => $name()]);
+            $urgentBody = fn () => __('“:word”: :message', ['word' => $word, 'message' => Str::limit((string) $lead->message, 200)]).' '
+                .($owner ? __(':owner has it now. Reply within :count minutes.', ['owner' => $owner->name, 'count' => $this->settings->emergencyMinutes()]) : __('Nobody is available to take it. Open HizFlow and give it to someone now.'));
+            if ($owner) {
+                $this->email($lead, $owner->email, $urgentSubject, $urgentBody, $r, $owner->name, 'arrived');
+            }
+            $this->email($lead, $this->settings->managerEmail(), $urgentSubject, $urgentBody, $r, 'the manager address (emergency)');
+            $this->slack($lead, '#sales-hot-leads', $urgentSubject, $urgentBody, $r);
         }
 
         // A lead nobody could take must not wait in silence, whatever was ticked: the manager address is always told.

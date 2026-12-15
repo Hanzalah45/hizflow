@@ -126,6 +126,11 @@ class LeadPipeline
 
             $lead->record('scored', Say::t('Scored :score (:tier).', ['score' => $lead->score, 'tier' => (string) $lead->tier], ['tier']), ['breakdown' => $result['breakdown']]);
 
+            if ($word = app(EmergencyDetector::class)->detect($lead->message)) {
+                $lead->update(['emergency' => true, 'emergency_reason' => mb_substr($word, 0, 80)]);
+                $lead->record('emergency', Say::t('Emergency: the message says “:word”. It gets the emergency deadline, counted around the clock.', ['word' => $word]));
+            }
+
             $choice = $this->router->choose($lead);
             $lead->update(['owner_id' => $choice['owner']?->id, 'status' => Lead::STATUS_ROUTED, 'routed_at' => now()]);
             $lead->record($choice['owner'] ? 'routed' : 'unassigned', $choice['reason']);

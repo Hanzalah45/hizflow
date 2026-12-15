@@ -39,8 +39,17 @@ class SlaService
     public function minutesFor(Lead $lead): int
     {
         $tier = $this->settings->slaMinutes($lead->tier);
+        if ($lead->emergency) {
+            return min($tier, $this->settings->emergencyMinutes());
+        }
 
         return $lead->fast_track ? min($tier, $this->settings->fastTrackMinutes()) : $tier;
+    }
+
+    /** An emergency is timed around the clock: a burst pipe at night cannot wait for the office to open. */
+    private function dueFor(Lead $lead, Carbon $from, int $minutes): Carbon
+    {
+        return $lead->emergency ? $from->copy()->addMinutes($minutes) : $this->clock->dueAt($from, $minutes);
     }
 
     /** A moment in the workspace's own time zone, for sentences people read on the lead's history. */
@@ -62,13 +71,17 @@ class SlaService
         }
 
         $minutes = $this->minutesFor($lead);
-        $due = $this->clock->dueAt($from ?? $lead->routed_at ?? now(), $minutes);
+        $due = $this->dueFor($lead, $from ?? $lead->routed_at ?? now(), $minutes);
         $lead->update([
             'first_response_due_at' => $due, 'first_response_at' => null, 'first_response_by' => null, 'first_response_channel' => null,
             'sla_status' => 'pending', 'escalation_level' => 0, 'escalated_at' => null,
         ]);
 
-        $why = $lead->fast_track ? 'fast track: buying intent with high urgency' : "{$lead->tier} lead";
+        $why = match (true) {
+            (bool) $lead->emergency => "emergency: “{$lead->emergency_reason}”",
+            (bool) $lead->fast_track => 'fast track: buying intent with high urgency',
+            default => "{$lead->tier} lead",
+        };
         $p = ['why' => $why, 'when' => $this->when($due)];
         $say = match (true) {
             $lead->owner !== null && $minutes === 1 => Say::t(':name has 1 minute to make first contact (:why), due :when.', $p + ['name' => $lead->owner->name], ['why']),
@@ -154,8 +167,8 @@ class SlaService
         // The reassign switch is about moving a lead away from the person who has it; a lead nobody has is always offered to the router again.
         $choice = ($reassignOn || ! $previous) ? $this->router->choose($lead, array_filter([$previous?->id])) : ['owner' => null, 'reason' => ''];
         $newOwner = $choice['owner'];
-        $window = $this->settings->secondLevelMinutes();
-        $next = $this->clock->dueAt($now, $window);
+        $window = $lead->emergency ? min($this->settings->secondLevelMinutes(), $this->settings->emergencyMinutes()) : $this->settings->secondLevelMinutes();
+        $next = $this->dueFor($lead, $now, $window);
 
         // The new deadline, the history and the queued alerts are written together: a crash in between cannot leave a lead marked as
         // escalated with no alert behind it (the next run would never retry it).

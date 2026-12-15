@@ -22,6 +22,11 @@ class EngageSettingsController extends Controller
             'closed' => implode("\n", $settings->closedDates()),
             'autoReply' => $settings->autoReplyEnabled(),
             'brand' => $settings->brand(),
+            'emergency' => [
+                'enabled' => $settings->emergencyEnabled(), 'minutes' => $settings->emergencyMinutes(),
+                'words' => implode("\n", $settings->emergencyWords()), 'on_duty' => $settings->onDutyOwnerId(),
+            ],
+            'owners' => \App\Models\Owner::where('active', true)->orderBy('name')->get(['id', 'name']),
         ]);
     }
 
@@ -36,6 +41,9 @@ class EngageSettingsController extends Controller
             'hours_days' => ['nullable', 'array'], 'hours_days.*' => ['integer', 'between:1,7'],
             'hours_timezone' => ['required', 'timezone'], 'brand' => ['required', 'string', 'max:60'],
             'closed_dates' => ['nullable', 'string', 'max:4000'],
+            'emergency_minutes' => ['nullable', 'integer', 'min:1', 'max:60'],
+            'emergency_words' => ['nullable', 'string', 'max:3000'],
+            'on_duty_owner_id' => ['nullable', 'integer', \Illuminate\Validation\Rule::exists('owners', 'id')->where('workspace_id', app(\App\Support\CurrentWorkspace::class)->id())],
         ], [
             'hours_end.after' => 'The end of the working day must be after the start.',
             'minutes_warm.gte' => 'The warm deadline cannot be shorter than the hot one.',
@@ -46,6 +54,7 @@ class EngageSettingsController extends Controller
             'minutes_hot' => 'hot lead deadline (minutes)', 'minutes_warm' => 'warm lead deadline (minutes)', 'minutes_cold' => 'cold lead deadline (minutes)',
             'fast_track_minutes' => 'fast-track deadline (minutes)', 'second_level_minutes' => 'second deadline (minutes)', 'manager_email' => 'manager email address',
             'hours_start' => 'start of the working day', 'hours_end' => 'end of the working day', 'hours_timezone' => 'working hours time zone', 'brand' => 'name used in messages', 'closed_dates' => 'closed days',
+            'emergency_minutes' => 'emergency deadline (minutes)', 'emergency_words' => 'emergency words', 'on_duty_owner_id' => 'on-duty person',
         ]);
 
         if ($request->boolean('hours_enabled') && empty($data['hours_days'])) {
@@ -65,6 +74,26 @@ class EngageSettingsController extends Controller
         }
         ksort($closed);
 
+        // Emergency words: one word or short phrase per line, letters, numbers, spaces, hyphens and apostrophes, 2 to 40 characters each.
+        $words = [];
+        foreach (preg_split('/\R/u', (string) $request->input('emergency_words', '')) as $line) {
+            $word = mb_strtolower(trim(preg_replace('/\s+/u', ' ', $line)));
+            if ($word === '') {
+                continue;
+            }
+            if (mb_strlen($word) < 2 || mb_strlen($word) > 40 || ! preg_match("/^[\\p{L}\\p{N}][\\p{L}\\p{N} '’-]*$/u", $word)) {
+                return back()->withInput()->withErrors(['emergency_words' => "“{$word}” cannot be used. Write one word or short phrase per line, 2 to 40 letters, numbers, spaces, hyphens or apostrophes."]);
+            }
+            $words[$word] = $word;
+        }
+        if (count($words) > 100) {
+            return back()->withInput()->withErrors(['emergency_words' => 'Keep the list to 100 words or phrases.']);
+        }
+        $withEmergency = $request->has('emergency_minutes');   // the form always sends it; an older client that does not leaves emergencies as they are
+        if ($withEmergency && $request->boolean('emergency_enabled') && $words === []) {
+            return back()->withInput()->withErrors(['emergency_words' => 'Add at least one word, or switch emergencies off.']);
+        }
+
         $settings->save([
             'sla.minutes.hot' => $data['minutes_hot'], 'sla.minutes.warm' => $data['minutes_warm'], 'sla.minutes.cold' => $data['minutes_cold'],
             'sla.fast_track_minutes' => $data['fast_track_minutes'], 'sla.second_level_minutes' => $data['second_level_minutes'],
@@ -74,7 +103,10 @@ class EngageSettingsController extends Controller
             'sla.hours.days' => implode(',', $data['hours_days'] ?? []), 'sla.hours.timezone' => $data['hours_timezone'],
             'sla.closed_dates' => implode(',', $closed),
             'messaging.auto_reply' => $request->boolean('auto_reply') ? 1 : 0, 'messaging.brand' => $data['brand'],
-        ]);
+        ] + ($withEmergency ? [
+            'emergency.enabled' => $request->boolean('emergency_enabled') ? 1 : 0, 'emergency.minutes' => $data['emergency_minutes'] ?? $settings->emergencyMinutes(),
+            'emergency.words' => implode("\n", $words), 'emergency.on_duty_owner_id' => $data['on_duty_owner_id'] ?? null,
+        ] : []));
 
         return redirect()->route('engage.settings')->with('status', __('Response time settings saved. New leads use them straight away.'));
     }

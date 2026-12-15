@@ -54,6 +54,34 @@ class EngageSettings
         return array_values(array_filter(array_map('trim', explode(',', (string) Setting::get('sla.closed_dates')))));
     }
 
+    public function emergencyEnabled(): bool
+    {
+        return (bool) ((int) (Setting::get('emergency.enabled') ?? (int) config('hizflow.sla.emergency.enabled')));
+    }
+
+    /** Minutes to first contact for an emergency, counted around the clock. */
+    public function emergencyMinutes(): int
+    {
+        return $this->int('emergency.minutes', (int) config('hizflow.sla.emergency.minutes'));
+    }
+
+    /** @return list<string> the words and phrases that mark a message as an emergency, lower case */
+    public function emergencyWords(): array
+    {
+        $saved = Setting::get('emergency.words');
+        $words = $saved === null ? (array) config('hizflow.sla.emergency.words') : explode("\n", (string) $saved);
+
+        return array_values(array_unique(array_filter(array_map(fn ($w) => mb_strtolower(trim((string) $w)), $words), fn ($w) => $w !== '')));
+    }
+
+    /** The owner who takes emergencies first, if one is set. */
+    public function onDutyOwnerId(): ?int
+    {
+        $id = Setting::get('emergency.on_duty_owner_id');
+
+        return filled($id) && ctype_digit((string) $id) ? (int) $id : null;
+    }
+
     public function autoReplyEnabled(): bool
     {
         return (bool) ((int) (Setting::get('messaging.auto_reply') ?? (int) config('hizflow.messaging.auto_reply')));

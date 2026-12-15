@@ -21,6 +21,15 @@ class LeadRouter
      */
     public function choose(Lead $lead, array $exclude = []): array
     {
+        // An emergency goes to the on-duty person first, whatever their region or daily load, as long as they are working (active and
+        // not away). If they miss the deadline they are excluded here, and the normal rules pick the next person.
+        if ($lead->emergency && ($id = app(\App\Services\Engage\EngageSettings::class)->onDutyOwnerId()) && ! in_array($id, $exclude, true)) {
+            $onDuty = Owner::find($id);
+            if ($onDuty && $onDuty->active && ! $onDuty->isAway()) {
+                return ['owner' => $onDuty, 'reason' => "Emergency, so it went to the on-duty person, {$onDuty->name}."];
+            }
+        }
+
         $choice = $this->chooseByRules($lead, $exclude);
         if ($choice['owner'] !== null) {
             return $choice;

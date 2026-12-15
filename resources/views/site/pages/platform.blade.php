@@ -62,6 +62,7 @@
                 <ul class="checks">
                     <li><b>{{ __('Routed by region, segment and capacity') }}.</b> {{ __('Owners declare where and what they cover and how many enquiries a day they can take. The reason for the choice is kept on the enquiry.') }}</li>
                     <li><b>{{ __('Deadlines per tier') }}.</b> {{ __('Minutes allowed for first contact, with a shorter fast track for strong buying intent and a second window after a reassignment.') }}</li>
+                    <li><b>{{ __('Emergencies') }}.</b> {{ __('Words you choose, like “burst pipe” or “locked out”, give an enquiry a shorter deadline that runs day and night, send it to the on-duty person first and tell the manager.') }}</li>
                     <li><b>{{ __('Working hours') }}.</b> {{ __('Optionally count only the minutes the office is open, so the team is measured fairly.') }}</li>
                 </ul>
                 <p class="fine">{{ __('An automatic instant reply never stops the clock; only a recorded human contact does.') }}</p>

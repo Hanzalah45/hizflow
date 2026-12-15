@@ -101,6 +101,7 @@ class Lead extends Model
             'received_at' => 'datetime',
             'ai' => 'array',
             'fast_track' => 'boolean',
+            'emergency' => 'boolean',
             'qualified_at' => 'datetime',
             'handover_at' => 'datetime',
             'first_response_due_at' => 'datetime',
