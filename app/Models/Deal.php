@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\BelongsToWorkspace;
 use App\Models\Concerns\HasPublicUuid;
+use App\Models\Concerns\VisibleByOwner;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Deal extends Model
 {
-    use \App\Models\Concerns\VisibleByOwner, BelongsToWorkspace, HasPublicUuid;
+    use BelongsToWorkspace, HasPublicUuid, VisibleByOwner;
 
     /** Amounts are whole units and never converted, so any currency with a three-letter code is safe to offer. */
     public const CURRENCIES = ['USD', 'EUR', 'GBP', 'AED', 'SAR', 'QAR', 'PKR', 'INR', 'BDT', 'CAD', 'AUD', 'NZD', 'SGD', 'MYR', 'IDR', 'PHP', 'JPY', 'CNY', 'CHF', 'SEK', 'NOK', 'DKK', 'TRY', 'ZAR', 'NGN', 'KES', 'EGP', 'BRL', 'MXN'];

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\BelongsToWorkspace;
 use App\Models\Concerns\HasPublicUuid;
+use App\Models\Concerns\VisibleByOwner;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Contact extends Model
 {
-    use \App\Models\Concerns\VisibleByOwner, BelongsToWorkspace, HasPublicUuid;
+    use BelongsToWorkspace, HasPublicUuid, VisibleByOwner;
 
     protected $guarded = ['id', 'uuid', 'workspace_id'];
 
