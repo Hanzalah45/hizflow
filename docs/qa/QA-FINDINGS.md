@@ -83,3 +83,25 @@ Open: home page length on mobile (6), session cookie on marketing pages, short i
 - Response time > Emergencies: on/off, emergency deadline 1-60 min, on-duty person, emergency words (one per line, whole words).
 - A routed enquiry whose message has an emergency word: "Emergency" badge on the list and lead page, history line with the word, deadline = min(tier, emergency minutes) counted around the clock (business hours ignored), goes to the on-duty person if active and not away, the owner and the manager get an "Emergency enquiry" email (one each), Slack hot channel; if missed, the normal escalation picks the next person with a window of min(second window, emergency minutes).
 - Test ideas: "burst pipe" at night with business hours on; on-duty person paused; word list with bad characters; viewer sees the section locked.
+
+## Round 5 - retest of fb01a16 and feature 1 emergency lane (tested on 6db0c9f, local, no code changed)
+
+### Retest of the accessibility fixes (axe, light + dark, same 21 pages)
+Full test run on this branch: 1531 passed (before feature 1). Fixed and confirmed: calendar roles, /today nested rows, dashboard link, /security contrast mostly (21 nodes down to 3), logo link in the app shell.
+STILL FAILING:
+- SERIOUS link-name: logo link on /login and /register (dark and light, selector `.w-fit`) still has no accessible name. The app shell logo was fixed but the guest layout was missed.
+- SERIOUS color-contrast, dark: /platform `a[href$="#intake"]` (9 nodes), /security `a[href$="#in-place"]` (3 nodes), /contact consent privacy link (1), /pricing FAQ summary no. 8 (light and dark, 1 node).
+- SERIOUS link-in-text-block (light): /contact consent privacy link has no underline.
+
+### Feature 1 emergency lane: results
+PASSED (form webhook on a QA workspace, on-duty person not set, business hours off):
+- "burst pipe in the kitchen", "Locked out of my house", "GAS LEAK!! smell of gas" are marked Emergency with the matching word saved (emergency_reason: burst pipe, locked out, smell of gas) and a 5 minute first-response deadline.
+- "Need a quote for a new boiler next month" stays normal (tier deadline 25 min).
+- "Our pipes are not bursting, just a pipeline report for the burstable plan" stays normal (whole-word match works).
+- Settings: deadline 61 shows "Emergency deadline (minutes) can be at most 60." under the field; a word with < > shows a clear error under the words field; a good save shows the success dialog; a Member sees the section disabled; no console errors.
+FINDINGS:
+- MINOR when the deadline and the words are both wrong, only the deadline error appears; the words error shows after the first is fixed. Show both at once.
+- MINOR Emergency deadline label wraps (the red star falls on its own line), so the number box sits lower than the On-duty select beside it. Shorten the label or give the three columns equal label height.
+- MINOR the error text repeats the label ("Emergency deadline (minutes) can be at most 60"); "Enter 1 to 60 minutes." would read better.
+- MINOR a negated sentence such as "no heating problem, just asking for a quote" matches the word "no heating". Document it in the hint or ignore words preceded by "not"/"no problem".
+NOT YET TESTED: on-duty person paused or away, escalation when nobody replies, the emails and Slack alert, the "Emergency" badge screenshot on the list and lead page, dark mode of the new section.
