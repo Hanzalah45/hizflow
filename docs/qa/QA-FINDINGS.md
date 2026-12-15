@@ -236,3 +236,26 @@ No new bugs. Not tested: Meta and Google intakes, Stripe webhook, Zoom and Whats
 - Plan grant on a suspended workspace: on purpose. Changing the plan does not reactivate it; the platform owner may set the plan before reactivating.
 - Member cannot open the Calls report: on purpose. Call reviews (recordings, scores per person) are for managers, admins and owners (the "review" permission); members see their own calls on each lead.
 - APP_DEBUG: production runs with APP_DEBUG=false (set in the Dockerfile and not overridden on Render). Checked live: a broken request returns only a short JSON error, no exception name or trace.
+
+## Round 11: retest of b07a903, 2423da1, Google and Meta intakes
+
+Full suite at b07a903: 1542/1542 passed.
+
+Round 9 fixes (b07a903): PASS.
+- Manual Add lead: a bad postcode now shows a plain sentence under the field.
+- Bad postcodes are dropped, not cleaned, in every intake. Google ("London" and "<b>M1</b>" gave an empty postcode) and Meta ("London", "<b>M1 1AA</b>" gave empty) match the form and CSV.
+- Good values are kept and routed: Google "m14 5rt" to the M owner; Meta "m14 5rt" and "wa14 2ab" went to the right area owners.
+
+Google Ads lead form (POST /api/v1/google-ads/{slug}): PASS. Wrong key 401, bad body 400, good lead 200, the same lead_id sent twice makes one lead.
+
+Meta lead ads (tested against a local fake Graph server): PASS. Wrong signature 401, unknown page handled 0, a lead id Meta cannot find is handled without a crash, verify handshake right token 200 and wrong token 403.
+- Note (INFO): "ZIP 12345" is kept as a postcode (ZIP12345), because it has letters and a number. Harmless, but it will not match any area rule.
+
+2423da1 emergency fixes: PASS.
+- Lead page shows "Emergency · “burst pipe”" next to the temperature, with no "Missed deadline" beside it after reassignment.
+- Every alert subject starts with "Emergency" (email "Emergency: Escalated lead for you", Slack "Emergency: Deadline missed", and the first "Emergency enquiry").
+- The list shows "Reassigned, reply due in 4 minutes" with an Emergency tag.
+
+21f9867: retested in Round 10, pass.
+
+No new bugs. Still not tested: Stripe, Zoom and WhatsApp webhooks, inbound email, non-English emergency words, on-duty Away status, the Today page showing emergency leads.
