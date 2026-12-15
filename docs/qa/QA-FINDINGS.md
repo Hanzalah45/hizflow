@@ -688,3 +688,10 @@ Simran sent a screenshot (browser window about 1600 by 735 px) and two messages:
 57. **Low: the workspace time label reads "+03:00 (+03:00)".** The Today page shows "Workspace time · +03:00 (+03:00)" for a workspace in Asia/Aden. Show a name ("Yemen time" or "Aden, UTC+3") instead of the offset twice.
 
 Workaround for the tester meanwhile: browser zoom 80% or full screen (F11).
+
+## Round 19 part 15: Simran's deal edit page (live, 15 Dec 21:32 PKT)
+
+Simran sent a screenshot of the edit page of the deal for Tranika Starks (stage Qualified). Not reproduced by me yet.
+
+58. **Medium, to verify: the edit form shows Owner "Unassigned" although the deal has an owner.** In the live database that deal (id 11, workspace 5, last changed 21:05 PKT) has `owner_id` 17, which is Simran's own owner record. The form code (`crm/deals/form.blade.php` line 25) selects `old('owner_id', $deal->owner_id)`, and the controller list includes the deal's own owner, so it should show "Simran". Possible causes: old input kept from an earlier submit that failed validation, or the owner list on that page does not contain owner 17. If a person saves this form as shown, the owner is cleared without warning. Please reproduce on the Deals edit page with a deal that has an owner, and check that "Save deal" never clears an owner the person did not change.
+59. **Low: the "Reason for losing" box is shown on a deal that is not lost.** The page says "Only saved when the stage is a Lost stage." Show the box only when a Lost stage is chosen.
