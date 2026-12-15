@@ -3674,5 +3674,10 @@
  "Areas": "المناطق",
  "Give each person the postcode areas they cover, and give an area a shorter deadline. The postcode comes from the form, or from a UK postcode in the message.": "أعطِ كل شخص مناطق الرموز البريدية التي يغطيها، وامنح منطقة ما موعدًا أقصر. يأتي الرمز البريدي من النموذج، أو من رمز بريدي بريطاني في الرسالة.",
  "One word or short phrase per line. Whole words only, so “burst” does not match “bursting”. Not counted after “not” or “no” (“not a burst pipe”), or when the message says “not urgent”, “no rush” or “just a quote”.": "كلمة أو عبارة قصيرة في كل سطر. كلمات كاملة فقط، لذا “burst” لا تطابق “bursting”. لا تُحتسب بعد “not” أو “no” (“not a burst pipe”)، ولا عندما تقول الرسالة “not urgent” أو “no rush” أو “just a quote”.",
- "Deadline (minutes)": "الموعد (بالدقائق)"
+ "Deadline (minutes)": "الموعد (بالدقائق)",
+ "Reassigned, reply due in :time": "أُعيد إسناده، الرد مطلوب خلال :time",
+ "Reply due in :time": "الرد مطلوب خلال :time",
+ "Missed deadline": "فات الموعد",
+ "Emergencies:": "الطوارئ:",
+ "a message with an emergency word gets the emergency deadline around the clock and goes to the on-duty person first. A miss moves it on the same way, with the shorter of the two windows.": "الرسالة التي تحتوي على كلمة طوارئ تحصل على موعد الطوارئ على مدار الساعة وتذهب أولًا إلى الشخص المناوب. وعند فوات الموعد تنتقل بالطريقة نفسها، بأقصر النافذتين."
 }

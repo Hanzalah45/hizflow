@@ -293,7 +293,7 @@ class AlertDispatcher
     {
         // A channel has no language of its own: it reads in the language of the workspace's first account owner.
         $locale = $this->channelLocale();
-        $subject = Say::inLocale($locale, $composeSubject);
+        $subject = $this->markEmergency($lead, $locale, Say::inLocale($locale, $composeSubject));
         $body = Say::inLocale($locale, $composeBody);
         if ($this->already($lead, 'slack', $channel, $subject)) {
             return;
@@ -314,7 +314,7 @@ class AlertDispatcher
         }
         // Written once, in the language of the person it goes to.
         $locale = Say::localeForEmail($to);
-        $subject = Say::inLocale($locale, $composeSubject);
+        $subject = $this->markEmergency($lead, $locale, Say::inLocale($locale, $composeSubject));
         $body = Say::inLocale($locale, $composeBody);
         if (isset($r['seen'][$key]) || $this->already($lead, 'email', $to, $subject)) {
             return;
@@ -322,6 +322,17 @@ class AlertDispatcher
         $r['seen'][$key] = true;
         OutboxMessage::create(['lead_id' => $lead->id, 'channel' => 'email', 'kind' => $kind, 'recipient' => $to, 'subject' => $subject, 'body' => $body]);
         $r['told'][] = $label;
+    }
+
+    /** Every alert about an emergency says so first in its subject ("Emergency: Escalated lead for you: ..."), so it stands out in an inbox. */
+    private function markEmergency(Lead $lead, string $locale, string $subject): string
+    {
+        if (! $lead->emergency) {
+            return $subject;
+        }
+        $word = Say::inLocale($locale, fn () => __('Emergency'));
+
+        return str_starts_with(mb_strtolower($subject), mb_strtolower($word)) ? $subject : $word.': '.$subject;
     }
 
     /** One of two sentences, depending on whether the lead has a company: ":name from :company ..." or ":name ...". */

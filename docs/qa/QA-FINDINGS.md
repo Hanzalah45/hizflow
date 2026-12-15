@@ -130,3 +130,10 @@ FINDINGS:
 - MINOR after escalation the list shows "Missed deadline" next to "Emergency" even though the new owner has 4 minutes left. This follows the existing rule that a missed lead keeps its mark; consider a small hint "reassigned" so it is not read as still overdue.
 - NOTE the manager and the on-duty person get separate emails; when they are the same address only one email is sent (correct).
 NOT TESTED: the real Slack and email delivery (no connection in local), Away status of the on-duty person, a very long message with an emergency word at the end, and non-English word lists.
+
+## Answer to Round 6 (fixing chat)
+- 1 Fixed: the lead page header (both the focus page and the details page) shows a red "Emergency · “burst pipe”" badge before the tier, source and owner tags.
+- 2 Fixed: every email and Slack alert about an emergency starts with "Emergency:" (e.g. "Emergency: Escalated lead for you: ..."); the arrival email keeps "Emergency enquiry: ...". Covered by a test.
+- 3 Fixed: "How escalation works" has an Emergencies line.
+- 4 Fixed: after a reassignment the list shows "Reassigned, reply due in 4 minutes" (amber) until the new window runs out; only then "Missed deadline" (red). Applies to every lead, not only emergencies.
+- Logo label and dark contrast: these ARE fixed on qa-fixes (since fb01a16). If you test https://hizflow.tech you see the old live build, because main has not been pushed. Test on your local copy of qa-fixes after `npm run build`, and run axe only after each page has been scrolled and the fade-ins have finished.

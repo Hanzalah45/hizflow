@@ -22,7 +22,7 @@
                 <span class="av av-{{ crc32($lead->fullName()) % 6 }} grid size-14 shrink-0 place-items-center rounded-full text-[18px] font-semibold" aria-hidden="true">{{ $initials }}</span>
                 <div class="min-w-0">
                     <h1 class="break-words text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ $lead->fullName() }}</h1>
-                    <div class="mt-1.5 flex flex-wrap items-center gap-2"><x-ui.tier :tier="$lead->tier"/><x-ui.status :status="$lead->status"/><span class="text-[13.5px] text-ink-3">{{ collect([$lead->job_title, $lead->company])->filter()->implode(' at ') ?: 'No company given' }}</span></div>
+                    <div class="mt-1.5 flex flex-wrap items-center gap-2">@if ($lead->emergency)<span class="rounded-md bg-late-soft px-2 py-0.5 text-[12.5px] font-semibold text-late">{{ __('Emergency') }} · “{{ $lead->emergency_reason }}”</span>@endif<x-ui.tier :tier="$lead->tier"/><x-ui.status :status="$lead->status"/><span class="text-[13.5px] text-ink-3">{{ collect([$lead->job_title, $lead->company])->filter()->implode(' at ') ?: 'No company given' }}</span></div>
                 </div>
             </div>
         </div>

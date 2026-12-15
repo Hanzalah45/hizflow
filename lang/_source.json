@@ -3674,5 +3674,10 @@
  "Areas": "Areas",
  "Give each person the postcode areas they cover, and give an area a shorter deadline. The postcode comes from the form, or from a UK postcode in the message.": "Give each person the postcode areas they cover, and give an area a shorter deadline. The postcode comes from the form, or from a UK postcode in the message.",
  "One word or short phrase per line. Whole words only, so “burst” does not match “bursting”. Not counted after “not” or “no” (“not a burst pipe”), or when the message says “not urgent”, “no rush” or “just a quote”.": "One word or short phrase per line. Whole words only, so “burst” does not match “bursting”. Not counted after “not” or “no” (“not a burst pipe”), or when the message says “not urgent”, “no rush” or “just a quote”.",
- "Deadline (minutes)": "Deadline (minutes)"
+ "Deadline (minutes)": "Deadline (minutes)",
+ "Reassigned, reply due in :time": "Reassigned, reply due in :time",
+ "Reply due in :time": "Reply due in :time",
+ "Missed deadline": "Missed deadline",
+ "Emergencies:": "Emergencies:",
+ "a message with an emergency word gets the emergency deadline around the clock and goes to the on-duty person first. A miss moves it on the same way, with the shorter of the two windows.": "a message with an emergency word gets the emergency deadline around the clock and goes to the on-duty person first. A miss moves it on the same way, with the shorter of the two windows."
 }

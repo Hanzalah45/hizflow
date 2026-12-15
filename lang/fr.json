@@ -3674,5 +3674,10 @@
  "Areas": "Zones",
  "Give each person the postcode areas they cover, and give an area a shorter deadline. The postcode comes from the form, or from a UK postcode in the message.": "Donnez à chaque personne les zones postales qu’elle couvre, et à une zone un délai plus court. Le code postal vient du formulaire, ou d’un code postal britannique dans le message.",
  "One word or short phrase per line. Whole words only, so “burst” does not match “bursting”. Not counted after “not” or “no” (“not a burst pipe”), or when the message says “not urgent”, “no rush” or “just a quote”.": "Un mot ou une courte expression par ligne. Mots entiers seulement : « burst » ne correspond pas à « bursting ». Non compté après « not » ou « no » (« not a burst pipe »), ni quand le message dit « not urgent », « no rush » ou « just a quote ».",
- "Deadline (minutes)": "Délai (minutes)"
+ "Deadline (minutes)": "Délai (minutes)",
+ "Reassigned, reply due in :time": "Réattribuée, réponse attendue dans :time",
+ "Reply due in :time": "Réponse attendue dans :time",
+ "Missed deadline": "Délai dépassé",
+ "Emergencies:": "Urgences :",
+ "a message with an emergency word gets the emergency deadline around the clock and goes to the on-duty person first. A miss moves it on the same way, with the shorter of the two windows.": "un message avec un mot d’urgence reçoit le délai d’urgence jour et nuit et va d’abord à la personne de permanence. Un dépassement le fait avancer de la même façon, avec la plus courte des deux fenêtres."
 }

@@ -81,6 +81,14 @@ class EmergencyLaneTest extends TestCase
         $this->assertSame(1, $mails->where('recipient', $onDuty->email)->count(), 'the on-duty person gets one email, not two');
         $this->assertStringStartsWith('Emergency enquiry', $mails->firstWhere('recipient', $onDuty->email)->subject);
         $this->assertTrue($mails->contains(fn ($m) => $m->recipient !== $onDuty->email && str_starts_with($m->subject, 'Emergency enquiry')), 'the manager is told');
+
+        // Nobody answers: the escalation alerts say "Emergency" first.
+        Carbon::setTestNow('2026-12-19 23:14:00');
+        $before = (int) OutboxMessage::max('id');
+        app(SlaService::class)->checkDue();
+        $escalated = OutboxMessage::where('lead_id', $lead->id)->where('id', '>', $before)->get();
+        $this->assertNotEmpty($escalated);
+        $this->assertTrue($escalated->every(fn ($m) => str_starts_with($m->subject, 'Emergency')), $escalated->pluck('subject')->implode(' | '));
     }
 
     public function test_a_paused_on_duty_person_is_skipped_and_an_ordinary_enquiry_is_untouched(): void
@@ -128,6 +136,6 @@ class EmergencyLaneTest extends TestCase
         $lead = $this->lead(['message' => 'Locked out of the house with the kids']);
 
         $this->actingAs($admin)->get('/leads/list')->assertOk()->assertSee('Emergency');
-        $this->actingAs($admin)->get('/leads/'.$lead->uuid)->assertOk()->assertSee('Emergency')->assertSee('locked out');
+        $this->actingAs($admin)->get('/leads/'.$lead->uuid)->assertOk()->assertSee('Emergency · “locked out”', false);
     }
 }

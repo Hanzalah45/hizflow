@@ -3674,5 +3674,10 @@
  "Areas": "इलाके",
  "Give each person the postcode areas they cover, and give an area a shorter deadline. The postcode comes from the form, or from a UK postcode in the message.": "हर व्यक्ति को वे पोस्टकोड इलाके दें जो वह कवर करता है, और किसी इलाके को कम समय सीमा दें। पोस्टकोड फ़ॉर्म से आता है, या संदेश में लिखे UK पोस्टकोड से।",
  "One word or short phrase per line. Whole words only, so “burst” does not match “bursting”. Not counted after “not” or “no” (“not a burst pipe”), or when the message says “not urgent”, “no rush” or “just a quote”.": "हर लाइन में एक शब्द या छोटा वाक्यांश। सिर्फ़ पूरे शब्द, इसलिए “burst” से “bursting” मेल नहीं खाता। “not” या “no” के बाद नहीं गिना जाता (“not a burst pipe”), न ही जब संदेश में “not urgent”, “no rush” या “just a quote” लिखा हो।",
- "Deadline (minutes)": "समय सीमा (मिनट)"
+ "Deadline (minutes)": "समय सीमा (मिनट)",
+ "Reassigned, reply due in :time": "दोबारा सौंपा गया, जवाब :time में",
+ "Reply due in :time": "जवाब :time में",
+ "Missed deadline": "समय सीमा चूक गई",
+ "Emergencies:": "इमरजेंसी:",
+ "a message with an emergency word gets the emergency deadline around the clock and goes to the on-duty person first. A miss moves it on the same way, with the shorter of the two windows.": "इमरजेंसी शब्द वाले संदेश को दिन-रात इमरजेंसी समय सीमा मिलती है और यह पहले ड्यूटी वाले व्यक्ति को जाता है। चूकने पर यह इसी तरह आगे जाता है, दोनों में से कम समय के साथ।"
 }

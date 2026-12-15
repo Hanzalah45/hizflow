@@ -39,6 +39,7 @@
                 <p class="mt-1 text-[14px] text-ink-3">{{ collect([$lead->job_title, $lead->company])->filter()->implode(' · ') ?: 'No role or company on file' }}</p>
                 <p class="mt-3 text-[15px] leading-relaxed text-ink">{{ $line }}</p>
                 <div class="mt-4 flex flex-wrap items-center gap-2 text-[12.5px]">
+                    @if ($lead->emergency)<span class="rounded-md bg-late-soft px-2 py-0.5 font-semibold text-late" title="{{ __('The message says “:word”', ['word' => $lead->emergency_reason]) }}">{{ __('Emergency') }} · “{{ $lead->emergency_reason }}”</span>@endif
                     <span class="rounded-md border border-line bg-surface px-2 py-0.5 text-ink-2">{{ ucfirst((string) $lead->tier) }} · score {{ $lead->score }}</span>
                     <span class="rounded-md border border-line bg-surface px-2 py-0.5 text-ink-2">{{ $lead->source?->name ?? 'Direct' }}</span>
                     <span class="rounded-md border border-line bg-surface px-2 py-0.5 text-ink-2">{{ $lead->owner?->name ?? 'Unassigned' }}</span>

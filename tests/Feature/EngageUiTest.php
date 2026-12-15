@@ -174,7 +174,7 @@ class EngageUiTest extends TestCase
         Carbon::setTestNow(now()->addMinutes(6));
         app(SlaService::class)->checkDue();
 
-        $this->actingAs($this->agent)->get('/leads/list?sla=open')->assertSee('Walt Waiting')->assertDontSee('Dora Done')->assertSee('Missed deadline');
+        $this->actingAs($this->agent)->get('/leads/list?sla=open')->assertSee('Walt Waiting')->assertDontSee('Dora Done')->assertSee('Reassigned, reply due in');
         $this->actingAs($this->agent)->get('/leads/list?sla=breached')->assertSee('Walt Waiting')->assertDontSee('Dora Done');
         $this->actingAs($this->agent)->get('/leads/list?sla=fast')->assertSee('Walt Waiting')->assertSee('Dora Done')->assertSee('Fast track');
         $this->assertNotNull($waiting);

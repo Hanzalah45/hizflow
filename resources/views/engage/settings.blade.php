@@ -109,6 +109,7 @@
                 <li><b class="text-ink">{{ __('Deadline missed:') }}</b> {{ __('the lead is marked missed and moved to the next best owner (region, segment, capacity). The CRM owner is updated, and the new owner and the manager are alerted.') }}</li>
                 <li><b class="text-ink">{{ __('Missed again:') }}</b> {{ __('the manager is alerted a second time. A lead is never reassigned twice.') }}</li>
                 <li>{{ __('A late contact still counts as contact, but the lead keeps its "missed" mark so reports stay honest.') }}</li>
+                <li><b class="text-ink">{{ __('Emergencies:') }}</b> {{ __('a message with an emergency word gets the emergency deadline around the clock and goes to the on-duty person first. A miss moves it on the same way, with the shorter of the two windows.') }}</li>
             </ol>
             <p class="mt-6 border-t border-line pt-4 text-[12.5px] text-ink-3">{{ __('Checked every minute, and also whenever someone uses the app. Who is told at each step, and whether the lead moves, is set under') }} <a href="{{ route('alerts.edit') }}" class="underline">{{ __('Alerts') }}</a>.</p>
         </aside>
