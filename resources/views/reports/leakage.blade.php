@@ -18,7 +18,7 @@
     ];
     $money = fn ($cents, $cur) => \App\Support\Money::format($cents, $cur);
     $n = fn ($v, $class = '') => '<b class="font-semibold '.$class.'">'.number_format($v).'</b>';
-    $sentence = $n($t).($t === 1 ? ' enquiry' : ' enquiries').' came in. '
+    $sentence = $n($t).($t === 1 ? ' enquiry' : ' enquiries').' came in (duplicates not counted). '
         .$n($s['in_time'], 'text-ok').($s['in_time'] === 1 ? ' was' : ' were').' answered in time'
         .($s['late'] > 0 ? ', '.$n($s['late'], 'text-warn').' late' : '')
         .($s['waiting_late'] > 0 ? ', and '.$n($s['waiting_late'], 'text-late').($s['waiting_late'] === 1 ? ' is' : ' are').' still waiting past the deadline.' : '. Nobody is waiting past a deadline.');

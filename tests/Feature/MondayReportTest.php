@@ -83,7 +83,7 @@ class MondayReportTest extends TestCase
 
         $page = $this->actingAs($this->admin)->get('/reports/missed-leads')->assertOk()->getContent();
         $text = preg_replace('/\s+/', ' ', strip_tags($page));
-        $this->assertStringContainsString('6 enquiries came in. 2 were answered in time, 1 late, and 1 is still waiting past the deadline.', $text);
+        $this->assertStringContainsString('6 enquiries came in (duplicates not counted). 2 were answered in time, 1 late, and 1 is still waiting past the deadline.', $text);
     }
 
     public function test_when_nobody_is_waiting_the_sentence_says_so(): void
@@ -92,7 +92,7 @@ class MondayReportTest extends TestCase
 
         $text = preg_replace('/\s+/', ' ', strip_tags($this->actingAs($this->admin)->get('/reports/missed-leads')->getContent()));
 
-        $this->assertStringContainsString('1 enquiry came in. 1 was answered in time. Nobody is waiting past a deadline.', $text);
+        $this->assertStringContainsString('1 enquiry came in (duplicates not counted). 1 was answered in time. Nobody is waiting past a deadline.', $text);
     }
 
     public function test_an_automatic_reply_is_never_counted_as_first_contact(): void
@@ -207,7 +207,7 @@ class MondayReportTest extends TestCase
         $this->lead(['received_at' => now()->subDays(10), 'sla_status' => 'breached', 'first_response_due_at' => now()->subDays(9)]);
 
         $this->actingAs($this->admin)->get('/reports/missed-leads')->assertSee('No enquiries came in during these 7 days.');
-        $this->assertStringContainsString('1 enquiry came in.', preg_replace('/\s+/', ' ', strip_tags($this->actingAs($this->admin)->get('/reports/missed-leads?days=14')->getContent())));
+        $this->assertStringContainsString('1 enquiry came in (duplicates not counted).', preg_replace('/\s+/', ' ', strip_tags($this->actingAs($this->admin)->get('/reports/missed-leads?days=14')->getContent())));
         $this->actingAs($this->admin)->get('/reports/missed-leads?days=30')->assertOk();
         $this->actingAs($this->admin)->get('/reports/missed-leads?days=abc')->assertOk()->assertSee('these 7 days');
         $this->actingAs($this->admin)->get('/reports/missed-leads?days[]=1')->assertOk();

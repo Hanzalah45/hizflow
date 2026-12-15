@@ -61,7 +61,7 @@ class SendMondayReport extends Command
     {
         $s = $r['states'];
         $lines = ["Monday report, the 7 days up to {$today}", ''];
-        $lines[] = "{$r['total']} enquiries came in.";
+        $lines[] = "{$r['total']} enquiries came in (duplicates not counted).";
         $lines[] = "- {$s['in_time']} were answered in time.";
         $lines[] = "- {$s['late']} were answered late.";
         $lines[] = "- {$s['waiting_late']} are still waiting and their deadline has passed.";

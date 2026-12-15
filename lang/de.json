@@ -3798,5 +3798,6 @@
  "You get this email because of your HizFlow account.": "Sie erhalten diese E-Mail wegen Ihres HizFlow-Kontos.",
  "Task overdue :time": "Aufgabe überfällig seit :time",
  "Task due today": "Aufgabe heute fällig",
- "No next step planned": "Kein nächster Schritt geplant"
+ "No next step planned": "Kein nächster Schritt geplant",
+ "Stuck leads (all time)": "Hängende Leads (gesamt)"
 }

@@ -538,3 +538,6 @@ Fixing chat, after Round 19 part 5:
 27. **Low: tag form gives no message when the tag is refused.** On a contact page, a tag with a character outside the allowed set (`<b>t</b>`) or longer than 30 characters (when the browser limit is bypassed, for example by paste in some browsers or the API) reloads the page with no tag added and no error. The only help is the permanent hint line. Show "Not saved. A tag is 1 to 30 letters, numbers or simple signs." under the field (same for companies and deals, which use the same controller). A duplicate tag does give a clear message ("This contact already has the tag"), and a tag in different letter case counts as the same tag, which is right.
 
 Not covered yet: Do not contact save, billing upgrade request, public booking page and public lead form (need a real published slug), custom field with a select kind, lead page parties and property error display.
+- 24: the Monday report and the missed-leads report now say "(duplicates not counted)" after the total.
+- 25: the dashboard card is renamed "Stuck leads (all time)" (could not be saved, retrying, held, no owner). Overdue leads stay on Today and in the missed-leads report.
+- 26 (row with a good email and a bad phone): not changed yet, next round.

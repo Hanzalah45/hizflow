@@ -1539,7 +1539,7 @@
  "Needs a person": "Necesita a una persona",
  "Needs a person.": "Needs a person.",
  "Needs attention": "Needs attention",
- "Needs attention (all time)": "Requiere atención (todo el periodo)",
+ "Needs attention (all time)": "Needs attention (all time)",
  "Needs the Zoom desktop app.": "Requiere la aplicación de escritorio de Zoom.",
  "Needs your own Meta business account. Written from Meta's documentation and tested with signed fake payloads. There is no screen to connect a number yet.": "Needs your own Meta business account. Written from Meta's documentation and tested with signed fake payloads. There is no screen to connect a number yet.",
  "Needs your own Zoom Phone account and app. Calls arrive as signed events, join an enquiry only when exactly one enquiry has the number, and an answered call never counts as first contact until a person confirms it. History sync and recording playback need a Server-to-Server OAuth app. Tested with signed fake events and faked responses, never against a live Zoom account.": "Needs your own Zoom Phone account and app. Calls arrive as signed events, join an enquiry only when exactly one enquiry has the number, and an answered call never counts as first contact until a person confirms it. History sync and recording playback need a Server-to-Server OAuth app. Tested with signed fake events and faked responses, never against a live Zoom account.",
@@ -3798,5 +3798,6 @@
  "You get this email because of your HizFlow account.": "You get this email because of your HizFlow account.",
  "Task overdue :time": "Task overdue :time",
  "Task due today": "Task due today",
- "No next step planned": "No next step planned"
+ "No next step planned": "No next step planned",
+ "Stuck leads (all time)": "Stuck leads (all time)"
 }
