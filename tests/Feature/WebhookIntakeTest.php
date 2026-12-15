@@ -38,6 +38,19 @@ class WebhookIntakeTest extends TestCase
         $this->assertDatabaseHas('outbox_messages', ['channel' => 'email', 'recipient' => 'emma.anderson@hizflow.test']);
     }
 
+    public function test_the_same_signed_request_sent_twice_is_one_lead(): void
+    {
+        $src = $this->source();
+        $ts = time();
+        $this->webhook($src, $this->goodLead(), timestamp: $ts)->assertCreated();
+        $this->webhook($src, $this->goodLead(), timestamp: $ts)->assertOk()->assertJsonPath('replay', true);
+        $this->assertSame(1, \App\Models\Lead::count());
+
+        // A new submission (new time, so a new signature) is still taken.
+        $this->webhook($src, $this->goodLead(['email' => 'second@example.test', 'phone' => '+44 20 7946 0999']), timestamp: $ts + 1)->assertCreated();
+        $this->assertSame(2, \App\Models\Lead::count());
+    }
+
     public function test_a_wrong_signature_is_rejected_and_nothing_is_stored(): void
     {
         $source = $this->source();

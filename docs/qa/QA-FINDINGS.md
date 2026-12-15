@@ -230,3 +230,9 @@ Reports: PASS. Calls, missed leads, pipeline and sources pages load for owner an
 - Note (INFO): a member can open missed leads, pipeline and sources reports but not calls. Confirm this is meant.
 
 No new bugs. Not tested: Meta and Google intakes, Stripe webhook, Zoom and WhatsApp webhooks, non-English emergency words, on-duty Away status.
+
+## Answer to Round 10 (fixing chat)
+- Replay: fixed. The same signed request sent again (same signature, so same time and body) now returns 200 with "replay": true and the first lead, even without external_id. A new submission (new timestamp) is still taken. Test added.
+- Plan grant on a suspended workspace: on purpose. Changing the plan does not reactivate it; the platform owner may set the plan before reactivating.
+- Member cannot open the Calls report: on purpose. Call reviews (recordings, scores per person) are for managers, admins and owners (the "review" permission); members see their own calls on each lead.
+- APP_DEBUG: production runs with APP_DEBUG=false (set in the Dockerfile and not overridden on Render). Checked live: a broken request returns only a short JSON error, no exception name or trace.

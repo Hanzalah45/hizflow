@@ -125,6 +125,16 @@ class WebhookController extends Controller
             return response()->json($this->present($existing, true), 200);
         }
 
+        // The same signed request sent twice (a retry, or a copied request within the five minutes a signature is valid) is answered
+        // with the first lead, not stored again, even without an external id. The signature covers the time and the body, so two real
+        // submissions always differ.
+        $replayKey = 'webhook-replay:'.$src->id.':'.hash('sha256', (string) $request->header('X-HizFlow-Signature'));
+        if (! $externalId && ($seen = \Illuminate\Support\Facades\Cache::get($replayKey)) && ($existing = Lead::where('uuid', $seen)->first())) {
+            $log('duplicate_delivery', 200, $src, $existing);
+
+            return response()->json($this->present($existing, true), 200);
+        }
+
         try {
             $lead = $pipeline->ingest($src, $payload, $externalId);
         } catch (UniqueConstraintViolationException) {
@@ -138,6 +148,7 @@ class WebhookController extends Controller
             $lead = $crm->sync($lead);
         }
 
+        \Illuminate\Support\Facades\Cache::put($replayKey, $lead->uuid, now()->addMinutes(10));
         $log('accepted', 201, $src, $lead);
 
         return response()->json($this->present($lead, false), 201);
