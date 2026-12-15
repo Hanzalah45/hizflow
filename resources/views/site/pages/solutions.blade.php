@@ -7,7 +7,7 @@
     'label' => __('Solutions'),
     'title' => __('For teams that get enquiries and need the first reply to happen'),
     'lede' => __('Trades, clinics, salons and property teams use HizFlow to give every enquiry an owner and a deadline, and to keep what happens next on the record. Here is what each person on the team gets from it.'),
-    'image' => 'leads',
+    'motion' => 'leads',
     'bar' => __('Leads'),
     'alt' => __('The HizFlow leads list with owners, temperature, a Missed deadline badge and a Reply due badge'),
 ])
@@ -63,7 +63,7 @@ missed     reassign when another owner has capacity,
                 <p>{{ __('The pipeline report shows open and weighted value, forecast by expected close month, win rate and stalled deals. It reads the pipeline your team keeps up to date, so the numbers are only ever your own.') }}</p>
                 <a class="hz-link" href="{{ route('site.platform') }}#reports">{{ __('Pipeline and reports') }}</a>
             </div>
-            <div class="media pv-reveal"><x-site.frame image="source-report" :bar="__('Source report')" :alt="__('The HizFlow source report comparing lead sources by volume, quality and how quickly their leads get a first response')"/></div>
+            <div class="media pv-reveal">@include('site.partials.motion.report')</div>
         </div>
     </div>
 </section>

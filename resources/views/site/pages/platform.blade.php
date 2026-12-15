@@ -7,7 +7,7 @@
     'label' => __('Platform'),
     'title' => __('One path for every enquiry, with the working shown'),
     'lede' => __('HizFlow sits between where enquiries come from and where your team works. It captures each one, scores it, gives it an owner and a deadline, and keeps the whole story on one record.'),
-    'image' => 'lead-escalated',
+    'motion' => 'activity',
     'bar' => __('Enquiry'),
     'alt' => __('A HizFlow enquiry after a missed reply deadline: it was given to a new owner, Sam Turner, with a fresh reply window counting down'),
 ])
@@ -38,7 +38,7 @@
                 <p>{{ __('Repeats are recognised by an external id and answered “already received”. The same person arriving twice is linked, not doubled, and throwaway domains and spam phrases are held for review.') }}</p>
                 <a class="hz-link" href="{{ route('site.integrations') }}">{{ __('Where enquiries can come from') }}</a>
             </div>
-            <div class="media pv-reveal"><x-site.frame image="sources" :bar="__('Lead sources')" :alt="__('The HizFlow lead sources page: each source with its own address, secret and the time of its last enquiry')"/></div>
+            <div class="media pv-reveal">@include('site.partials.motion.sources')</div>
         </div>
 
         <div class="feature flip fsec" id="scoring">
@@ -52,7 +52,7 @@
                 </ul>
                 <p class="fine">{{ __('A rule-based reader also pulls team size, timing and intent from the message. You can also connect an AI provider with your own key to read messages and suggest replies.') }}</p>
             </div>
-            <div class="media pv-reveal"><x-site.frame image="scoring" :bar="__('Scoring rules')" :alt="__('The HizFlow scoring rules page with point values, switches and a simulator that lists the rules that fired for a sample lead')"/></div>
+            <div class="media pv-reveal">@include('site.partials.motion.scoring')</div>
         </div>
 
         <div class="feature fsec" id="routing">
@@ -68,7 +68,7 @@
                 </ul>
                 <p class="fine">{{ __('An automatic instant reply never stops the clock; only a recorded human contact does.') }}</p>
             </div>
-            <div class="media pv-reveal"><x-site.frame image="sla" :bar="__('Response time')" :alt="__('The HizFlow response SLA settings with deadlines per tier, an explanation of how escalation works and a business-hours switch')"/></div>
+            <div class="media pv-reveal">@include('site.partials.motion.sla')</div>
         </div>
     </div>
 </section>
@@ -104,7 +104,7 @@
                     <li><b>{{ __('The funnel') }}.</b> {{ __('Received, qualified, routed and saved in the CRM, so a drop is visible where it happens.') }}</li>
                 </ul>
             </div>
-            <div class="media pv-reveal"><x-site.frame image="dashboard" :bar="__('Dashboard')" :alt="__('The HizFlow dashboard with lead counts, speed-to-lead figures, a lead flow chart by tier and a funnel from received to saved in the CRM')"/></div>
+            <div class="media pv-reveal">@include('site.partials.motion.dashboard')</div>
         </div>
 
         <div class="feature flip fsec" id="crm">
@@ -118,7 +118,7 @@
                     <li><b>{{ __('Weighted value') }}.</b> {{ __('Each open stage multiplies its value by a win probability that you set under Pipeline settings.') }}</li>
                 </ul>
             </div>
-            <div class="media pv-reveal"><x-site.frame image="deals" :bar="__('Pipeline')" :alt="__('The HizFlow deals board with columns for New, Qualified, Proposal, Negotiation and Won, each showing its deal count, total value and weighted value, and cards with a stage menu')"/></div>
+            <div class="media pv-reveal">@include('site.partials.motion.pipeline')</div>
         </div>
 
         <ul class="cards four pv-reveal" style="margin-top:clamp(2.5rem,5vw,3.5rem)">
@@ -139,7 +139,7 @@
                     <li><b>{{ __('Owners and stalled deals') }}.</b> {{ __('Deals by owner, and open deals nobody has touched for 14 days.') }}</li>
                 </ul>
             </div>
-            <div class="media pv-reveal"><x-site.frame image="pipeline-report" :bar="__('Pipeline report')" :alt="__('The HizFlow pipeline report with open deals, weighted value, win rate, an open pipeline table by stage, a forecast by expected close month and which sources become won deals')"/></div>
+            <div class="media pv-reveal">@include('site.partials.motion.forecast')</div>
         </div>
 
         <div class="feature flip fsec" id="automations">
@@ -154,7 +154,7 @@
                     <li><b>{{ __('Limits') }}.</b> {{ __('Up to three conditions and three actions each.') }}</li>
                 </ul>
             </div>
-            <div class="media pv-reveal"><x-site.frame image="automations" :bar="__('Automations')" :alt="__('The HizFlow automations page with rules that create a task, add a note, assign an owner or move a deal when an event happens')"/></div>
+            <div class="media pv-reveal">@include('site.partials.motion.automations')</div>
         </div>
     </div>
 </section>

@@ -8,7 +8,7 @@
     'label' => __('Integrations'),
     'title' => __('Connect the tools you already use'),
     'lede' => __('Enquiries come in from your forms, ads and WhatsApp. Alerts and records go out to email, Slack, your calendar and your phone.'),
-    'image' => 'sources',
+    'motion' => 'sources',
     'bar' => __('Lead sources'),
     'alt' => __('The HizFlow lead sources page: each source with its own address, secret and the time of its last enquiry'),
     'ctas' => false,

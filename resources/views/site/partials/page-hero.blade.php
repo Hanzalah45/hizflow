@@ -1,6 +1,6 @@
 {{-- Inner page hero: label, one headline, lede, calls to action, and (when given) the real product on the right. --}}
 @php($signup = config('hizflow.signup_enabled') && ! config('hizflow.public_demo'))
-<section class="pg-hero {{ empty($image) ? 'solo' : '' }}">
+<section class="pg-hero {{ empty($image) && empty($motion) ? 'solo' : '' }}">
     <div class="wrap">
         <div class="grid">
             <div class="copy">
@@ -15,7 +15,9 @@
                 @endif
                 @if(!empty($note))<p class="note">{{ $note }}</p>@endif
             </div>
-            @if(!empty($image))
+            @if(!empty($motion))
+            <div class="media">@include('site.partials.motion.'.$motion)</div>
+            @elseif(!empty($image))
             <div class="media"><x-site.frame :image="$image" :bar="$bar" :alt="$alt" :eager="true" sizes="(min-width: 992px) 760px, 100vw"/></div>
             @endif
         </div>
