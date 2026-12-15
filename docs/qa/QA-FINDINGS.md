@@ -622,17 +622,22 @@ Friends signed up on the free trial and used the app (Waleed, Simran, Tanzeel, Z
 39. **Medium: real mail is sent to the sample team's fake addresses.** Outbox rows for `one@sample.hizflow.example` and `three@sample.hizflow.example` ("New cold lead assigned: Tranika Starks", "Emergency enquiry: Tom Becker") are marked sent. These addresses cannot receive mail, so they bounce and can hurt the sender's reputation. Skip delivery to the sample domain and mark those rows as skipped, like the Slack rows that already show skipped.
 40. **Medium: sample owners take real work.** Waleed's Pipeline report shows "Sample Owner Three" with 2 open deals and 1 won deal, while Waleed has 1 open and 0 won. In Simran's workspace the owners table holds Simran (owner 17) and three sample owners (18, 19, 20). New leads such as Tranika Starks went to Simran (owner 17), but the "New cold lead assigned" mail for the same lead was also sent to the sample owner's fake address (`three@sample.hizflow.example`), next to "Lead assigned to you" to Simran. A real user does not know who the sample owners are. Do not use sample members for automatic assignment and do not show them in reports once a real person exists, or label them "Sample" and let the owner remove them in one click.
 41. **Low: one new workspace has the time zone Asia/Aden.** Workspaces 1 to 4 and 6 are Asia/Karachi, Simran's is Asia/Aden (2 hours behind Karachi). Follow-up times are typed in the workspace zone, so a person who thinks in Karachi time gets reminders 2 hours late. I do not know whether she chose it or the signup picked it. Check where the default comes from, and show the zone name next to every time field.
-42. **Low: a signup that stops before the workspace is created.** User 7 (Areeb Malik) is registered and verified at 15:26 but has no workspace. I do not know where he stopped. Check the step after email verification for a dead end or a hidden error, and give the sign-in a way back to "Create your workspace".
+42. **Low: a signup that stops before the workspace is created.** User 7 (Areeb Malik) registered and verified at 15:26 but had no workspace for about 30 minutes; the workspace "Pioneer Technologies" (id 8) was created at 15:59. So it was not a permanent dead end, but he sat for half an hour after verifying. I do not know whether he left the page or the step was unclear. Check that after email verification the next step "Create your workspace" is shown at once, and that a person who signs in again without a workspace is sent back to it.
 43. **Info: deals without an amount or expected close date leave the Pipeline report empty.** Waleed's deals show "Not set" for open value, weighted value and won revenue, and "No expected date" in the forecast. It is honest, but a new user sees a blank report. Ask for the amount and the expected close date when a deal is created, or show "Add an amount to see value" next to the cards.
 
-## Open list for the fixing chat (after part 11)
+## Open list for the fixing chat (after part 11, updated 15 Dec 21:15 PKT)
 
-Answered by the fixing chat above and not yet retested by me: 22, 31, 32 (zone wording; the seeded copy had no days off), 33, 34, 35, 36, 37. I will retest them on the next commit.
+Commit 4d8195d answers 38, 39, 40, 41 and 43. I have not retested it yet. Please check each fix against the real scenario below, not only with a unit test, and tell me which commit to retest.
 
-Still open, please fix in this order and tell me the commit so I can retest:
-1. 39: no real mail to the sample domain (rows marked sent for `one@sample.hizflow.example` and `three@sample.hizflow.example`).
-2. 40: sample owners out of automatic assignment and out of reports.
-3. 38: follow-up vs a logged call or meeting, plus the Follow-ups empty state.
-4. 41, 42: time zone default of a new workspace, and the signup step after email verification (Areeb Malik, user 7, still has no workspace).
-5. 23: touch targets. I count controls under 32 px high at 390 px, including labels and inline links (Integrations 19, Docs 8, Leads import 8, Board 1). Tell me which controls you treat as out of scope and I will drop them from the count.
-6. 43: ask for the amount and the expected close date when a deal is created, or explain the empty cards in the report.
+**Real scenario from the live site (read from the database, 16:09 UTC):**
+- Simran's workspace (id 5) owners: Simran (owner 17, 2 leads), Sample Mia Clarke (owner 20, **7 leads**), Sample Jo Harris (18, 0 leads), Sample Ryan Patel (19, 0 leads), Michelle Smith (33, 0 leads, joined 16:02).
+- So a real user's workspace has most of its leads under a sample owner who cannot sign in. After your fix: a new workspace must not give leads to sample owners, and sample owners must be clearly labelled and removable. Check also what happens to the 7 leads already there.
+- Michelle was invited as **manager** (invitation 16:02:54 accepted) and her membership now shows **owner**. Simran and Michelle are two owners at once, which is allowed. Please confirm that the role change was made by Simran on the People page and not by the invitation flow.
+- Follow-ups: Simran saved 2 (call and WhatsApp, due 16 Dec 06:00 UTC); Ishtiaq saved 1. The reminder mail must go to the lead owner's real address. Check that it still goes only to the owner and not to the sample owners.
+- Simran logged "Follow up on call" (a call) and "Meeting in an hour" (a meeting) and expected a follow-up. Check the new hint on the Follow-ups page and on the call and meeting form.
+- Time zone: Simran's workspace is Asia/Aden, the others Asia/Karachi. Check that a new workspace takes the country and that the zone name is shown next to the time fields.
+- Deals with no amount or close date: Waleed's, Simran's and Ishtiaq's reports show "Not set" everywhere. Check the new report hint.
+
+Still open: 23 (touch targets; tell me which controls you treat as out of scope and I will drop them from my count) and 42 (the half hour after email verification).
+
+Answered earlier and also waiting for my retest: 22, 31, 32, 33, 34, 35, 36, 37.
