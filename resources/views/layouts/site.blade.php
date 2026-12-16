@@ -33,6 +33,9 @@
     <meta name="twitter:description" content="{{ $description }}">
     <meta name="twitter:image" content="{{ $ogImage }}">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
+    <meta name="theme-color" content="#134e3a">
     @yield('head')
     @if($crumbs)<script type="application/ld+json">{!! \App\Site\StructuredData::breadcrumbs($crumbs) !!}</script>@endif
     <meta name="color-scheme" content="light dark">

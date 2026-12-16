@@ -20,7 +20,7 @@
                     <b class="md-title">{{ __('Where deals wait longest') }}</b>
                     <ol>
                         <li data-at="1" class="late"><span class="tt">9d</span><span><b>{{ __('Proposal') }}</b></span></li>
-                        <li data-at="2"><span class="tt">6d</span><span><b>{{ __('Negotiation') }}</b></span></li>
+                        <li data-at="2"><span class="tt">6d</span><span><b>{{ __('New') }}</b></span></li>
                         <li data-at="3"><span class="tt">3d</span><span><b>{{ __('Qualified') }}</b></span></li>
                     </ol>
                 </div>

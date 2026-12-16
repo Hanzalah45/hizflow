@@ -22,5 +22,5 @@
 <h2>{{ __('Rotate secrets') }}</h2>
 <p>{{ __('When a secret might have leaked, replace it. A good receiver lets you do that without touching other sources.') }}</p>
 
-<p>{{ __('The signing format HizFlow uses is on the') }} <a href="{{ route('site.platform') }}#intake">{{ __('Platform page') }}</a>.</p>
+<p>{!! __('The signing format HizFlow uses is on the :integrations, with full examples in the :docs.', ['integrations' => '<a href="'.e(route('site.integrations')).'#credentials">'.e(__('Integrations page')).'</a>', 'docs' => '<a href="'.e(route('docs.page', 'send-enquiries')).'">'.e(__('API documentation')).'</a>']) !!}</p>
 @endsection

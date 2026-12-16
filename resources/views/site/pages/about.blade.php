@@ -51,7 +51,7 @@
                 <h2 style="margin:0.875rem 0 1.25rem">Hanzalah Sohail, {{ __('founder') }}</h2>
                 <p class="lede">{{ __('I am a software developer with about five years of experience. I design, build and run HizFlow.') }}</p>
                 <p>{{ __('HizFlow exists so small businesses stop losing good jobs simply because nobody replied in time. If you write to us, you reach the people who build the product, and we read every message.') }}</p>
-                <div class="cta-row" style="margin-top:1.75rem"><a class="btn btn-primary" href="{{ route('site.contact') }}">{{ __('Talk to us') }}</a></div>
+                <div class="cta-row" style="margin-top:1.75rem"><a class="btn btn-primary" href="{{ route('site.contact') }}">{{ __('Talk to us') }}</a>@if (config('site.public_email'))<a class="hz-link" href="mailto:{{ config('site.public_email') }}">{{ config('site.public_email') }}</a>@endif</div>
             </div>
         </div>
     </div>

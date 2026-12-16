@@ -13,9 +13,9 @@
             <div class="md-preview">
                 <b class="md-title">{{ __('Try a sample lead') }}</b>
                 <p class="md-msg">{{ __('Burst pipe in the kitchen, please call') }}</p>
-                <div class="md-score-n"><b data-v="0,40,55,65,65">65</b><span><em class="hd-pill p-hot" data-at="4">{{ __('Hot') }}</em></span></div>
+                <div class="md-score-n"><b data-v="0,45,60,70,70">70</b><span><em class="hd-pill p-hot" data-at="4">{{ __('Hot') }}</em></span></div>
                 <ol>
-                    <li data-at="1"><span class="tt">+40</span><span>{{ __('Urgent job') }}</span></li>
+                    <li data-at="1"><span class="tt">+45</span><span>{{ __('Urgent job') }}</span></li>
                     <li data-at="2"><span class="tt">+15</span><span>{{ __('Gave a phone number') }}</span></li>
                     <li data-at="3"><span class="tt">+10</span><span>{{ __('Website form') }}</span></li>
                 </ol>

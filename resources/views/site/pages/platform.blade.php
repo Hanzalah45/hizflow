@@ -22,7 +22,7 @@
             <li><a href="#crm">{{ __('Built-in CRM') }}</a></li>
             <li><a href="#reports">{{ __('Pipeline report') }}</a></li>
             <li><a href="#automations">{{ __('Automations') }}</a></li>
-            <li><a href="#teams">{{ __('Teams and workspaces') }}</a></li>
+            <li><a href="#more">{{ __('Also included') }}</a></li><li><a href="#teams">{{ __('Teams and workspaces') }}</a></li>
             <li><a href="#billing">{{ __('Plans and limits') }}</a></li>
         </ul>
     </div>
@@ -156,6 +156,38 @@
             </div>
             <div class="media pv-reveal">@include('site.partials.motion.automations')</div>
         </div>
+    </div>
+</section>
+
+<section class="section" style="padding-top:0">
+    <div class="wrap">
+        <div class="sec-intro fsec" id="more">
+            <p class="label">{{ __('Also included') }}</p>
+            <h2>{{ __('The rest of the daily work') }}</h2>
+            <p class="muted">{{ __('Each of these is in the app today. Some need a connection first, such as Zoom Phone, Slack or WhatsApp, and a few depend on the plan.') }}</p>
+        </div>
+        <ul class="cards pv-reveal">
+            <li><h3>{{ __('Inbox') }}</h3><p>{{ __('Email and WhatsApp replies land next to the lead they belong to. Messages from unknown senders wait until someone matches them.') }}</p></li>
+            <li><h3>{{ __('Calls') }}</h3><p>{{ __('Zoom Phone calls are logged on the lead, with the recording, the transcript and an optional AI summary.') }}</p></li>
+            <li><h3>{{ __('Call reviews') }}</h3><p>{{ __('Managers score calls against a scorecard and leave notes the caller can read.') }}</p></li>
+            <li><h3>{{ __('Meetings') }}</h3><p>{{ __('Plan a meeting on a lead, move it or cancel it, and record what came of it.') }}</p></li>
+            <li><h3>{{ __('Booking page') }}</h3><p>{{ __('A public page where a customer picks a free time. The meeting lands on the right lead.') }}</p></li>
+            <li><h3>{{ __('Calendar feed') }}</h3><p>{{ __('Each person gets a private calendar address that shows their meetings in Google Calendar, Outlook or Apple Calendar.') }}</p></li>
+            <li><h3>{{ __('Saved replies') }}</h3><p>{{ __('Write a reply once and reuse it. Placeholders fill in the lead\'s name and details.') }}</p></li>
+            <li><h3>{{ __('Tags and saved views') }}</h3><p>{{ __('Tag leads, filter the list, and save a filter as a view your team can open in one click.') }}</p></li>
+            <li><h3>{{ __('Custom fields') }}</h3><p>{{ __('Add your own fields, such as job type or postcode. They appear on every lead.') }}</p></li>
+            <li><h3>{{ __('Files') }}</h3><p>{{ __('Attach quotes, photos and plans to a lead: up to 10 MB per file.') }}</p></li>
+            <li><h3>{{ __('Bulk reassign and close') }}</h3><p>{{ __('Tick several leads and give them to someone else, or close them, in one step.') }}</p></li>
+            <li><h3>{{ __('CSV import') }}</h3><p>{{ __('Map the columns, review the rows that will be skipped and why, then import.') }}</p></li>
+            <li><h3>{{ __('Trash and undo') }}</h3><p>{{ __('Deleted contacts, companies and deals stay in the trash for 30 days. A merge of two leads can be undone.') }}</p></li>
+            <li><h3>{{ __('Alerts') }}</h3><p>{{ __('Email, Slack or WhatsApp alerts when a lead arrives or a deadline is missed.') }}</p></li>
+            <li><h3>{{ __('Works beside your CRM') }}</h3><p>{{ __('Keep HubSpot or Pipedrive, or send each lead to a webhook. HizFlow copies the lead there and shows what was sent.') }}</p></li>
+            <li><h3>{{ __('Customer reviews') }}</h3><p>{{ __('Ask a won customer for a review with your saved review link.') }}</p></li>
+            <li><h3>{{ __('Two-step sign-in') }}</h3><p>{{ __('Protect each account with an authenticator app and one-time recovery codes.') }}</p></li>
+            <li><h3>{{ __('API tokens') }}</h3><p>{{ __('Read and write leads, contacts and deals from your own tools, with a token per tool.') }}</p></li>
+            <li><h3>{{ __('Privacy tools') }}</h3><p>{{ __('Find everything held about one person, download it, or erase it.') }}</p></li>
+            <li><h3>{{ __('Eight languages') }}</h3><p>{{ __('English, German, French, Spanish, Estonian, Urdu, Arabic and Hindi, including right-to-left layout.') }}</p></li>
+        </ul>
     </div>
 </section>
 

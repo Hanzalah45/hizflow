@@ -16,7 +16,7 @@
                 @if(!empty($note))<p class="note">{{ $note }}</p>@endif
             </div>
             @if(!empty($motion))
-            <div class="media">@include('site.partials.motion.'.$motion)</div>
+            <div class="media">@include('site.partials.motion.'.$motion)<p class="example-note">{{ __('Example data') }}</p></div>
             @elseif(!empty($image))
             <div class="media"><x-site.frame :image="$image" :bar="$bar" :alt="$alt" :eager="true" sizes="(min-width: 992px) 760px, 100vw"/></div>
             @endif

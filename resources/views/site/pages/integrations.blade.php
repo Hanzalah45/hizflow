@@ -24,8 +24,8 @@
                 <ul class="integ">
                     @foreach($items as $item)
                         <li>
-                            <div class="top"><b>{{ $item['name'] }}</b>@if($item['status'] === 'planned')<span class="mark mark-planned">{{ __('Coming soon') }}</span>@endif</div>
-                            <p>{{ $item['note'] }}</p>
+                            <div class="top"><b>{{ __($item['name']) }}</b>@if($item['status'] === 'planned')<span class="mark mark-planned">{{ __('Coming soon') }}</span>@else<span class="mark mark-available">{{ __('Available') }}</span>@endif</div>
+                            <p>{{ __($item['note']) }}</p>
                         </li>
                     @endforeach
                 </ul>
@@ -37,7 +37,7 @@
 <section class="section on-tint">
     <div class="wrap">
         <div class="feature">
-            <div class="copy pv-reveal">
+            <div class="copy pv-reveal" id="credentials">
                 <p class="label">{{ __('Credentials') }}</p>
                 <h2>{{ __('Your credentials are yours alone.') }}</h2>
                 <p class="lede">{{ __('A WhatsApp token belongs to one workspace. It is stored encrypted and never reused for anyone else. Documentation for the webhook format is on the') }} <a href="{{ route('site.platform') }}#intake">{{ __('Platform page') }}</a> {{ __('and in the app\'s Sources screen.') }}</p>

@@ -84,6 +84,13 @@
                             <li>{{ __('We never add you to a mailing list from this form.') }}</li>
                         </ul>
                     </div>
+                    @if (config('site.public_email'))
+                    <div class="card">
+                        <h2 class="h4" style="margin-bottom:0.5rem">{{ __('Prefer email?') }}</h2>
+                        <p>{{ __('Write to us at :email. A person reads every message.', ['email' => config('site.public_email')]) }}</p>
+                        <p style="margin-top:0.5rem"><a class="hz-link" href="mailto:{{ config('site.public_email') }}">{{ config('site.public_email') }}</a></p>
+                    </div>
+                    @endif
                     <div class="card">
                         <h2 class="h4" style="margin-bottom:0.5rem">{{ __('A walkthrough') }}</h2>
                         <p>{{ __('15 minutes on a video call, using your kind of enquiry. We show the real product, set up for your kind of business.') }}</p>

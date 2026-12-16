@@ -8,6 +8,7 @@
         <div class="inner">
             <p class="label">{{ __('Legal') }}</p>
             <h1>{{ __('Cookies') }}</h1>
+            <p class="muted" style="margin-top:0.75rem">{{ __('Last updated: :date', ['date' => \Illuminate\Support\Carbon::parse(config('site.legal_updated'))->translatedFormat('j F Y')]) }}</p>
         </div>
     </div>
 </header>

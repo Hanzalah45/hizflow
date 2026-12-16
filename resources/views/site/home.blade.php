@@ -332,7 +332,7 @@
         <div class="sec-intro center pv-reveal">
             <p class="label">{{ __('Pricing') }}</p>
             <h2>{{ __('One price per workspace, not per seat') }}</h2>
-            <p class="lede">{{ __('Start with 14 free days on any plan, with everything switched on. No card needed.') }}</p>
+            <p class="lede">{{ __('Start with 14 free days and no card. The trial includes every feature, also the Growth-only ones: WhatsApp alerts and custom roles.') }}</p>
         </div>
         <div class="pv-reveal">@include('site.partials.plan-cards', ['uid' => 'home-plans'])</div>
         <p class="fine center" style="margin-top:1rem"><a href="{{ route('site.pricing') }}">{{ __('Compare plans in detail') }}</a></p>

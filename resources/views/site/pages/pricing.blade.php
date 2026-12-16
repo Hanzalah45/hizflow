@@ -12,7 +12,7 @@
     <div class="wrap">
         <p class="label">{{ __('Pricing') }}</p>
         <h1>{{ __('Simple pricing for teams that answer fast') }}</h1>
-        <p class="lede">{{ __('One price per workspace, not per seat. Start with 14 free days on any plan, with everything switched on. No card needed.') }}</p>
+        <p class="lede">{{ __('One price per workspace, not per seat. Start with 14 free days and no card. The trial includes every feature, also the Growth-only ones: WhatsApp alerts and custom roles.') }}</p>
     </div>
 </section>
 
@@ -59,6 +59,7 @@
             </table>
         </div>
         <p class="fine mt-3">{{ __('Prices are per workspace and exclude VAT. The limits shown are the ones the product applies.') }}</p>
+        <p class="fine mt-3"><b>{{ __('Card payment online is not switched on yet.') }}</b> {{ __('To move to a paid plan, choose it under Billing in the app. We confirm the plan, the price and how you pay by email before anything is charged.') }}</p>
     </div>
 </section>
 
@@ -66,7 +67,7 @@
     <div class="wrap">
         <div class="sec-intro center"><p class="label">{{ __('Questions') }}</p><h2>{{ __('Pricing questions') }}</h2></div>
         <div class="faq">
-            <details><summary>{{ __('Do I need a card for the trial?') }}</summary><p>{{ __('No. Create a workspace and use everything for 14 days. You only choose a plan if you want to keep going.') }}</p></details>
+            <details><summary>{{ __('Do I need a card for the trial?') }}</summary><p>{{ __('No. Create a workspace and use every feature for 14 days. You only choose a plan if you want to keep going. After the trial, WhatsApp alerts and custom roles are part of Growth.') }}</p></details>
             <details><summary>{{ __('What happens when the trial ends?') }}</summary><p>{{ __('If you have not chosen a plan, the workspace becomes read-only. You can still sign in, see your enquiries and export your data. Nothing is deleted straight away.') }}</p></details>
             <details><summary>{{ __('How do I upgrade or change plan?') }}</summary><p>{{ __('Open Billing inside the app and choose a plan. We confirm the plan, the price and how you pay by email before anything is charged. Moving between Starter and Growth works the same way.') }}</p></details>
             <details><summary>{{ __('What if we reach a monthly limit?') }}</summary><p>{{ __('You can see your usage on the Billing page at any time. Enquiries above the monthly limit are not accepted until the next month or a move to a bigger plan, and the form or tool that sent them gets a clear message, so nothing disappears silently.') }}</p></details>

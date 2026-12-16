@@ -48,6 +48,7 @@
             <ul class="ruled">
                 <li><span>{{ __('Region') }}</span><p>{{ __('The app and its database run in Frankfurt, Germany, inside the EU.') }}</p></li>
                 <li><span>{{ __('In transit') }}</span><p>{{ __('HTTPS only, enforced with HSTS for a year, a strict content security policy and no third-party scripts.') }}</p></li>
+                <li><span>{{ __('Backups') }}</span><p>{{ __('Continuous encrypted database backups with point-in-time recovery for the last 3 days. Health checks alert us when something fails.') }}</p></li>
                 <li><span>{{ __('Secrets') }}</span><p>{{ __('Connection tokens, such as a WhatsApp token, belong to one workspace and are stored encrypted.') }}</p></li>
                 <li><span>{{ __('Your data') }}</span><p>{{ __('Export enquiries and contacts any time. Admins can download or erase everything held about one person under Settings, Privacy requests.') }}</p></li>
             </ul>

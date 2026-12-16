@@ -10,7 +10,10 @@ return [
     // Where contact and demo requests are emailed. Requests are always stored; leave empty to only store them.
     'contact_email' => env('SITE_CONTACT_EMAIL'),
 
-    'legal_updated' => '2026-11-13',
+    // The address shown to the public on Contact and About.
+    'public_email' => env('SITE_PUBLIC_EMAIL', 'hello@hizflow.tech'),
+
+    'legal_updated' => '2026-12-17',   // the date the legal pages last changed; shown on each of them
 
     // Facts only the owner can supply. Empty ones show as "to be confirmed" on the legal pages. Set SITE_LEGAL_FINAL=true only after a lawyer has reviewed the texts
     // and every fact below is filled in: until then the pages carry a draft banner.
