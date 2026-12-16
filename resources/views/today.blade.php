@@ -6,11 +6,11 @@
         'id' => $r['lead']->uuid,
         'name' => $r['lead']->fullName(),
         'initials' => strtoupper(mb_substr($r['lead']->first_name ?: $r['lead']->email, 0, 1).mb_substr($r['lead']->last_name ?? '', 0, 1)),
-        'want' => \Illuminate\Support\Str::limit(trim((string) $r['lead']->message) ?: 'No message', 90),
-        'full' => \Illuminate\Support\Str::limit(trim((string) $r['lead']->message) ?: 'No message', 500),
+        'want' => \Illuminate\Support\Str::limit(trim((string) $r['lead']->message) ?: __('No message'), 90),
+        'full' => \Illuminate\Support\Str::limit(trim((string) $r['lead']->message) ?: __('No message'), 500),
         'countryName' => \App\Support\Countries::all()[strtoupper((string) $r['lead']->country)] ?? strtoupper((string) $r['lead']->country),
         'company' => $r['lead']->company,
-        'source' => $r['lead']->source?->name ?? 'Direct',
+        'source' => $r['lead']->source?->name ?? __('Direct'),
         'country' => strtoupper((string) $r['lead']->country),
         'owner' => $r['lead']->owner?->name,
         'due' => $r['due_ms'],
@@ -69,7 +69,7 @@
                 </form>
                 <div class="text-end leading-tight" x-data="workspaceClock" data-zone="{{ $zone }}">
                     <div class="tick text-[15px] font-medium" x-text="text"></div>
-                    <div class="text-[12px] text-ink-3">Workspace time · {{ $zoneLabel }}</div>
+                    <div class="text-[12px] text-ink-3">{{ __('Workspace time') }} · <bdi>{{ $zoneLabel }}</bdi></div>
                 </div>
                 {{-- A phone's bottom bar keeps the working places, so the dashboard is linked from here. --}}
                 <a href="{{ route('dashboard') }}" class="inline-flex h-10 items-center rounded-xl border border-line-strong bg-surface px-4 text-[13.5px] font-medium text-ink transition hover:bg-surface-3 md:hidden">{{ __('Dashboard') }}</a>
@@ -131,8 +131,8 @@
                 <input type="search" name="q" @input="type" @search="type" value="{{ request('q') }}" maxlength="80" placeholder="{{ __('Name, email or company') }}" aria-label="{{ __('Search waiting leads') }}" class="h-10 w-full rounded-xl border border-line bg-surface-2 ps-9 pe-3 text-[13.5px] outline-none transition placeholder:text-ink-3 focus:border-accent focus:bg-surface">
             </div>
             <x-ui.pick name="when" label="{{ __('Deadline') }}" :value="request('when')" :options="['' => __('Any deadline'), 'overdue' => __('Overdue'), 'soon' => __('Due within 5 minutes'), 'later' => __('Due later')]"/>
-            <x-ui.pick name="owner" label="{{ __('Owner') }}" :value="request('owner')" :options="collect(['' => 'Any owner', 'none' => 'Unassigned'])->union($owners->pluck('name', 'id')->all())->all()"/>
-            <x-ui.pick name="source" label="{{ __('Source') }}" :value="request('source')" :options="collect(['' => 'Any source'])->union($sources->pluck('name', 'id')->all())->all()"/>
+            <x-ui.pick name="owner" label="{{ __('Owner') }}" :value="request('owner')" :options="collect(['' => __('Any owner'), 'none' => __('Unassigned')])->union($owners->pluck('name', 'id')->all())->all()"/>
+            <x-ui.pick name="source" label="{{ __('Source') }}" :value="request('source')" :options="collect(['' => __('Any source')])->union($sources->pluck('name', 'id')->all())->all()"/>
             <button class="sr-only" type="submit">{{ __('Apply filters') }}</button>
             @if ($filtering)
                 <a href="{{ route('today') }}" class="h-10 content-center rounded-xl px-3 text-[13.5px] font-medium text-ink-3 hover:text-ink">{{ __('Clear') }}</a>
@@ -151,8 +151,8 @@
         <div data-today-list class="min-h-[340px] flex-1 overflow-y-auto pb-6">
             @if ($queue->isEmpty())
                 <div class="max-w-md px-5 py-10 md:px-8">
-                    <p class="text-[15px] font-medium">{{ $filtering ? 'Nothing matches.' : 'Nothing is waiting.' }}</p>
-                    <p class="mt-1 text-[13px] text-ink-3">{{ $filtering ? 'Try fewer filters, or clear them to see everyone who is waiting.' : 'New leads appear here within about 20 seconds, with the reply timer already running.' }}</p>
+                    <p class="text-[15px] font-medium">{{ $filtering ? __('Nothing matches.') : __('Nothing is waiting.') }}</p>
+                    <p class="mt-1 text-[13px] text-ink-3">{{ $filtering ? __('Try fewer filters, or clear them to see everyone who is waiting.') : __('New leads appear here within about 20 seconds, with the reply timer already running.') }}</p>
                     @unless ($filtering)<a href="{{ route('leads.create') }}" class="mt-4 inline-flex h-9 items-center rounded-lg bg-accent px-3.5 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover">{{ __('Add a lead') }}</a>@endunless
                 </div>
             @else
@@ -184,9 +184,9 @@
                                 @if ($r['person'])<span class="shrink-0 rounded-md bg-late-soft px-1.5 py-0.5 text-[12px] font-medium text-late">{{ __('Needs a person') }}</span>@endif
                             </div>
                             <div class="truncate text-[13.5px] text-ink-2">{{ $r['want'] }}</div>
-                            <div class="truncate text-[12px] xl:hidden {{ $r['owner'] ? 'text-ink-3' : 'font-medium text-late' }}">{{ $r['owner'] ? 'Owner: '.$r['owner'] : 'Unassigned' }}</div>
+                            <div class="truncate text-[12px] xl:hidden {{ $r['owner'] ? 'text-ink-3' : 'font-medium text-late' }}">{{ $r['owner'] ? __('Owner').': '.$r['owner'] : __('Unassigned') }}</div>
                         </div>
-                        <div class="hidden w-[120px] shrink-0 truncate text-[12.5px] xl:block {{ $r['owner'] ? 'text-ink-2' : 'font-medium text-late' }}">{{ $r['owner'] ?: 'Unassigned' }}</div>
+                        <div class="hidden w-[120px] shrink-0 truncate text-[12.5px] xl:block {{ $r['owner'] ? 'text-ink-2' : 'font-medium text-late' }}">{{ $r['owner'] ?: __('Unassigned') }}</div>
                         <div class="hidden w-[150px] shrink-0 items-center gap-2 text-[12.5px] text-ink-3 2xl:flex">
                             <svg viewBox="0 0 24 24" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $icons[$r['kind']] }}"/></svg>
                             <div class="min-w-0">
@@ -197,12 +197,12 @@
                         @if ($r['zone'])
                         <div class="hidden w-[130px] shrink-0 text-[12.5px] sm:block">
                             <div class="flex items-center gap-1.5"><span :class="dotClass"></span><span class="clock" x-text="localText"></span></div>
-                            <div class="max-w-[130px] truncate text-[12px] text-ink-3" title="{{ $r['countryName'] }}: time estimated from the country">{{ $r['countryName'] }}</div>
+                            <div class="max-w-[130px] truncate text-[12px] text-ink-3" title="{{ $r['countryName'] }}: {{ __('time estimated from the country') }}">{{ $r['countryName'] }}</div>
                         </div>
                         @else
                         <div class="hidden w-[130px] shrink-0 text-[12.5px] text-ink-3 sm:block">—</div>
                         @endif
-                        <a href="{{ $r['href'] }}" aria-label="{{ $r['action'] }} {{ $r['name'] }}" title="{{ $r['action'] === 'Call' ? 'Opens your phone or calling app' : 'Opens your email app' }}" @click.stop class="inline-flex h-10 w-[100px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-line-strong bg-surface px-4 text-[13.5px] font-medium transition group-hover:border-accent group-hover:bg-accent-soft group-hover:text-accent focus-visible:border-accent focus-visible:bg-accent-soft focus-visible:text-accent active:scale-[.97]"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $icons[$r['action'] === 'Call' ? 'phone' : 'mail'] }}"/></svg>{{ $r['action'] }}</a>
+                        <a href="{{ $r['href'] }}" aria-label="{{ __($r['action']) }} {{ $r['name'] }}" title="{{ $r['action'] === 'Call' ? __('Opens your phone or calling app') : __('Opens your email app') }}" @click.stop class="inline-flex h-10 w-[100px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-line-strong bg-surface px-4 text-[13.5px] font-medium transition group-hover:border-accent group-hover:bg-accent-soft group-hover:text-accent focus-visible:border-accent focus-visible:bg-accent-soft focus-visible:text-accent active:scale-[.97]"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $icons[$r['action'] === 'Call' ? 'phone' : 'mail'] }}"/></svg>{{ __($r['action']) }}</a>
                     </div>
                 </li>
                 @endforeach

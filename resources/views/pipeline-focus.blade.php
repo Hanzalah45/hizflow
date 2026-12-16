@@ -13,18 +13,18 @@
         <div class="min-w-0">
             <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Pipeline') }}</h1>
             <p class="mt-1 text-[14px] text-ink-2">
-                {{ $pipeline->name }}.
-                @if ($openTotals) {{ $money($openTotals) }} still open. @else Nothing valued yet. @endif
+                <bdi>{{ $pipeline->name }}</bdi>.
+                @if ($openTotals) {{ __(':amount still open.', ['amount' => $money($openTotals)]) }} @else {{ __('Nothing valued yet.') }} @endif
             </p>
         </div>
         <div class="flex flex-wrap items-center gap-3">
             <form method="get" x-data="autoSubmit">
                 @if ($pipelines->count() > 1)<x-ui.pick name="pipeline" label="{{ __('Pipeline') }}" :value="$pipeline->id" :options="$pipelines->pluck('name', 'id')->all()"/>@endif
-                <x-ui.pick name="owner" label="{{ __('Owner') }}" :value="request('owner')" :options="collect(['' => 'Everyone\'s deals', 'none' => 'Unassigned'])->union($owners->pluck('name', 'id')->all())->all()"/>
+                <x-ui.pick name="owner" label="{{ __('Owner') }}" :value="request('owner')" :options="collect(['' => __('Everyone\'s deals'), 'none' => __('Unassigned')])->union($owners->pluck('name', 'id')->all())->all()"/>
             </form>
             @if ($canAct)
                 <a href="{{ route('deals.create', $pipeline->is_default ? [] : ['pipeline' => $pipeline->id]) }}" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">
-                    <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New deal
+                    <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>{{ __('New deal') }}
                 </a>
             @endif
         </div>
@@ -41,15 +41,15 @@
                         <span class="text-[13px] text-ink-3">{{ number_format($col['count']) }}</span>
                     </div>
                     <p class="mt-1 text-[12.5px] text-ink-3">
-                        {{ $col['totals'] ? $money($col['totals']) : ($col['unvalued'] > 0 ? '' : 'No value yet') }}@if ($col['unvalued'] > 0){{ $col['totals'] ? ' · ' : '' }}{{ $col['unvalued'] }} not set @endif
+                        {{ $col['totals'] ? $money($col['totals']) : ($col['unvalued'] > 0 ? '' : __('No value yet')) }}@if ($col['unvalued'] > 0){{ $col['totals'] ? ' · ' : '' }}{{ __(':count not set', ['count' => $col['unvalued']]) }}@endif
                     </p>
                 </header>
                 <div data-stage="{{ $stage->id }}" class="min-h-0 flex-1 space-y-2.5 overflow-y-auto rounded-2xl bg-surface-2 p-2.5 transition">
                     @forelse ($col['deals'] as $deal)
-                        <article @if ($canAct) draggable="true" data-deal="{{ $deal->id }}" title="Drag to another column to move this deal" @endif class="rise rounded-xl border border-line bg-surface p-3.5 transition hover:border-line-strong @if ($canAct) cursor-grab active:cursor-grabbing @endif" style="--i: {{ min($loop->index, 8) }}">
-                            <a href="{{ route('deals.show', $deal) }}" draggable="false" class="-my-2 block py-2 text-[14px] font-semibold leading-snug hover:text-accent">{{ $deal->name }}</a>
+                        <article @if ($canAct) draggable="true" data-deal="{{ $deal->id }}" title="{{ __('Drag to another column to move this deal') }}" @endif class="rise rounded-xl border border-line bg-surface p-3.5 transition hover:border-line-strong @if ($canAct) cursor-grab active:cursor-grabbing @endif" style="--i: {{ min($loop->index, 8) }}">
+                            <a href="{{ route('deals.show', $deal) }}" draggable="false" class="-my-3 block py-3 text-[14px] font-semibold leading-snug [overflow-wrap:anywhere] hover:text-accent">{{ $deal->name }}</a>
                             <p class="mt-1 text-[14px] font-medium">{{ \App\Support\Money::format($deal->amount_cents, $deal->currency) }}@if ($deal->amount_cents !== null) <span class="text-[12px] font-normal text-ink-3">{{ strtolower($deal->amountLabel()) }}</span>@endif</p>
-                            <p class="mt-1 truncate text-[12.5px] text-ink-3">{{ $deal->contact?->fullName() ?? 'No contact' }}@if ($deal->company) · {{ $deal->company->name }}@endif</p>
+                            <p class="mt-1 truncate text-[12.5px] text-ink-3">{{ $deal->contact?->fullName() ?? __('No contact') }}@if ($deal->company) · {{ $deal->company->name }}@endif</p>
                             @if ($col['stage']->kind === 'open')
                                 @php($due = $deal->next_due_at ? \Illuminate\Support\Carbon::parse($deal->next_due_at) : null)
                                 @if ($due && $due->isPast())
@@ -69,9 +69,9 @@
                                 @if ($canAct)
                                     <form method="post" action="{{ route('deals.move', $deal) }}" x-data="stageMove" class="shrink-0">
                                         @csrf
-                                        <label class="sr-only" for="mv-{{ $deal->id }}">Move {{ $deal->name }} to</label>
-                                        <select id="mv-{{ $deal->id }}" name="stage_id" title="Move this deal to another stage" @change="move" data-current="{{ $deal->stage_id }}" class="h-9 max-w-[112px] rounded-lg border border-transparent md:h-7 bg-transparent px-1.5 text-[12px] text-ink-3 outline-none transition hover:border-line hover:text-ink focus:border-accent">
-                                            @foreach ($pipeline->stages as $s)<option value="{{ $s->id }}" data-kind="{{ $s->kind }}" data-name="{{ $s->name }}" @selected($s->id === $deal->stage_id)>{{ $s->id === $deal->stage_id ? $s->name : 'Move to '.$s->name }}</option>@endforeach
+                                        <label class="sr-only" for="mv-{{ $deal->id }}">{{ __('Move :name to', ['name' => $deal->name]) }}</label>
+                                        <select id="mv-{{ $deal->id }}" name="stage_id" title="{{ __('Move this deal to another stage') }}" @change="move" data-current="{{ $deal->stage_id }}" class="h-9 max-w-[112px] rounded-lg border border-transparent md:h-7 bg-transparent px-1.5 text-[12px] text-ink-3 outline-none transition hover:border-line hover:text-ink focus:border-accent">
+                                            @foreach ($pipeline->stages as $s)<option value="{{ $s->id }}" data-kind="{{ $s->kind }}" data-name="{{ $s->name }}" @selected($s->id === $deal->stage_id)>{{ $s->id === $deal->stage_id ? $s->name : __('Move to :stage', ['stage' => $s->name]) }}</option>@endforeach
                                         </select>
                                     </form>
                                 @endif

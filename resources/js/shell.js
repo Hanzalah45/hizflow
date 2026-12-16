@@ -668,6 +668,27 @@ document.addEventListener('DOMContentLoaded', () => {
     new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) { if (n.matches('input[type="password"]')) addEye(n); else eyeAll(n); } }))).observe(document.body, { childList: true, subtree: true });
 });
 
+// Text fields with a length limit: near the limit a small counter appears under the field, and a paste that is too long says it was cut,
+// instead of the browser cutting it without a word.
+const counted = (el) => el.matches?.('input[maxlength]:not([type=search]):not([type=email]):not([type=tel]):not([type=password]):not([type=url]):not([type=number]), textarea[maxlength]') && el.maxLength >= 20;
+const counter = (el, cut) => {
+    const max = el.maxLength;
+    let note = el.nextElementSibling?.classList?.contains('len-note') ? el.nextElementSibling : null;
+    const show = cut || el.value.length >= Math.floor(max * 0.8);
+    if (!show) { note?.remove(); return; }
+    if (!note) { note = document.createElement('p'); note.className = 'len-note'; note.setAttribute('aria-live', 'polite'); el.after(note); }
+    note.textContent = cut ? t('Only the first :max characters were kept.', { max: max.toLocaleString() }) : t(':count of :max characters', { count: el.value.length.toLocaleString(), max: max.toLocaleString() });
+    note.classList.toggle('len-full', cut || el.value.length >= max);
+};
+document.addEventListener('input', (e) => { if (counted(e.target)) counter(e.target, false); });
+document.addEventListener('paste', (e) => {
+    const el = e.target;
+    if (!counted(el)) return;
+    const pasted = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+    const room = el.maxLength - (el.value.length - ((el.selectionEnd ?? 0) - (el.selectionStart ?? 0)));
+    if (pasted.length > room) setTimeout(() => counter(el, true), 0);
+});
+
 // Deal form: the "Reason for losing" box shows only while a Lost stage is chosen.
 document.addEventListener('change', (e) => {
     const sel = e.target.closest?.('select[name="stage_id"]');

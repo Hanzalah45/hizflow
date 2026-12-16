@@ -22,7 +22,12 @@
         <p class="clock mt-10 text-[56px] font-semibold leading-none tracking-tight text-ink-3" aria-label="Error code @yield('code')">@yield('code')</p>
         <h1 class="mt-4 text-[22px] font-semibold leading-8 tracking-[-0.015em]">@yield('title')</h1>
         <p class="mt-2 text-[15px] leading-relaxed text-ink-2">@yield('message')</p>
+        @hasSection('extra')<p class="mt-2 text-[14px] leading-relaxed text-ink-3">@yield('extra')</p>@endif
         <div class="mt-7 flex flex-wrap justify-center gap-2">
+            @php($back = url()->previous())
+            @if ($back && $back !== url()->current() && str_starts_with($back, url('/')))
+                <a href="{{ $back }}" class="inline-flex h-10 items-center rounded-xl border border-line-strong px-6 text-[14px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Go back') }}</a>
+            @endif
             @auth
                 <a href="{{ url('/today') }}" class="inline-flex h-10 items-center rounded-xl bg-accent px-6 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover">{{ __('Go to Today') }}</a>
                 <a href="{{ url('/') }}" class="inline-flex h-10 items-center rounded-xl border border-line-strong px-6 text-[14px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Home page') }}</a>

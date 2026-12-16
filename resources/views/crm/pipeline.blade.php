@@ -18,7 +18,7 @@
     <section class="shrink-0 border-t border-line px-5 py-4 md:px-8" aria-label="{{ __('Your pipelines') }}">
         <nav class="flex flex-wrap items-center gap-2" aria-label="{{ __('Pipelines') }}">
             @foreach ($pipelines as $p)
-                <a href="{{ route('pipeline.edit', ['pipeline' => $p->id]) }}" @if ($p->id === $pipeline->id) aria-current="page" @endif class="inline-flex h-9 items-center rounded-full border px-3.5 text-[13px] font-medium transition {{ $p->id === $pipeline->id ? 'border-accent bg-accent-soft text-accent' : 'border-line text-ink-2 hover:bg-surface-3' }}">{{ $p->name }}@if ($p->is_default)<span class="ms-1.5 text-[11px] font-normal text-ink-3">{{ __('default') }}</span>@endif</a>
+                <a href="{{ route('pipeline.edit', ['pipeline' => $p->id]) }}" @if ($p->id === $pipeline->id) aria-current="page" @endif class="inline-flex h-9 items-center rounded-full border px-3.5 text-[13px] font-medium transition {{ $p->id === $pipeline->id ? 'border-accent bg-accent-soft text-accent' : 'border-line text-ink-2 hover:bg-surface-3' }}">{{ $p->name }}@if ($p->is_default)<span class="ms-1.5 text-[12px] font-normal text-ink-2">{{ __('default') }}</span>@endif</a>
             @endforeach
         </nav>
         <div class="mt-3 flex flex-wrap items-end gap-x-6 gap-y-3">

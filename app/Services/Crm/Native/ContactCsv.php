@@ -2,6 +2,7 @@
 
 namespace App\Services\Crm\Native;
 
+use App\Http\Middleware\StripBidiControls;
 use App\Models\Contact;
 use App\Services\Billing\Entitlements;
 use App\Support\Countries;
@@ -66,7 +67,7 @@ class ContactCsv
         $line = 1;
         $rows = 0;
         while (($cells = fgetcsv($handle, 0, $delimiter)) !== false) {
-            $cells = $utf8($cells);
+            $cells = array_map(fn ($c) => is_string($c) ? StripBidiControls::strip($c) : $c, $utf8($cells));
             $line++;
             if ($cells === [null] || count(array_filter($cells, fn ($c) => trim((string) $c) !== '')) === 0) {
                 continue;   // blank line

@@ -77,7 +77,7 @@ class TagsViewsSearchTest extends TestCase
     public function test_bad_tag_names_are_refused_with_a_message(): void
     {
         $lead = $this->lead('Emma');
-        foreach (['', '   ', str_repeat('x', 31), '<script>alert(1)</script>', 'a,b', '-leading', "\u{202E}evil", 'zero​width', '😀'] as $bad) {
+        foreach (['', '   ', str_repeat('x', 31), '<script>alert(1)</script>', 'a,b', '-leading', 'zero​width', '😀'] as $bad) {
             $this->tag($lead, $bad)->assertSessionHasErrors('name');
         }
         $this->actingAs($this->member)->post("/leads/{$lead->uuid}/tags", ['name' => ['x']])->assertSessionHasErrors('name');
@@ -87,6 +87,10 @@ class TagsViewsSearchTest extends TestCase
             $this->tag($lead, $ok)->assertSessionMissing('error');
         }
         $this->assertSame(6, $lead->tags()->count());
+
+        // A hidden direction character is taken out before the name is checked, so it can never turn the text around it backwards.
+        $this->tag($lead, "\u{202E}evil")->assertSessionMissing('error');
+        $this->assertTrue($lead->tags()->where('name', 'evil')->exists());
     }
 
     public function test_limits_a_lead_holds_ten_tags_and_a_workspace_one_hundred(): void

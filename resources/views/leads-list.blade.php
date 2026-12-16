@@ -13,8 +13,8 @@
     $chip = 'inline-flex h-9 shrink-0 items-center rounded-full border px-3.5 text-[13px] font-medium transition';
     $canClose = auth()->user()->canAct();
     $canSelect = $canExport || $canReassign || $canClose;
-    $statusOptions = ['' => 'Any status ('.number_format($total).')', 'attention' => 'Needs attention ('.number_format($attention).')'];
-    foreach (['synced' => 'In CRM', 'retrying' => 'Retrying', 'dead' => 'Needs attention', 'held' => 'Held: no consent', 'duplicate' => 'Duplicates', 'spam' => 'Spam'] as $k => $text) { $statusOptions[$k] = $text.' ('.number_format($counts[$k] ?? 0).')'; }
+    $statusOptions = ['' => __('Any status').' ('.number_format($total).')', 'attention' => __('Needs attention').' ('.number_format($attention).')'];
+    foreach (['synced' => __('In CRM'), 'retrying' => __('Retrying'), 'dead' => __('Needs attention'), 'held' => __('Held: no consent'), 'duplicate' => __('Duplicates'), 'spam' => __('Spam')] as $k => $text) { $statusOptions[$k] = $text.' ('.number_format($counts[$k] ?? 0).')'; }
     $select = 'h-10 rounded-xl border border-line bg-surface px-3 text-[13.5px] text-ink-2 outline-none transition hover:border-line-strong focus:border-accent';
 @endphp
 
@@ -23,15 +23,16 @@
     <header class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 pt-6 pb-4 md:px-8">
         <div class="min-w-0">
             <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]" title="{{ __('A lead is an enquiry from a possible customer') }}">{{ __('Leads') }}</h1>
-            <p class="mt-1 text-[14px] text-ink-2">{{ number_format($total) }} in total{!! $attention ? ', <a href="'.e(route('leads.list', ['status' => 'attention'])).'" class="font-medium text-warn hover:underline">'.e($attention).' need attention</a>' : '' !!}.</p>
+            @php($totalText = '<bdi>'.e(number_format($total)).'</bdi>')
+            <p class="mt-1 text-[14px] text-ink-2">@if ($attention){!! __(':total in total, :link.', ['total' => $totalText, 'link' => '<a href="'.e(route('leads.list', ['status' => 'attention'])).'" class="font-medium text-warn hover:underline"><bdi>'.e(__(':count need attention', ['count' => number_format($attention)])).'</bdi></a>']) !!}@else{!! __(':total in total.', ['total' => $totalText]) !!}@endif</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
             <a href="{{ route('contacts.index') }}" class="inline-flex h-10 items-center rounded-xl px-3 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Contacts') }}</a>
             <a href="{{ route('companies.index') }}" class="inline-flex h-10 items-center rounded-xl px-3 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Companies') }}</a>
-            @if ($canExport && $leads->total() > 0)<a href="{{ route('leads.export', request()->query()) }}" class="inline-flex h-10 items-center rounded-xl px-3 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">Export</a><a href="{{ route('leads.export', array_merge(request()->query(), ['format' => 'xlsx'])) }}" class="inline-flex h-10 items-center rounded-xl px-3 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Export (Excel)') }}</a>@endif
+            @if ($canExport && $leads->total() > 0)<a href="{{ route('leads.export', request()->query()) }}" class="inline-flex h-10 items-center rounded-xl px-3 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Export') }}</a><a href="{{ route('leads.export', array_merge(request()->query(), ['format' => 'xlsx'])) }}" class="inline-flex h-10 items-center rounded-xl px-3 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Export (Excel)') }}</a>@endif
             @if ($canAct)
                 <a href="{{ route('leads.import') }}" class="inline-flex h-10 items-center rounded-xl px-3 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Import') }}</a>
-                <a href="{{ route('leads.create') }}" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add lead</a>
+                <a href="{{ route('leads.create') }}" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>{{ __('Add lead') }}</a>
             @endif
         </div>
     </header>
@@ -69,11 +70,11 @@
                         @foreach ($current as $k => $val)<input type="hidden" name="filters[{{ $k }}]" value="{{ $val }}">@endforeach
                         <p class="text-[15px] font-semibold">{{ __('Save these filters as a view') }}</p>
                         <p class="text-[13px] text-ink-2">{{ collect($current)->map(fn ($val, $k) => match ($k) {
-                            'since' => 'Received: '.(['today' => 'today', '7' => 'in the last 7 days', '30' => 'in the last 30 days'][$val] ?? $val),
-                            'owner' => 'Owner: '.($val === 'none' ? 'unassigned' : ($owners->firstWhere('id', $val)?->name ?? $val)),
-                            'source' => 'Source: '.($sources->firstWhere('id', $val)?->name ?? $val),
-                            'sla' => 'Reply status: '.(['open' => 'waiting for a reply', 'breached' => 'missed the deadline'][$val] ?? $val),
-                            'q' => 'Search: "'.$val.'"', 'tag' => 'Tag: '.$val, 'field' => 'Field: '.($customFields->firstWhere('id', (int) $val)?->name ?? $val), 'fv' => 'Value: '.$val, 'tier' => 'Score band: '.$val, 'status' => 'Status: '.$val, default => ucfirst($k).': '.$val,
+                            'since' => __('Received').': '.(['today' => __('Today'), '7' => __('Last 7 days'), '30' => __('Last 30 days')][$val] ?? $val),
+                            'owner' => __('Owner').': '.($val === 'none' ? __('Unassigned') : ($owners->firstWhere('id', $val)?->name ?? $val)),
+                            'source' => __('Source').': '.($sources->firstWhere('id', $val)?->name ?? $val),
+                            'sla' => __('Reply status').': '.(['open' => __('Waiting for a reply'), 'breached' => __('Missed the deadline')][$val] ?? $val),
+                            'q' => __('Search').': "'.$val.'"', 'tag' => __('Tag').': '.$val, 'field' => __('Field').': '.($customFields->firstWhere('id', (int) $val)?->name ?? $val), 'fv' => __('Value').': '.$val, 'tier' => __('Score band').': '.__(ucfirst($val)), 'status' => __('Status').': '.($statusOptions[$val] ?? $val), default => ucfirst($k).': '.$val,
                         })->implode(' · ') }}</p>
                         <div>
                             <label for="view-name" class="mb-1 block text-[13px] font-medium text-ink-2">{{ __('Name') }}<span class="text-err" aria-hidden="true"> *</span><span class="sr-only"> {{ __('(required)') }}</span></label>
@@ -90,21 +91,21 @@
     <form method="get" action="{{ route('leads.list') }}" x-data="autoSubmit" class="flex flex-wrap items-center gap-2 px-5 pb-4 md:px-8">
         <div class="relative min-w-[220px] flex-1 md:max-w-xs">
             <svg viewBox="0 0 24 24" class="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-ink-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.5-3.5"/></svg>
-            <input type="search" name="q" @input="type" @search="type" maxlength="100" value="{{ request('q') }}" placeholder="{{ __('Search name, email or company') }}" aria-label="{{ __('Search leads') }}" class="h-10 w-full rounded-xl border border-line bg-surface-2 ps-9 pe-3 text-[13.5px] outline-none transition placeholder:text-ink-3 focus:border-accent focus:bg-surface">
+            <input type="search" name="q" @input="type" @search="type" maxlength="100" value="{{ request('q') }}" placeholder="{{ __('Search name, email or company') }}" aria-label="{{ __('Search leads') }}" class="h-10 w-full rounded-xl border border-line bg-surface-2 ps-9 pe-3 text-[13.5px] outline-none transition placeholder:text-ink-3 focus:border-accent focus:bg-surface focus-visible:ring-2 focus-visible:ring-accent/40">
         </div>
         <x-ui.pick name="status" label="{{ __('Status') }}" :value="request('status')" :options="$statusOptions"/>
-        <x-ui.pick name="tier" label="{{ __('Score band') }}" :value="request('tier')" :options="['' => 'Any score band', 'hot' => 'Hot', 'warm' => 'Warm', 'cold' => 'Cold']"/>
-        <x-ui.pick name="owner" label="{{ __('Owner') }}" :value="request('owner')" :options="collect(['' => 'Any owner', 'none' => 'Unassigned'])->union($owners->pluck('name', 'id')->all())->all()"/>
-        <x-ui.pick name="source" label="{{ __('Source') }}" :value="request('source')" :options="collect(['' => 'Any source'])->union($sources->pluck('name', 'id')->all())->all()"/>
-        <x-ui.pick name="sla" label="{{ __('Reply status') }}" :value="request('sla')" :options="['' => 'Any reply status', 'open' => 'Waiting for a reply', 'breached' => 'Missed the deadline']"/>
-        <x-ui.pick name="since" label="{{ __('Received') }}" :value="request('since')" :options="['' => 'Any time', 'today' => 'Today', '7' => 'Last 7 days', '30' => 'Last 30 days']"/>
-        @if ($tags->isNotEmpty() || request('tag'))<x-ui.pick name="tag" label="{{ __('Tag') }}" :value="request('tag')" :options="collect(['' => 'Any tag'])->union($tags->mapWithKeys(fn ($n) => [$n => $n])->all())->all()"/>@endif
+        <x-ui.pick name="tier" label="{{ __('Score band') }}" :value="request('tier')" :options="['' => __('Any score band'), 'hot' => __('Hot'), 'warm' => __('Warm'), 'cold' => __('Cold')]"/>
+        <x-ui.pick name="owner" label="{{ __('Owner') }}" :value="request('owner')" :options="collect(['' => __('Any owner'), 'none' => __('Unassigned')])->union($owners->pluck('name', 'id')->all())->all()"/>
+        <x-ui.pick name="source" label="{{ __('Source') }}" :value="request('source')" :options="collect(['' => __('Any source')])->union($sources->pluck('name', 'id')->all())->all()"/>
+        <x-ui.pick name="sla" label="{{ __('Reply status') }}" :value="request('sla')" :options="['' => __('Any reply status'), 'open' => __('Waiting for a reply'), 'breached' => __('Missed the deadline')]"/>
+        <x-ui.pick name="since" label="{{ __('Received') }}" :value="request('since')" :options="['' => __('Any time'), 'today' => __('Today'), '7' => __('Last 7 days'), '30' => __('Last 30 days')]"/>
+        @if ($tags->isNotEmpty() || request('tag'))<x-ui.pick name="tag" label="{{ __('Tag') }}" :value="request('tag')" :options="collect(['' => __('Any tag')])->union($tags->mapWithKeys(fn ($n) => [$n => $n])->all())->all()"/>@endif
         @if ($customFields->isNotEmpty())
-            <x-ui.pick name="field" label="{{ __('Your own field') }}" :value="request('field')" :options="collect(['' => 'Any of your fields'])->union($customFields->pluck('name', 'id')->all())->all()"/>
+            <x-ui.pick name="field" label="{{ __('Your own field') }}" :value="request('field')" :options="collect(['' => __('Any of your fields')])->union($customFields->pluck('name', 'id')->all())->all()"/>
             @if (request('field'))
                 @php($pickedField = $customFields->firstWhere('id', (int) request('field')))
-                <label for="fv" class="sr-only">Value of {{ $pickedField?->name ?? 'the field' }}</label>
-                <input id="fv" type="text" name="fv" value="{{ is_string(request('fv')) ? request('fv') : '' }}" maxlength="100" list="fv-options" placeholder="{{ $pickedField?->kind === 'yes_no' ? 'yes or no' : 'Value' }}" class="h-10 w-40 rounded-xl border border-line bg-surface-2 px-3 text-[13.5px] outline-none placeholder:text-ink-3 focus:border-accent">
+                <label for="fv" class="sr-only">{{ __('Value of :field', ['field' => $pickedField?->name ?? __('the field')]) }}</label>
+                <input id="fv" type="text" name="fv" value="{{ is_string(request('fv')) ? request('fv') : '' }}" maxlength="100" list="fv-options" placeholder="{{ $pickedField?->kind === 'yes_no' ? __('yes or no') : __('Value') }}" class="h-10 w-40 rounded-xl border border-line bg-surface-2 px-3 text-[13.5px] outline-none placeholder:text-ink-3 focus:border-accent">
                 @if ($pickedField?->kind === 'choice')<datalist id="fv-options">@foreach ((array) $pickedField->options as $opt)<option value="{{ $opt }}"></option>@endforeach</datalist>@endif
             @endif
         @endif
@@ -119,31 +120,31 @@
         <ul role="list">
             @forelse ($leads as $l)
                 <li class="rise flex items-stretch border-b border-line transition-colors hover:bg-surface-2" style="--i: {{ min($loop->index, 8) }}">
-                    @if ($canSelect)<label class="flex w-12 shrink-0 cursor-pointer items-center justify-center ps-5 md:ps-8"><input type="checkbox" name="ids[]" value="{{ $l->uuid }}" form="export-selected" class="size-4 accent-[var(--accent)]" aria-label="Select {{ $l->fullName() }}"></label>@endif
+                    @if ($canSelect)<label class="flex w-12 shrink-0 cursor-pointer items-center justify-center ps-5 md:ps-8"><input type="checkbox" name="ids[]" value="{{ $l->uuid }}" form="export-selected" class="size-4 accent-[var(--accent)]" aria-label="{{ __('Select :name', ['name' => $l->fullName()]) }}"></label>@endif
                     <a href="{{ route('leads.focus', $l->uuid) }}" class="group flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-1 md:flex-nowrap py-2.5 pe-5 {{ $canSelect ? 'ps-2' : 'ps-5 md:ps-8' }} md:pe-8">
                         <span class="av av-{{ $hue($l) }} grid size-8 shrink-0 place-items-center rounded-full text-[11.5px] font-semibold">{{ $initials($l) }}</span>
                         <span class="min-w-0 flex-1 basis-56">
-                            <span class="flex items-center gap-2">
-                                <span class="truncate text-[14px] font-medium text-ink">{{ $l->fullName() }}</span>
+                            <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                                <span class="min-w-0 max-w-full truncate text-[14px] font-medium text-ink">{{ $l->fullName() }}</span>
                                 @if (in_array($l->status, $needs, true))<span class="shrink-0 rounded-md bg-warn-soft px-1.5 py-0.5 text-[11px] font-medium text-warn">{{ __('Needs attention') }}</span>@endif
                                 @if ($l->handover_at)<span class="shrink-0 rounded-md bg-late-soft px-1.5 py-0.5 text-[11px] font-medium text-late">{{ __('Needs a person') }}</span>@endif
                                 @if ($l->awaitingFirstResponse())<span class="shrink-0 rounded-md px-1.5 py-0.5 text-[11px] font-medium {{ $l->sla_status === 'breached' && ! $l->first_response_due_at?->isFuture() ? 'bg-late-soft text-late' : 'bg-warn-soft text-warn' }}">@if ($l->sla_status === 'breached' && $l->first_response_due_at?->isFuture()){{ __('Reassigned, reply due in :time', ['time' => $l->first_response_due_at->diffForHumans(null, true)]) }}@elseif ($l->sla_status === 'breached'){{ __('Missed deadline') }}@else{{ __('Reply due in :time', ['time' => $l->first_response_due_at?->diffForHumans(null, true)]) }}@endif</span>@endif
                                 @if ($l->emergency && $l->awaitingFirstResponse())<span class="shrink-0 rounded-md bg-late-soft px-1.5 py-0.5 text-[11px] font-semibold text-late" title="{{ __('The message says “:word”', ['word' => $l->emergency_reason]) }}">{{ __('Emergency') }}</span>@elseif ($l->fast_track && $l->awaitingFirstResponse())<span class="shrink-0 rounded-md bg-accent-soft px-1.5 py-0.5 text-[11px] font-medium text-accent">{{ __('Fast track') }}</span>@elseif ($l->first_response_at)<span class="shrink-0 rounded-md bg-ok-soft px-1.5 py-0.5 text-[11px] font-medium text-ok">{{ __('Answered') }}</span>@endif
                             </span>
-                            <span class="block truncate text-[13px] text-ink-3">{{ collect([$l->company, \Illuminate\Support\Str::limit(trim((string) $l->message), 70)])->filter()->implode(' · ') ?: 'No message' }}</span>
-                            <span class="block truncate text-[12px] text-ink-3 xl:hidden">Owner: {{ $l->owner?->name ?? 'Unassigned' }} · {{ $l->source?->name ?? 'Direct' }}</span>
+                            <span class="block truncate text-[13px] text-ink-3">{{ collect([$l->company, \Illuminate\Support\Str::limit(trim((string) $l->message), 70)])->filter()->implode(' · ') ?: __('No message') }}</span>
+                            <span class="block truncate text-[12px] text-ink-3 xl:hidden">{{ __('Owner') }}: {{ $l->owner?->name ?? __('Unassigned') }} · {{ $l->source?->name ?? __('Direct') }}</span>
                             @if ($l->tags->isNotEmpty())<span class="mt-1 flex flex-wrap gap-1">@foreach ($l->tags->take(4) as $tg)<span class="rounded-md bg-surface-3 px-1.5 py-0.5 text-[11.5px] font-medium text-ink-2">{{ $tg->name }}</span>@endforeach @if ($l->tags->count() > 4)<span class="px-1 text-[11.5px] text-ink-3">+{{ $l->tags->count() - 4 }}</span>@endif</span>@endif
                         </span>
-                        <span class="hidden w-40 shrink-0 truncate text-[13px] text-ink-2 xl:block">{{ $l->source?->name ?? 'Direct' }}</span>
-                        <span class="hidden w-36 shrink-0 items-center gap-2 text-[13px] text-ink-2 xl:flex">@if ($l->owner)<span class="av grid size-5 shrink-0 place-items-center rounded-full text-[10px] font-semibold" aria-hidden="true">{{ mb_strtoupper(mb_substr($l->owner->name, 0, 1)) }}</span>@endif<span class="truncate">{{ $l->owner?->name ?? 'Unassigned' }}</span></span>
-                        <span class="flex w-24 shrink-0 items-center gap-2 text-[13px] text-ink-2"><span class="size-2 rounded-full {{ $tierDot[$l->tier] ?? 'bg-ink-3' }}"></span>{{ ucfirst((string) $l->tier) }}</span>
-                        <span class="w-20 shrink-0 text-end text-[12.5px] text-ink-3">{{ $l->received_at?->diffForHumans(null, true, true) }} ago</span>
+                        <span class="hidden w-40 shrink-0 truncate text-[13px] text-ink-2 xl:block">{{ $l->source?->name ?? __('Direct') }}</span>
+                        <span class="hidden w-36 shrink-0 items-center gap-2 text-[13px] text-ink-2 xl:flex">@if ($l->owner)<span class="av grid size-5 shrink-0 place-items-center rounded-full text-[10px] font-semibold" aria-hidden="true">{{ mb_strtoupper(mb_substr($l->owner->name, 0, 1)) }}</span>@endif<span class="truncate">{{ $l->owner?->name ?? __('Unassigned') }}</span></span>
+                        <span class="flex w-24 shrink-0 items-center gap-2 text-[13px] text-ink-2"><span class="size-2 rounded-full {{ $tierDot[$l->tier] ?? 'bg-ink-3' }}"></span>{{ __(ucfirst((string) $l->tier)) }}</span>
+                        <span class="w-20 shrink-0 text-end text-[12.5px] text-ink-3">{{ $l->received_at ? __(':time ago', ['time' => $l->received_at->diffForHumans(null, true, true)]) : '' }}</span>
                     </a>
                 </li>
             @empty
                 <li class="px-6 py-20 text-center">
-                    <p class="text-[15px] font-medium">{{ $filtering ? 'No leads match these filters.' : 'No leads yet.' }}</p>
-                    <p class="mt-1 text-[13px] text-ink-3">{{ $filtering ? 'Try fewer filters.' : 'New leads appear here the moment they arrive.' }}</p>
+                    <p class="text-[15px] font-medium">{{ $filtering ? __('No leads match these filters.') : __('No leads yet.') }}</p>
+                    <p class="mt-1 text-[13px] text-ink-3">{{ $filtering ? __('Try fewer filters.') : __('New leads appear here the moment they arrive.') }}</p>
                 </li>
             @endforelse
         </ul>
@@ -154,7 +155,7 @@
                 @if ($canExport)<button type="submit" class="inline-flex h-9 items-center rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Export selected (CSV)') }}</button>@endif
                 @if ($canReassign)<button type="submit" formaction="{{ route('leads.bulk-assign') }}" class="inline-flex h-9 items-center rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Give selected to someone…') }}</button>@endif
                 @if ($canClose)<button type="submit" formaction="{{ route('leads.bulk-close') }}" class="inline-flex h-9 items-center rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Close selected…') }}</button>@endif
-                <span class="text-[12.5px] text-ink-3">Tick leads on the left. If none is ticked, nothing happens.@if ($canExport) Export takes up to 500 leads.@endif @if ($canReassign) Giving takes up to {{ \App\Http\Controllers\BulkAssignController::MAX }} at a time.@endif</span>
+                <span class="text-[12.5px] text-ink-3">{{ __('Tick leads on the left. If none is ticked, nothing happens.') }}@if ($canExport) {{ __('Export takes up to 500 leads.') }}@endif @if ($canReassign) {{ __('Giving takes up to :max at a time.', ['max' => \App\Http\Controllers\BulkAssignController::MAX]) }}@endif</span>
             </form>
         @endif
         <x-ui.pager :page="$leads" noun="leads"/>

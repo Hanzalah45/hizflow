@@ -9,6 +9,7 @@ use App\Http\Middleware\RequireWorkspace;
 use App\Http\Middleware\ResolveWorkspace;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
+use App\Http\Middleware\StripBidiControls;
 use App\Http\Middleware\SweepDueRetries;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -40,7 +41,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias(['workspace.required' => RequireWorkspace::class, 'api.token' => ApiAuthenticate::class, 'superadmin' => EnsurePlatformAdmin::class]);
         // The token must be read (and the workspace set) before the request limit is counted and before a record is looked up.
         $middleware->prependToPriorityList(before: SubstituteBindings::class, prepend: ApiAuthenticate::class);
-        $middleware->append(SecurityHeaders::class);   // global, so a 404 for an unknown path is covered too
+        $middleware->append(SecurityHeaders::class);
+        $middleware->append(StripBidiControls::class);   // hidden direction characters never reach a saved name or note   // global, so a 404 for an unknown path is covered too
         $middleware->appendToGroup('web', SweepDueRetries::class);
         $middleware->appendToGroup('web', SetLocale::class);   // the page's language: own choice, cookie, browser, English
         $middleware->prependToGroup('web', CleanQueryInput::class);
@@ -56,11 +58,11 @@ return Application::configure(basePath: dirname(__DIR__))
                 return null;
             }
             if ($request->routeIs('logout')) {
-                return redirect()->route('login')->with('status', 'You were signed out.');
+                return redirect()->route('login')->with('status', __('You were signed out.'));
             }
 
             return redirect()->back(fallback: url('/'))->withInput($request->except('password', 'password_confirmation', 'current_password', '_token'))
-                ->with('error', 'Your page was open for too long. Please try again.');
+                ->with('error', __('Your page was open for too long. Please try again.'));
         });
         // Too many attempts on a form: say how long to wait, on the form itself, instead of a dead-end page.
         $exceptions->render(function (ThrottleRequestsException $e, Request $request) {
@@ -70,19 +72,19 @@ return Application::configure(basePath: dirname(__DIR__))
             $wait = (int) ($e->getHeaders()['Retry-After'] ?? 60);
 
             return redirect()->back()->withInput($request->except('password', 'password_confirmation', 'current_password', '_token'))
-                ->with('error', 'Too many attempts. Try again in '.($wait < 90 ? $wait.' seconds' : (int) ceil($wait / 60).' minutes').'.');
+                ->with('error', $wait < 90 ? __('Too many attempts. Try again in :count seconds.', ['count' => $wait]) : __('Too many attempts. Try again in :count minutes.', ['count' => (int) ceil($wait / 60)]));
         });
         // An emailed verification link that expired or belongs to someone else: say so and offer a new one.
         $exceptions->render(function (InvalidSignatureException $e, Request $request) {
             if ($request->routeIs('verification.verify') && $request->user()) {
-                return redirect()->route('verification.notice')->with('error', 'That link has expired or is not for this account. Ask for a new one below.');
+                return redirect()->route('verification.notice')->with('error', __('That link has expired or is not for this account. Ask for a new one below.'));
             }
 
             return null;
         });
         $exceptions->render(function (AccessDeniedHttpException $e, Request $request) {
             if ($request->routeIs('verification.verify') && $request->user()) {
-                return redirect()->route('verification.notice')->with('error', 'That link has expired or is not for this account. Ask for a new one below.');
+                return redirect()->route('verification.notice')->with('error', __('That link has expired or is not for this account. Ask for a new one below.'));
             }
 
             return null;

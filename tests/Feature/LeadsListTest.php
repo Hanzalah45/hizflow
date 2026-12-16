@@ -51,7 +51,7 @@ class LeadsListTest extends TestCase
         $this->assertStringContainsString('Ellen Fisher', $html);
         $this->assertStringContainsString('Northbeam Logistics', $html);
         $this->assertStringContainsString("/leads/{$lead->uuid}/focus", $html);
-        $this->assertStringContainsString('1 in total', $html);
+        $this->assertStringContainsString('<bdi>1</bdi> in total', $html);   // the number is kept apart so a right-to-left page does not move it
     }
 
     public function test_search_narrows_the_list(): void

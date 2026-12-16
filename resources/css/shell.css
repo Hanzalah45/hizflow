@@ -182,9 +182,14 @@ fieldset:disabled :is(input, select, textarea)::placeholder { color: transparent
 fieldset:disabled label, fieldset:disabled input { cursor: not-allowed; }
 fieldset:disabled label .text-err { display: none; }
 
-/* Touch targets on phones: "details" toggles are at least 40px tall. */
+/* Touch targets on phones: "details" toggles are at least 40px tall, and short buttons, links and menus in the app are at least 44px, the size a thumb can hit. */
 @media (max-width: 767px) {
     summary { padding-block: 0.6rem; }
+    #main :is(a, button, select, summary):is(.h-7, .h-8, .h-9, .h-10) { min-height: 2.75rem; }
+    #main :is(a, button):is(.size-7, .size-8, .size-9) { min-width: 2.75rem; min-height: 2.75rem; }
+    #main input[type=checkbox].size-4 { width: 1.25rem; height: 1.25rem; }
+    /* Nothing smaller than 12px on a phone screen. */
+    #main :is(.text-\[10px\], .text-\[10\.5px\], .text-\[11px\], .text-\[11\.5px\]) { font-size: 0.75rem; }
 }
 
 /* Show or hide a password (resources/js/shell.js adds the button to every password field). */
@@ -196,3 +201,7 @@ fieldset:disabled label .text-err { display: none; }
 .pw-eye .e-shut { display: none; }
 .pw-eye[aria-pressed="true"] .e-open { display: none; }
 .pw-eye[aria-pressed="true"] .e-shut { display: inline; }
+
+/* Character counter under a text field near its limit (resources/js/shell.js). */
+.len-note { margin-top: 0.25rem; font-size: 0.75rem; color: var(--ink-3); text-align: end; }
+.len-note.len-full { color: var(--warn); font-weight: 500; }

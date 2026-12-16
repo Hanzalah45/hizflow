@@ -105,7 +105,7 @@ class UiRealUseTest extends TestCase
     public function test_a_second_entry_of_the_same_person_is_news_not_an_error(): void
     {
         $this->actingAs($this->admin)->post('/leads', ['name' => 'Holly Davis', 'email' => 'holly@example.test'])->assertSessionHas('status');
-        $second = $this->actingAs($this->admin)->post('/leads', ['name' => 'Holly M.', 'email' => 'Holly@Example.test']);
+        $second = $this->actingAs($this->admin)->post('/leads', ['name' => 'Holly M.', 'email' => 'Holly@Example.test', 'save_duplicate' => '1']);
 
         $second->assertSessionHas('notice')->assertSessionMissing('error');
     }

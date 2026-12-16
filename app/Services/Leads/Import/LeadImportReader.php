@@ -2,6 +2,7 @@
 
 namespace App\Services\Leads\Import;
 
+use App\Http\Middleware\StripBidiControls;
 use Generator;
 
 /** Reads an uploaded lead file (CSV) one row at a time, so a large file never has to fit in memory. */
@@ -41,7 +42,7 @@ class LeadImportReader
             if ($cells === [null] || count(array_filter($cells, fn ($c) => trim((string) $c) !== '')) === 0) {
                 continue;
             }
-            yield $line => array_combine($headers, array_pad(array_slice(array_map(fn ($c) => trim((string) $c), $cells), 0, count($headers)), count($headers), ''));
+            yield $line => array_combine($headers, array_pad(array_slice(array_map(fn ($c) => trim(StripBidiControls::strip((string) $c)), $cells), 0, count($headers)), count($headers), ''));
         }
         fclose($handle);
     }

@@ -7,6 +7,8 @@ class JsStrings
 {
     public const KEYS = [
         'Show password',
+        'Only the first :max characters were kept.',
+        ':count of :max characters',
         'Hide password',
         'Reply was due :time',
         'Reply is due :time',

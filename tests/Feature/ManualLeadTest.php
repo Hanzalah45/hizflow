@@ -137,7 +137,10 @@ class ManualLeadTest extends TestCase
     {
         config(['hizflow.crm.driver' => 'native']);
         $this->actingAs($this->member)->post('/leads', $this->form())->assertRedirect();
-        $this->actingAs($this->member)->post('/leads', $this->form())->assertRedirect();
+        // The second time the form warns first and saves nothing; saving anyway links the new lead to the first.
+        $this->actingAs($this->member)->from('/leads/new')->post('/leads', $this->form())->assertRedirect('/leads/new')->assertSessionHas('possibleDuplicates');
+        $this->assertSame(1, Lead::count());
+        $this->actingAs($this->member)->post('/leads', $this->form() + ['save_duplicate' => '1'])->assertRedirect();
 
         $this->assertSame(2, Lead::count());
         $this->assertSame(1, Lead::where('status', Lead::STATUS_DUPLICATE)->count());

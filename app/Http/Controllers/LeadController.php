@@ -29,6 +29,7 @@ use App\Services\Crm\CrmSyncService;
 use App\Services\Engage\HandoverDetector;
 use App\Services\Engage\NextStep;
 use App\Services\Engage\SlaService;
+use App\Services\Leads\LeadNormalizer;
 use App\Services\Leads\Mentions;
 use App\Services\Messaging\ConversationService;
 use App\Support\Countries;
@@ -36,6 +37,7 @@ use App\Support\Say;
 use App\Support\WorkspaceTime;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -82,16 +84,44 @@ class LeadController extends Controller
 
     public function store(CreateLeadRequest $request, CreateManualLead $create): RedirectResponse
     {
+        // Someone typing a lead by hand is told first when the same email or phone is already an open lead, as Close and Pipedrive do.
+        // They can open that lead instead, or save anyway: the new one is then linked to the earlier lead as before.
+        if (! $request->boolean('save_duplicate') && ($matches = $this->possibleDuplicates($request))->isNotEmpty()) {
+            return back()->withInput()->with('possibleDuplicates', $matches->map(fn (Lead $l) => [
+                'name' => $l->fullName(), 'url' => route('leads.focus', $l->uuid),
+                'contact' => collect([$l->email, $l->phone])->filter()->implode(' · '),
+                'received' => $l->received_at?->translatedFormat('j M Y'),
+                'owner' => $l->owner?->name,
+            ])->all());
+        }
+
         $lead = $create->handle($request->validated(), $request->user());
 
         $note = match ($lead->status) {
-            Lead::STATUS_DUPLICATE => 'This person already exists, so it was linked to the earlier lead and not sent again.',
-            Lead::STATUS_SPAM => 'The scoring rules flagged this as spam, so it was stored but not routed or sent to the CRM.',
-            Lead::STATUS_HELD => 'Stored, but not routed: the lead is marked as not consenting.',
-            default => 'Lead created.',
+            Lead::STATUS_DUPLICATE => __('This person already exists, so it was linked to the earlier lead and not sent again.'),
+            Lead::STATUS_SPAM => __('The scoring rules flagged this as spam, so it was stored but not routed or sent to the CRM.'),
+            Lead::STATUS_HELD => __('Stored, but not routed: the lead is marked as not consenting.'),
+            default => __('Lead created.'),
         };
 
         return redirect()->route('leads.show', $lead)->with($lead->status === Lead::STATUS_ROUTED || $lead->status === Lead::STATUS_SYNCED ? 'status' : 'notice', $note);   // a duplicate or a held lead is news, not a failure: no red box
+    }
+
+    /** Open leads this person may see that share the typed email or phone. @return \Illuminate\Support\Collection<int,Lead> */
+    private function possibleDuplicates(CreateLeadRequest $request): Collection
+    {
+        $normalizer = app(LeadNormalizer::class);
+        $email = trim((string) $request->validated('email'));
+        $email = $email !== '' ? $normalizer->canonicalEmail($email) : null;
+        $phone = $normalizer->phoneE164($request->validated('phone'), $request->validated('country'));
+        if (! $email && ! $phone) {
+            return collect();
+        }
+
+        return Lead::visible()->whereNull('closed_at')
+            ->whereNotIn('status', [Lead::STATUS_SPAM, Lead::STATUS_DUPLICATE])
+            ->where(fn ($q) => $q->when($email, fn ($w) => $w->orWhere('email_normalized', $email))->when($phone, fn ($w) => $w->orWhere('phone_e164', $phone)))
+            ->with('owner')->latest('id')->limit(3)->get();
     }
 
     /** A person sets or clears the Hot/Warm/Cold label. The score and the calculated tier are not touched. */
