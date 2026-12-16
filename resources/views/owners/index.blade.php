@@ -15,7 +15,7 @@
             <p class="mt-1 max-w-2xl text-[13px] text-ink-3">{{ __('A lead owner is not the same as someone who can sign in. Who can sign in, and what they may do, is on') }} <a href="{{ route('members.index') }}" class="underline">{{ __('People and roles') }}</a>; link a lead owner to a login here if the same person does both.</p>
         </div>
         @if ($admin)
-            <a href="{{ route('owners.create') }}" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add lead owner</a>
+            <a href="{{ route('owners.create') }}" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>{{ __('Add lead owner') }}</a>
         @endif
     </header>
 
@@ -25,9 +25,9 @@
         @foreach ($paused as $po)
             @if (($held[$po->id] ?? 0) > 0)
                 <div class="mx-5 mb-3 flex flex-wrap items-center gap-3 rounded-xl bg-warn-soft px-4 py-3 text-[13.5px] text-warn md:mx-8" role="alert">
-                    <p class="min-w-0 flex-1"><b>{{ $po->name }}</b> is {{ $po->active ? 'away until '.app(\App\Support\WorkspaceTime::class)->show($po->away_until, 'j M, H:i') : 'paused' }} and still has <b>{{ $held[$po->id] }}</b> {{ $held[$po->id] === 1 ? 'lead' : 'leads' }} assigned. {{ $po->active ? 'Nobody is answering these while they are away.' : 'A paused owner is not receiving new leads or answering these.' }}</p>
+                    <p class="min-w-0 flex-1"><b>{{ $po->name }}</b> is {{ $po->active ? 'away until '.app(\App\Support\WorkspaceTime::class)->show($po->away_until, 'j M, H:i') : 'paused' }} and still has <b>{{ $held[$po->id] }}</b> {{ $held[$po->id] === 1 ? 'lead' : 'leads' }} assigned. {{ $po->active ? __('Nobody is answering these while they are away.') : __('A paused owner is not receiving new leads or answering these.') }}</p>
                     <form method="post" action="{{ route('owners.handover', $po) }}" class="flex items-center gap-2" x-data="confirmForm" @submit="ask" data-confirm="Move all of {{ $po->name }}'s open leads and planned meetings to the person you chose? This cannot be undone.">@csrf
-                        <label class="sr-only" for="to-{{ $po->id }}">Hand over to</label>
+                        <label class="sr-only" for="to-{{ $po->id }}">{{ __('Hand over to') }}</label>
                         <select id="to-{{ $po->id }}" name="to" required class="h-9 rounded-lg border border-line bg-surface px-2 text-[13px] text-ink"><option value="" selected>{{ __('Choose who takes them…') }}</option><option value="none">{{ __('Nobody (unassigned)') }}</option>@foreach ($assignable as $ao)<option value="{{ $ao->id }}">{{ $ao->name }}</option>@endforeach</select>
                         <button type="submit" class="h-9 rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Hand over') }}</button>
                     </form>
@@ -64,13 +64,13 @@
                         <span class="block truncate text-[13px] text-ink-3">{{ $o->email }}</span>
                     </span>
                     <span class="hidden w-40 shrink-0 flex-wrap gap-1 lg:flex">@forelse ($o->regionList() as $r)<span title="{{ $r }}" class="rounded-md bg-surface-3 px-1.5 py-0.5 text-[12px] font-medium text-ink-2">{{ \App\Support\Countries::all()[$r] ?? $r }}</span>@empty<span class="text-[13px] text-ink-3">{{ __('Anywhere') }}</span>@endforelse</span>
-                    <span class="hidden w-32 shrink-0 flex-wrap gap-1 lg:flex">@php($segs = $o->segmentList())@if (count($segs) === 1)<span class="rounded-md bg-surface-3 px-1.5 py-0.5 text-[12px] font-medium text-ink-2">{{ ['smb' => 'Small and mid-size', 'enterprise' => 'Large'][$segs[0]] ?? $segs[0] }}</span>@else<span class="text-[13px] text-ink-3">{{ __('Any customer type') }}</span>@endif</span>
+                    <span class="hidden w-32 shrink-0 flex-wrap gap-1 lg:flex">@php($segs = $o->segmentList())@if (count($segs) === 1)<span class="rounded-md bg-surface-3 px-1.5 py-0.5 text-[12px] font-medium text-ink-2">{{ ['smb' => __('Small and mid-size'), 'enterprise' => __('Large')][$segs[0]] ?? $segs[0] }}</span>@else<span class="text-[13px] text-ink-3">{{ __('Any customer type') }}</span>@endif</span>
                     <span class="w-44 shrink-0">
                         <span class="flex items-center justify-between text-[12.5px]"><span class="clock font-medium {{ $t >= $o->capacity_per_day ? 'text-late' : 'text-ink' }}">{{ $t }} of {{ $o->capacity_per_day }}</span>@if ($t >= $o->capacity_per_day)<span class="text-[12px] text-late">{{ __('full') }}</span>@endif</span>
                         <span class="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-surface-3"><span class="block h-full rounded-full {{ $t >= $o->capacity_per_day ? 'bg-late' : 'bg-accent' }}" style="width: {{ min(100, $t / max(1, $o->capacity_per_day) * 100) }}%"></span></span>
                     </span>
                     <span class="w-28 shrink-0 text-end text-[13px] text-ink-2">{{ $week[$o->id] ?? 0 }} <span class="text-ink-3">({{ $hot[$o->id] ?? 0 }} hot)</span></span>
-                    @if ($admin)<a href="{{ route('owners.edit', $o) }}" class="{{ $btn }} w-16 shrink-0 justify-center" aria-label="Edit {{ $o->name }}">Edit</a>@endif
+                    @if ($admin)<a href="{{ route('owners.edit', $o) }}" class="{{ $btn }} w-16 shrink-0 justify-center" aria-label="{{ __('Edit :name', ['name' => $o->name]) }}">{{ __('Edit') }}</a>@endif
                 </li>
             @empty
                 <li class="px-6 py-20 text-center"><p class="text-[15px] font-medium">{{ __('No owners yet.') }}</p><p class="mt-1 text-[13px] text-ink-3">{{ __('Add the people leads can be routed to.') }}</p></li>

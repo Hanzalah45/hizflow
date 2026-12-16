@@ -17,7 +17,7 @@
         @if ($canAct)
         <div class="flex flex-wrap items-center gap-2">
             <a href="{{ route('contacts.import') }}" class="inline-flex h-10 items-center rounded-xl px-3 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Import / export') }}</a>
-            <a href="{{ route('contacts.create') }}" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add contact</a>
+            <a href="{{ route('contacts.create') }}" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>{{ __('Add contact') }}</a>
         </div>
         @endif
     </header>
@@ -27,9 +27,9 @@
             <svg viewBox="0 0 24 24" class="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-ink-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.5-3.5"/></svg>
             <input type="search" name="q" @input="type" @search="type" maxlength="100" value="{{ request('q') }}" placeholder="{{ __('Name, email, phone or company') }}" aria-label="{{ __('Search contacts') }}" class="h-10 w-full rounded-xl border border-line bg-surface-2 ps-9 pe-3 text-[13.5px] outline-none transition placeholder:text-ink-3 focus:border-accent focus:bg-surface">
         </div>
-        <x-ui.pick name="owner" label="{{ __('Owner') }}" :value="request('owner')" :options="collect(['' => 'Any owner', 'none' => 'Unassigned'])->union($owners->pluck('name', 'id')->all())->all()"/>
-        <x-ui.pick name="tag" label="{{ __('Tag') }}" :value="request('tag')" :options="collect(['' => 'Any tag'])->union(\App\Models\Tag::orderBy('name')->pluck('name', 'name')->all())->all()"/>
-        <x-ui.pick name="sort" label="{{ __('Order') }}" :value="request('sort')" :options="[''=> 'By name', 'newest' => 'Newest first']"/>
+        <x-ui.pick name="owner" label="{{ __('Owner') }}" :value="request('owner')" :options="collect(['' => __('Any owner'), 'none' => __('Unassigned')])->union($owners->pluck('name', 'id')->all())->all()"/>
+        <x-ui.pick name="tag" label="{{ __('Tag') }}" :value="request('tag')" :options="collect(['' => __('Any tag')])->union(\App\Models\Tag::orderBy('name')->pluck('name', 'name')->all())->all()"/>
+        <x-ui.pick name="sort" label="{{ __('Order') }}" :value="request('sort')" :options="[''=> __('By name'), 'newest' => __('Newest first')]"/>
         <button class="sr-only" type="submit">{{ __('Apply') }}</button>
         @if ($filtering)<a href="{{ route('contacts.index') }}" class="h-10 content-center rounded-xl px-3 text-[13.5px] font-medium text-ink-3 hover:text-ink">{{ __('Clear') }}</a>@endif
     </form>
@@ -42,17 +42,17 @@
                         <span class="av av-{{ crc32($c->fullName()) % 6 }} grid size-10 shrink-0 place-items-center rounded-full text-[13px] font-semibold">{{ $c->initials() }}</span>
                         <span class="min-w-0 flex-1 basis-56">
                             <span class="block truncate text-[14px] font-semibold">{{ $c->fullName() }}</span>
-                            <span class="block truncate text-[13px] text-ink-3">{{ collect([$c->email ?? 'No email', $c->job_title])->filter()->implode(' · ') }}</span>
+                            <span class="block truncate text-[13px] text-ink-3">{{ collect([$c->email ?? __('No email'), $c->job_title])->filter()->implode(' · ') }}</span>
                         </span>
-                        <span class="hidden w-48 shrink-0 truncate text-[13px] text-ink-2 md:block">{{ $c->company?->name ?? 'No company' }}</span>
-                        <span class="hidden w-36 shrink-0 truncate text-[13px] text-ink-2 lg:block">{{ $c->owner?->name ?? 'Unassigned' }}</span>
+                        <span class="hidden w-48 shrink-0 truncate text-[13px] text-ink-2 md:block">{{ $c->company?->name ?? __('No company') }}</span>
+                        <span class="hidden w-36 shrink-0 truncate text-[13px] text-ink-2 lg:block">{{ $c->owner?->name ?? __('Unassigned') }}</span>
                         <span class="w-20 shrink-0 text-end text-[12.5px] text-ink-3">{{ $c->created_at->diffForHumans(null, true, true) }}</span>
                     </a>
                 </li>
             @empty
                 <li class="px-6 py-20 text-center">
-                    <p class="text-[15px] font-medium">{{ $total === 0 ? 'No contacts yet.' : 'No contact matches.' }}</p>
-                    <p class="mt-1 text-[13px] text-ink-3">{{ $total === 0 ? 'They appear here when a lead is saved, or add one yourself.' : 'Try a different search.' }}</p>
+                    <p class="text-[15px] font-medium">{{ $total === 0 ? __('No contacts yet.') : __('No contact matches.') }}</p>
+                    <p class="mt-1 text-[13px] text-ink-3">{{ $total === 0 ? __('They appear here when a lead is saved, or add one yourself.') : __('Try a different search.') }}</p>
                 </li>
             @endforelse
         </ul>

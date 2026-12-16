@@ -25,9 +25,9 @@
                         </div>
                         <div class="ms-auto flex items-center gap-2">
                             <details class="relative" x-data="closer" @keydown.escape="close">
-                                <summary class="{{ $btn }} cursor-pointer list-none" aria-label="Edit the field {{ $f->name }}">Edit</summary>
+                                <summary class="{{ $btn }} cursor-pointer list-none" aria-label="{{ __('Edit the field :name', ['name' => $f->name]) }}">{{ __('Edit') }}</summary>
                                 <button type="button" @click="close" class="fixed inset-0 z-40 cursor-default bg-ink/25" aria-label="{{ __('Close without saving') }}" tabindex="-1"></button>
-                                <form method="post" action="{{ route('custom-fields.update', $f) }}" role="dialog" aria-label="Edit the field {{ $f->name }}" novalidate class="fixed inset-x-4 top-[14%] z-50 mx-auto grid max-h-[75dvh] max-w-sm gap-3 overflow-y-auto rounded-popover border border-line bg-surface p-5 shadow-pop">@csrf @method('PUT')
+                                <form method="post" action="{{ route('custom-fields.update', $f) }}" role="dialog" aria-label="{{ __('Edit the field :name', ['name' => $f->name]) }}" novalidate class="fixed inset-x-4 top-[14%] z-50 mx-auto grid max-h-[75dvh] max-w-sm gap-3 overflow-y-auto rounded-popover border border-line bg-surface p-5 shadow-pop">@csrf @method('PUT')
                                     <p class="text-[15px] font-semibold">Edit "{{ $f->name }}"</p>
                                     <div>
                                         <label for="fname-{{ $f->id }}" class="mb-1 block text-[13px] font-medium text-ink-2">Name<span class="text-err" aria-hidden="true"> *</span><span class="sr-only"> {{ __('(required)') }}</span></label>
@@ -35,7 +35,7 @@
                                     </div>
                                     @if ($f->kind === 'choice')
                                         <div>
-                                            <label for="fopt-{{ $f->id }}" class="mb-1 block text-[13px] font-medium text-ink-2">Options, one per line</label>
+                                            <label for="fopt-{{ $f->id }}" class="mb-1 block text-[13px] font-medium text-ink-2">{{ __('Options, one per line') }}</label>
                                             <textarea id="fopt-{{ $f->id }}" name="options" rows="5" maxlength="2000" class="w-full rounded-xl border border-line bg-surface px-3.5 py-2 text-[14px] outline-none focus:border-accent">{{ implode("\n", (array) $f->options) }}</textarea>
                                             <p class="mt-1 text-[12px] text-ink-3">{{ __('A lead whose value you remove from this list keeps it until someone changes it.') }}</p>
                                         </div>

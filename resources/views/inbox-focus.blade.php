@@ -18,7 +18,7 @@
         <header class="px-5 pt-6 pb-3 md:px-6">
             <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Inbox') }}</h1>
             <nav class="mt-4 flex gap-1 text-[13px]" aria-label="{{ __('Filter') }}">
-                @foreach (['reply' => 'To reply', 'all' => 'All', 'unmatched' => 'Unmatched'] as $key => $label)
+                @foreach (['reply' => __('To reply'), 'all' => __('All'), 'unmatched' => __('Unmatched')] as $key => $label)
                     @continue($key === 'unmatched' && ! $review)
                     <a href="{{ route('inbox.focus', ['tab' => $key]) }}" @if($tab === $key) aria-current="page" @endif
                        class="whitespace-nowrap rounded-lg px-3 py-2.5 font-medium transition md:py-1.5 {{ $tab === $key ? 'bg-surface-3 text-ink' : 'text-ink-3 hover:text-ink' }}">
@@ -61,7 +61,7 @@
                     @empty
                         <li class="px-6 py-16 text-center">
                             <span class="mx-auto grid size-12 place-items-center rounded-2xl bg-ok-soft text-ok"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
-                            <p class="mt-3 text-[15px] font-medium">{{ $tab === 'reply' ? 'Nobody is waiting for a reply.' : 'No conversations yet.' }}</p>
+                            <p class="mt-3 text-[15px] font-medium">{{ $tab === 'reply' ? __('Nobody is waiting for a reply.') : __('No conversations yet.') }}</p>
                             <p class="mt-1 text-[13px] text-ink-3">{{ __('Replies arrive here through the email and WhatsApp channels you connected.') }}</p>
                         </li>
                     @endforelse
@@ -70,8 +70,8 @@
                     <div class="flex items-center justify-between gap-2 px-5 py-3 text-[12.5px] text-ink-3 md:px-6">
                         <span>{{ number_format($list->firstItem()) }}–{{ number_format($list->lastItem()) }} of {{ number_format($list->total()) }}</span>
                         <span class="flex gap-1">
-                            @if ($list->previousPageUrl())<a href="{{ $list->previousPageUrl() }}" class="rounded-lg px-2.5 py-1.5 font-medium text-ink-2 hover:bg-surface-3">Newer</a>@endif
-                            @if ($list->nextPageUrl())<a href="{{ $list->nextPageUrl() }}" class="rounded-lg px-2.5 py-1.5 font-medium text-ink-2 hover:bg-surface-3">Older</a>@endif
+                            @if ($list->previousPageUrl())<a href="{{ $list->previousPageUrl() }}" class="rounded-lg px-2.5 py-1.5 font-medium text-ink-2 hover:bg-surface-3">{{ __('Newer') }}</a>@endif
+                            @if ($list->nextPageUrl())<a href="{{ $list->nextPageUrl() }}" class="rounded-lg px-2.5 py-1.5 font-medium text-ink-2 hover:bg-surface-3">{{ __('Older') }}</a>@endif
                         </span>
                     </div>
                 @endif
@@ -88,9 +88,9 @@
                     @forelse ($unmatched as $u)
                         <li class="rounded-2xl border border-line p-4">
                             <div class="flex items-center justify-between gap-3 text-[12.5px] text-ink-3"><span>{{ ucfirst($u->channel) }} from {{ $u->from_address }}</span><span>{{ $u->received_at->diffForHumans() }}</span></div>
-                            <p class="mt-1 text-[14px] font-medium">{{ $u->subject ?: 'No subject' }}</p>
+                            <p class="mt-1 text-[14px] font-medium">{{ $u->subject ?: __('No subject') }}</p>
                             <p class="mt-1 whitespace-pre-wrap text-[14px] text-ink-2">{{ \Illuminate\Support\Str::limit($u->body, 400) }}</p>
-                            <p class="mt-2 text-[12.5px] text-ink-3">{{ $u->match_state === 'ambiguous' ? 'More than one lead has this address.' : 'No lead has this address.' }}</p>
+                            <p class="mt-2 text-[12.5px] text-ink-3">{{ $u->match_state === 'ambiguous' ? __('More than one lead has this address.') : __('No lead has this address.') }}</p>
                             <div class="mt-3 flex flex-wrap items-center gap-2">
                                 <form method="post" action="{{ route('inbox.attach', $u) }}" class="flex gap-2">@csrf
                                     <x-ui.lookup name="lead" :uid="'lead-'.$u->id" label="{{ __('Which lead is this message from?') }}" kind="leads" compact placeholder="{{ __('Search the lead') }}"/>
@@ -114,8 +114,8 @@
                     <h2 class="truncate text-[20px] font-semibold tracking-[-0.01em]">{{ $lead->fullName() }}</h2>
                     <p class="truncate text-[13px] text-ink-3">{{ collect([$lead->company, $lead->owner?->name ? 'Owner '.$lead->owner->name : null])->filter()->implode(' · ') }}</p>
                 </div>
-                <a href="{{ route('leads.show', $lead->uuid) }}#{{ $thread->last()?->channel === 'email' ? 'email' : 'conversation' }}" class="inline-flex h-10 items-center rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover">Reply</a>
-                <a href="{{ route('leads.focus', $lead->uuid) }}" class="inline-flex h-10 items-center rounded-xl px-3 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">Open lead</a>
+                <a href="{{ route('leads.show', $lead->uuid) }}#{{ $thread->last()?->channel === 'email' ? 'email' : 'conversation' }}" class="inline-flex h-10 items-center rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover">{{ __('Reply') }}</a>
+                <a href="{{ route('leads.focus', $lead->uuid) }}" class="inline-flex h-10 items-center rounded-xl px-3 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Open lead') }}</a>
             </header>
             <div class="min-h-0 flex-1 overflow-y-auto px-5 py-6 md:px-8">
                 @if ($threadTotal > $thread->count())

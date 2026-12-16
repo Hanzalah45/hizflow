@@ -17,7 +17,7 @@
 
         @if ($lead->property_address || $lead->enquirer_role)
             <dl class="mt-2 grid gap-1 text-[13px]">
-                @if ($lead->enquirer_role)<div class="flex gap-1.5"><dt class="text-ink-3">{{ __('Enquired as') }}:</dt><dd class="font-medium">{{ __($roles[$lead->enquirer_role] ?? 'Other') }}</dd></div>@endif
+                @if ($lead->enquirer_role)<div class="flex gap-1.5"><dt class="text-ink-3">{{ __('Enquired as') }}:</dt><dd class="font-medium">{{ __($roles[$lead->enquirer_role] ?? __('Other')) }}</dd></div>@endif
                 @if ($lead->property_address)<div class="flex gap-1.5"><dt class="text-ink-3">{{ __('Property') }}:</dt><dd class="min-w-0 font-medium [overflow-wrap:anywhere]">{{ $lead->property_address }}</dd></div>@endif
             </dl>
         @endif

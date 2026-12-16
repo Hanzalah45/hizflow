@@ -19,7 +19,7 @@
             <span class="av av-{{ crc32($company->name) % 6 }} hidden size-[64px] shrink-0 place-items-center rounded-2xl text-[20px] font-semibold sm:grid">{{ strtoupper(mb_substr($company->name, 0, 2)) }}</span>
             <div class="min-w-0">
                 <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em] md:leading-[38px]">{{ $company->name }}</h1>
-                <p class="mt-1 text-[14px] text-ink-3">{{ collect([$company->domain, $company->industry])->filter()->implode(' · ') ?: 'No domain or industry on file' }}</p>
+                <p class="mt-1 text-[14px] text-ink-3">{{ collect([$company->domain, $company->industry])->filter()->implode(' · ') ?: __('No domain or industry on file') }}</p>
             </div>
         </div>
         @if ($canAct)
@@ -58,7 +58,7 @@
             <h2 class="text-[13px] font-semibold text-ink">{{ __('About') }}</h2>
             <dl class="mt-4 grid gap-4 text-[13.5px]">
                 @foreach ([['Domain', $company->domain], ['Industry', $company->industry], ['Country', $company->country], ['Owner', $company->owner?->name]] as [$label, $value])
-                    <div><dt class="text-[12px] text-ink-3">{{ $label }}</dt><dd class="truncate {{ $value ? '' : 'text-ink-3' }}">{{ $value ?: 'Not on file' }}</dd></div>
+                    <div><dt class="text-[12px] text-ink-3">{{ $label }}</dt><dd class="truncate {{ $value ? '' : 'text-ink-3' }}">{{ $value ?: __('Not on file') }}</dd></div>
                 @endforeach
                 @if ($company->notes)<div><dt class="text-[12px] text-ink-3">{{ __('Notes') }}</dt><dd class="whitespace-pre-line">{{ $company->notes }}</dd></div>@endif
             </dl>

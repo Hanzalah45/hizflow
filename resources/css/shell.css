@@ -205,3 +205,6 @@ fieldset:disabled label .text-err { display: none; }
 /* Character counter under a text field near its limit (resources/js/shell.js). */
 .len-note { margin-top: 0.25rem; font-size: 0.75rem; color: var(--ink-3); text-align: end; }
 .len-note.len-full { color: var(--warn); font-weight: 500; }
+
+/* Every search box shows a clear focus ring, not only a border colour change (keyboard users must see where they are). */
+input[type=search]:focus, form[role=search] input:focus { outline: 2px solid var(--color-accent); outline-offset: 2px; }

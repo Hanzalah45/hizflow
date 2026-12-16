@@ -20,12 +20,12 @@
 
         <form method="post" action="{{ $connector ? route('connectors.update', $connector->uuid) : route('connectors.store') }}" novalidate>@csrf @if ($connector) @method('PUT') @else <input type="hidden" name="kind" value="{{ $kind }}"> @endif
             <div class="flex flex-col gap-5">
-                <x-ui.f-input name="name" label="{{ __('Name (only for you)') }}" :value="$connector?->name ?? ($kind === 'webhook' ? 'Web address' : $kinds[$kind])" maxlength="80" required/>
+                <x-ui.f-input name="name" label="{{ __('Name (only for you)') }}" :value="$connector?->name ?? ($kind === 'webhook' ? __('Web address') : $kinds[$kind])" maxlength="80" required/>
                 @if ($kind === 'webhook')
-                    <x-ui.f-input name="url" label="{{ __('Web address that receives each lead') }}" type="url" maxlength="500" :required="! $connector" placeholder="https://hooks.zapier.com/hooks/catch/..." :hint="$connector ? 'Now sending to '.$host.'. Leave empty to keep the saved address.' : 'Paste the address from Zapier, Make, n8n or your Google Apps Script. It must start with https://'"/>
+                    <x-ui.f-input name="url" label="{{ __('Web address that receives each lead') }}" type="url" maxlength="500" :required="! $connector" placeholder="https://hooks.zapier.com/hooks/catch/..." :hint="$connector ? 'Now sending to '.$host.'. Leave empty to keep the saved address.' : __('Paste the address from Zapier, Make, n8n or your Google Apps Script. It must start with https://')"/>
                 @else
-                    <x-ui.f-input name="token" label="{{ $kind === 'hubspot' ? 'HubSpot private app token' : 'Pipedrive API token' }}" type="password" maxlength="300" :required="! $connector" autocomplete="off"
-                        :hint="$connector ? 'Saved and hidden. Leave empty to keep it.' : ($kind === 'hubspot' ? 'In HubSpot: Settings, Integrations, Private apps. Give it the scopes crm.objects.contacts read and write.' : 'In Pipedrive: your name, Personal preferences, API. Copy the personal API token.')"/>
+                    <x-ui.f-input name="token" label="{{ $kind === 'hubspot' ? __('HubSpot private app token') : __('Pipedrive API token') }}" type="password" maxlength="300" :required="! $connector" autocomplete="off"
+                        :hint="$connector ? __('Saved and hidden. Leave empty to keep it.') : ($kind === 'hubspot' ? __('In HubSpot: Settings, Integrations, Private apps. Give it the scopes crm.objects.contacts read and write.') : __('In Pipedrive: your name, Personal preferences, API. Copy the personal API token.'))"/>
                 @endif
                 @if ($connector)
                     <label class="flex items-start gap-3 text-[14px]"><input type="checkbox" name="active" value="1" class="mt-1 h-5 w-5" @checked(old('active', $connector->active ? 1 : 0))><span><b>{{ __('Send new leads here') }}</b><span class="block text-[12.5px] text-ink-3">{{ __('Untick to pause. Leads saved while paused are not queued; use "Copy earlier leads" below to catch up.') }}</span></span></label>
@@ -40,10 +40,10 @@
         @if ($connector)
             <div class="mt-8 flex flex-wrap gap-2 border-t border-line pt-6">
                 <form method="post" action="{{ route('connectors.test', $connector->uuid) }}">@csrf<button type="submit" class="h-10 rounded-xl border border-line-strong px-4 text-[13.5px] font-medium text-ink-2 hover:bg-surface-3">{{ __('Test the connection') }}</button></form>
-                <a href="{{ route('connectors.deliveries', $connector->uuid) }}" class="inline-flex h-10 items-center rounded-xl border border-line-strong px-4 text-[13.5px] font-medium text-ink-2 hover:bg-surface-3">What was sent</a>
+                <a href="{{ route('connectors.deliveries', $connector->uuid) }}" class="inline-flex h-10 items-center rounded-xl border border-line-strong px-4 text-[13.5px] font-medium text-ink-2 hover:bg-surface-3">{{ __('What was sent') }}</a>
                 @if ($kind === 'webhook')<form method="post" action="{{ route('connectors.rotate', $connector->uuid) }}">@csrf<button type="submit" class="h-10 rounded-xl border border-line-strong px-4 text-[13.5px] font-medium text-ink-2 hover:bg-surface-3">{{ __('Make a new signing key') }}</button></form>@endif
             </div>
-            <p class="mt-2 text-[12.5px] text-ink-3">{{ $kind === 'webhook' ? 'The test sends one small message that holds no lead.' : 'The test only reads from the tool. It sends no lead.' }}</p>
+            <p class="mt-2 text-[12.5px] text-ink-3">{{ $kind === 'webhook' ? __('The test sends one small message that holds no lead.') : __('The test only reads from the tool. It sends no lead.') }}</p>
 
             <h2 class="mt-8 text-[15px] font-semibold">{{ __('Copy earlier leads') }}</h2>
             @if ($backfillCount > 0)

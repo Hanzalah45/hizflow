@@ -70,19 +70,19 @@ Thank you.</pre>
 
                     @php $hs = $health[$s->id] ?? null; @endphp
                     @if ($hs)<p class="mt-3 text-[13px] {{ $hs['problem'] ? 'rounded-xl bg-late-soft px-3 py-2 text-late' : 'text-ink-2' }}" @if ($hs['problem']) role="alert" @endif><b class="font-medium">{{ __('Connection:') }}</b> {{ $hs['text'] }}</p>@endif
-                    <p class="mt-3 text-[13px] text-ink-2">{{ __('Website form:') }} <b class="font-medium">{{ $s->form_enabled ? 'on' : 'off' }}</b> · <a href="{{ route('sources.connect', $s) }}" class="font-medium text-accent underline">{{ $s->form_enabled ? 'Manage the website form' : 'Set up a website form' }}</a></p>
+                    <p class="mt-3 text-[13px] text-ink-2">{{ __('Website form:') }} <b class="font-medium">{{ $s->form_enabled ? 'on' : 'off' }}</b> · <a href="{{ route('sources.connect', $s) }}" class="font-medium text-accent underline">{{ $s->form_enabled ? __('Manage the website form') : __('Set up a website form') }}</a></p>
 
                     <p class="mt-4 text-[12px] font-medium text-ink-3">{{ __('Address to send leads to') }}</p>
                     <div class="mt-1.5 flex items-center gap-2" x-data="copyBtn" data-target="ep-{{ $s->id }}">
                         <code id="ep-{{ $s->id }}" class="min-w-0 flex-1 break-all rounded-lg bg-surface-2 px-3 py-2 text-[12.5px] text-ink">POST {{ $base }}/{{ $s->slug }}</code>
-                        <button type="button" class="{{ $copy }}" x-on:click="copy" aria-label="Copy the address of {{ $s->name }}"><span x-text="label">{{ __('Copy') }}</span></button>
+                        <button type="button" class="{{ $copy }}" x-on:click="copy" aria-label="{{ __('Copy the address of :name', ['name' => $s->name]) }}"><span x-text="label">{{ __('Copy') }}</span></button>
                     </div>
 
                     <p class="mt-4 text-[12px] font-medium text-ink-3">{{ __('Signing secret') }}</p>
                     @if (isset($revealed[$s->id]))
                         <div class="mt-1.5 flex items-center gap-2" x-data="copyBtn" data-target="sec-{{ $s->id }}">
                             <code id="sec-{{ $s->id }}" class="min-w-0 flex-1 break-all rounded-lg bg-warn-soft px-3 py-2 text-[12.5px] text-ink">{{ $revealed[$s->id] }}</code>
-                            <button type="button" class="{{ $copy }}" x-on:click="copy" aria-label="Copy the secret of {{ $s->name }}"><span x-text="label">{{ __('Copy') }}</span></button>
+                            <button type="button" class="{{ $copy }}" x-on:click="copy" aria-label="{{ __('Copy the secret of :name', ['name' => $s->name]) }}"><span x-text="label">{{ __('Copy') }}</span></button>
                         </div>
                         <p class="mt-1.5 text-[12.5px] text-warn" role="alert">{{ __('Shown once. Store it in your sender now. After you leave this page only the last four characters are visible.') }}</p>
                     @else
@@ -91,7 +91,7 @@ Thank you.</pre>
 
                     @if ($admin)
                         <div class="mt-4 flex flex-wrap items-start gap-2">
-                            <form method="post" action="{{ route('sources.test', $s) }}" x-data="busyForm" @submit="start" data-busy="Sending…">@csrf<button type="submit" class="{{ $btn }}" @disabled(! $s->active) title="{{ $s->active ? 'Adds a real lead called Test Lead: it is scored, given an owner and its reply timer starts, like any lead' : 'Resume this source first' }}">Send test lead</button></form>
+                            <form method="post" action="{{ route('sources.test', $s) }}" x-data="busyForm" @submit="start" data-busy="Sending…">@csrf<button type="submit" class="{{ $btn }}" @disabled(! $s->active) title="{{ $s->active ? __('Adds a real lead called Test Lead: it is scored, given an owner and its reply timer starts, like any lead') : __('Resume this source first') }}">{{ __('Send test lead') }}</button></form>
                             @if ($s->active)<x-ui.confirm-delete :action="route('sources.toggle', $s)" method="POST" :message="'Pause '.$s->name.'? Leads sent to it are refused until you resume it.'" label="{{ __('Pause') }}" confirm="{{ __('Yes, pause it') }}"/>@else<form method="post" action="{{ route('sources.toggle', $s) }}">@csrf<button type="submit" class="{{ $btn }}">{{ __('Resume') }}</button></form>@endif
                             @if (($s->leads_count ?? 1) === 0)<x-ui.confirm-delete :action="route('sources.destroy', $s)" :message="'Delete '.$s->name.'? It has no leads yet. This cannot be undone.'" label="{{ __('Delete') }}"/>@endif
                             <x-ui.confirm-delete :action="route('sources.rotate', $s)" method="POST" message="{{ __('A new secret is made and the current one stops working immediately. Update the sender straight after.') }}" label="{{ __('Rotate secret') }}" confirm="{{ __('Yes, rotate secret') }}"/>
@@ -99,7 +99,7 @@ Thank you.</pre>
                     @endif
                 </section>
             @empty
-                <div class="border-t border-line px-6 py-20 text-center"><p class="text-[15px] font-medium">{{ __('No sources yet.') }}</p><p class="mt-1 text-[13px] text-ink-3">{{ $admin ? 'Create one with the form (beside this list, or below it on a small screen) to get an address and a secret.' : 'An admin has to create one.' }}</p></div>
+                <div class="border-t border-line px-6 py-20 text-center"><p class="text-[15px] font-medium">{{ __('No sources yet.') }}</p><p class="mt-1 text-[13px] text-ink-3">{{ $admin ? __('Create one with the form (beside this list, or below it on a small screen) to get an address and a secret.') : __('An admin has to create one.') }}</p></div>
             @endforelse
         </div>
 

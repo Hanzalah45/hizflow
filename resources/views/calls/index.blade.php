@@ -37,7 +37,7 @@
                     @if ($c->lead)
                         <a href="{{ route('leads.show', $c->lead) }}#calls" class="font-medium text-accent hover:underline">{{ $c->lead->fullName() }}</a>@if ($c->match_state === 'manual')<span class="block text-[12px] text-ink-3">{{ __('Attached by a person') }}</span>@endif
                     @else
-                        <span class="text-ink-3">{{ $c->match_state === 'ambiguous' ? 'More than one lead has this number' : 'No lead has this number' }}</span>
+                        <span class="text-ink-3">{{ $c->match_state === 'ambiguous' ? __('More than one lead has this number') : __('No lead has this number') }}</span>
                         @if ($review)
                             <form method="post" action="{{ route('calls.attach', $c) }}" class="mt-1.5 flex items-center gap-2">@csrf
                                 <x-ui.lookup name="lead" :uid="'lead-'.$c->id" label="{{ __('Which lead was this call with?') }}" kind="leads" compact placeholder="{{ __('Search the lead') }}"/>

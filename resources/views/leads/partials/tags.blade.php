@@ -8,7 +8,7 @@
                 <a href="{{ route('leads.list', ['tag' => $t->name]) }}" class="py-1 hover:underline" title="Show every lead with this tag">{{ $t->name }}</a>
                 @if ($canTag)
                     <form method="post" action="{{ route('leads.tags.destroy', [$lead->uuid, $t->id]) }}">@csrf @method('DELETE')
-                        <button type="submit" class="grid size-8 place-items-center rounded-full text-ink-3 transition hover:bg-surface hover:text-err" aria-label="Remove the tag {{ $t->name }}"><svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+                        <button type="submit" class="grid size-8 place-items-center rounded-full text-ink-3 transition hover:bg-surface hover:text-err" aria-label="{{ __('Remove the tag :name', ['name' => $t->name]) }}"><svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
                     </form>
                 @endif
             </li>

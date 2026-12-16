@@ -27,8 +27,8 @@
     <div class="grid shrink-0 gap-3 border-t border-line px-5 py-5 sm:grid-cols-2 xl:grid-cols-4 md:px-8">
         <x-ui.stat label="{{ __('Open deals') }}"><span>{{ number_format($r['open']['count']) }}</span><x-slot:note>@include('crm.partials.money-split', ['value' => $r['open']['value']])</x-slot:note></x-ui.stat>
         <x-ui.stat label="{{ __('Weighted value of open deals') }}" note="{{ __('Not a prediction. See the notes below.') }}"><span class="text-[20px]">@include('crm.partials.money-list', ['totals' => $r['open']['weighted']])</span></x-ui.stat>
-        <x-ui.stat label="Win rate, {{ strtolower($periods[$r['days']] ?? '') }}" :note="$r['results']['won'].' won, '.$r['results']['lost'].' lost'">{{ $r['results']['winRate'] === null ? 'None closed in this period' : $r['results']['winRate'].'%' }}</x-ui.stat>
-        <x-ui.stat label="{{ __('Won revenue') }}" :note="$r['results']['avgDaysToWin'] === null ? 'No deals won in this period' : 'About '.$r['results']['avgDaysToWin'].' days from created to won'"><span class="text-[20px]">@include('crm.partials.money-split', ['value' => $r['results']['wonValue']])</span></x-ui.stat>
+        <x-ui.stat label="Win rate, {{ strtolower($periods[$r['days']] ?? '') }}" :note="$r['results']['won'].' won, '.$r['results']['lost'].' lost'">{{ $r['results']['winRate'] === null ? __('None closed in this period') : $r['results']['winRate'].'%' }}</x-ui.stat>
+        <x-ui.stat label="{{ __('Won revenue') }}" :note="$r['results']['avgDaysToWin'] === null ? __('No deals won in this period') : 'About '.$r['results']['avgDaysToWin'].' days from created to won'"><span class="text-[20px]">@include('crm.partials.money-split', ['value' => $r['results']['wonValue']])</span></x-ui.stat>
     </div>
 
     <div class="grid shrink-0 border-t border-line xl:grid-cols-2">
@@ -55,7 +55,7 @@
         <p class="px-5 pb-2 text-[12.5px] text-ink-3 md:px-8">{{ __('By the source recorded on the deal\'s contact.') }}</p>
         <div class="overflow-x-auto"><table class="w-full min-w-[640px] text-[13.5px]">
             <thead><tr class="border-y border-line bg-surface-2"><th class="{{ $thl }} ps-5 md:ps-8">{{ __('Source') }}</th><th class="{{ $th }}">{{ __('Deals created') }}</th><th class="{{ $th }}">{{ __('Won') }}</th><th class="{{ $th }}">{{ __('Lost') }}</th><th class="{{ $th }}">{{ __('Win rate') }}</th><th class="{{ $th }} pe-5 md:pe-8">{{ __('Won value') }}</th></tr></thead>
-            <tbody>@forelse ($r['bySource'] as $s)<tr class="border-b border-line"><td class="{{ $tdl }} ps-5 md:ps-8">{{ $s['source'] === 'unknown' ? 'No source' : $s['source'] }}</td><td class="{{ $td }}">{{ number_format($s['created']) }}</td><td class="{{ $td }}">{{ number_format($s['won']) }}</td><td class="{{ $td }}">{{ number_format($s['lost']) }}</td><td class="{{ $td }}">{{ $s['winRate'] === null ? 'None closed in this period' : $s['winRate'].'%' }}</td><td class="px-3 py-3 pe-5 text-end align-top md:pe-8">@include('crm.partials.money-split', ['value' => $s['wonValue']])</td></tr>
+            <tbody>@forelse ($r['bySource'] as $s)<tr class="border-b border-line"><td class="{{ $tdl }} ps-5 md:ps-8">{{ $s['source'] === 'unknown' ? __('No source') : $s['source'] }}</td><td class="{{ $td }}">{{ number_format($s['created']) }}</td><td class="{{ $td }}">{{ number_format($s['won']) }}</td><td class="{{ $td }}">{{ number_format($s['lost']) }}</td><td class="{{ $td }}">{{ $s['winRate'] === null ? __('None closed in this period') : $s['winRate'].'%' }}</td><td class="px-3 py-3 pe-5 text-end align-top md:pe-8">@include('crm.partials.money-split', ['value' => $s['wonValue']])</td></tr>
             @empty{!! $none(6, 'No deals in this period.') !!}@endforelse</tbody>
         </table></div>
     </section>
@@ -74,7 +74,7 @@
             <p class="px-5 pb-2 text-[12.5px] text-ink-3 md:px-8">Open and untouched for {{ $stalledDays }} days or more.</p>
             <ul role="list">
                 @forelse ($r['stalled'] as $d)
-                    <li class="border-t border-line"><a href="{{ route('deals.show', $d) }}" class="flex items-center justify-between gap-4 px-5 py-3 transition hover:bg-surface-2 md:px-8"><span class="min-w-0"><span class="block truncate text-[14px] font-medium">{{ $d->name }}</span><span class="block truncate text-[12.5px] text-ink-3">{{ $d->stage->name }} · {{ $d->owner?->name ?? 'Unassigned' }}</span></span><span class="shrink-0 text-[12.5px] text-ink-3">Last touched {{ $d->last_touch->diffForHumans() }}</span></a></li>
+                    <li class="border-t border-line"><a href="{{ route('deals.show', $d) }}" class="flex items-center justify-between gap-4 px-5 py-3 transition hover:bg-surface-2 md:px-8"><span class="min-w-0"><span class="block truncate text-[14px] font-medium">{{ $d->name }}</span><span class="block truncate text-[12.5px] text-ink-3">{{ $d->stage->name }} · {{ $d->owner?->name ?? __('Unassigned') }}</span></span><span class="shrink-0 text-[12.5px] text-ink-3">Last touched {{ $d->last_touch->diffForHumans() }}</span></a></li>
                 @empty
                     <li class="border-t border-line px-6 py-10 text-center text-[13.5px] text-ink-3">{{ __('Nothing is stuck.') }}</li>
                 @endforelse

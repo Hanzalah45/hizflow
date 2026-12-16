@@ -1,8 +1,8 @@
 @extends('auth.shell')
-@section('title', $first ? 'Set up your workspace' : 'New workspace')
+@section('title', $first ? __('Set up your workspace') : __('New workspace'))
 
 @section('form')
-    <h1 class="text-[22px] leading-7 font-semibold tracking-[-0.015em]">{{ $first ? 'Set up your workspace' : 'Create another workspace' }}</h1>
+    <h1 class="text-[22px] leading-7 font-semibold tracking-[-0.015em]">{{ $first ? __('Set up your workspace') : __('Create another workspace') }}</h1>
     <p class="mt-1 mb-6 text-[14px] text-ink-2">A workspace holds your leads, owners, rules and connections. Your {{ $trialDays }}-day free trial starts now; no card is asked for.</p>
     <form method="post" action="{{ route('onboarding.store') }}" novalidate class="grid gap-4" x-data="busyForm" @submit="start" data-busy="Creating your workspace…">
         @csrf

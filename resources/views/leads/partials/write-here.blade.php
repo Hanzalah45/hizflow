@@ -9,8 +9,8 @@
     <p class="text-[14px] font-medium">Write to {{ $lead->first_name ?: 'this person' }} from here</p>
     <p class="mt-0.5 text-[12.5px] text-ink-3">{{ __('The message is saved on this lead, and the record says whether it really went out. Suggested wording and saved replies are in the same box.') }}</p>
     <div class="mt-3 flex flex-wrap gap-2">
-        @if ($canMail)<a href="{{ route('leads.show', $lead->uuid) }}#email" class="{{ $btn }}">Write an email</a>@endif
-        @if ($canChat)<a href="{{ route('leads.show', $lead->uuid) }}#conversation" class="{{ $btn }}">Open the WhatsApp conversation</a>@endif
+        @if ($canMail)<a href="{{ route('leads.show', $lead->uuid) }}#email" class="{{ $btn }}">{{ __('Write an email') }}</a>@endif
+        @if ($canChat)<a href="{{ route('leads.show', $lead->uuid) }}#conversation" class="{{ $btn }}">{{ __('Open the WhatsApp conversation') }}</a>@endif
     </div>
 </section>
 @endif

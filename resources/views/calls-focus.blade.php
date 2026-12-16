@@ -18,7 +18,7 @@
         <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Calls') }}</h1>
         <p class="mt-1 text-[14px] text-ink-2">{{ __('Calls your phone system reported. A call joins a lead only when exactly one lead has that number.') }}</p>
         <nav class="mt-4 flex flex-wrap gap-1 text-[13px]" aria-label="{{ __('Filter') }}">
-            @foreach (['all' => 'All calls', 'unmatched' => 'Needs a lead', 'unreviewed' => 'Not reviewed'] as $key => $label)
+            @foreach (['all' => __('All calls'), 'unmatched' => __('Needs a lead'), 'unreviewed' => __('Not reviewed')] as $key => $label)
                 @continue($key === 'unmatched' && ! $review)
                 <a href="{{ route('calls.focus', ['tab' => $key]) }}" @if($tab === $key) aria-current="page" @endif
                    class="whitespace-nowrap rounded-lg px-3 py-2.5 font-medium transition md:py-1.5 {{ $tab === $key ? 'bg-surface-3 text-ink' : 'text-ink-3 hover:text-ink' }}">{{ $label }} <span class="ms-1 text-ink-3">{{ $counts[$key] }}</span></a>
@@ -49,13 +49,13 @@
                         @if ($c->lead)
                             <a href="{{ route('leads.focus', $c->lead->uuid) }}" class="block truncate text-[14px] font-semibold hover:text-accent">{{ $c->lead->fullName() }}</a>
                         @else
-                            <p class="truncate text-[14px] font-semibold text-ink-2">{{ $who ?: 'Unknown number' }}</p>
+                            <p class="truncate text-[14px] font-semibold text-ink-2">{{ $who ?: __('Unknown number') }}</p>
                         @endif
                         <p class="truncate text-[13px] text-ink-3">
-                            {{ ['inbound' => 'Incoming', 'outbound' => 'Outgoing', 'unknown' => 'Call'][$c->direction] ?? 'Call' }}
+                            {{ ['inbound' => __('Incoming'), 'outbound' => __('Outgoing'), 'unknown' => __('Call')][$c->direction] ?? __('Call') }}
                             @if ($c->lead) · <span class="clock">{{ $who ?: '—' }}</span>@endif
                             @if ($c->match_state === 'manual') · attached by a person @endif
-                            @if (! $c->lead) · {{ $c->match_state === 'ambiguous' ? 'More than one lead has this number' : 'No lead has this number' }} @endif
+                            @if (! $c->lead) · {{ $c->match_state === 'ambiguous' ? __('More than one lead has this number') : __('No lead has this number') }} @endif
                         </p>
                     </div>
                     <div class="w-36 shrink-0 text-[13px]">
@@ -65,7 +65,7 @@
                     <p class="w-36 shrink-0 text-[13px] text-ink-3">{{ $time->show($c->started_at ?? $c->created_at, 'j M, H:i') }}</p>
                     <div class="flex w-full shrink-0 items-center gap-2 xl:w-60 xl:justify-end">
                         @if ($c->review_status === 'reviewed')
-                            <span class="inline-flex items-center gap-1.5 text-[12.5px] text-ok"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Reviewed</span>
+                            <span class="inline-flex items-center gap-1.5 text-[12.5px] text-ok"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>{{ __('Reviewed') }}</span>
                         @elseif ($review && $c->lead_id && $c->isFinal())
                             <form method="post" action="{{ route('calls.review', $c) }}">@csrf<button class="h-8 rounded-lg border border-line px-3 text-[12.5px] font-medium text-ink-2 transition hover:border-line-strong hover:text-ink">{{ __('Mark as reviewed') }}</button></form>
                         @elseif ($review && ! $c->lead_id)

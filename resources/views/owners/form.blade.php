@@ -1,8 +1,8 @@
 @extends('layouts.shell')
-@section('title', $owner->exists ? 'Edit '.$owner->name : 'Add lead owner')
+@section('title', $owner->exists ? 'Edit '.$owner->name : __('Add lead owner'))
 
 @section('content')
-<x-ui.form-page :title="$owner->exists ? 'Edit '.$owner->name : 'Add lead owner'" sub="{{ __('A lead owner is a person new leads are given to. HizFlow checks the postcode area, then the country, then the customer type, then who has the fewest leads today.') }}"
+<x-ui.form-page :title="$owner->exists ? 'Edit '.$owner->name : __('Add lead owner')" sub="{{ __('A lead owner is a person new leads are given to. HizFlow checks the postcode area, then the country, then the customer type, then who has the fewest leads today.') }}"
     :action="$owner->exists ? route('owners.update', $owner) : route('owners.store')" :method="$owner->exists ? 'put' : 'post'" :back="route('owners.index')" submit="{{ __('Save owner') }}">
     <x-ui.f-input name="name" label="{{ __('Name') }}" :value="$owner->name" required minlength="2" maxlength="120" autocomplete="off"/>
     <x-ui.f-input name="email" label="{{ __('Email') }}" type="email" :value="$owner->email" required maxlength="190" autocomplete="off"/>

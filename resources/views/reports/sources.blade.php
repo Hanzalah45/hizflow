@@ -5,7 +5,7 @@
     $th = 'px-3 py-2.5 text-end text-[12px] font-medium text-ink-3';
     $td = 'clock px-3 py-3 text-end';
     $pill = fn (string $good) => 'rounded-full px-2 py-0.5 text-[12px] font-medium '.$good;
-    $periods = [7 => 'Last 7 days', 14 => 'Last 14 days', 30 => 'Last 30 days', 90 => 'Last 90 days'];
+    $periods = [7 => __('Last 7 days'), 14 => __('Last 14 days'), 30 => __('Last 30 days'), 90 => __('Last 90 days')];
 @endphp
 
 @section('content')

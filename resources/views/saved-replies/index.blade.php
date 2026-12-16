@@ -26,7 +26,7 @@
                             <p class="mt-1 whitespace-pre-line break-words text-[13.5px] text-ink-2">{{ \Illuminate\Support\Str::limit($r->body, 220) }}</p>
                         </div>
                         <div class="ms-auto flex items-center gap-2">
-                            <a href="{{ route('saved-replies.edit', $r) }}" class="{{ $btn }}" aria-label="Edit the saved reply {{ $r->title }}">Edit</a>
+                            <a href="{{ route('saved-replies.edit', $r) }}" class="{{ $btn }}" aria-label="{{ __('Edit the saved reply :name', ['name' => $r->title]) }}">{{ __('Edit') }}</a>
                             <x-ui.confirm-delete :action="route('saved-replies.destroy', $r)" message="{{ __('This saved reply will be deleted. Messages already sent are not changed.') }}" label="{{ __('Delete') }}" confirm="{{ __('Yes, delete reply') }}"/>
                         </div>
                     </li>

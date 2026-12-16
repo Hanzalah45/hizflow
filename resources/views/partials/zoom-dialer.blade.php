@@ -52,7 +52,7 @@
         if (e.origin !== ORIGIN || e.source !== frame.contentWindow || ! e.data || typeof e.data.type !== 'string') return;
         const d = e.data.data ?? {};
         switch (e.data.type) {
-            case 'zp-call-ringing-event': label(d.direction === 'inbound' ? 'Incoming call' : 'Ringing…'); if (d.direction === 'inbound') setOpen(true); break;
+            case 'zp-call-ringing-event': label(d.direction === 'inbound' ? __('Incoming call') : __('Ringing…')); if (d.direction === 'inbound') setOpen(true); break;
             case 'zp-call-connected-event': label('On a call'); break;
             case 'zp-call-ended-event': label('Call ended' + (d.result ? ' (' + String(d.result).replace(/[^a-z ]/gi, '') + ')' : '')); setTimeout(() => label('Dialer'), 6000); break;
             default: break;

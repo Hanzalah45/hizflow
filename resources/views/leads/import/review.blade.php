@@ -12,7 +12,7 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <a href="{{ route('leads.import') }}" class="text-[13px] text-ink-3 transition hover:text-ink"><svg viewBox="0 0 24 24" class="me-1 inline size-3.5 -translate-y-px rtl:-scale-x-100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Import or export</a>
+        <a href="{{ route('leads.import') }}" class="text-[13px] text-ink-3 transition hover:text-ink"><svg viewBox="0 0 24 24" class="me-1 inline size-3.5 -translate-y-px rtl:-scale-x-100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>{{ __('Import or export') }}</a>
         <h1 class="mt-3 text-[22px] font-semibold leading-[34px] tracking-[-0.015em]"><span class="text-ink-3">{{ __('3 of 4 ·') }}</span> {{ __('Review before importing') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ $import->filename }}. Nothing has been saved yet.</p>
     </header>
@@ -33,10 +33,10 @@
                 <tbody>@foreach ($a['sample'] as $r)
                     <tr class="border-b border-line align-top">
                         <td class="clock px-3 py-3 ps-5 text-ink-3 md:ps-8">{{ $r['line'] }}</td>
-                        <td class="px-3 py-3">{{ $r['name'] ?: 'No name' }}<span class="block text-[12px] text-ink-3">{{ $r['company'] }}</span></td>
-                        <td class="min-w-[12rem] px-3 py-3 [overflow-wrap:anywhere]">{{ $r['email'] ?: ($r['phone'] ?: 'None') }}</td>
-                        <td class="px-3 py-3">{{ $r['owner'] ?? ($owner?->name ?? 'By routing rules') }}</td>
-                        <td class="px-3 py-3">{{ ucfirst($r['temperature'] ?? ($import->options['temperature'] ?? '')) ?: 'Not set' }}</td>
+                        <td class="px-3 py-3">{{ $r['name'] ?: __('No name') }}<span class="block text-[12px] text-ink-3">{{ $r['company'] }}</span></td>
+                        <td class="min-w-[12rem] px-3 py-3 [overflow-wrap:anywhere]">{{ $r['email'] ?: ($r['phone'] ?: __('None')) }}</td>
+                        <td class="px-3 py-3">{{ $r['owner'] ?? ($owner?->name ?? __('By routing rules')) }}</td>
+                        <td class="px-3 py-3">{{ ucfirst($r['temperature'] ?? ($import->options['temperature'] ?? '')) ?: __('Not set') }}</td>
                         <td class="px-3 py-3 pe-5 md:pe-8">@if ($r['problem'])<span class="block min-w-[10rem] text-[13px] text-late">{{ $r['problem'] }}</span>@elseif (! empty($r['note']))<span class="block min-w-[10rem] text-[13px] text-warn">{{ $r['note'] }}</span>@else<span class="rounded-full bg-ok-soft px-2 py-0.5 text-[12px] font-medium text-ok">{{ __('Ready') }}</span>@endif</td>
                     </tr>
                 @endforeach</tbody>

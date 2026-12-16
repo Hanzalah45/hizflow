@@ -43,7 +43,7 @@
     </section>
 
     <section class="shrink-0 border-t border-line px-5 py-6 md:px-8" aria-label="{{ __('Two-step sign-in') }}">
-        <div class="flex flex-wrap items-center gap-3"><h2 class="text-[18px] font-semibold">{{ __('Two-step sign-in') }}</h2><span class="rounded-full px-2.5 py-1 text-[12.5px] font-medium {{ $user->hasTwoFactor() ? 'bg-ok-soft text-ok' : 'bg-surface-3 text-ink-2' }}">{{ $user->hasTwoFactor() ? 'On' : 'Off' }}</span></div>
+        <div class="flex flex-wrap items-center gap-3"><h2 class="text-[18px] font-semibold">{{ __('Two-step sign-in') }}</h2><span class="rounded-full px-2.5 py-1 text-[12.5px] font-medium {{ $user->hasTwoFactor() ? 'bg-ok-soft text-ok' : 'bg-surface-3 text-ink-2' }}">{{ $user->hasTwoFactor() ? 'On' : __('Off') }}</span></div>
         <p class="mt-1 max-w-2xl text-[13.5px] text-ink-2">{{ __('After your password, ask for a code from an authenticator app, so a stolen password alone is not enough.') }}</p>
 
         @if ($codes)

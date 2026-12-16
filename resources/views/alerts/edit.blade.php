@@ -9,7 +9,7 @@
     $ring = 'focus-visible:ring-2 focus-visible:ring-accent/30';
     $chk = 'mt-0.5 size-4 shrink-0 accent-[var(--accent)]';
     $old = session()->hasOldInput();
-    $slackLabels = ['arrived' => ['off' => 'Do not post to Slack', 'hot' => 'Post hot leads only', 'all' => 'Post every new lead'], 'other' => ['off' => 'Do not post to Slack', 'all' => 'Post to Slack']];
+    $slackLabels = ['arrived' => ['off' => __('Do not post to Slack'), 'hot' => __('Post hot leads only'), 'all' => __('Post every new lead')], 'other' => ['off' => __('Do not post to Slack'), 'all' => __('Post to Slack')]];
     $assigneeLabel = 'the person who has the lead';   // the same words at every step: who that is changes, the label does not
 @endphp
 
@@ -39,7 +39,7 @@
         <a href="{{ route('outbox.index') }}" class="underline">{{ __('See each one in the Outbox') }}</a>.</p>
 
     <section class="mx-5 mb-4 rounded-2xl border border-line bg-surface-2 p-4 md:mx-8" aria-labelledby="alerts-overview">
-        <h2 id="alerts-overview" class="{{ $h }}">{{ $emailOn && $slackOn ? 'What happens now' : 'Saved settings' }}</h2>
+        <h2 id="alerts-overview" class="{{ $h }}">{{ $emailOn && $slackOn ? __('What happens now') : __('Saved settings') }}</h2>
         <ol class="mt-3 grid gap-2.5 text-[13.5px] text-ink-2">
             @foreach ($events as $key => $title)
                 <li class="flex gap-3"><span class="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-accent-soft text-[11.5px] font-semibold text-accent" aria-hidden="true">{{ $loop->iteration }}</span><span class="min-w-0"><b class="font-medium text-ink">{{ $title }}.</b> {{ $summaries[$key] }}@if ($key === 'missed_second') After this the timer stops and the lead stays where it is.@endif</span></li>
@@ -61,13 +61,13 @@
                             @if ($key === 'missed_first')
                                 <label class="{{ $box }}"><input type="checkbox" name="{{ $key }}[previous]" value="1" class="{{ $chk }}" @checked($old ? old("{$key}.previous") : $p['previous'])><span>{{ __('Email the person who had it before') }}<span class="block text-[12.5px] text-ink-3">{{ __('Only when “Move the lead to the next best owner” (below) is on and someone else takes the lead.') }}</span></span></label>
                             @endif
-                            <label class="{{ $box }}"><input type="checkbox" name="{{ $key }}[manager]" value="1" class="{{ $chk }}" @checked($old ? old("{$key}.manager") : $p['manager'])><span>{{ __('Email the manager address') }}<span class="block text-[12.5px] text-ink-3">@if ($admin){{ $manager ?: 'No address set' }}. @endif Change it on the <a href="{{ route('engage.settings') }}" class="underline">{{ __('Response time') }}</a> page.</span></span></label>
+                            <label class="{{ $box }}"><input type="checkbox" name="{{ $key }}[manager]" value="1" class="{{ $chk }}" @checked($old ? old("{$key}.manager") : $p['manager'])><span>{{ __('Email the manager address') }}<span class="block text-[12.5px] text-ink-3">@if ($admin){{ $manager ?: __('No address set') }}. @endif Change it on the <a href="{{ route('engage.settings') }}" class="underline">{{ __('Response time') }}</a> page.</span></span></label>
                         </div>
 
                         @php($pickedUsers = $old ? array_map('intval', (array) old("{$key}.users", [])) : $p['users'])
                         @php($pickedOwners = $old ? array_map('intval', (array) old("{$key}.owners", [])) : $p['owners'])
                         @php($pickedNames = $members->whereIn('id', $pickedUsers)->pluck('name')->merge($handlers->whereIn('id', $pickedOwners)->pluck('name'))->values()->all())
-                        @php($pickedLabel = count($pickedNames) === 0 ? 'Choose people' : (count($pickedNames) <= 2 ? implode(', ', $pickedNames) : $pickedNames[0].' and '.(count($pickedNames) - 1).' more'))
+                        @php($pickedLabel = count($pickedNames) === 0 ? __('Choose people') : (count($pickedNames) <= 2 ? implode(', ', $pickedNames) : $pickedNames[0].' and '.(count($pickedNames) - 1).' more'))
                         <div class="relative mt-4 max-w-sm" x-data="peoplePicker" @click.outside="close" @keydown.escape="escape" @change="recount">
                             <span id="people-{{ $key }}" class="mb-1.5 block text-[13px] font-medium text-ink-2">{{ __('Also email these people') }}</span>
                             @if ($members->isEmpty() && $handlers->isEmpty())
@@ -99,12 +99,12 @@
                                     <option value="{{ $choice }}" @selected($old ? old("{$key}.slack") === $choice : $p['slack'] === $choice)>{{ $slackLabels[$key === 'arrived' ? 'arrived' : 'other'][$choice] }}</option>
                                 @endforeach
                             </select>
-                            <p class="mt-1.5 text-[12.5px] text-ink-3">{{ $slackOn ? 'Posts go to the Slack channel you linked under Integrations.' : 'Slack is not connected yet. Your choice is saved and used once you connect it under Integrations.' }}</p>
+                            <p class="mt-1.5 text-[12.5px] text-ink-3">{{ $slackOn ? __('Posts go to the Slack channel you linked under Integrations.') : __('Slack is not connected yet. Your choice is saved and used once you connect it under Integrations.') }}</p>
                         </div>
 
                         <div class="mt-3 max-w-3xl">
                             @unless ($waReady)@if ($p['whatsapp'])<input type="hidden" name="{{ $key }}[whatsapp]" value="1">@endif @endunless
-                            <label class="{{ $box }}"><input type="checkbox" name="{{ $key }}[whatsapp]" value="1" class="{{ $chk }}" @checked($old ? old("{$key}.whatsapp") : $p['whatsapp']) @disabled(! $waReady)><span>{{ __('Also send on WhatsApp to owners who allowed it') }}<span class="block text-[12.5px] text-ink-3">{{ $waReady ? 'Each owner is set on the Lead owners page. Meta charges your WhatsApp Business account for each alert; HizFlow adds nothing. Nobody gets more than 20 a day.' : ($waPlan ? 'Not available yet: connect WhatsApp and save the alert template under Integrations.' : 'Not part of your plan. It is included in Growth: see Plan and usage.') }}</span></span></label>
+                            <label class="{{ $box }}"><input type="checkbox" name="{{ $key }}[whatsapp]" value="1" class="{{ $chk }}" @checked($old ? old("{$key}.whatsapp") : $p['whatsapp']) @disabled(! $waReady)><span>{{ __('Also send on WhatsApp to owners who allowed it') }}<span class="block text-[12.5px] text-ink-3">{{ $waReady ? __('Each owner is set on the Lead owners page. Meta charges your WhatsApp Business account for each alert; HizFlow adds nothing. Nobody gets more than 20 a day.') : ($waPlan ? __('Not available yet: connect WhatsApp and save the alert template under Integrations.') : __('Not part of your plan. It is included in Growth: see Plan and usage.')) }}</span></span></label>
                         </div>
 
                         @if ($key === 'missed_first')

@@ -134,7 +134,7 @@
                         @error('meta_token')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror
                         <p class="mt-1 text-[12.5px] text-ink-3">{{ __('A token that is allowed to read leads for this Page. It is stored encrypted and never shown again.') }}</p>
                     </div>
-                    <div><button type="submit" class="h-10 rounded-xl border border-line-strong px-5 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ $source->meta_page_id ? 'Replace the token' : 'Connect the Page' }}</button></div>
+                    <div><button type="submit" class="h-10 rounded-xl border border-line-strong px-5 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ $source->meta_page_id ? __('Replace the token') : __('Connect the Page') }}</button></div>
                 </form>
                 <p class="mt-3 max-w-2xl text-[12.5px] text-ink-3">{{ __('One-time setup for whoever runs HizFlow: in the Meta app\'s Webhooks settings, subscribe to') }} <b class="font-medium">{{ __('leadgen') }}</b> {{ __('for Pages with the address') }} <code class="break-all">{{ url('/api/v1/meta/leads') }}</code> and the verify token set on the server.</p>
             @endif

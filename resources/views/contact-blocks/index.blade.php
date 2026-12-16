@@ -35,7 +35,7 @@
                 <li class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line px-5 py-3 md:px-8">
                     <div class="min-w-0 flex-1 basis-56">
                         <span class="block truncate text-[15px] font-semibold">{{ $b->value }}</span>
-                        <span class="text-[12.5px] text-ink-3">{{ $b->kind === 'email' ? 'Email' : 'Phone' }}@if ($b->reason) · {{ $b->reason }}@endif · added {{ $b->created_at->format('j M Y') }}@if ($b->created_by) by {{ $b->created_by }}@endif</span>
+                        <span class="text-[12.5px] text-ink-3">{{ $b->kind === 'email' ? __('Email') : __('Phone') }}@if ($b->reason) · {{ $b->reason }}@endif · added {{ $b->created_at->format('j M Y') }}@if ($b->created_by) by {{ $b->created_by }}@endif</span>
                     </div>
                     <x-ui.confirm-delete :action="route('contact-blocks.destroy', $b)" :message="'New enquiries from '.$b->value.' will be handled normally again. Leads already marked as not to be contacted stay that way until you allow them one by one.'" label="{{ __('Remove') }}" confirm="{{ __('Yes, remove') }}"/>
                 </li>

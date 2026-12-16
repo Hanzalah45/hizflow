@@ -60,7 +60,7 @@
                         <span class="block truncate text-[14px] font-semibold">{{ $it['title'] }}</span>
                         <span class="block truncate text-[13px] text-ink-3">@if ($it['url'])<a href="{{ $it['url'] }}" class="hover:text-accent hover:underline">{{ $it['who'] }}</a>@else{{ $it['who'] }}@endif</span>
                     </span>
-                    <span class="shrink-0 rounded-full px-2.5 py-1 text-[12px] font-medium {{ $it['kind'] === 'meeting' ? 'bg-accent-soft text-accent' : (($it['late'] ?? false) ? 'bg-late-soft text-late' : 'bg-surface-3 text-ink-2') }}">{{ $it['kind'] === 'meeting' ? 'Meeting' : (($it['late'] ?? false) ? 'Follow-up, overdue' : 'Follow-up') }}</span>
+                    <span class="shrink-0 rounded-full px-2.5 py-1 text-[12px] font-medium {{ $it['kind'] === 'meeting' ? 'bg-accent-soft text-accent' : (($it['late'] ?? false) ? 'bg-late-soft text-late' : 'bg-surface-3 text-ink-2') }}">{{ $it['kind'] === 'meeting' ? __('Meeting') : (($it['late'] ?? false) ? __('Follow-up, overdue') : __('Follow-up')) }}</span>
                 </li>
             @empty
                 <li class="border-t border-line px-6 py-10 text-center text-[13.5px] text-ink-3">{{ __('Nothing planned for this day.') }}</li>

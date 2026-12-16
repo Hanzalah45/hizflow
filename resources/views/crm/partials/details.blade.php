@@ -42,7 +42,7 @@
         </form>
     @else
         <dl class="mt-2 grid gap-2">
-            @foreach ($fields as $f)<div><dt class="text-[12.5px] text-ink-3">{{ $f->name }}</dt><dd class="text-[14px]">{{ $f->show($stored[(string) $f->id] ?? null) ?: 'Not set' }}</dd></div>@endforeach
+            @foreach ($fields as $f)<div><dt class="text-[12.5px] text-ink-3">{{ $f->name }}</dt><dd class="text-[14px]">{{ $f->show($stored[(string) $f->id] ?? null) ?: __('Not set') }}</dd></div>@endforeach
         </dl>
     @endif
 </section>

@@ -25,7 +25,7 @@
 @if ($review && $c->has_recording)
     <div class="mt-2">
         @if ($c->transcript_state === 'fetched')
-            <details><summary class="cursor-pointer text-[13px] font-medium text-accent">{{ $c->transcript_source ? 'Machine transcript ('.$c->transcript_source.', a draft: check it against the recording)' : 'Transcript from Zoom' }}{{ $c->transcript_at ? ', fetched '.$c->transcript_at->diffForHumans() : '' }}</summary>
+            <details><summary class="cursor-pointer text-[13px] font-medium text-accent">{{ $c->transcript_source ? 'Machine transcript ('.$c->transcript_source.', a draft: check it against the recording)' : __('Transcript from Zoom') }}{{ $c->transcript_at ? ', fetched '.$c->transcript_at->diffForHumans() : '' }}</summary>
                 <pre class="mt-1.5 max-h-64 overflow-auto whitespace-pre-wrap rounded-xl bg-surface-2 p-3 text-[12.5px]" tabindex="0">{{ $c->transcript }}</pre>
                 <p class="mt-1 text-[12px] text-ink-3">{{ __('Spoken by strangers and kept as text. Anyone who may review calls can read it; every fetch is in the audit log.') }}</p></details>
             @php($f = $c->flags ?? [])
@@ -38,7 +38,7 @@
             @if ($c->summary)
                 <div class="mt-2 rounded-xl border border-line p-3"><b>{{ __('AI summary draft') }}</b> <span class="text-ink-3">({{ $c->summary_label }}, check it against the transcript)</span><p class="mt-1 whitespace-pre-line">{{ $c->summary }}</p></div>
             @endif
-            <form method="post" action="{{ route('calls.summary', $c) }}" class="mt-2">@csrf<button type="submit" class="{{ $btn }}">{{ $c->summary ? 'Draft the summary again' : 'Draft an AI summary' }}</button></form>
+            <form method="post" action="{{ route('calls.summary', $c) }}" class="mt-2">@csrf<button type="submit" class="{{ $btn }}">{{ $c->summary ? __('Draft the summary again') : __('Draft an AI summary') }}</button></form>
         @else
             <form method="post" action="{{ route('calls.transcript', $c) }}" class="flex flex-wrap items-center gap-2">@csrf
                 <button type="submit" class="{{ $btn }}">{{ __('Fetch transcript') }}</button>
@@ -56,7 +56,7 @@
 @endforeach
 
 @if ($review && $c->isFinal() && $c->wasAnswered())
-    <details class="mt-2"><summary class="cursor-pointer text-[13px] font-medium text-accent">{{ $mineScore ? 'Change your scorecard' : 'Score this call' }}</summary>
+    <details class="mt-2"><summary class="cursor-pointer text-[13px] font-medium text-accent">{{ $mineScore ? __('Change your scorecard') : __('Score this call') }}</summary>
         <form method="post" action="{{ route('calls.score', $c) }}" class="mt-2">@csrf<input type="hidden" name="_call" value="{{ $c->id }}">@if ((string) old('_call') === (string) $c->id) @error('ratings')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror @endif
             @foreach (\App\Support\CallSettings::rubric() as $crit)
                 @php($was = collect($mineScore?->ratings ?? [])->firstWhere('label', $crit['label'])['rating'] ?? null)

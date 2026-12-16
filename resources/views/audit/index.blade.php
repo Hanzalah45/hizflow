@@ -2,7 +2,7 @@
 @section('title', __('Audit log'))
 
 @php
-    $areas = ['' => 'All', 'auth' => 'Sign-in', 'account' => 'Account', 'member' => 'Members', 'team' => 'Team', 'invitation' => 'Invitations', 'workspace' => 'Workspace', 'owner' => 'Owners', 'source' => 'Sources', 'integration' => 'Integrations', 'billing' => 'Billing', 'call' => 'Calls', 'crm' => 'CRM', 'lead' => 'Leads','inbox' => 'Inbox', 'automation' => 'Automations'];
+    $areas = ['' => __('All'), 'auth' => __('Sign-in'), 'account' => __('Account'), 'member' => __('Members'), 'team' => __('Team'), 'invitation' => __('Invitations'), 'workspace' => __('Workspace'), 'owner' => __('Owners'), 'source' => __('Sources'), 'integration' => __('Integrations'), 'billing' => __('Billing'), 'call' => __('Calls'), 'crm' => __('CRM'), 'lead' => __('Leads'),'inbox' => __('Inbox'), 'automation' => __('Automations')];
     $pill = 'inline-flex h-9 items-center rounded-full px-3 text-[13px] font-medium transition';
 @endphp
 
@@ -24,7 +24,7 @@
         @forelse ($entries as $e)
             <li class="flex flex-wrap items-start gap-x-4 gap-y-1 border-b border-line px-5 py-3 text-[13.5px] md:px-8 md:flex-nowrap">
                 <span class="clock w-36 shrink-0 text-ink-3" title="{{ $e->created_at }}">{{ app(\App\Support\WorkspaceTime::class)->show($e->created_at, 'j M Y, H:i:s') }}</span>
-                <span class="w-44 shrink-0"><span class="block truncate font-medium">{{ $e->user?->name ?? 'System' }}</span><span class="clock block text-[12px] text-ink-3" title="{{ __('Network address the action came from') }}">{{ $e->ip }}</span></span>
+                <span class="w-44 shrink-0"><span class="block truncate font-medium">{{ $e->user?->name ?? __('System') }}</span><span class="clock block text-[12px] text-ink-3" title="{{ __('Network address the action came from') }}">{{ $e->ip }}</span></span>
                 <span class="w-52 shrink-0 text-[13px]" title="{{ $e->action }}">{{ \App\Models\AuditLog::label($e->action) }}</span>
                 <span class="min-w-0 flex-1 basis-56 break-words text-[13px] text-ink-2">{{ $e->detailText() }}</span>
             </li>

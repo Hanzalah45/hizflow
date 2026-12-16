@@ -13,15 +13,15 @@
                 <div class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="text-[14px] font-medium">{{ \App\Models\FollowUp::KINDS[$f->kind] ?? ucfirst(str_replace('_', ' ', (string) $f->kind)) }}</span>
                     @if ($f->isOverdue())<span class="rounded-full bg-late-soft px-2 py-0.5 text-[12px] font-medium text-late">{{ __('Overdue') }}</span>@else<span class="rounded-full bg-surface-3 px-2 py-0.5 text-[12px] font-medium text-ink-2">{{ __('Planned') }}</span>@endif
                     @if ($f->reschedules)<span class="text-[12px] text-ink-3">moved {{ $f->reschedules }} {{ $f->reschedules === 1 ? 'time' : 'times' }}</span>@endif</div>
-                <p class="text-[13px] text-ink-2">{{ $time->show($f->due_at) }} · {{ $f->owner?->name ?? 'Unassigned' }}</p>
+                <p class="text-[13px] text-ink-2">{{ $time->show($f->due_at) }} · {{ $f->owner?->name ?? __('Unassigned') }}</p>
                 @if ($f->note)<p class="text-[13px] text-ink-3">{{ $f->note }}</p>@endif
                 @if ($canAct)
                     <div class="mt-2 flex flex-wrap items-start gap-2">
                         <form method="post" action="{{ route('followups.complete', $f) }}" class="flex min-w-0 flex-1 basis-64 gap-2">@csrf<input class="{{ $in }}" name="outcome" maxlength="300" placeholder="{{ __('What happened (optional)') }}" aria-label="{{ __('What happened') }}"><button type="submit" class="{{ $btn }} shrink-0">{{ __('Done') }}</button></form>
                         <details class="relative"><summary class="{{ $btn }} cursor-pointer list-none">{{ __('Move') }}</summary>
                             <form method="post" action="{{ route('followups.reschedule', $f) }}" class="absolute end-0 z-10 mt-2 grid w-64 gap-2 rounded-popover border border-line bg-surface p-3 shadow-pop">@csrf
-                                <label class="sr-only" for="fm-{{ $f->id }}">New time</label><input id="fm-{{ $f->id }}" class="{{ $in }}" type="datetime-local" name="due_at" value="{{ $time->input($f->due_at->isPast() ? now()->addDay() : $f->due_at) }}" required>
-                                <label class="sr-only" for="fr-{{ $f->id }}">Reason</label><input id="fr-{{ $f->id }}" class="{{ $in }}" name="reason" maxlength="300" placeholder="Reason (optional)">
+                                <label class="sr-only" for="fm-{{ $f->id }}">{{ __('New time') }}</label><input id="fm-{{ $f->id }}" class="{{ $in }}" type="datetime-local" name="due_at" value="{{ $time->input($f->due_at->isPast() ? now()->addDay() : $f->due_at) }}" required>
+                                <label class="sr-only" for="fr-{{ $f->id }}">{{ __('Reason') }}</label><input id="fr-{{ $f->id }}" class="{{ $in }}" name="reason" maxlength="300" placeholder="Reason (optional)">
                                 <button type="submit" class="h-9 rounded-lg bg-accent text-[13px] font-medium text-accent-ink">{{ __('Move it') }}</button></form></details>
                         <x-ui.confirm-delete :action="route('followups.cancel', $f)" method="POST" message="{{ __('This follow-up will be cancelled.') }}" label="{{ __('Cancel follow-up') }}" confirm="{{ __('Yes, cancel it') }}"/>
                     </div>

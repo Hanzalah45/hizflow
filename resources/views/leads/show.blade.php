@@ -8,7 +8,7 @@
     $btn = 'inline-flex h-9 items-center rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3';
     $in = 'h-9 w-full rounded-lg border border-line bg-surface px-2.5 text-[13.5px] outline-none transition placeholder:text-ink-3 focus:border-accent';
     $initials = strtoupper(mb_substr($lead->first_name ?: ($lead->email ?? '?'), 0, 1)).strtoupper(mb_substr($lead->last_name ?? '', 0, 1));
-    $none = '<span class="text-ink-3">Not given</span>';
+    $none = '<span class="text-ink-3">'.e(__('Not given')).'</span>';
     $chip = 'rounded-full px-2 py-0.5 text-[12px] font-medium';
 @endphp
 
@@ -17,12 +17,12 @@
     @if ($lead->erased_at)<div class="px-5 pt-5 md:px-8">@include('leads.partials.erased-notice')</div>@endif
     <header class="flex shrink-0 flex-wrap items-start justify-between gap-x-6 gap-y-4 px-5 pt-6 pb-4 md:px-8">
         <div class="min-w-0">
-            <a href="{{ route('leads.list') }}" class="-my-3 inline-block py-3 text-[13px] text-ink-3 transition hover:text-ink"><svg viewBox="0 0 24 24" class="me-1 inline size-3.5 -translate-y-px rtl:-scale-x-100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>All leads</a>
+            <a href="{{ route('leads.list') }}" class="-my-3 inline-block py-3 text-[13px] text-ink-3 transition hover:text-ink"><svg viewBox="0 0 24 24" class="me-1 inline size-3.5 -translate-y-px rtl:-scale-x-100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>{{ __('All leads') }}</a>
             <div class="mt-3 flex items-center gap-4">
                 <span class="av av-{{ crc32($lead->fullName()) % 6 }} grid size-14 shrink-0 place-items-center rounded-full text-[18px] font-semibold" aria-hidden="true">{{ $initials }}</span>
                 <div class="min-w-0">
                     <h1 class="break-words text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ $lead->fullName() }}</h1>
-                    <div class="mt-1.5 flex flex-wrap items-center gap-2">@if ($lead->emergency)<span class="rounded-md bg-late-soft px-2 py-0.5 text-[12.5px] font-semibold text-late">{{ __('Emergency') }} · “{{ $lead->emergency_reason }}”</span>@endif<x-ui.tier :tier="$lead->tier"/><x-ui.status :status="$lead->status"/><span class="text-[13.5px] text-ink-3">{{ collect([$lead->job_title, $lead->company])->filter()->implode(' at ') ?: 'No company given' }}</span></div>
+                    <div class="mt-1.5 flex flex-wrap items-center gap-2">@if ($lead->emergency)<span class="rounded-md bg-late-soft px-2 py-0.5 text-[12.5px] font-semibold text-late">{{ __('Emergency') }} · “{{ $lead->emergency_reason }}”</span>@endif<x-ui.tier :tier="$lead->tier"/><x-ui.status :status="$lead->status"/><span class="text-[13.5px] text-ink-3">{{ collect([$lead->job_title, $lead->company])->filter()->implode(' at ') ?: __('No company given') }}</span></div>
                     @php $steps = app(\App\Services\Leads\LeadOutcomes::class)->forLead($lead); @endphp
                     <ol class="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-[12.5px]" aria-label="{{ __('What happened next') }}">
                         @foreach (\App\Services\Leads\LeadOutcomes::STEPS as $key => $label)
@@ -33,7 +33,7 @@
             </div>
         </div>
         <div class="flex flex-wrap items-start gap-2">
-            <a href="{{ route('leads.focus', $lead->uuid) }}" class="inline-flex h-10 items-center rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover">Reply to this lead</a>
+            <a href="{{ route('leads.focus', $lead->uuid) }}" class="inline-flex h-10 items-center rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover">{{ __('Reply to this lead') }}</a>
             @if ($canRetry)<form method="post" action="{{ route('leads.retry', $lead) }}" x-data="busyForm" x-on:submit="start" data-busy="Retrying…">@csrf<button type="submit" class="{{ $btn }} h-10">{{ __('Retry CRM sync') }}</button></form>@endif
             @can('act')
             <form method="post" action="{{ route('leads.rescore', $lead) }}">@csrf<button type="submit" class="{{ $btn }} h-10" title="{{ __('Scores this lead again with today\'s rules') }}">{{ __('Re-score') }}</button></form>
@@ -67,8 +67,8 @@
             <section class="px-5 py-6 md:px-8" aria-label="{{ __('Contact') }}">
                 <div class="flex flex-wrap items-baseline justify-between gap-2"><h2 class="{{ $h }}">{{ __('Contact') }}</h2><span class="clock text-[12px] text-ink-3" title="{{ __('Lead ID: quote it in support requests') }}">{{ $lead->uuid }}</span></div>
                 <dl class="mt-3 grid gap-x-6 gap-y-2 text-[14px] sm:grid-cols-[110px_1fr]">
-                    <dt class="text-ink-3">{{ __('Email') }}</dt><dd class="min-w-0 break-all">{{ $lead->email ?? 'None' }} @if ($lead->is_free_email)<span class="{{ $chip }} ms-1 bg-surface-3 text-ink-2">{{ __('personal email') }}</span>@endif @if ($lead->company_domain)<span class="{{ $chip }} ms-1 bg-ok-soft text-ok">{{ __('company domain') }}</span>@endif</dd>
-                    <dt class="text-ink-3">{{ __('Phone') }}</dt><dd><bdi dir="ltr">{{ $lead->phone ?? 'None' }}</bdi> @if ($lead->phone_e164)<span class="clock ms-1 text-[12.5px] text-ink-3">{{ $lead->phone_e164 }}</span>@elseif ($lead->phone)<span class="{{ $chip }} ms-1 bg-warn-soft text-warn">{{ __('could not be read as a phone number') }}</span>@endif</dd>
+                    <dt class="text-ink-3">{{ __('Email') }}</dt><dd class="min-w-0 break-all">{{ $lead->email ?? __('None') }} @if ($lead->is_free_email)<span class="{{ $chip }} ms-1 bg-surface-3 text-ink-2">{{ __('personal email') }}</span>@endif @if ($lead->company_domain)<span class="{{ $chip }} ms-1 bg-ok-soft text-ok">{{ __('company domain') }}</span>@endif</dd>
+                    <dt class="text-ink-3">{{ __('Phone') }}</dt><dd><bdi dir="ltr">{{ $lead->phone ?? __('None') }}</bdi> @if ($lead->phone_e164)<span class="clock ms-1 text-[12.5px] text-ink-3">{{ $lead->phone_e164 }}</span>@elseif ($lead->phone)<span class="{{ $chip }} ms-1 bg-warn-soft text-warn">{{ __('could not be read as a phone number') }}</span>@endif</dd>
                     <dt class="text-ink-3">{{ __('Company') }}</dt><dd>{!! $lead->company ? e($lead->company) : $none !!}</dd>
                     <dt class="text-ink-3">{{ __('Job title') }}</dt><dd>{!! $lead->job_title ? e($lead->job_title) : $none !!}</dd>
                     <dt class="text-ink-3">{{ __('Country') }}</dt><dd>{!! $lead->country ? e(\App\Support\Countries::all()[strtoupper($lead->country)] ?? $lead->country) : $none !!}</dd>
@@ -93,7 +93,7 @@
                     </div>
                     <p class="mt-3 max-w-3xl text-[14px] font-medium">{{ $ai['summary'] }}</p>
                     <dl class="mt-4 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-3">
-                        @foreach ([['Intent', \App\Services\Ai\LeadQualifier::INTENT_LABELS[$ai['intent']] ?? ucfirst($ai['intent'])], ['Urgency', ucfirst($ai['urgency'])], ['Budget', ['explicit' => 'Stated', 'implied' => 'Implied', 'none' => 'None'][$ai['budget_signal']] ?? 'Unknown'], ['Timeline', $ai['timeline'] ?? 'Unknown'], ['Team size', $ai['team_size'] ?? 'Unknown'], ['Confidence', (int) round(($ai['confidence'] ?? 0) * 100).'%']] as [$k, $v])
+                        @foreach ([['Intent', \App\Services\Ai\LeadQualifier::INTENT_LABELS[$ai['intent']] ?? ucfirst($ai['intent'])], ['Urgency', ucfirst($ai['urgency'])], ['Budget', ['explicit' => __('Stated'), 'implied' => __('Implied'), 'none' => __('None')][$ai['budget_signal']] ?? __('Unknown')], ['Timeline', $ai['timeline'] ?? __('Unknown')], ['Team size', $ai['team_size'] ?? __('Unknown')], ['Confidence', (int) round(($ai['confidence'] ?? 0) * 100).'%']] as [$k, $v])
                             <div class="rounded-xl border border-line px-3 py-2"><dt class="text-[12px] text-ink-3">{{ $k }}</dt><dd class="text-[14px] font-medium">{{ $v }}</dd></div>
                         @endforeach
                     </dl>
@@ -155,7 +155,7 @@
                         <p class="text-[13px] text-ink-2">to first contact by {{ $lead->first_response_by }} ({{ $lead->first_response_channel }}), {{ $lead->sla_status === 'met' ? 'within the deadline' : 'after the deadline' }}</p>
                     @elseif ($due)
                         <p class="mt-3 text-[22px] font-semibold {{ $due->isPast() ? 'text-late' : 'text-ink' }}">{{ $due->isPast() ? 'Overdue by '.$due->diffForHumans(null, true) : 'Due in '.$due->diffForHumans(null, true) }}</p>
-                        <p class="text-[13px] text-ink-2">{{ $lead->owner?->name ?? 'The owner' }} should make first contact by {{ app(\App\Support\WorkspaceTime::class)->show($due, 'j M, H:i') }}.</p>
+                        <p class="text-[13px] text-ink-2">{{ $lead->owner?->name ?? __('The owner') }} should make first contact by {{ app(\App\Support\WorkspaceTime::class)->show($due, 'j M, H:i') }}.</p>
                     @else
                         <p class="mt-3 text-[22px] font-semibold text-late">{{ __('Missed both deadlines') }}</p>
                         <p class="text-[13px] text-ink-2">{{ __('The manager has been alerted. Contact the lead to close this.') }}</p>
@@ -177,7 +177,7 @@
             @if ($lead->sla_status === 'none' && ! $lead->first_response_at && $canAct)
                 <section class="px-5 py-6 lg:px-6" aria-label="{{ __('Contacted') }}">
                     <h2 class="{{ $h }}">{{ __('First contact') }}</h2>
-                    <p class="mt-1 text-[13px] text-ink-2">{{ $lead->first_name ?: 'This lead' }} has not been contacted yet. If you already did, record it here.</p>
+                    <p class="mt-1 text-[13px] text-ink-2">{{ $lead->first_name ?: __('This lead') }} has not been contacted yet. If you already did, record it here.</p>
                     <form method="post" action="{{ route('leads.contacted', $lead) }}" class="mt-3 grid gap-2 sm:grid-cols-[170px_1fr]">@csrf
                         <label class="sr-only" for="ct2-channel">{{ __('How you made contact (required)') }}</label>
                         <select id="ct2-channel" name="channel" required class="{{ $in }}"><option value="" selected disabled>{{ __('How? *') }}</option><option value="call">{{ __('Call') }}</option><option value="whatsapp">{{ __('WhatsApp') }}</option><option value="email">{{ __('Email') }}</option><option value="meeting">{{ __('Meeting') }}</option></select>
@@ -197,7 +197,7 @@
                         <button type="submit" class="{{ $btn }} shrink-0">{{ __('Reassign') }}</button>
                     </form>
                 @else
-                    <p class="mt-3 text-[14px]">{{ $lead->owner?->name ?? 'Unassigned' }}</p>
+                    <p class="mt-3 text-[14px]">{{ $lead->owner?->name ?? __('Unassigned') }}</p>
                 @endif
                 @if ($whyOwner)<p class="mt-2 text-[12.5px] text-ink-3"><b class="font-medium text-ink-2">{{ __('Why.') }}</b> {{ $whyOwner }} <a href="{{ route('assignment.show') }}" class="underline">{{ __('How leads are assigned') }}</a></p>@endif
                 <dl class="mt-4 grid gap-x-4 gap-y-2 text-[13.5px] sm:grid-cols-[90px_1fr]">
@@ -281,7 +281,7 @@
                 @else
                     <ul class="mt-3" role="list">
                         @foreach ($lead->attempts as $a)
-                            <li class="flex items-start gap-3 border-t border-line py-2.5 text-[13px] first:border-0"><span class="clock w-6 shrink-0 text-ink-3" title="{{ __('Attempt number') }}">#{{ $a->attempt }}</span><span class="min-w-0 flex-1"><span class="{{ $chip }} {{ $a->outcome === 'success' ? 'bg-ok-soft text-ok' : ($a->outcome === 'retry' ? 'bg-warn-soft text-warn' : 'bg-late-soft text-late') }}">{{ ucfirst(str_replace('_', ' ', $a->outcome)) }}</span>@if ($a->error)<span class="mt-1 block break-words text-ink-3">{{ $a->error }}</span>@endif</span><span class="clock shrink-0 text-ink-3" title="{{ __('HTTP answer code and how long the call took') }}">{{ $a->http_status ?? 'No answer' }} · {{ number_format($a->duration_ms) }} ms</span></li>
+                            <li class="flex items-start gap-3 border-t border-line py-2.5 text-[13px] first:border-0"><span class="clock w-6 shrink-0 text-ink-3" title="{{ __('Attempt number') }}">#{{ $a->attempt }}</span><span class="min-w-0 flex-1"><span class="{{ $chip }} {{ $a->outcome === 'success' ? 'bg-ok-soft text-ok' : ($a->outcome === 'retry' ? 'bg-warn-soft text-warn' : 'bg-late-soft text-late') }}">{{ ucfirst(str_replace('_', ' ', $a->outcome)) }}</span>@if ($a->error)<span class="mt-1 block break-words text-ink-3">{{ $a->error }}</span>@endif</span><span class="clock shrink-0 text-ink-3" title="{{ __('HTTP answer code and how long the call took') }}">{{ $a->http_status ?? __('No answer') }} · {{ number_format($a->duration_ms) }} ms</span></li>
                         @endforeach
                     </ul>
                 @endif

@@ -1,8 +1,8 @@
 @extends('layouts.shell')
-@section('title', $contact->exists ? 'Edit contact' : 'Add contact')
+@section('title', $contact->exists ? __('Edit contact') : __('Add contact'))
 
 @section('content')
-<x-ui.form-page :title="$contact->exists ? 'Edit '.$contact->fullName() : 'Add contact'" sub="{{ __('Each email address can be used once in your workspace.') }}"
+<x-ui.form-page :title="$contact->exists ? 'Edit '.$contact->fullName() : __('Add contact')" sub="{{ __('Each email address can be used once in your workspace.') }}"
     :action="$contact->exists ? route('contacts.update', $contact) : route('contacts.store')" :method="$contact->exists ? 'put' : 'post'"
     :back="$contact->exists ? route('contacts.show', $contact) : route('contacts.index')" submit="{{ __('Save contact') }}">
     <p class="col-span-full -mb-1 text-[13px] text-ink-2" id="contact-need">{{ __('Give at least one of these: a name, an email address or a phone number.') }}</p>

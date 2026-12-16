@@ -6,7 +6,7 @@
     $btn = 'inline-flex h-9 items-center rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3';
     $in = 'w-full rounded-lg border bg-surface px-3 text-[14px] outline-none transition placeholder:text-ink-3 focus:border-accent';
     $tone = ['sent' => 'bg-ok-soft text-ok', 'failed' => 'bg-late-soft text-late', 'recorded' => 'bg-warn-soft text-warn', 'received' => 'bg-accent-soft text-accent'];
-    $words = ['sent' => 'Handed to the mail service', 'failed' => 'Failed', 'recorded' => 'Recorded, not delivered', 'received' => 'Received from the customer'];
+    $words = ['sent' => __('Handed to the mail service'), 'failed' => __('Failed'), 'recorded' => __('Recorded, not delivered'), 'received' => __('Received from the customer')];
 @endphp
 <section class="border-t border-line px-5 py-6 lg:px-6" id="email" aria-label="{{ __('Email') }}">
     <h2 class="text-[13px] font-semibold text-ink">{{ __('Email') }}</h2>
@@ -41,7 +41,7 @@
             <form method="post" action="{{ route('leads.draft', $lead) }}" class="mt-2 flex flex-wrap items-center gap-2">@csrf<input type="hidden" name="channel" value="email"><button type="submit" class="{{ $btn }}">{{ __('Suggest a draft') }}</button><span class="text-[12.5px] text-ink-3">{{ __('Nothing is sent until you press Send.') }}</span></form>
             @include('leads.partials.saved-reply-picker', ['channel' => 'email'])
         @else
-            <p class="mt-3 text-[13.5px] text-ink-3">{{ $lead->consent === false ? 'This lead did not agree to be contacted.' : 'This lead has no usable email address, or is spam, held or a duplicate.' }}</p>
+            <p class="mt-3 text-[13.5px] text-ink-3">{{ $lead->consent === false ? __('This lead did not agree to be contacted.') : __('This lead has no usable email address, or is spam, held or a duplicate.') }}</p>
         @endif
     @endif
 </section>

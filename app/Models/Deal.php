@@ -62,7 +62,7 @@ class Deal extends Model
     /** "Not set", "Estimated" or "Confirmed". An amount with no recorded status counts as estimated, never as confirmed. */
     public function amountLabel(): string
     {
-        return $this->amount_cents === null ? 'Not set' : ($this->amount_status === 'confirmed' ? 'Confirmed' : 'Estimated');
+        return $this->amount_cents === null ? __('Not set') : ($this->amount_status === 'confirmed' ? __('Confirmed') : __('Estimated'));
     }
 
     public function isOpen(): bool

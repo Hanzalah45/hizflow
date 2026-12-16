@@ -1,5 +1,5 @@
 @extends('layouts.shell')
-@section('title', $automation->exists ? 'Edit automation' : 'New automation')
+@section('title', $automation->exists ? __('Edit automation') : __('New automation'))
 
 @php
     $conditions = old('conditions', $automation->conditions ?? []);
@@ -13,8 +13,8 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-8 pb-5 md:px-10">
-        <a href="{{ $back }}" class="text-[13px] text-ink-3 transition hover:text-ink"><svg viewBox="0 0 24 24" class="me-1 inline size-3.5 -translate-y-px rtl:-scale-x-100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Automations</a>
-        <h1 class="mt-3 text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ $automation->exists ? 'Edit '.$automation->name : 'New automation' }}</h1>
+        <a href="{{ $back }}" class="text-[13px] text-ink-3 transition hover:text-ink"><svg viewBox="0 0 24 24" class="me-1 inline size-3.5 -translate-y-px rtl:-scale-x-100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>{{ __('Automations') }}</a>
+        <h1 class="mt-3 text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ $automation->exists ? 'Edit '.$automation->name : __('New automation') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Pick what starts it, optionally narrow it down, then say what it does.') }}</p>
     </header>
 
@@ -69,7 +69,7 @@
                 </div>
             </section>
 
-            <label class="flex min-h-10 cursor-pointer items-center gap-2.5 text-[14px] md:min-h-0"><input type="checkbox" name="enabled" value="1" class="size-4 accent-[var(--accent)]" @checked(old('enabled', $automation->enabled))>Turned on</label>
+            <label class="flex min-h-10 cursor-pointer items-center gap-2.5 text-[14px] md:min-h-0"><input type="checkbox" name="enabled" value="1" class="size-4 accent-[var(--accent)]" @checked(old('enabled', $automation->enabled))>{{ __('Turned on') }}</label>
         </div>
 
         <div class="mt-4 flex max-w-4xl items-center gap-3">

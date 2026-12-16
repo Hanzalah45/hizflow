@@ -22,7 +22,7 @@
                     <span class="mt-1.5 size-2 shrink-0 rounded-full {{ $m->read_at ? 'bg-transparent' : 'bg-accent' }}" @unless ($m->read_at) title="Not read yet" @endunless></span>
                     <span class="min-w-0 flex-1 basis-64">
                         <span class="block truncate text-[14px] {{ $m->read_at ? 'font-medium' : 'font-semibold' }}">{{ $m->by_name }} mentioned you on {{ $m->lead?->erased_at ? 'a lead' : ($m->lead?->fullName() ?? 'a lead') }}@unless ($m->read_at)<span class="sr-only"> {{ __('(not read yet)') }}</span>@endunless</span>
-                        <span class="block text-[13px] text-ink-2">{{ $m->lead?->erased_at ? 'The details were erased at the person\'s request.' : $m->excerpt }}</span>
+                        <span class="block text-[13px] text-ink-2">{{ $m->lead?->erased_at ? __('The details were erased at the person\'s request.') : $m->excerpt }}</span>
                     </span>
                     <span class="shrink-0 text-[12.5px] text-ink-3">{{ $m->created_at->diffForHumans(null, true, true) }} ago</span>
                 </a>

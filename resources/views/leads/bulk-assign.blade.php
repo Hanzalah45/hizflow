@@ -43,7 +43,7 @@
                     <li class="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line px-5 py-2.5 md:px-8">
                         <input type="hidden" name="ids[]" value="{{ $l->uuid }}">
                         <span class="min-w-0 flex-1 basis-48 truncate text-[14px] font-medium">{{ $l->fullName() }}@if ($l->isClosed()) <span class="ms-1 rounded-md bg-surface-3 px-1.5 py-0.5 text-[11px] font-medium text-ink-2">{{ __('Closed') }}</span>@endif</span>
-                        <span class="w-44 shrink-0 truncate text-[12.5px] text-ink-3">Now: {{ $l->owner?->name ?? 'Unassigned' }}</span>
+                        <span class="w-44 shrink-0 truncate text-[12.5px] text-ink-3">Now: {{ $l->owner?->name ?? __('Unassigned') }}</span>
                     </li>
                 @endforeach
             </ul>

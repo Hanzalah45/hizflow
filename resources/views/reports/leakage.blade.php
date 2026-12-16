@@ -3,7 +3,7 @@
 
 @php
     $h = 'text-[13px] font-semibold text-ink';
-    $periods = [7 => 'Last 7 days', 14 => 'Last 14 days', 30 => 'Last 30 days'];
+    $periods = [7 => __('Last 7 days'), 14 => __('Last 14 days'), 30 => __('Last 30 days')];
     $s = $r['states'];
     $t = $r['total'];
     $human = fn ($sec) => \App\Services\Engage\SlaMetrics::human($sec);
@@ -91,7 +91,7 @@
         </section>
 
         <div class="grid shrink-0 gap-3 border-t border-line px-5 py-5 sm:grid-cols-2 xl:grid-cols-4 md:px-8">
-            <x-ui.stat label="{{ __('Typical wait for a first contact') }}" time :note="$r['median_seconds'] === null ? 'No first contact recorded yet' : 'The middle value, from arrival to a person\'s first contact'">{{ $human($r['median_seconds']) }}</x-ui.stat>
+            <x-ui.stat label="{{ __('Typical wait for a first contact') }}" time :note="$r['median_seconds'] === null ? __('No first contact recorded yet') : __('The middle value, from arrival to a person\'s first contact')">{{ $human($r['median_seconds']) }}</x-ui.stat>
             <x-ui.stat label="{{ __('Waiting past the deadline, right now') }}" :alert="$r['overdue_now'] > 0" note="{{ __('All time, not only this period') }}">{{ number_format($r['overdue_now']) }}</x-ui.stat>
             <x-ui.stat label="{{ __('Handed on, then answered') }}" :note="'Of '.number_format($r['escalated']).' escalated to someone else'">{{ number_format($r['recovered']) }}</x-ui.stat>
             <x-ui.stat label="{{ __('Contacted, then nothing') }}" :alert="$r['no_next_step_total'] > 0" :note="'No next step for '.\App\Services\Engage\LeakageReport::NO_NEXT_STEP_DAYS.' days or more'">{{ number_format($r['no_next_step_total']) }}</x-ui.stat>
@@ -102,7 +102,7 @@
             @forelse ($r['needs_attention'] as $lead)
                 <a href="{{ route('leads.focus', $lead) }}" class="flex flex-wrap items-baseline gap-x-4 gap-y-0.5 border-t border-line px-5 py-3 transition hover:bg-surface-2 md:px-8">
                     <span class="min-w-0 flex-1 basis-40 truncate text-[14px] font-medium">{{ $lead->fullName() }}</span>
-                    <span class="text-[13px] text-ink-3">{{ $lead->owner?->name ?? 'Unassigned' }} · {{ $lead->source?->name ?? 'Direct' }}</span>
+                    <span class="text-[13px] text-ink-3">{{ $lead->owner?->name ?? __('Unassigned') }} · {{ $lead->source?->name ?? __('Direct') }}</span>
                     <span class="clock text-[13px] font-medium text-late">waiting {{ $wait($lead) }}</span>
                 </a>
             @empty
@@ -117,7 +117,7 @@
             @forelse ($r['no_next_step'] as $lead)
                 <a href="{{ route('leads.focus', $lead) }}" class="flex flex-wrap items-baseline gap-x-4 gap-y-0.5 border-t border-line px-5 py-3 transition hover:bg-surface-2 md:px-8">
                     <span class="min-w-0 flex-1 basis-40 truncate text-[14px] font-medium">{{ $lead->fullName() }}</span>
-                    <span class="text-[13px] text-ink-3">{{ $lead->owner?->name ?? 'Unassigned' }}</span>
+                    <span class="text-[13px] text-ink-3">{{ $lead->owner?->name ?? __('Unassigned') }}</span>
                     <span class="clock text-[13px] text-ink-2">contacted {{ $lead->first_response_at->diffForHumans() }}</span>
                 </a>
             @empty
@@ -151,7 +151,7 @@
             <p class="mt-1 max-w-2xl text-[12.5px] text-ink-3">{{ __('This is the value written on the deals, per currency and never converted. It is not lost revenue: some of these may still be won.') }}</p>
             <ul class="mt-3 max-w-2xl divide-y divide-line text-[13.5px]" role="list">
                 @foreach ($d['deals'] as $deal)
-                    <li><a href="{{ route('deals.show', $deal) }}" class="flex flex-wrap items-baseline gap-x-4 gap-y-0.5 py-2.5 transition hover:text-accent"><span class="min-w-0 flex-1 basis-40 truncate font-medium">{{ $deal->name }}</span><span class="clock text-ink-2">{{ $deal->amount_cents !== null ? $money($deal->amount_cents, $deal->currency) : 'No value' }}</span></a></li>
+                    <li><a href="{{ route('deals.show', $deal) }}" class="flex flex-wrap items-baseline gap-x-4 gap-y-0.5 py-2.5 transition hover:text-accent"><span class="min-w-0 flex-1 basis-40 truncate font-medium">{{ $deal->name }}</span><span class="clock text-ink-2">{{ $deal->amount_cents !== null ? $money($deal->amount_cents, $deal->currency) : __('No value') }}</span></a></li>
                 @endforeach
             </ul>
         @endif

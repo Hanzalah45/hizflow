@@ -14,7 +14,7 @@
         @else
             <p class="mt-0.5 text-[12.5px] text-ink-3">{{ __('A good moment to ask this customer. The request appears in the message box for you to read and send.') }}</p>
             <div class="mt-3 flex flex-wrap gap-2">
-                @foreach (['email' => 'Write it as an email', 'whatsapp' => 'Write it for WhatsApp'] as $ch => $label)
+                @foreach (['email' => __('Write it as an email'), 'whatsapp' => __('Write it for WhatsApp')] as $ch => $label)
                     <form method="post" action="{{ route('leads.review-draft', $lead->uuid) }}">@csrf<input type="hidden" name="channel" value="{{ $ch }}"><button type="submit" class="inline-flex h-9 items-center rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3">{{ $label }}</button></form>
                 @endforeach
             </div>

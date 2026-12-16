@@ -22,7 +22,7 @@
                 @forelse ($teams as $t)
                     <li class="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line px-5 py-3 md:px-8">
                         <form method="post" action="{{ route('teams.update', $t) }}" novalidate class="flex min-w-0 flex-1 basis-56 items-center gap-2">@csrf @method('PUT')
-                            <input class="{{ $field }}" name="name" value="{{ $t->name }}" maxlength="80" required aria-label="Name of team {{ $t->name }}">
+                            <input class="{{ $field }}" name="name" value="{{ $t->name }}" maxlength="80" required aria-label="{{ __('Name of team :name', ['name' => $t->name]) }}">
                             <button type="submit" class="{{ $btn }}">{{ __('Rename') }}</button>
                         </form>
                         <span class="text-[13px] text-ink-3">{{ $t->owners_count }} {{ $t->owners_count === 1 ? 'owner' : 'owners' }}</span>
@@ -53,7 +53,7 @@
                             <span class="min-w-0 flex-1 truncate text-[14px] font-medium">{{ $o->name }}</span>
                             <label class="sr-only" for="team-{{ $o->id }}">Team of {{ $o->name }}</label>
                             <select id="team-{{ $o->id }}" name="team" class="h-9 w-40 rounded-lg border border-line bg-surface px-2 text-[13px] outline-none focus:border-accent"><option value="">{{ __('No team') }}</option>@foreach ($teams as $t)<option value="{{ $t->uuid }}" @selected($o->team_id === $t->id)>{{ $t->name }}</option>@endforeach</select>
-                            <button type="submit" class="{{ $btn }}" aria-label="Save team of {{ $o->name }}">Save</button>
+                            <button type="submit" class="{{ $btn }}" aria-label="{{ __('Save team of :name', ['name' => $o->name]) }}">{{ __('Save') }}</button>
                         </form>
                     </li>
                 @endforeach

@@ -3,7 +3,7 @@
 
 @php
     $admin = auth()->user()->isAdmin();
-    $dayNames = [1 => 'Mon', 2 => 'Tue', 3 => 'Wed', 4 => 'Thu', 5 => 'Fri', 6 => 'Sat', 7 => 'Sun'];
+    $dayNames = [1 => __('Mon'), 2 => __('Tue'), 3 => __('Wed'), 4 => __('Thu'), 5 => __('Fri'), 6 => __('Sat'), 7 => __('Sun')];
     $h = 'text-[13px] font-semibold text-ink';
     $box = 'flex min-h-10 cursor-pointer items-center gap-2.5 text-[14px] md:min-h-0';
     $chk = 'size-4 accent-[var(--accent)]';
@@ -63,7 +63,7 @@
                 <section class="border-t border-line px-5 py-6 md:px-8" aria-label="{{ __('Business hours') }}">
                     <h2 class="{{ $h }}">{{ __('Business hours') }}</h2>
                     <p class="mt-1 text-[12.5px] text-ink-3">{{ __('Off by default: the clock runs around the clock.') }}</p>
-                    <label class="{{ $box }} mt-4"><input type="checkbox" id="hours_enabled" name="hours_enabled" value="1" class="{{ $chk }}" @checked(session()->hasOldInput() ? old('hours_enabled') : $hours['enabled'])>Only count minutes inside working hours</label>
+                    <label class="{{ $box }} mt-4"><input type="checkbox" id="hours_enabled" name="hours_enabled" value="1" class="{{ $chk }}" @checked(session()->hasOldInput() ? old('hours_enabled') : $hours['enabled'])>{{ __('Only count minutes inside working hours') }}</label>
                     <div class="mt-4 grid max-w-3xl gap-5 sm:grid-cols-3">
                         <x-ui.f-input name="hours_start" label="{{ __('Day starts') }}" type="time" required :value="$hours['start']"/>
                         <x-ui.f-input name="hours_end" label="{{ __('Day ends') }}" type="time" required :value="$hours['end']"/>
@@ -86,7 +86,7 @@
                 <section class="border-t border-line px-5 py-6 md:px-8" aria-label="{{ __('Instant reply') }}">
                     <h2 class="{{ $h }}">{{ __('Instant reply') }}</h2>
                     <p class="mt-1 text-[12.5px] text-ink-3">Sent within seconds to leads who gave consent and a valid phone number. @unless (\App\Services\Messaging\WhatsAppConnection::isConnected())WhatsApp is not connected, so for now this reply is only recorded on the lead, not sent. Connect WhatsApp under Integrations.@endunless</p>
-                    <label class="{{ $box }} mt-4"><input type="checkbox" id="auto_reply" name="auto_reply" value="1" class="{{ $chk }}" @checked(session()->hasOldInput() ? old('auto_reply') : $autoReply)>Send an automatic first reply</label>
+                    <label class="{{ $box }} mt-4"><input type="checkbox" id="auto_reply" name="auto_reply" value="1" class="{{ $chk }}" @checked(session()->hasOldInput() ? old('auto_reply') : $autoReply)>{{ __('Send an automatic first reply') }}</label>
                     <div class="mt-4 max-w-md grid gap-5">
                         <x-ui.f-input name="brand" label="{{ __('Name used in the message') }}" required maxlength="60" :value="$brand" :hint="'Preview: “Hi Ellen, thanks for contacting '.$brand.'! …” The automatic reply never counts as first contact. Only a person does.'"/>
                     </div>

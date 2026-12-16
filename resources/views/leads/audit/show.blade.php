@@ -67,7 +67,7 @@
         @else
             <div class="grid shrink-0 gap-3 border-t border-line px-5 py-5 sm:grid-cols-2 xl:grid-cols-4 md:px-8">
                 <x-ui.stat label="{{ __('Leads counted') }}" :note="$result['unreadable'] ? number_format($result['unreadable']).' row(s) skipped: no readable date, or a reply dated before the lead arrived' : null">{{ number_format($result['counted']) }}</x-ui.stat>
-                <x-ui.stat label="{{ __('Typical wait for a first reply') }}" time :note="$result['replied'] ? 'The middle of '.number_format($result['replied']).' replied leads' : null">{{ $result['median'] === null ? 'No replies' : $words($result['median']) }}</x-ui.stat>
+                <x-ui.stat label="{{ __('Typical wait for a first reply') }}" time :note="$result['replied'] ? 'The middle of '.number_format($result['replied']).' replied leads' : null">{{ $result['median'] === null ? __('No replies') : $words($result['median']) }}</x-ui.stat>
                 <x-ui.stat label="{{ __('Never replied') }}" :alert="$result['never'] > 0" :note="$pct($result['never']).' of leads counted'">{{ number_format($result['never']) }}</x-ui.stat>
                 <x-ui.stat label="{{ __('Waited more than a day, or never replied') }}" :alert="$result['slow'] > 0" :note="$pct($result['slow']).' of leads counted'">{{ number_format($result['slow']) }}</x-ui.stat>
             </div>
@@ -82,7 +82,7 @@
             <section class="border-t border-line px-5 py-6 md:px-8" aria-label="{{ __('How long people waited') }}">
                 <h2 class="{{ $h }}">{{ __('How long people waited for a first reply') }}</h2>
                 <ul class="mt-3 grid max-w-xl gap-2 text-[14px]" role="list">
-                    @foreach (['5 minutes' => 'Within 5 minutes', '1 hour' => 'Within an hour', '1 day' => 'Within a day', 'later' => 'More than a day'] as $key => $text)
+                    @foreach (['5 minutes' => __('Within 5 minutes'), '1 hour' => __('Within an hour'), '1 day' => __('Within a day'), 'later' => __('More than a day')] as $key => $text)
                         <li class="flex items-center gap-3"><span class="w-40 shrink-0 text-ink-2">{{ $text }}</span><span class="clock w-14 shrink-0 text-end font-medium">{{ number_format($result['buckets'][$key]) }}</span><span class="clock w-12 shrink-0 text-end text-ink-3">{{ $pct($result['buckets'][$key]) }}</span></li>
                     @endforeach
                     <li class="flex items-center gap-3"><span class="w-40 shrink-0 text-ink-2">{{ __('Never replied') }}</span><span class="clock w-14 shrink-0 text-end font-medium">{{ number_format($result['never']) }}</span><span class="clock w-12 shrink-0 text-end text-ink-3">{{ $pct($result['never']) }}</span></li>

@@ -42,7 +42,7 @@
                         <label class="flex min-h-10 cursor-pointer items-center gap-2 text-[13px] text-ink-2 md:min-h-0">
                             <input type="hidden" name="rules[{{ $rule->id }}][active]" value="0">
                             <input type="checkbox" name="rules[{{ $rule->id }}][active]" value="1" @checked(old('rules.'.$rule->id.'.active', $rule->active)) @disabled(! $admin) class="size-4 accent-[var(--accent)]">
-                            Used
+                            {{ __('Used') }}
                         </label>
                     </li>
                 @empty

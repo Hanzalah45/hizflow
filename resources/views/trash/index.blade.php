@@ -29,7 +29,7 @@
                         <p class="mt-1 text-[12.5px] text-ink-3">Deleted {{ $t->deleted_at->diffForHumans() }}@if ($t->deleted_by) by {{ $t->deleted_by }}@endif. Removed for good in {{ $left }} {{ $left === 1 ? 'day' : 'days' }}.</p>
                     </div>
                     <div class="ms-auto flex items-center gap-2">
-                        <form method="post" action="{{ route('trash.restore', $t) }}">@csrf<button type="submit" class="{{ $btn }}" aria-label="Bring back {{ $t->title }}">Bring back</button></form>
+                        <form method="post" action="{{ route('trash.restore', $t) }}">@csrf<button type="submit" class="{{ $btn }}" aria-label="{{ __('Bring back :name', ['name' => $t->title]) }}">{{ __('Bring back') }}</button></form>
                         <x-ui.confirm-delete :action="route('trash.destroy', $t)" message="{{ __('This is removed for good and cannot be brought back.') }}" label="{{ __('Remove') }}" confirm="{{ __('Yes, remove for good') }}"/>
                     </div>
                 </li>

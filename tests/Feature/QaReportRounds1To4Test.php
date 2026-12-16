@@ -3,14 +3,18 @@
 namespace Tests\Feature;
 
 use App\Http\Middleware\StripBidiControls;
+use App\Models\Deal;
 use App\Models\FollowUp;
 use App\Models\Lead;
 use App\Models\Pipeline;
 use App\Models\User;
+use App\Models\Workspace;
 use App\Services\Leads\Import\LeadImportReader;
+use App\Support\Money;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\Support\SetsUpHizFlow;
 use Tests\TestCase;
@@ -129,5 +133,36 @@ class QaReportRounds1To4Test extends TestCase
         $rows = iterator_to_array(app(LeadImportReader::class)->rows($path));
         $this->assertSame('Bobevil', array_values($rows)[0]['Full Name']);
         unlink($path);
+    }
+
+    public function test_old_saved_text_loses_its_hidden_direction_characters(): void
+    {
+        $workspace = Workspace::query()->firstOrFail();
+        DB::table('workspaces')->where('id', $workspace->id)->update(['name' => "Acme\u{202E}gnimulp"]);
+        $lead = $this->lead('Old');
+        DB::table('leads')->where('id', $lead->id)->update(['message' => "Hi \u{2066}there\u{2069}"]);
+
+        (require database_path('migrations/2026_12_17_000001_strip_bidi_controls_from_saved_text.php'))->up();
+
+        $this->assertSame('Acmegnimulp', $workspace->refresh()->name);
+        $this->assertSame('Hi there', $lead->refresh()->message);
+    }
+
+    public function test_contacts_filters_deal_cards_and_settings_buttons_are_translated(): void
+    {
+        $owner = User::factory()->owner()->create(['locale' => 'de']);
+        $contacts = $this->actingAs($owner)->get('/contacts')->assertOk()->getContent();
+        foreach (['Any owner', 'By name', 'Newest first'] as $en) {
+            $this->assertStringNotContainsString('>'.$en.'<', $contacts, "\"{$en}\" is still English");
+        }
+        $this->assertStringContainsString(__('By name', [], 'de'), $contacts);
+
+        app()->setLocale('de');
+        $this->assertSame(__('Not set', [], 'de'), Money::format(null));
+        $this->assertSame(__('Estimated', [], 'de'), (new Deal(['amount_cents' => 100, 'amount_status' => 'estimated']))->amountLabel());
+        app()->setLocale('en');
+
+        $fields = $this->actingAs($owner)->get('/settings/fields')->assertOk()->getContent();
+        $this->assertStringNotContainsString('>Edit<', $fields);
     }
 }

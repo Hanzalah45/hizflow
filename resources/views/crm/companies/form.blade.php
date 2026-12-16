@@ -1,8 +1,8 @@
 @extends('layouts.shell')
-@section('title', $company->exists ? 'Edit company' : 'Add company')
+@section('title', $company->exists ? __('Edit company') : __('Add company'))
 
 @section('content')
-<x-ui.form-page :title="$company->exists ? 'Edit '.$company->name : 'Add company'" sub="{{ __('A web domain is unique in your workspace.') }}"
+<x-ui.form-page :title="$company->exists ? 'Edit '.$company->name : __('Add company')" sub="{{ __('A web domain is unique in your workspace.') }}"
     :action="$company->exists ? route('companies.update', $company) : route('companies.store')" :method="$company->exists ? 'put' : 'post'"
     :back="$company->exists ? route('companies.show', $company) : route('companies.index')" submit="{{ __('Save company') }}">
     <x-ui.f-input name="name" label="{{ __('Name') }}" :value="$company->name" required minlength="2" maxlength="160"/>

@@ -14,7 +14,7 @@
         @forelse ($calls as $i => $c)
             @php($prev = $i > 0 ? ($calls[$i - 1]->started_at ?? $calls[$i - 1]->created_at) : null)
             <li class="border-t border-line py-3 text-[13px] first:border-0">
-                <div class="flex items-start justify-between gap-2"><b class="text-[14px]">Attempt {{ $callsTotal - $calls->count() + $i + 1 }} · {{ ['inbound' => 'Incoming', 'outbound' => 'Outgoing', 'unknown' => 'Call'][$c->direction] }}</b>
+                <div class="flex items-start justify-between gap-2"><b class="text-[14px]">Attempt {{ $callsTotal - $calls->count() + $i + 1 }} · {{ ['inbound' => __('Incoming'), 'outbound' => __('Outgoing'), 'unknown' => __('Call')][$c->direction] }}</b>
                     <span class="shrink-0 rounded-full px-2 py-0.5 text-[12px] font-medium {{ $tone[$c->status] ?? 'bg-surface-3 text-ink-2' }}">{{ \App\Models\CallRecord::STATUSES[$c->status] ?? ucfirst(str_replace('_', ' ', (string) $c->status)) }}</span></div>
                 <p class="text-ink-2">{{ $time->show($c->started_at ?? $c->created_at) }}@if ($c->talk_seconds) · talk time {{ intdiv($c->talk_seconds, 60) }} min {{ $c->talk_seconds % 60 }} s @endif</p>
                 @if ($c->placedBy)<p class="text-ink-3">Placed from HizFlow by {{ $c->placedBy->name }}</p>@endif
@@ -38,11 +38,11 @@
     </ul>
     <div class="mt-3 grid gap-2 text-[12.5px] text-ink-3">
         @if ($lead->phone && \App\Support\CallSettings::embeddedDialer() && \App\Services\Calls\ZoomConnection::isConnected() && auth()->user()->canAct())
-            <div class="flex flex-wrap items-center gap-2"><button type="button" class="inline-flex h-9 items-center rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3" data-dial-number="{{ $digits($lead->phone_e164 ?: $lead->phone) }}" data-dial-url="{{ route('leads.dial', $lead) }}">Call here</button><span>{{ __('Opens the Zoom Phone dialer in this page and dials.') }}</span></div>
+            <div class="flex flex-wrap items-center gap-2"><button type="button" class="inline-flex h-9 items-center rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3" data-dial-number="{{ $digits($lead->phone_e164 ?: $lead->phone) }}" data-dial-url="{{ route('leads.dial', $lead) }}">{{ __('Call here') }}</button><span>{{ __('Opens the Zoom Phone dialer in this page and dials.') }}</span></div>
         @endif
         @if ($lead->phone)
             <div class="flex flex-wrap items-center gap-2"><a class="{{ $btn }}" href="tel:{{ $digits($lead->phone) }}">Call {{ $lead->phone }}</a><span>{{ __('Opens your phone app. The call is added here when the phone system reports it.') }}</span></div>
-            @if (\App\Services\Calls\ZoomConnection::isConnected())<div class="flex flex-wrap items-center gap-2"><a class="{{ $btn }}" href="zoomphonecall://{{ $digits($lead->phone) }}">Call in Zoom Phone</a><span>{{ __('Needs the Zoom desktop app.') }}</span></div>@endif
+            @if (\App\Services\Calls\ZoomConnection::isConnected())<div class="flex flex-wrap items-center gap-2"><a class="{{ $btn }}" href="zoomphonecall://{{ $digits($lead->phone) }}">{{ __('Call in Zoom Phone') }}</a><span>{{ __('Needs the Zoom desktop app.') }}</span></div>@endif
         @endif
     </div>
 </section>

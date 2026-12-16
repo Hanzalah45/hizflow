@@ -927,6 +927,9 @@ main > .crumbs { background: var(--tint); max-width: none; padding-inline: max(v
 .footer-desc { max-width: 32ch; color: var(--on-dark); margin: 0 0 1.5rem; }
 .site-footer h2 { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: #7fd3a9; margin: 0 0 1rem; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.65rem; }
+/* Long words (German "Unterauftragsverarbeiter") break inside their column instead of pushing the page sideways on a phone. */
+.site-footer ul, .site-footer li { min-width: 0; }
+.site-footer li a { max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
 .site-footer .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--dark-line); font-size: 0.8125rem; }
 
 @import 'site-dark';

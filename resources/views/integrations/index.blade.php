@@ -65,7 +65,7 @@
                         @if ($admin)
                             <form method="post" action="{{ route('integrations.inbound.connect') }}" autocomplete="off" novalidate class="grid max-w-xl gap-4">@csrf
                                 <x-ui.f-input name="secret" id="ib-secret" label="{{ __('Signing secret') }}" type="password" required minlength="16" maxlength="200" autocomplete="new-password" hint="{{ __('A password only you and your sender know. It proves an email really came from you. At least 16 characters, stored encrypted, never shown again. Use the same value in your mail service.') }}"/>
-                                <div><button type="submit" class="{{ $main }}">{{ $inboundUrl ? 'Replace secret' : 'Save and show the address' }}</button></div>
+                                <div><button type="submit" class="{{ $main }}">{{ $inboundUrl ? __('Replace secret') : __('Save and show the address') }}</button></div>
                             </form>
                             @if ($inboundUrl)
                                 <p class="mt-5 text-[13px] text-ink-2"><b>{{ __('For developers:') }}</b> {{ __('post each customer email here as JSON (') }}<span class="clock">{{ __('from, subject, text, message_id') }}</span>{{ __('), signed with the header') }} <span class="clock">{{ __('X-HizFlow-Signature: t=unix time,v1=HMAC-SHA256 of “time.raw body”') }}</span>:</p>
@@ -84,7 +84,7 @@
                         @if ($admin)
                             <form method="post" action="{{ route('integrations.slack.connect') }}" autocomplete="off" novalidate class="grid max-w-xl gap-4">@csrf
                                 <x-ui.f-input name="webhook" id="sl-url" label="{{ __('Slack address for alerts') }}" type="password" required maxlength="500" autocomplete="new-password" hint="{{ __('Copy it from Slack (Incoming Webhooks). It works like a password, so it is stored encrypted and never shown again.') }}"/>
-                                <div><button type="submit" class="{{ $main }}">{{ $i['state'] === 'connected' ? 'Replace Slack address' : 'Save Slack address' }}</button></div>
+                                <div><button type="submit" class="{{ $main }}">{{ $i['state'] === 'connected' ? __('Replace Slack address') : __('Save Slack address') }}</button></div>
                             </form>
                             @if ($i['state'] === 'connected')
                                 <div class="mt-3 flex flex-wrap items-start gap-2">
@@ -104,7 +104,7 @@
                             <form method="post" action="{{ route('integrations.zoom.connect') }}" autocomplete="off" novalidate class="grid gap-4 sm:grid-cols-2">@csrf
                                 <x-ui.f-input name="secret_token" id="zm-secret" label="{{ __('Secret Token from your Zoom app') }}" type="password" required minlength="10" maxlength="200" autocomplete="new-password" hint="{{ __('Stored encrypted. It is never shown again.') }}"/>
                                 <x-ui.f-input name="webhook_account_id" id="zm-account" label="{{ __('Zoom account ID') }}" minlength="5" maxlength="60" pattern="[A-Za-z0-9_\-]+" hint="{{ __('If set, events from any other Zoom account are refused.') }}"/>
-                                <div class="sm:col-span-2"><button type="submit" class="{{ $main }}">{{ $i['state'] === 'connected' ? 'Replace secret' : 'Save and show the address' }}</button></div>
+                                <div class="sm:col-span-2"><button type="submit" class="{{ $main }}">{{ $i['state'] === 'connected' ? __('Replace secret') : __('Save and show the address') }}</button></div>
                             </form>
                             @if ($zoomUrl)
                                 <p class="mt-5 text-[13px] text-ink-2">{{ __('Paste this address into your Zoom app as the event notification URL:') }}</p>
@@ -118,7 +118,7 @@
                                 <x-ui.f-input name="account_id" id="zm-acc" label="{{ __('Account ID') }}" required minlength="5" maxlength="60" pattern="[A-Za-z0-9_\-]+" :value="\App\Services\Calls\ZoomConnection::accountId()"/>
                                 <x-ui.f-input name="client_id" id="zm-cid" label="{{ __('Client ID') }}" required minlength="5" maxlength="80" pattern="[A-Za-z0-9_\-]+" :value="\App\Services\Calls\ZoomConnection::clientId()"/>
                                 <x-ui.f-input name="client_secret" id="zm-cs" label="{{ __('Client secret') }}" type="password" required minlength="10" maxlength="200" autocomplete="new-password" hint="{{ __('Stored encrypted. Never shown again.') }}"/>
-                                <div class="sm:col-span-3"><button type="submit" class="{{ $main }}">{{ \App\Services\Calls\ZoomConnection::hasApi() ? 'Replace API credentials' : 'Save API credentials' }}</button></div>
+                                <div class="sm:col-span-3"><button type="submit" class="{{ $main }}">{{ \App\Services\Calls\ZoomConnection::hasApi() ? __('Replace API credentials') : __('Save API credentials') }}</button></div>
                             </form>
                             @if (\App\Services\Calls\ZoomConnection::hasApi())
                                 <div class="mt-3 flex flex-wrap items-start gap-2">
@@ -141,7 +141,7 @@
                                 <x-ui.f-input name="token" id="wa-token" label="{{ __('Access token') }}" type="password" required minlength="20" maxlength="700" autocomplete="new-password" hint="{{ __('Stored encrypted. It is never shown again.') }}"/>
                                 <x-ui.f-input name="template" id="wa-template" label="{{ __('First-message template name') }}" maxlength="512" pattern="[a-z0-9_]+" hint="{{ __('Lowercase letters, digits and underscores only.') }}"/>
                                 <x-ui.f-input name="language" id="wa-lang" label="{{ __('Template language') }}" maxlength="5" placeholder="{{ __('en_US') }}" hint="{{ __('The code Meta shows for the template, like en or en_US.') }}"/>
-                                <div class="sm:col-span-2"><button type="submit" class="{{ $main }}">{{ $i['state'] === 'connected' ? 'Replace credentials' : 'Save credentials' }}</button></div>
+                                <div class="sm:col-span-2"><button type="submit" class="{{ $main }}">{{ $i['state'] === 'connected' ? __('Replace credentials') : __('Save credentials') }}</button></div>
                             </form>
                             @if ($i['state'] === 'connected')<form method="post" action="{{ route('integrations.whatsapp.check') }}" class="mt-3">@csrf<button type="submit" class="{{ $btn }}">{{ __('Check with Meta') }}</button></form>@endif
                             @if ($i['state'] === 'connected')<div class="mt-3"><x-ui.confirm-delete :action="route('integrations.whatsapp.disconnect')" message="{{ __('Messages will only be recorded, not sent.') }}" label="{{ __('Disconnect') }}" confirm="{{ __('Yes, disconnect') }}"/></div>@endif

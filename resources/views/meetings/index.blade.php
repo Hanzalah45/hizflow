@@ -25,7 +25,7 @@
                         <span class="block truncate text-[14px] font-semibold">{{ $m->title }}</span>
                         <span class="block truncate text-[13px] text-ink-3"><a href="{{ route('leads.show', $m->lead) }}#meetings" class="hover:text-accent hover:underline">{{ $m->lead->fullName() }}</a>@if ($m->location) · {{ $m->location }}@endif @if ($m->outcome) · {{ $m->outcome }}@endif</span>
                     </span>
-                    <span class="hidden w-36 shrink-0 truncate text-[13px] text-ink-2 md:block">{{ $m->owner?->name ?? 'Unassigned' }}</span>
+                    <span class="hidden w-36 shrink-0 truncate text-[13px] text-ink-2 md:block">{{ $m->owner?->name ?? __('Unassigned') }}</span>
                     <span class="shrink-0 rounded-full px-2.5 py-1 text-[12px] font-medium {{ $tone }}">{{ \App\Models\Meeting::STATUSES[$m->status] ?? ucfirst(str_replace('_', ' ', (string) $m->status)) }}</span>
                     @can('act')
                         @if ($m->isOpen())
@@ -44,7 +44,7 @@
                     <a href="{{ route('meetings.ics', $m) }}" class="shrink-0 text-[13px] font-medium text-ink-3 hover:text-ink">{{ __('Add to calendar') }}</a>
                 </li>
             @empty
-                <li class="px-6 py-20 text-center"><p class="text-[15px] font-medium">{{ $tab === 'close' ? 'Every past meeting has an outcome.' : 'No meetings here.' }}</p>@if ($tab !== 'close')<p class="mt-1 text-[13px] text-ink-3">{{ __('Plan a meeting from a lead\'s page, under "Meetings, follow-ups and CRM".') }}</p>@endif</li>
+                <li class="px-6 py-20 text-center"><p class="text-[15px] font-medium">{{ $tab === 'close' ? __('Every past meeting has an outcome.') : __('No meetings here.') }}</p>@if ($tab !== 'close')<p class="mt-1 text-[13px] text-ink-3">{{ __('Plan a meeting from a lead\'s page, under "Meetings, follow-ups and CRM".') }}</p>@endif</li>
             @endforelse
         </ul>
         <x-ui.pager :page="$rows" noun="meetings"/>

@@ -105,7 +105,7 @@
         <div class="grid shrink-0 gap-px border-t border-line pt-2">
             @php($on = $isOn($settingsItem[2]))
             <a href="{{ $settingsItem[1] }}" @if($on) aria-current="page" @endif class="{{ $item }} {{ $on ? $itemOn : $itemOff }}"><svg viewBox="0 0 24 24" class="size-4 shrink-0 {{ $on ? 'text-accent' : 'text-ink-3' }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $settingsItem[3] }}"/></svg>{{ __('Settings') }}</a>
-            @if (auth()->user()?->is_platform_admin)<a href="{{ route('superadmin.overview') }}" class="{{ $item }} {{ $itemOff }}"><svg viewBox="0 0 24 24" class="size-4 text-ink-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/></svg>Super admin</a>@endif
+            @if (auth()->user()?->is_platform_admin)<a href="{{ route('superadmin.overview') }}" class="{{ $item }} {{ $itemOff }}"><svg viewBox="0 0 24 24" class="size-4 text-ink-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/></svg>{{ __('Super admin') }}</a>@endif
             <button type="button" @click="toggleDark" data-label-dark="{{ __('Dark mode') }}" data-label-light="{{ __('Light mode') }}" class="{{ $item }} {{ $itemOff }}" aria-label="{{ __('Switch between light and dark mode') }}">
                 <svg viewBox="0 0 24 24" class="size-4 text-ink-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
                 <span x-text="themeLabel">{{ __('Dark mode') }}</span>
@@ -122,7 +122,7 @@
             <form method="post" action="{{ route('logout') }}">@csrf
                 <button type="submit" class="{{ $item }} {{ $itemOff }} w-full">
                     <svg viewBox="0 0 24 24" class="size-4 text-ink-3 rtl:-scale-x-100" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 8l4 4-4 4M20 12H9"/></svg>
-                    Sign out
+                    {{ __('Sign out') }}
                 </button>
             </form>
         </div>

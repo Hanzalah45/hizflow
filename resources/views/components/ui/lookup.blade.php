@@ -1,4 +1,4 @@
-@props(['name', 'label', 'kind', 'value' => null, 'text' => null, 'placeholder' => 'Type at least 2 letters to search', 'hint' => null, 'required' => false, 'wide' => false, 'compact' => false, 'uid' => null])
+@props(['name', 'label', 'kind', 'value' => null, 'text' => null, 'placeholder' => __('Type at least 2 letters to search'), 'hint' => null, 'required' => false, 'wide' => false, 'compact' => false, 'uid' => null])
 {{-- Search-as-you-type picker for records that are too many to list (contacts, companies, leads).
      Accessible combobox: arrows move, Enter chooses, Escape closes; the result count is read out politely. $value is the saved id, $text its label. --}}
 @php($id = ($uid ?? $name).'-lookup')

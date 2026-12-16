@@ -4,7 +4,7 @@
 @php
     $h = 'text-[13px] font-semibold text-ink';
     $main = 'h-10 rounded-xl bg-accent px-5 text-[13.5px] font-medium text-accent-ink transition hover:opacity-90 active:scale-[.98]';
-    $inScope = ['own' => 'Only their own leads', 'team' => 'Their own and their team\'s leads', 'all' => 'Every lead'];
+    $inScope = ['own' => __('Only their own leads'), 'team' => __('Their own and their team\'s leads'), 'all' => __('Every lead')];
 @endphp
 
 @section('content')

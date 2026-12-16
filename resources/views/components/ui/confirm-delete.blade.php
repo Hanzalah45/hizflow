@@ -1,4 +1,4 @@
-@props(['action', 'message', 'label' => 'Delete', 'method' => 'DELETE', 'confirm' => null])
+@props(['action', 'message', 'label' => __('Delete'), 'method' => 'DELETE', 'confirm' => null])
 {{-- Two steps: "Delete" opens the question; the red button does it; "Keep it" (or a tap outside, or Escape) closes the question.
      The question is a card in the middle of the screen with the page dimmed behind it, so it can never run off an edge whichever side the button is on. --}}
 <details class="relative" x-data="closer" @keydown.escape="close">

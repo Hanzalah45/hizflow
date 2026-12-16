@@ -24,9 +24,9 @@
                     </div>
                     <div class="ms-auto flex flex-wrap items-center gap-2">
                         <details class="relative" x-data="closer" @keydown.escape="close">
-                            <summary class="{{ $btn }} cursor-pointer list-none" aria-label="Rename the tag {{ $t->name }}">Rename</summary>
+                            <summary class="{{ $btn }} cursor-pointer list-none" aria-label="{{ __('Rename the tag :name', ['name' => $t->name]) }}">{{ __('Rename') }}</summary>
                             <button type="button" @click="close" class="fixed inset-0 z-40 cursor-default bg-ink/25" aria-label="{{ __('Close without saving') }}" tabindex="-1"></button>
-                            <form method="post" action="{{ route('tags.update', $t) }}" role="dialog" aria-label="Rename the tag {{ $t->name }}" novalidate class="fixed inset-x-4 top-[24%] z-50 mx-auto grid max-w-sm gap-3 rounded-popover border border-line bg-surface p-5 shadow-pop">@csrf @method('PUT')
+                            <form method="post" action="{{ route('tags.update', $t) }}" role="dialog" aria-label="{{ __('Rename the tag :name', ['name' => $t->name]) }}" novalidate class="fixed inset-x-4 top-[24%] z-50 mx-auto grid max-w-sm gap-3 rounded-popover border border-line bg-surface p-5 shadow-pop">@csrf @method('PUT')
                                 <p class="text-[15px] font-semibold">Rename "{{ $t->name }}"</p>
                                 <div>
                                     <label for="rename-{{ $t->id }}" class="mb-1 block text-[13px] font-medium text-ink-2">New name<span class="text-err" aria-hidden="true"> *</span><span class="sr-only"> {{ __('(required)') }}</span></label>

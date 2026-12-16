@@ -48,7 +48,7 @@
                     @forelse ($col['deals'] as $deal)
                         <article @if ($canAct) draggable="true" data-deal="{{ $deal->id }}" title="{{ __('Drag to another column to move this deal') }}" @endif class="rise rounded-xl border border-line bg-surface p-3.5 transition hover:border-line-strong @if ($canAct) cursor-grab active:cursor-grabbing @endif" style="--i: {{ min($loop->index, 8) }}">
                             <a href="{{ route('deals.show', $deal) }}" draggable="false" class="-my-3 block py-3 text-[14px] font-semibold leading-snug [overflow-wrap:anywhere] hover:text-accent">{{ $deal->name }}</a>
-                            <p class="mt-1 text-[14px] font-medium">{{ \App\Support\Money::format($deal->amount_cents, $deal->currency) }}@if ($deal->amount_cents !== null) <span class="text-[12px] font-normal text-ink-3">{{ strtolower($deal->amountLabel()) }}</span>@endif</p>
+                            <p class="mt-1 text-[14px] font-medium">{{ \App\Support\Money::format($deal->amount_cents, $deal->currency) }}@if ($deal->amount_cents !== null) <span class="text-[12px] font-normal text-ink-3">{{ mb_strtolower($deal->amountLabel()) }}</span>@endif</p>
                             <p class="mt-1 truncate text-[12.5px] text-ink-3">{{ $deal->contact?->fullName() ?? __('No contact') }}@if ($deal->company) · {{ $deal->company->name }}@endif</p>
                             @if ($col['stage']->kind === 'open')
                                 @php($due = $deal->next_due_at ? \Illuminate\Support\Carbon::parse($deal->next_due_at) : null)

@@ -23,7 +23,7 @@
                 <span class="rounded-full px-2.5 py-1 font-medium {{ $statusClass }}">{{ ucfirst($deal->status) }}</span>
                 <span class="rounded-full border border-line px-2.5 py-1 text-ink-2">{{ $deal->stage->name }} · {{ $deal->stage->probability }}%</span>
                 @if ($deal->amount_cents !== null)<span class="text-[20px] font-semibold tracking-tight">{{ \App\Support\Money::format($deal->amount_cents, $deal->currency) }}</span>@endif
-                <span class="rounded-full border border-line px-2.5 py-1 text-ink-2">{{ $deal->amount_cents === null ? 'Amount not set' : $deal->amountLabel() }}</span>
+                <span class="rounded-full border border-line px-2.5 py-1 text-ink-2">{{ $deal->amount_cents === null ? __('Amount not set') : $deal->amountLabel() }}</span>
             </div>
         </div>
         @if ($canAct)
@@ -54,10 +54,10 @@
 
             <h2 class="text-[13px] font-semibold text-ink">{{ __('About') }}</h2>
             <dl class="mt-4 grid gap-4 text-[13.5px]">
-                <div><dt class="text-[12px] text-ink-3">{{ __('Expected close') }}</dt><dd>{{ $deal->expected_close_on?->format('j M Y') ?? 'Not set' }}</dd></div>
+                <div><dt class="text-[12px] text-ink-3">{{ __('Expected close') }}</dt><dd>{{ $deal->expected_close_on?->format('j M Y') ?? __('Not set') }}</dd></div>
                 <div><dt class="text-[12px] text-ink-3">{{ __('Contact') }}</dt><dd>@if ($deal->contact)<a href="{{ route('contacts.show', $deal->contact) }}" class="text-accent hover:underline">{{ $deal->contact->fullName() }}</a>@else<span class="text-ink-3">{{ __('Not on file') }}</span>@endif</dd></div>
                 <div><dt class="text-[12px] text-ink-3">{{ __('Company') }}</dt><dd>@if ($deal->company)<a href="{{ route('companies.show', $deal->company) }}" class="text-accent hover:underline">{{ $deal->company->name }}</a>@else<span class="text-ink-3">{{ __('Not on file') }}</span>@endif</dd></div>
-                <div><dt class="text-[12px] text-ink-3">{{ __('Owner') }}</dt><dd class="{{ $deal->owner ? '' : 'text-ink-3' }}">{{ $deal->owner?->name ?? 'Unassigned' }}</dd></div>
+                <div><dt class="text-[12px] text-ink-3">{{ __('Owner') }}</dt><dd class="{{ $deal->owner ? '' : 'text-ink-3' }}">{{ $deal->owner?->name ?? __('Unassigned') }}</dd></div>
                 @if ($deal->amount_cents !== null)
                     <div><dt class="text-[12px] text-ink-3">{{ __('Amount entered') }}</dt><dd class="text-ink-2">
                         @if ($deal->amount_source === 'unknown')Recorded before amounts were tracked, so who entered it is not known.
@@ -73,7 +73,7 @@
             <h2 class="mt-8 text-[13px] font-semibold text-ink">{{ __('Amount history') }}</h2>
             <ul class="mt-3 grid gap-3 text-[13px] text-ink-2">
                 @foreach ($changes as $c)
-                    <li>{{ app(\App\Support\WorkspaceTime::class)->show($c->created_at, 'j M Y, H:i') }}: {{ $c->user?->name ?? 'System' }} changed the amount from
+                    <li>{{ app(\App\Support\WorkspaceTime::class)->show($c->created_at, 'j M Y, H:i') }}: {{ $c->user?->name ?? __('System') }} changed the amount from
                         <b class="font-medium text-ink">{{ \App\Support\Money::format($c->old_amount_cents, $c->old_currency ?? $deal->currency) }}@if ($c->old_status) ({{ $c->old_status }})@endif</b> to
                         <b class="font-medium text-ink">{{ \App\Support\Money::format($c->new_amount_cents, $c->new_currency ?? $deal->currency) }}@if ($c->new_status) ({{ $c->new_status }})@endif</b>.</li>
                 @endforeach

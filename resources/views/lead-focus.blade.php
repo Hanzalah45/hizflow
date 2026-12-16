@@ -27,7 +27,7 @@
         <a href="{{ route('today') }}" class="text-ink-3 transition hover:text-ink">{{ __('Today') }}</a>
         <svg viewBox="0 0 24 24" class="size-3.5 text-ink-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $ic['chev'] }}"/></svg>
         <span class="truncate font-medium">{{ $lead->fullName() }}</span>
-        <a href="{{ route('leads.show', $lead->uuid) }}" class="ms-auto shrink-0 text-ink-3 transition hover:text-ink">Meetings, follow-ups and CRM</a>
+        <a href="{{ route('leads.show', $lead->uuid) }}" class="ms-auto shrink-0 text-ink-3 transition hover:text-ink">{{ __('Meetings, follow-ups and CRM') }}</a>
     </div>
 
     {{-- Header: the person, the one sentence, the clock, the one action --}}
@@ -36,15 +36,15 @@
             <span class="av av-{{ $hue }} hidden size-12 shrink-0 place-items-center rounded-full text-[16px] font-semibold sm:grid">{{ $initials }}</span>
             <div class="min-w-0">
                 <h1 class="text-[22px] font-semibold leading-7 tracking-[-0.015em]">{{ $lead->fullName() }}</h1>
-                <p class="mt-1 text-[14px] text-ink-3">{{ collect([$lead->job_title, $lead->company])->filter()->implode(' · ') ?: 'No role or company on file' }}</p>
+                <p class="mt-1 text-[14px] text-ink-3">{{ collect([$lead->job_title, $lead->company])->filter()->implode(' · ') ?: __('No role or company on file') }}</p>
                 <p class="mt-3 text-[15px] leading-relaxed text-ink">{{ $line }}</p>
                 <div class="mt-4 flex flex-wrap items-center gap-2 text-[12.5px]">
                     @if ($lead->emergency)<span class="rounded-md bg-late-soft px-2 py-0.5 font-semibold text-late" title="{{ __('The message says “:word”', ['word' => $lead->emergency_reason]) }}">{{ __('Emergency') }} · “{{ $lead->emergency_reason }}”</span>@endif
                     <span class="rounded-md border border-line bg-surface px-2 py-0.5 text-ink-2">{{ ucfirst((string) $lead->tier) }} · score {{ $lead->score }}</span>
-                    <span class="rounded-md border border-line bg-surface px-2 py-0.5 text-ink-2">{{ $lead->source?->name ?? 'Direct' }}</span>
-                    <span class="rounded-md border border-line bg-surface px-2 py-0.5 text-ink-2">{{ $lead->owner?->name ?? 'Unassigned' }}</span>
+                    <span class="rounded-md border border-line bg-surface px-2 py-0.5 text-ink-2">{{ $lead->source?->name ?? __('Direct') }}</span>
+                    <span class="rounded-md border border-line bg-surface px-2 py-0.5 text-ink-2">{{ $lead->owner?->name ?? __('Unassigned') }}</span>
                     @if ($lead->isClosed())<span class="rounded-full bg-surface-3 px-2.5 py-1 font-medium text-ink-2">Closed · {{ \App\Models\Lead::closeLabel($lead->closed_reason) }}</span>@endif
-                    @if ($localTime)<span class="rounded-md border border-line bg-surface px-2 py-0.5 text-ink-2">{{ $localTime }} there · estimated</span>@endif
+                    @if ($localTime)<span class="rounded-md border border-line bg-surface px-2 py-0.5 text-ink-2">{{ __(':time there · estimated', ['time' => $localTime]) }}</span>@endif
                 </div>
                 {{-- What really happened so far, each step on its own: an automatic reply is not contact, contact is not an answer. --}}
                 @php $steps = app(\App\Services\Leads\LeadOutcomes::class)->forLead($lead); @endphp
@@ -73,7 +73,7 @@
                     {{ $action }} now
                 </a>
                 @endif
-                @if ($action === 'Call' && $lead->email)<a href="mailto:{{ $lead->email }}" class="text-[14px] font-medium text-ink-2 transition hover:text-accent">Email</a>@endif
+                @if ($action === 'Call' && $lead->email)<a href="mailto:{{ $lead->email }}" class="text-[14px] font-medium text-ink-2 transition hover:text-accent">{{ __('Email') }}</a>@endif
                 @if ($waLink)<a href="{{ $waLink }}" target="_blank" rel="noopener" class="text-[14px] font-medium text-ink-2 transition hover:text-accent">{{ __('WhatsApp') }}</a>@endif
                 @can('act') @if ($waiting) <a href="#record-contact" x-data="openTarget" data-target="record-contact" @click.prevent="go" class="text-[14px] font-medium text-accent transition hover:underline lg:hidden">{{ __('Already contacted? Record it') }}</a> @endif @endcan
             </div>
@@ -255,7 +255,7 @@
                         <svg viewBox="0 0 24 24" class="mt-0.5 size-4 shrink-0 text-ink-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $ic[$icon] }}"/></svg>
                         <div class="min-w-0 flex-1">
                             <dt class="text-[12px] text-ink-3">{{ $label }}</dt>
-                            <dd class="truncate {{ $mono ? 'clock' : ($icon === 'mail' ? 'ltr-iso' : '') }} {{ $value ? '' : 'text-ink-3' }}">{{ $value ?: 'Not on file' }}</dd>
+                            <dd class="truncate {{ $mono ? 'clock' : ($icon === 'mail' ? 'ltr-iso' : '') }} {{ $value ? '' : 'text-ink-3' }}">{{ $value ?: __('Not on file') }}</dd>
                         </div>
                     </div>
                 @endforeach

@@ -15,7 +15,7 @@ final class Money
     public static function format(?int $cents, string $currency = 'USD'): string
     {
         if ($cents === null) {
-            return self::NOT_SET;
+            return __(self::NOT_SET);
         }
 
         $whole = intdiv($cents, 100);

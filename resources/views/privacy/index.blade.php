@@ -5,8 +5,8 @@
     $h = 'text-[13px] font-semibold text-ink';
     $btn = 'inline-flex h-10 items-center justify-center rounded-xl border border-line-strong px-4 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3';
     $c = $found['counts'] ?? [];
-    $labels = ['leads' => 'Leads', 'contacts' => 'Contacts', 'messages' => 'Messages', 'files' => 'Files on their leads', 'events' => 'History lines', 'follow_ups' => 'Follow-ups', 'parties' => 'Other people on their jobs', 'meetings' => 'Meetings', 'calls' => 'Calls',
-        'notes' => 'Notes on contacts', 'deals' => 'Deals linked to them', 'unmatched' => 'Unmatched messages', 'in_trash' => 'Copies in the trash', 'merge_copies' => 'Saved copies of merged leads', 'demo_crm' => 'Demo CRM contacts'];
+    $labels = ['leads' => __('Leads'), 'contacts' => __('Contacts'), 'messages' => __('Messages'), 'files' => __('Files on their leads'), 'events' => __('History lines'), 'follow_ups' => __('Follow-ups'), 'parties' => __('Other people on their jobs'), 'meetings' => __('Meetings'), 'calls' => __('Calls'),
+        'notes' => __('Notes on contacts'), 'deals' => __('Deals linked to them'), 'unmatched' => __('Unmatched messages'), 'in_trash' => __('Copies in the trash'), 'merge_copies' => __('Saved copies of merged leads'), 'demo_crm' => __('Demo CRM contacts')];
 @endphp
 
 @section('content')
@@ -54,7 +54,7 @@
                 @endif
 
                 <div class="mt-6 flex flex-wrap items-center gap-3">
-                    <a href="{{ route('privacy.export', ['q' => $q]) }}" class="{{ $btn }}">Download their data</a>
+                    <a href="{{ route('privacy.export', ['q' => $q]) }}" class="{{ $btn }}">{{ __('Download their data') }}</a>
                     @unless ($found['team_member'])
                         <details class="relative" x-data="closer" @keydown.escape="close">
                             <summary class="inline-flex h-10 cursor-pointer list-none items-center rounded-xl border border-err px-4 text-[13.5px] font-medium text-err transition hover:bg-err-soft">{{ __('Erase their data…') }}</summary>
@@ -93,7 +93,7 @@
         <ul role="list">
             @forelse ($recent as $a)
                 <li class="border-t border-line px-5 py-3 text-[13.5px] md:px-8">
-                    <span class="font-medium">{{ \App\Models\AuditLog::label($a->action) }}</span> · {{ $a->user?->name ?? 'Someone' }} · {{ $a->created_at->diffForHumans() }}
+                    <span class="font-medium">{{ \App\Models\AuditLog::label($a->action) }}</span> · {{ $a->user?->name ?? __('Someone') }} · {{ $a->created_at->diffForHumans() }}
                     <span class="block text-[12.5px] text-ink-3">Reference code {{ $a->meta['fingerprint'] ?? 'n/a' }}@if (! empty($a->meta['reference'])) · {{ $a->meta['reference'] }}@endif</span>
                 </li>
             @empty

@@ -1,5 +1,5 @@
 @extends('layouts.shell')
-@section('title', $q !== '' ? 'Search: '.$q : 'Search')
+@section('title', $q !== '' ? 'Search: '.$q : __('Search'))
 
 @php
     $h = 'text-[13px] font-semibold text-ink';
@@ -41,11 +41,11 @@
                                 <li>
                                     <a href="{{ $link($it) }}" class="{{ $row }}">
                                         @if ($key === 'leads')
-                                            <span class="min-w-0 flex-1 basis-56"><span class="block truncate text-[14px] font-semibold">{{ $it->fullName() }}</span><span class="block truncate text-[13px] text-ink-3">{{ collect([$it->company, $it->email])->filter()->implode(' · ') ?: 'No details' }}</span></span>
+                                            <span class="min-w-0 flex-1 basis-56"><span class="block truncate text-[14px] font-semibold">{{ $it->fullName() }}</span><span class="block truncate text-[13px] text-ink-3">{{ collect([$it->company, $it->email])->filter()->implode(' · ') ?: __('No details') }}</span></span>
                                             @foreach ($it->tags->take(3) as $t)<span class="rounded-md bg-surface-3 px-1.5 py-0.5 text-[11.5px] font-medium text-ink-2">{{ $t->name }}</span>@endforeach
-                                            <span class="w-32 shrink-0 truncate text-[12.5px] text-ink-3">{{ $it->owner?->name ?? 'Unassigned' }}</span>
+                                            <span class="w-32 shrink-0 truncate text-[12.5px] text-ink-3">{{ $it->owner?->name ?? __('Unassigned') }}</span>
                                         @elseif ($key === 'contacts')
-                                            <span class="min-w-0 flex-1 basis-56"><span class="block truncate text-[14px] font-semibold">{{ $it->fullName() }}</span><span class="block truncate text-[13px] text-ink-3">{{ collect([$it->company?->name, $it->email])->filter()->implode(' · ') ?: 'No details' }}</span></span>
+                                            <span class="min-w-0 flex-1 basis-56"><span class="block truncate text-[14px] font-semibold">{{ $it->fullName() }}</span><span class="block truncate text-[13px] text-ink-3">{{ collect([$it->company?->name, $it->email])->filter()->implode(' · ') ?: __('No details') }}</span></span>
                                         @elseif ($key === 'companies')
                                             <span class="min-w-0 flex-1 basis-56"><span class="block truncate text-[14px] font-semibold">{{ $it->name }}</span>@if ($it->domain)<span class="block truncate text-[13px] text-ink-3">{{ $it->domain }}</span>@endif</span>
                                         @elseif ($key === 'deals')

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
-    <title>{{ $ok ? 'Thank you' : 'Message not sent' }}</title>
+    <title>{{ $ok ? __('Thank you') : __('Message not sent') }}</title>
     <style>
         :root { --bg: #f7f6f2; --fg: #1d1d1b; --muted: #5c5b55; --ok: #1f7a4d; --bad: #b3261e; --card: #fff; --line: #e4e1d8; color-scheme: light; }
         @media (prefers-color-scheme: dark) { :root { --bg: #17171a; --fg: #f1f0ec; --muted: #a9a79f; --ok: #5ac38b; --bad: #f2877f; --card: #202024; --line: #34343a; color-scheme: dark; } }
@@ -17,7 +17,7 @@
 </head>
 <body>
 <main role="{{ $ok ? 'status' : 'alert' }}">
-    <h1>{{ $ok ? 'Thank you' : 'Your message was not sent' }}</h1>
+    <h1>{{ $ok ? __('Thank you') : __('Your message was not sent') }}</h1>
     <p>{{ $message }}</p>
     @unless ($ok)<p style="margin-top:16px">@if (! empty($back))<a href="{{ $back }}">{{ __('Go back and try again') }}</a>@else Use your browser's back button to correct it and try again.@endif</p>@endunless
 </main>

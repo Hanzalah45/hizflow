@@ -4,7 +4,7 @@
 @php
     $me = auth()->user();
     $field = 'h-9 rounded-lg border border-line bg-surface px-2.5 text-[13.5px] outline-none transition focus:border-accent';
-    $roles = ['owner' => 'Everything, including other account owners. A workspace always keeps one.', 'admin' => 'Settings, lead owners, rules, sources and team.', 'manager' => 'Everything a member can do, and also exports records and reviews calls.', 'member' => 'Handles leads: records contact, adds notes, retries a failed save.', 'viewer' => 'Can see everything but cannot change anything.'];
+    $roles = ['owner' => __('Everything, including other account owners. A workspace always keeps one.'), 'admin' => __('Settings, lead owners, rules, sources and team.'), 'manager' => __('Everything a member can do, and also exports records and reviews calls.'), 'member' => __('Handles leads: records contact, adds notes, retries a failed save.'), 'viewer' => __('Can see everything but cannot change anything.')];
 @endphp
 
 @section('content')
@@ -29,7 +29,7 @@
                             <form method="post" action="{{ route('members.role', $m->id) }}" class="flex items-center gap-2">@csrf @method('PUT')
                                 <label class="sr-only" for="role-{{ $m->id }}">Role of {{ $m->user->name }}</label>
                                 <select id="role-{{ $m->id }}" name="role" class="{{ $field }}">@foreach ($assignable as $role)<option value="{{ $role }}" @selected(! $m->custom_role_id && $m->role === $role)>{{ \App\Support\Roles::label($role) }}</option>@endforeach @if ($customRoles->isNotEmpty())<optgroup label="Custom roles">@foreach ($customRoles as $c)<option value="custom:{{ $c->id }}" @selected($m->custom_role_id === $c->id)>{{ $c->name }}</option>@endforeach</optgroup>@endif</select>
-                                <button type="submit" class="h-9 rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3" aria-label="Save role of {{ $m->user->name }}">Save</button>
+                                <button type="submit" class="h-9 rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3" aria-label="{{ __('Save role of :name', ['name' => $m->user->name]) }}">{{ __('Save') }}</button>
                             </form>
                         @else
                             <span class="rounded-full bg-surface-3 px-2.5 py-1 text-[12.5px] font-medium text-ink-2">{{ $m->customRole?->name ?? \App\Support\Roles::label($m->role) }}</span>

@@ -20,14 +20,14 @@
                     <a class="{{ $btn }}" href="{{ route('meetings.ics', $m) }}">{{ __('Download .ics') }}</a>
                     @if ($canAct && $m->isOpen())
                         @if ($m->starts_at->isPast())
-                            <form method="post" action="{{ route('meetings.close', $m) }}" class="flex flex-wrap gap-2">@csrf<label class="sr-only" for="mo-{{ $m->id }}">What happened</label><input id="mo-{{ $m->id }}" class="{{ $in }} w-44" name="outcome" maxlength="300" placeholder="What happened">
+                            <form method="post" action="{{ route('meetings.close', $m) }}" class="flex flex-wrap gap-2">@csrf<label class="sr-only" for="mo-{{ $m->id }}">{{ __('What happened') }}</label><input id="mo-{{ $m->id }}" class="{{ $in }} w-44" name="outcome" maxlength="300" placeholder="What happened">
                                 <button class="{{ $btn }}" name="result" value="held" type="submit">{{ __('It was held') }}</button><button class="{{ $btn }}" name="result" value="no_show" type="submit">{{ __('No-show') }}</button></form>
                         @endif
                         <details class="relative"><summary class="{{ $btn }} cursor-pointer list-none">{{ __('Move') }}</summary>
                             <form method="post" action="{{ route('meetings.reschedule', $m) }}" class="absolute end-0 z-10 mt-2 grid w-64 gap-2 rounded-popover border border-line bg-surface p-3 shadow-pop">@csrf
-                                <label class="sr-only" for="ms-{{ $m->id }}">New start</label><input id="ms-{{ $m->id }}" class="{{ $in }}" type="datetime-local" name="starts_at" value="{{ $time->input($m->starts_at->isPast() ? now()->addDay() : $m->starts_at) }}" required>
-                                <label class="sr-only" for="ml-{{ $m->id }}">Length</label><select id="ml-{{ $m->id }}" class="{{ $in }}" name="minutes">@foreach (\App\Models\Meeting::MINUTES as $min)<option value="{{ $min }}" @selected($min === (int) $m->starts_at->diffInMinutes($m->ends_at))>{{ $min }} min</option>@endforeach</select>
-                                <label class="sr-only" for="mr-{{ $m->id }}">Reason</label><input id="mr-{{ $m->id }}" class="{{ $in }}" name="reason" maxlength="300" placeholder="Reason (optional)">
+                                <label class="sr-only" for="ms-{{ $m->id }}">{{ __('New start') }}</label><input id="ms-{{ $m->id }}" class="{{ $in }}" type="datetime-local" name="starts_at" value="{{ $time->input($m->starts_at->isPast() ? now()->addDay() : $m->starts_at) }}" required>
+                                <label class="sr-only" for="ml-{{ $m->id }}">{{ __('Length') }}</label><select id="ml-{{ $m->id }}" class="{{ $in }}" name="minutes">@foreach (\App\Models\Meeting::MINUTES as $min)<option value="{{ $min }}" @selected($min === (int) $m->starts_at->diffInMinutes($m->ends_at))>{{ $min }} min</option>@endforeach</select>
+                                <label class="sr-only" for="mr-{{ $m->id }}">{{ __('Reason') }}</label><input id="mr-{{ $m->id }}" class="{{ $in }}" name="reason" maxlength="300" placeholder="Reason (optional)">
                                 <label class="flex items-center gap-2 text-[12.5px]"><input type="checkbox" name="overlap" value="1" class="size-4 accent-[var(--accent)]"> {{ __('Book it anyway if it overlaps') }}</label>
                                 <button type="submit" class="h-9 rounded-lg bg-accent text-[13px] font-medium text-accent-ink">{{ __('Move it') }}</button></form></details>
                         <x-ui.confirm-delete :action="route('meetings.cancel', $m)" method="POST" message="{{ __('This meeting will be cancelled. Nobody is notified.') }}" label="{{ __('Cancel meeting') }}" confirm="{{ __('Yes, cancel it') }}"/>
