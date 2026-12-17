@@ -24,8 +24,8 @@
         <section class="legal-text"><div class="wrap prose">
         <p>{!! __('These are the companies that handle businesses\' data on behalf of :product. They are bound to terms no weaker than our', ['product' => $product]) !!} <a href="{{ route('site.dpa') }}">{{ __('data processing terms') }}</a>{{ __('. We tell customers by email at least 30 days before adding or replacing one.') }}</p>
 
-        <div class="table-wrap">
-            <table>
+        <div class="table-wrap" tabindex="0">
+            <table class="tbl">
                 <thead><tr><th>{{ __('Company') }}</th><th>{{ __('What it does for us') }}</th><th>{{ __('Data it can see') }}</th><th>{{ __('Where') }}</th></tr></thead>
                 <tbody>
                     <tr>

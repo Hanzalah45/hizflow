@@ -31,6 +31,7 @@
         </ul>
 
         <h2 id="part-2">{{ __('2. What we handle') }}</h2>
+        <div class="table-wrap" tabindex="0">
         <table class="tbl">
             <thead><tr><th scope="col">{{ __('Whose data') }}</th><th scope="col">{{ __('What') }}</th><th scope="col">{{ __('Why') }}</th></tr></thead>
             <tbody>
@@ -41,6 +42,7 @@
                 <tr><td>{{ __('Visitors to our website and app') }}</td><td>{{ __('Only the cookies needed to sign in and stay safe (see') }} <a href="{{ route('site.cookies') }}">{{ __('Cookies') }}</a>{{ __('). No advertising or analytics cookies, no tracking pixels. Servers keep ordinary technical logs.') }}</td><td>{{ __('To work securely.') }}</td></tr>
             </tbody>
         </table>
+        </div>
         <p>{!! __('We do not knowingly handle data of children. :product is for businesses and is not offered to anyone under 18.', ['product' => $product]) !!}</p>
 
         <h2 id="part-3">{{ __('3. Our legal bases (UK and EU)') }}</h2>
@@ -48,6 +50,7 @@
 
         <h2 id="part-4">{{ __('4. Who else sees the data (our service providers)') }}</h2>
         <p>{{ __('We do not sell personal data and do not use it for advertising. We share it only with the providers that run the service for us, under contracts that limit them to doing so, and with the outside tools a business chooses to connect.') }}</p>
+        <div class="table-wrap" tabindex="0">
         <table class="tbl">
             <thead><tr><th scope="col">{{ __('Who') }}</th><th scope="col">{{ __('For what') }}</th><th scope="col">{{ __('When') }}</th></tr></thead>
             <tbody>
@@ -60,6 +63,7 @@
                 <tr><td>{{ __('A business\'s own tools: HubSpot, Pipedrive, a spreadsheet or web address, a calendar app') }}</td><td>{{ __('Receiving a copy of enquiries or meetings, using keys the business supplied.') }}</td><td>{{ __('Only if the business connects them. Once there, that tool\'s rules apply.') }}</td></tr>
             </tbody>
         </table>
+        </div>
         <p>{{ __('We may also disclose data when the law requires it, or to protect people from serious harm; where allowed we tell the business first.') }}</p>
 
         <h2 id="part-5">{{ __('5. Where the data is stored, and transfers') }}</h2>

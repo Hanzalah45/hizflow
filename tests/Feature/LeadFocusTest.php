@@ -42,6 +42,7 @@ class LeadFocusTest extends TestCase
 
     public function test_an_overdue_lead_shows_the_sentence_the_clock_deadline_and_the_one_action(): void
     {
+        $this->freezeSecond();   // the page counts the minutes from now, so the clock must not move during the test
         $lead = $this->lead();
         $lead->update(['first_response_due_at' => now()->subMinutes(36), 'first_response_at' => null]);
 
@@ -57,6 +58,7 @@ class LeadFocusTest extends TestCase
 
     public function test_a_twice_escalated_lead_with_no_deadline_still_counts_as_waiting(): void
     {
+        $this->freezeSecond();   // the page counts the minutes from now, so the clock must not move during the test
         $lead = $this->lead();
         $lead->update(['first_response_due_at' => null, 'first_response_at' => null, 'escalation_level' => 2, 'escalated_at' => now()->subHours(3)]);
 
