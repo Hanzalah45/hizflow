@@ -33,3 +33,5 @@ php artisan test must pass. A data migration cleans hidden direction characters 
   - data-quiet small actions (from c3672b5) keep the short bottom message instead of the dialog.
   - Still a real page load on purpose: language switch and sign out (language changes the whole page direction and strings), links to the website, and pages outside the app (login, docs).
   - Please retest: board move, lead actions, filters/search on Leads, a settings save with an error and without, delete with confirm (cancel and OK), export, back button, offline (network off -> "Not saved" message, nothing lost).
+
+- Search in place: 0a3ca2a (qa-fixes). Side menu search, mobile top search and the /search page form load in place; results open in place; back works. Sign out and language switch stay full loads. Tests 1600/1600.
