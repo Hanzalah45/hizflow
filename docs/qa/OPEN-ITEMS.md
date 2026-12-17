@@ -14,7 +14,7 @@ A5 (member import and export redirect to Today): not a bug, QA test script error
 Everything else from Rounds 1 to 8 is fixed and retested (see RETEST files).
 
 ## Fix status (fixing side writes here)
-- Commit with fixes for 1 to 5: (not yet)
+- Commit with fixes for 1 to 5: 2cf6d6a (et home steps + journeys + Add to calendar + What each role can do; inbox tabs wrap; phone tab labels truncate. 320px check de/es/fr /inbox and /calls: 0px overflow. Tests 1598/1598, pint ok)
 
 ## Before anything goes to main
 php artisan test must pass. A data migration cleans hidden direction characters from saved text; take a Render database backup first. Owner must say yes in his own message.
