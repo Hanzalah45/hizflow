@@ -2858,6 +2858,7 @@
  "Webhook secret": "Veebikonksu saladus",
  "Webhook secrets, CRM credentials and WhatsApp tokens are encrypted. Passwords are hashed. Invitation and reset links store only a hash.": "Veebikonksude saladused, CRM-i volitused ja WhatsAppi võtmed on krüpteeritud. Paroolid on räsitud. Kutse- ja lähtestamislingid salvestavad ainult räsi.",
  "Webhooks need an HMAC-SHA256 signature and a timestamp within five minutes. Signatures are compared in constant time.": "Veebikonksud vajavad HMAC-SHA256 allkirja ja viie minuti piires ajatemplit. Allkirju võrreldakse konstantse ajaga.",
+ "Website": "Veebisait",
  "Website form": "Veebivorm",
  "Website form not found: :error Checked :ago.": "Veebivormi ei leitud: :error Kontrollitud :ago.",
  "Website forms": "Veebivormid",
