@@ -4,7 +4,7 @@
 @php $amount = $deal->amount_cents !== null ? number_format($deal->amount_cents / 100, $deal->amount_cents % 100 === 0 ? 0 : 2, '.', '') : ''; @endphp
 
 @section('content')
-<x-ui.form-page :title="$deal->exists ? 'Edit '.$deal->name : __('New deal')" sub="{{ __('Amounts are stored per currency and never converted.') }}"
+<x-ui.form-page :title="$deal->exists ? __('Edit :name', ['name' => $deal->name]) : __('New deal')" sub="{{ __('Amounts are stored per currency and never converted.') }}"
     :action="$deal->exists ? route('deals.update', $deal) : route('deals.store')" :method="$deal->exists ? 'put' : 'post'"
     :back="$deal->exists ? route('deals.show', $deal) : route('deals.focus')" submit="{{ __('Save deal') }}">
     <x-ui.f-input name="name" label="{{ __('Deal name') }}" :value="$deal->name" wide required minlength="2" maxlength="160"/>

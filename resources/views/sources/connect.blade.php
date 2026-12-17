@@ -15,7 +15,7 @@
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
         <a href="{{ route('sources.index') }}" class="-my-3 inline-block py-3 text-[13px] text-ink-3 transition hover:text-ink"><span class="inline-block rtl:rotate-180" aria-hidden="true">&larr;</span> {{ __('Lead sources') }}</a>
-        <h1 class="mt-3 text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">Connect {{ $source->name }}</h1>
+        <h1 class="mt-3 text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Connect :name', ['name' => $source->name]) }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Every enquiry from this source lands in HizFlow the moment it is sent, with the person owning it and the reply timer running.') }}</p>
     </header>
 
@@ -34,14 +34,14 @@
             </label>
 
             <div>
-                <label class="{{ $label }}" for="allowed_origins">{{ __('Websites allowed to use the form') }}</label>
+                <label class="{{ __($label) }}" for="allowed_origins">{{ __('Websites allowed to use the form') }}</label>
                 <textarea id="allowed_origins" name="allowed_origins" rows="3" maxlength="1500" placeholder="{{ __('www.your-website.com') }}" @disabled(! $admin) @error('allowed_origins') aria-invalid="true" @enderror class="{{ $field }} py-2 @error('allowed_origins') border-err @enderror">{{ old('allowed_origins', $source->allowed_origins) }}</textarea>
                 @error('allowed_origins')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror
-                <p class="mt-1 text-[12.5px] text-ink-3">One website per line. Browsers only let these sites send messages from a visitor's page. This is a tidiness setting, not protection: someone who wants to can still post to the form from a script, so spam is stopped by the hidden spam-trap field, the rate limit and the duplicate checks, not by this list. @if ($source->form_enabled && $source->allowedHosts() === [])<b class="font-medium text-warn">{{ __('Right now the list is empty, so any website can use the form. Add yours to stop others.') }}</b>@else Leave it empty to allow any website.@endif</p>
+                <p class="mt-1 text-[12.5px] text-ink-3">{{ __('One website per line. Browsers only let these sites send messages from a visitor\'s page. This is a tidiness setting, not protection: someone who wants to can still post to the form from a script, so spam is stopped by the hidden spam-trap field, the rate limit and the duplicate checks, not by this list.') }} @if ($source->form_enabled && $source->allowedHosts() === [])<b class="font-medium text-warn">{{ __('Right now the list is empty, so any website can use the form. Add yours to stop others.') }}</b>@else {{ __('Leave it empty to allow any website.') }}@endif</p>
             </div>
 
             <div>
-                <label class="{{ $label }}" for="form_page_url">{{ __('Page with the form (optional)') }}</label>
+                <label class="{{ __($label) }}" for="form_page_url">{{ __('Page with the form (optional)') }}</label>
                 <input id="form_page_url" name="form_page_url" type="url" maxlength="300" inputmode="url" value="{{ old('form_page_url', $source->form_page_url) }}" placeholder="https://www.your-website.com/contact" @disabled(! $admin) @error('form_page_url') aria-invalid="true" aria-describedby="form_page_url-err" @enderror class="{{ $field }} @error('form_page_url') border-err @enderror">
                 @error('form_page_url')<p id="form_page_url-err" class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror
                 <p class="mt-1 text-[12.5px] text-ink-3">{{ __('HizFlow opens this page every six hours and checks your form is still on it. If a website change removes it, the admins get an email the same day.') }}</p>
@@ -51,8 +51,8 @@
             </div>
 
             <div>
-                <label class="{{ $label }}" for="thanks_message">{{ __('Message the visitor sees after sending') }}</label>
-                <input id="thanks_message" name="thanks_message" maxlength="200" value="{{ old('thanks_message', $source->thanks_message) }}" placeholder="Thank you. We have your message and will reply soon." @disabled(! $admin) @error('thanks_message') aria-invalid="true" @enderror class="{{ $field }} h-10 @error('thanks_message') border-err @enderror">
+                <label class="{{ __($label) }}" for="thanks_message">{{ __('Message the visitor sees after sending') }}</label>
+                <input id="thanks_message" name="thanks_message" maxlength="200" value="{{ old('thanks_message', $source->thanks_message) }}" placeholder="{{ __('Thank you. We have your message and will reply soon.') }}" @disabled(! $admin) @error('thanks_message') aria-invalid="true" @enderror class="{{ $field }} h-10 @error('thanks_message') border-err @enderror">
                 @error('thanks_message')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror
                 <p class="mt-1 text-[12.5px] text-ink-3">{{ __('Shown on a plain page, unless your website sends the visitor to its own thank-you page (see the code below).') }}</p>
             </div>
@@ -77,7 +77,7 @@
                 </div>
 
                 <div class="mt-4 rounded-xl bg-surface-2 px-4 py-3 text-[13px] text-ink-2" role="note">
-                    <b class="font-medium text-ink">{{ __('Note for your web developer.') }}</b> {{ __('The form posts to') }} <code class="break-all">{{ $source->formUrl() }}</code>. Fields: name, email or phone (one is required), message, consent, plus optional utm_source, utm_medium, utm_campaign, gclid, fbclid, page_url and referrer. A script can send the same as JSON and gets <code>{"ok": true}</code> back.
+                    <b class="font-medium text-ink">{{ __('Note for your web developer.') }}</b> {{ __('The form posts to') }} <code class="break-all">{{ $source->formUrl() }}</code>. {!! __('Fields: name, email or phone (one is required), message, consent, plus optional utm_source, utm_medium, utm_campaign, gclid, fbclid, page_url and referrer. A script can send the same as JSON and gets :ok back.', ['ok' => '<code>{"ok": true}</code>']) !!}
                 </div>
 
                 @if ($admin)
@@ -116,27 +116,27 @@
         @else
             <p class="mt-2 max-w-2xl text-[14px] text-ink-2">{{ __('When someone fills in a lead form on your Facebook or Instagram ad, they arrive here within seconds, with the ad and campaign they came from.') }}</p>
             @if ($source->meta_page_id)
-                <p class="mt-3 text-[14px]"><span class="rounded-full bg-ok-soft px-2.5 py-1 text-[12.5px] font-medium text-ok">{{ __('Connected') }}</span> <span class="ms-1 text-ink-2">Page {{ $source->meta_page_id }}</span></p>
-                @if ($source->last_failed_at && (! $source->last_used_at || $source->last_failed_at->gt($source->last_used_at)))<p class="mt-2 max-w-2xl rounded-xl bg-late-soft px-4 py-2.5 text-[13px] text-late" role="alert">The last lead from Facebook could not be read ({{ $source->last_failed_at->diffForHumans() }}). Paste a new access token below.</p>@endif
-                @if ($admin)<div class="mt-3"><x-ui.confirm-delete :action="route('sources.meta.disconnect', $source)" :message="'Disconnect the Facebook Page? New leads from its forms stop arriving here.'" label="{{ __('Disconnect Facebook') }}" confirm="{{ __('Yes, disconnect') }}"/></div>@endif
+                <p class="mt-3 text-[14px]"><span class="rounded-full bg-ok-soft px-2.5 py-1 text-[12.5px] font-medium text-ok">{{ __('Connected') }}</span> <span class="ms-1 text-ink-2">{{ __('Page :meta_page_id', ['meta_page_id' => $source->meta_page_id]) }}</span></p>
+                @if ($source->last_failed_at && (! $source->last_used_at || $source->last_failed_at->gt($source->last_used_at)))<p class="mt-2 max-w-2xl rounded-xl bg-late-soft px-4 py-2.5 text-[13px] text-late" role="alert">{{ __('The last lead from Facebook could not be read (:ago). Paste a new access token below.', ['ago' => $source->last_failed_at->diffForHumans()]) }}</p>@endif
+                @if ($admin)<div class="mt-3"><x-ui.confirm-delete :action="route('sources.meta.disconnect', $source)" :message="__('Disconnect the Facebook Page? New leads from its forms stop arriving here.')" label="{{ __('Disconnect Facebook') }}" confirm="{{ __('Yes, disconnect') }}"/></div>@endif
             @endif
             @if ($admin)
                 <form method="post" action="{{ route('sources.meta.save', $source) }}" class="mt-4 grid max-w-2xl gap-3" novalidate>
                     @csrf @method('PUT')
                     <div>
-                        <label class="{{ $label }}" for="meta_page_id">{{ __('Facebook Page number') }} <span class="text-late" aria-hidden="true">*</span><span class="sr-only">{{ __('(required)') }}</span></label>
+                        <label class="{{ __($label) }}" for="meta_page_id">{{ __('Facebook Page number') }} <span class="text-late" aria-hidden="true">*</span><span class="sr-only">{{ __('(required)') }}</span></label>
                         <input id="meta_page_id" name="meta_page_id" inputmode="numeric" maxlength="30" value="{{ old('meta_page_id', $source->meta_page_id) }}" @error('meta_page_id') aria-invalid="true" @enderror class="{{ $field }} h-10 @error('meta_page_id') border-err @enderror">
                         @error('meta_page_id')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror
                     </div>
                     <div>
-                        <label class="{{ $label }}" for="meta_token">{{ __('Page access token') }} <span class="text-late" aria-hidden="true">*</span><span class="sr-only">{{ __('(required)') }}</span></label>
+                        <label class="{{ __($label) }}" for="meta_token">{{ __('Page access token') }} <span class="text-late" aria-hidden="true">*</span><span class="sr-only">{{ __('(required)') }}</span></label>
                         <input id="meta_token" name="meta_token" type="password" autocomplete="off" maxlength="1000" @error('meta_token') aria-invalid="true" @enderror class="{{ $field }} h-10 @error('meta_token') border-err @enderror">
                         @error('meta_token')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror
                         <p class="mt-1 text-[12.5px] text-ink-3">{{ __('A token that is allowed to read leads for this Page. It is stored encrypted and never shown again.') }}</p>
                     </div>
                     <div><button type="submit" class="h-10 rounded-xl border border-line-strong px-5 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ $source->meta_page_id ? __('Replace the token') : __('Connect the Page') }}</button></div>
                 </form>
-                <p class="mt-3 max-w-2xl text-[12.5px] text-ink-3">{{ __('One-time setup for whoever runs HizFlow: in the Meta app\'s Webhooks settings, subscribe to') }} <b class="font-medium">{{ __('leadgen') }}</b> {{ __('for Pages with the address') }} <code class="break-all">{{ url('/api/v1/meta/leads') }}</code> and the verify token set on the server.</p>
+                <p class="mt-3 max-w-2xl text-[12.5px] text-ink-3">{{ __('One-time setup for whoever runs HizFlow: in the Meta app\'s Webhooks settings, subscribe to') }} <b class="font-medium">{{ __('leadgen') }}</b> {{ __('for Pages with the address') }} <code class="break-all">{{ url('/api/v1/meta/leads') }}</code> {{ __('and the verify token set on the server.') }}</p>
             @endif
         @endif
     </section>

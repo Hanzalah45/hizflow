@@ -17,7 +17,7 @@
                     <div class="min-w-0"><a href="{{ route('connectors.edit', $c->uuid) }}" class="break-words text-[15px] font-semibold hover:underline">{{ $c->name }}</a><p class="text-[12.5px] text-ink-3">{{ $c->label() }}</p></div>
                     <span class="rounded-full px-2.5 py-0.5 text-[12px] font-medium {{ ! $c->active ? 'bg-surface-3 text-ink-2' : ($c->last_error ? 'bg-late-soft text-late' : 'bg-ok-soft text-ok') }}">{{ ! $c->active ? __('Paused') : ($c->last_error ? __('Needs attention') : 'On') }}</span>
                 </div>
-                <p class="mt-2 text-[13px] text-ink-2">{{ (int) ($n['sent'] ?? 0) }} sent · {{ (int) (($n['pending'] ?? 0) + ($n['sending'] ?? 0)) }} waiting · {{ (int) ($n['dead'] ?? 0) }} need attention</p>
+                <p class="mt-2 text-[13px] text-ink-2">{{ __(':count sent', ['count' => (int) ($n['sent'] ?? 0)]) }} · {{ __(':count waiting', ['count' => (int) (($n['pending'] ?? 0) + ($n['sending'] ?? 0))]) }} · {{ __(':count need attention', ['count' => (int) ($n['dead'] ?? 0)]) }}</p>
                 @if ($c->last_error)<p class="mt-1 text-[12.5px] text-late">{{ $c->last_error }}</p>@endif
                 <div class="mt-3 flex flex-wrap gap-2 text-[13px]">
                     <a href="{{ route('connectors.edit', $c->uuid) }}" class="inline-flex h-9 items-center rounded-lg border border-line-strong px-3 font-medium text-ink-2 hover:bg-surface-3">{{ __('Settings') }}</a>
@@ -30,11 +30,11 @@
 
         <h2 class="mt-6 text-[15px] font-semibold">{{ __('Connect a tool') }}</h2>
         @if ($full)
-            <p class="mt-2 text-[13.5px] text-ink-3">You have reached the limit of {{ \App\Models\Connector::MAX_PER_WORKSPACE }} connected tools. Remove one to add another.</p>
+            <p class="mt-2 text-[13.5px] text-ink-3">{{ __('You have reached the limit of :value connected tools. Remove one to add another.', ['value' => \App\Models\Connector::MAX_PER_WORKSPACE]) }}</p>
         @else
             <div class="mt-3 grid gap-2 sm:grid-cols-3">
                 @foreach ($kinds as $key => $label)
-                    <a href="{{ route('connectors.create', ['kind' => $key]) }}" class="flex min-h-[3.25rem] items-center rounded-xl border border-line px-4 py-3 text-[14px] font-medium transition hover:bg-surface-2">{{ $label }}</a>
+                    <a href="{{ route('connectors.create', ['kind' => $key]) }}" class="flex min-h-[3.25rem] items-center rounded-xl border border-line px-4 py-3 text-[14px] font-medium transition hover:bg-surface-2">{{ __($label) }}</a>
                 @endforeach
             </div>
         @endif

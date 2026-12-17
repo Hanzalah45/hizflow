@@ -4,7 +4,7 @@
 <div class="card">
     <p class="brand">{{ $brand }}</p>
     <h1>{{ $settings->title() }}</h1>
-    <p>{{ $settings->minutes() }} minutes @if ($settings->where()) · {{ $settings->where() }}@endif · {{ __('times are in :place time (:abbr)', ['place' => str_replace('_', ' ', \Illuminate\Support\Str::afterLast($time->zone(), '/')), 'abbr' => now($time->zone())->format('T')]) }}</p>
+    <p>{{ __(':value minutes', ['value' => $settings->minutes()]) }} @if ($settings->where()) · {{ $settings->where() }}@endif · {{ __('times are in :place time (:abbr)', ['place' => str_replace('_', ' ', \Illuminate\Support\Str::afterLast($time->zone(), '/')), 'abbr' => now($time->zone())->format('T')]) }}</p>
     @if ($settings->intro())<p>{{ $settings->intro() }}</p>@endif
 
     @if (session('status'))<p class="ok" role="status">{{ session('status') }}</p>@endif
@@ -13,7 +13,7 @@
 
     @if (! count($days))
         <h2>{{ __('No times are free right now') }}</h2>
-        <p>Please check again later or contact {{ $brand }} directly.</p>
+        <p>{{ __('Please check again later or contact :brand directly.', ['brand' => $brand]) }}</p>
     @else
     <form method="post" action="{{ route('book.store', $slug) }}" novalidate>@csrf
         <h2>{{ __('1. Pick a time') }}</h2>
@@ -21,8 +21,8 @@
         @foreach ($days as $date => $starts)
             @php $holdsChoice = collect($starts)->contains(fn ($s) => $s->format('Y-m-d\TH:i:s\Z') === old('slot')); @endphp
             <details @if ($first || $holdsChoice) open @endif>
-                <summary>{{ \Illuminate\Support\Carbon::parse($date)->format('l j F') }} <span class="light">· {{ count($starts) }} free</span></summary>
-                <div class="slots" role="radiogroup" aria-label="Times on {{ \Illuminate\Support\Carbon::parse($date)->format('j F') }}">
+                <summary>{{ \Illuminate\Support\Carbon::parse($date)->translatedFormat('l j F') }} <span class="light">{{ __('· :starts free', ['starts' => count($starts)]) }}</span></summary>
+                <div class="slots" role="radiogroup" aria-label="{{ __('Times on :date', ['date' => \Illuminate\Support\Carbon::parse($date)->translatedFormat('j F')]) }}">
                     @foreach ($starts as $s)
                         @php $v = $s->format('Y-m-d\TH:i:s\Z'); @endphp
                         <label class="slot"><input type="radio" name="slot" value="{{ $v }}" @checked(old('slot') === $v)><span>{{ $time->show($s, 'H:i') }}</span></label>
@@ -46,7 +46,7 @@
         <textarea id="note" name="note" rows="3" maxlength="300">{{ old('note') }}</textarea>
         @error('note')<p class="err">{{ $message }}</p>@enderror
         <div class="hp" aria-hidden="true"><label for="website">{{ __('Leave this empty') }}</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <label class="agree"><input type="checkbox" name="agree" value="1" @checked(old('agree')) required aria-required="true"><span>I agree that {{ $brand }} may contact me about this booking, including by email.</span></label>
+        <label class="agree"><input type="checkbox" name="agree" value="1" @checked(old('agree')) required aria-required="true"><span>{{ __('I agree that :brand may contact me about this booking, including by email.', ['brand' => $brand]) }}</span></label>
         @error('agree')<p class="err">{{ $message }}</p>@enderror
         <button type="submit" class="btn">{{ __('Book this time') }}</button>
     </form>

@@ -20,9 +20,9 @@
                 <h2 class="{{ $h }}">{{ __('Details') }}</h2>
                 <form method="post" action="{{ route('workspace.update') }}" novalidate class="mt-4 grid max-w-2xl gap-5 sm:grid-cols-2">@csrf @method('PUT')
                     <div class="sm:col-span-2"><x-ui.f-input name="name" label="{{ __('Name') }}" required minlength="2" maxlength="120" :value="$workspace->name" hint="{{ __('Shown to your team and in messages. Up to 120 characters.') }}"/></div>
-                    <x-ui.f-select name="country" label="{{ __('Country') }}" required>@if (! old('country', $workspace->country))<option value="">{{ __('Choose a country') }}</option>@endif @foreach ($countries as $code => $text)<option value="{{ $code }}" @selected(old('country', $workspace->country) === $code)>{{ $text }}</option>@endforeach</x-ui.f-select>
+                    <x-ui.f-select name="country" label="{{ __('Country') }}" required>@if (! old('country', $workspace->country))<option value="">{{ __('Choose a country') }}</option>@endif @foreach ($countries as $code => $text)<option value="{{ $code }}" @selected(old('country', $workspace->country) === $code)>{{ __($text) }}</option>@endforeach</x-ui.f-select>
                     <x-ui.f-select name="timezone" label="{{ __('Time zone') }}" required x-data="zoneGuess" :data-chosen="$workspace->timezone ? '1' : '0'" hint="{{ __('Used for every time you see in HizFlow, and for business hours unless you set another zone under Response time.') }}">@foreach ($timezones as $tz)<option value="{{ $tz }}" @selected(old('timezone', $workspace->timezone) === $tz)>{{ str_replace(['_', '/'], [' ', ' / '], $tz) }} (UTC{{ now($tz)->format('P') }})</option>@endforeach</x-ui.f-select>
-                    <div class="sm:col-span-2"><x-ui.f-select name="business_type" label="{{ __('Business type') }}" required>@if (! old('business_type', $workspace->business_type))<option value="">{{ __('Choose a business type') }}</option>@endif @foreach (\App\Models\Workspace::BUSINESS_TYPES as $k => $text)<option value="{{ $k }}" @selected(old('business_type', $workspace->business_type) === $k)>{{ $text }}</option>@endforeach</x-ui.f-select></div>
+                    <div class="sm:col-span-2"><x-ui.f-select name="business_type" label="{{ __('Business type') }}" required>@if (! old('business_type', $workspace->business_type))<option value="">{{ __('Choose a business type') }}</option>@endif @foreach (\App\Models\Workspace::BUSINESS_TYPES as $k => $text)<option value="{{ $k }}" @selected(old('business_type', $workspace->business_type) === $k)>{{ __($text) }}</option>@endforeach</x-ui.f-select></div>
                     <div class="flex items-center gap-4 sm:col-span-2"><button type="submit" class="{{ $main }}">{{ __('Save details') }}</button></div>
                 </form>
             </section>
@@ -43,13 +43,13 @@
                 <p class="mt-1 text-[12.5px] text-ink-3">{{ __('Members only. Managers, admins and owners always see all leads.') }}</p>
                 <form method="post" action="{{ route('workspace.access') }}" novalidate class="mt-4 grid max-w-2xl gap-5">
                     @csrf @method('PUT')
-                    <x-ui.f-select name="member_scope" label="{{ __('A member can see') }}" required hint="{{ __('Their own leads means the ones assigned to them and the ones they entered. Applies to leads, contacts, companies, deals, the dashboard and the reports. A member must be linked to a lead owner profile (Lead owners page) to see what is assigned to them. “Their team’s leads” needs teams: a member whose profile is in no team sees only their own.') }}">@foreach ($inScope as $k => $text)<option value="{{ $k }}" @selected(old('member_scope', $memberScope) === $k)>{{ $text }}</option>@endforeach</x-ui.f-select>
+                    <x-ui.f-select name="member_scope" label="{{ __('A member can see') }}" required hint="{{ __('Their own leads means the ones assigned to them and the ones they entered. Applies to leads, contacts, companies, deals, the dashboard and the reports. A member must be linked to a lead owner profile (Lead owners page) to see what is assigned to them. “Their team’s leads” needs teams: a member whose profile is in no team sees only their own.') }}">@foreach ($inScope as $k => $text)<option value="{{ $k }}" @selected(old('member_scope', $memberScope) === $k)>{{ __($text) }}</option>@endforeach</x-ui.f-select>
                     <label class="flex min-h-10 cursor-pointer items-center gap-2.5 text-[14px] md:min-h-0"><input type="hidden" name="member_reassign" value="0"><input type="checkbox" name="member_reassign" value="1" class="size-4 accent-[var(--accent)]" @checked(old('member_reassign', $memberReassign))>{{ __('Members can assign leads to other owners') }}</label>
                     <div>
                         <h3 class="mb-3 text-[13px] font-medium text-ink-2">{{ __('Lowest role that may…') }}</h3>
                         <div class="grid gap-4 sm:grid-cols-2">
                             @foreach (\App\Support\Permissions::KEYS as $pk => $plabel)
-                                <x-ui.f-select :name="$pk.'_min_role'" :label="$plabel" required>@foreach (\App\Support\Permissions::ROLES as $rk => $rlabel)<option value="{{ $rk }}" @selected(old($pk.'_min_role', \App\Support\Permissions::minRole($pk)) === $rk)>{{ $rlabel }}</option>@endforeach</x-ui.f-select>
+                                <x-ui.f-select :name="$pk.'_min_role'" :label="__($plabel)" required>@foreach (\App\Support\Permissions::ROLES as $rk => $rlabel)<option value="{{ $rk }}" @selected(old($pk.'_min_role', \App\Support\Permissions::minRole($pk)) === $rk)>{{ __($rlabel) }}</option>@endforeach</x-ui.f-select>
                             @endforeach
                         </div>
                         <p class="mt-3 text-[12.5px] text-ink-3">{{ __('Members and viewers can never be given these. A change applies at once, whichever screen is used.') }}</p>
@@ -65,9 +65,9 @@
                 @if ($workspace->isTrialing())
                     <span class="rounded-full bg-warn-soft px-2.5 py-1 text-[12.5px] font-medium text-warn">{{ __('Free trial') }}</span>
                     @if ($workspace->trialExpired())
-                        <p class="mt-3"><b class="text-ink">The trial ended {{ $workspace->trial_ends_at->diffForHumans() }}.</b> {{ __('The workspace is read-only. Paid plans are not available yet.') }}</p>
+                        <p class="mt-3"><b class="text-ink">{{ __('The trial ended :ago.', ['ago' => $workspace->trial_ends_at->diffForHumans()]) }}</b> {{ __('The workspace is read-only. Paid plans are not available yet.') }}</p>
                     @else
-                        <p class="mt-3"><b class="text-ink">{{ $workspace->trialDaysLeft() }} {{ $workspace->trialDaysLeft() === 1 ? 'day' : 'days' }} left</b>, ending {{ $workspace->trial_ends_at->format('j M Y') }}. No card is on file and nothing will be charged.</p>
+                        <p class="mt-3"><b class="text-ink">{{ trans_choice(':count day left|:count days left', $workspace->trialDaysLeft()) }}</b>, {{ __('ending :date.', ['date' => $workspace->trial_ends_at->translatedFormat('j M Y')]) }} {{ __('No card is on file and nothing will be charged.') }}</p>
                     @endif
                 @else
                     <span class="rounded-full bg-surface-3 px-2.5 py-1 text-[12.5px] font-medium text-ink-2">{{ ucfirst($workspace->plan) }}</span>

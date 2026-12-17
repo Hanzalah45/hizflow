@@ -47,21 +47,21 @@
                 <label for="stage_id" class="sr-only">{{ __('Stage') }}</label>
                 <select id="stage_id" name="stage_id" class="{{ $field }}">@foreach ($deal->pipeline->stages as $s)<option value="{{ $s->id }}" @selected($s->id === $deal->stage_id)>{{ $s->name }}</option>@endforeach</select>
                 <label for="lost_reason" class="sr-only">{{ __('Reason, if lost') }}</label>
-                <input id="lost_reason" name="lost_reason" maxlength="190" value="{{ old('lost_reason', $deal->lost_reason) }}" placeholder="Reason, if lost (optional)" class="{{ $field }} placeholder:text-ink-3">
+                <input id="lost_reason" name="lost_reason" maxlength="190" value="{{ old('lost_reason', $deal->lost_reason) }}" placeholder="{{ __('Reason, if lost (optional)') }}" class="{{ $field }} placeholder:text-ink-3">
                 <button type="submit" class="h-10 rounded-lg border border-line-strong text-[14px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Move') }}</button>
             </form>
             @endif
 
             <h2 class="text-[13px] font-semibold text-ink">{{ __('About') }}</h2>
             <dl class="mt-4 grid gap-4 text-[13.5px]">
-                <div><dt class="text-[12px] text-ink-3">{{ __('Expected close') }}</dt><dd>{{ $deal->expected_close_on?->format('j M Y') ?? __('Not set') }}</dd></div>
+                <div><dt class="text-[12px] text-ink-3">{{ __('Expected close') }}</dt><dd>{{ $deal->expected_close_on?->translatedFormat('j M Y') ?? __('Not set') }}</dd></div>
                 <div><dt class="text-[12px] text-ink-3">{{ __('Contact') }}</dt><dd>@if ($deal->contact)<a href="{{ route('contacts.show', $deal->contact) }}" class="text-accent hover:underline">{{ $deal->contact->fullName() }}</a>@else<span class="text-ink-3">{{ __('Not on file') }}</span>@endif</dd></div>
                 <div><dt class="text-[12px] text-ink-3">{{ __('Company') }}</dt><dd>@if ($deal->company)<a href="{{ route('companies.show', $deal->company) }}" class="text-accent hover:underline">{{ $deal->company->name }}</a>@else<span class="text-ink-3">{{ __('Not on file') }}</span>@endif</dd></div>
                 <div><dt class="text-[12px] text-ink-3">{{ __('Owner') }}</dt><dd class="{{ $deal->owner ? '' : 'text-ink-3' }}">{{ $deal->owner?->name ?? __('Unassigned') }}</dd></div>
                 @if ($deal->amount_cents !== null)
                     <div><dt class="text-[12px] text-ink-3">{{ __('Amount entered') }}</dt><dd class="text-ink-2">
-                        @if ($deal->amount_source === 'unknown')Recorded before amounts were tracked, so who entered it is not known.
-                        @else Set by {{ $amountSetBy ?? 'a former team member' }}@if ($deal->amount_set_at) on {{ app(\App\Support\WorkspaceTime::class)->show($deal->amount_set_at, 'j M Y, H:i') }}@endif.
+                        @if ($deal->amount_source === 'unknown'){{ __('Recorded before amounts were tracked, so who entered it is not known.') }}
+                        @else @if ($deal->amount_set_at){{ __('Set by :name on :date.', ['name' => $amountSetBy ?? __('a former team member'), 'date' => app(\App\Support\WorkspaceTime::class)->show($deal->amount_set_at, 'j M Y, H:i')]) }}@else{{ __('Set by :name.', ['name' => $amountSetBy ?? __('a former team member')]) }}@endif
                         @endif
                     </dd></div>
                 @endif
@@ -73,9 +73,7 @@
             <h2 class="mt-8 text-[13px] font-semibold text-ink">{{ __('Amount history') }}</h2>
             <ul class="mt-3 grid gap-3 text-[13px] text-ink-2">
                 @foreach ($changes as $c)
-                    <li>{{ app(\App\Support\WorkspaceTime::class)->show($c->created_at, 'j M Y, H:i') }}: {{ $c->user?->name ?? __('System') }} changed the amount from
-                        <b class="font-medium text-ink">{{ \App\Support\Money::format($c->old_amount_cents, $c->old_currency ?? $deal->currency) }}@if ($c->old_status) ({{ $c->old_status }})@endif</b> to
-                        <b class="font-medium text-ink">{{ \App\Support\Money::format($c->new_amount_cents, $c->new_currency ?? $deal->currency) }}@if ($c->new_status) ({{ $c->new_status }})@endif</b>.</li>
+                    <li>{{ app(\App\Support\WorkspaceTime::class)->show($c->created_at, 'j M Y, H:i') }}: {!! __(':name changed the amount from :old to :new.', ['name' => e($c->user?->name ?? __('System')), 'old' => '<b class="font-medium text-ink">'.e(\App\Support\Money::format($c->old_amount_cents, $c->old_currency ?? $deal->currency)).($c->old_status ? ' ('.e(__($c->old_status)).')' : '').'</b>', 'new' => '<b class="font-medium text-ink">'.e(\App\Support\Money::format($c->new_amount_cents, $c->new_currency ?? $deal->currency)).($c->new_status ? ' ('.e(__($c->new_status)).')' : '').'</b>']) !!}</li>
                 @endforeach
             </ul>
             @endif

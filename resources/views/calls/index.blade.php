@@ -23,7 +23,7 @@
     <nav class="flex shrink-0 flex-wrap gap-1.5 border-t border-line px-5 py-3 md:px-8" aria-label="{{ __('Which calls') }}">
         @foreach ($tabs as $key => $text)
             @continue($key === 'unmatched' && ! $review)
-            <a href="{{ route('calls.index', ['tab' => $key]) }}" @if ($tab === $key) aria-current="page" @endif class="{{ $pill }} {{ $tab === $key ? 'bg-accent-soft text-accent' : 'text-ink-2 hover:bg-surface-3' }}">{{ $text }} <span class="clock text-[12px] opacity-80">{{ number_format($counts[$key]) }}</span></a>
+            <a href="{{ route('calls.index', ['tab' => $key]) }}" @if ($tab === $key) aria-current="page" @endif class="{{ $pill }} {{ $tab === $key ? 'bg-accent-soft text-accent' : 'text-ink-2 hover:bg-surface-3' }}">{{ __($text) }} <span class="clock text-[12px] opacity-80">{{ number_format($counts[$key]) }}</span></a>
         @endforeach
     </nav>
 
@@ -47,7 +47,7 @@
                         @endif
                     @endif
                 </span>
-                <span class="w-52 shrink-0">{{ \App\Models\CallRecord::STATUSES[$c->status] ?? ucfirst(str_replace('_', ' ', (string) $c->status)) }}@if ($c->talk_seconds)<span class="block text-[12px] text-ink-3">Talk time {{ intdiv($c->talk_seconds, 60) }} min {{ $c->talk_seconds % 60 }} s</span>@endif
+                <span class="w-52 shrink-0">{{ isset(\App\Models\CallRecord::STATUSES[$c->status]) ? __(\App\Models\CallRecord::STATUSES[$c->status]) : ucfirst(str_replace('_', ' ', (string) $c->status)) }}@if ($c->talk_seconds)<span class="block text-[12px] text-ink-3">{{ __('Talk time :talk_seconds min :talk_seconds2 s', ['talk_seconds' => intdiv($c->talk_seconds, 60), 'talk_seconds2' => $c->talk_seconds % 60]) }}</span>@endif
                     @if ($c->has_recording)
                         @if ($review && $hasApi)<audio controls preload="none" class="mt-1.5 block h-9 w-full max-w-[240px]" src="{{ route('calls.recording', $c) }}"></audio>
                         @else<span class="block text-[12px] text-ink-3">{{ __('Recording exists in Zoom (not played here)') }}</span>@endif
@@ -58,8 +58,8 @@
                         <span class="rounded-full bg-ok-soft px-2 py-0.5 text-[12px] font-medium text-ok">{{ __('Reviewed') }}</span><span class="mt-1 block text-[12px] text-ink-3">{{ $c->reviewer?->name }}@if ($c->review_note): {{ $c->review_note }}@endif</span>
                     @elseif ($review && $c->lead_id && $c->isFinal())
                         <form method="post" action="{{ route('calls.review', $c) }}" class="flex items-center gap-2">@csrf<input type="hidden" name="_call" value="{{ $c->id }}">
-                            <label class="sr-only" for="note-{{ $c->id }}">Review note (optional)</label>
-                            <input id="note-{{ $c->id }}" name="note" maxlength="500" placeholder="Note (optional)" class="h-8 min-w-0 flex-1 rounded-lg border border-line bg-surface px-2.5 text-[12.5px] outline-none focus:border-accent">
+                            <label class="sr-only" for="note-{{ $c->id }}">{{ __('Review note (optional)') }}</label>
+                            <input id="note-{{ $c->id }}" name="note" maxlength="500" placeholder="{{ __('Note (optional)') }}" class="h-8 min-w-0 flex-1 rounded-lg border border-line bg-surface px-2.5 text-[12.5px] outline-none focus:border-accent">
                             <button type="submit" class="{{ $btn }}">{{ __('Mark reviewed') }}</button>
                         </form>@if ((string) old('_call') === (string) $c->id) @error('note')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror @endif
                     @else
@@ -94,7 +94,7 @@
                     <label class="mb-1.5 block text-[13px] font-medium text-ink-2" for="cs-rubric">{{ __('Scorecard criteria') }} <span class="text-late" aria-hidden="true">*</span><span class="sr-only">{{ __('(required)') }}</span></label>
                     <textarea id="cs-rubric" name="rubric" rows="8" maxlength="2500" required aria-required="true" class="w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-[14px] outline-none transition focus:border-accent">{{ old('rubric', collect(\App\Support\CallSettings::rubric())->map(fn ($r) => $r['label'].' | '.$r['weight'])->implode("\n")) }}</textarea>
                     @error('rubric')<p class="mt-1.5 text-[12.5px] text-err">{{ $message }}</p>@enderror
-                    <p class="mt-1.5 text-[12.5px] text-ink-3">One per line: description | weight (1 to 100), up to {{ \App\Support\CallSettings::MAX_CRITERIA }} lines, for example <span class="clock">{{ __('Asked what the lead needs | 30') }}</span>{{ __('. Old scores keep the criteria they were given.') }}</p>
+                    <p class="mt-1.5 text-[12.5px] text-ink-3">{{ __('One per line: description | weight (1 to 100), up to :value lines, for example', ['value' => \App\Support\CallSettings::MAX_CRITERIA]) }} <span class="clock">{{ __('Asked what the lead needs | 30') }}</span>{{ __('. Old scores keep the criteria they were given.') }}</p>
                 </div>
                 <div class="flex items-center gap-4 lg:col-span-2"><button type="submit" class="h-10 rounded-xl bg-accent px-6 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Save call settings') }}</button></div>
             </form>

@@ -9,7 +9,7 @@
         <ul class="mt-2 grid gap-1.5" role="list">
             @forelse ($files as $f)
                 <li class="flex items-center gap-2 rounded-xl bg-surface-2 ps-3.5 pe-1.5 py-1.5">
-                    <a href="{{ route('leads.files.download', [$lead->uuid, $f->uuid]) }}" class="min-w-0 flex-1 truncate text-[13.5px] font-medium hover:underline" title="Download {{ $f->name }}">{{ $f->name }}</a>
+                    <a href="{{ route('leads.files.download', [$lead->uuid, $f->uuid]) }}" class="min-w-0 flex-1 truncate text-[13.5px] font-medium hover:underline" title="{{ __('Download :name', ['name' => $f->name]) }}">{{ $f->name }}</a>
                     <span class="shrink-0 text-[12px] text-ink-3">{{ $f->humanSize() }}</span>
                     @if ($canFiles)
                         <form method="post" action="{{ route('leads.files.destroy', [$lead->uuid, $f->uuid]) }}">@csrf @method('DELETE')

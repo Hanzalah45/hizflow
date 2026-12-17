@@ -5,7 +5,7 @@
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
         <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Reviews') }}</h1>
-        <p class="mt-1 max-w-2xl text-[14px] text-ink-2">Ask happy customers for a Google review. Paste your review link once; then, on a customer's page, one press writes the request with their name in it. You read it and press Send yourself: nothing is ever sent for you, only people who agreed to be contacted can be asked, and the same customer is not asked again within {{ \App\Services\Leads\ReviewRequests::REPEAT_DAYS }} days.</p>
+        <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Ask happy customers for a Google review. Paste your review link once; then, on a customer\'s page, one press writes the request with their name in it. You read it and press Send yourself: nothing is ever sent for you, only people who agreed to be contacted can be asked, and the same customer is not asked again within :value days.', ['value' => \App\Services\Leads\ReviewRequests::REPEAT_DAYS]) }}</p>
     </header>
 
     <form method="post" action="{{ route('reviews.save') }}" novalidate class="max-w-xl border-t border-line px-5 py-6 md:px-8">@csrf @method('PUT')

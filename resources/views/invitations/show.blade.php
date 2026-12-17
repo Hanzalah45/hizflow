@@ -2,8 +2,8 @@
 @section('title', __('Invitation'))
 
 @section('form')
-    <h1 class="text-[22px] leading-7 font-semibold tracking-[-0.015em]">Join {{ $invitation->workspace->name }}</h1>
-    <p class="mt-1 mb-6 text-[14px] text-ink-2">{{ $invitation->inviter?->name ?? __('Someone') }} invited <b class="text-ink">{{ $invitation->email }}</b> as <b class="text-ink">{{ \App\Support\Roles::label($invitation->role) }}</b>.</p>
+    <h1 class="text-[22px] leading-7 font-semibold tracking-[-0.015em]">{{ __('Join :name', ['name' => $invitation->workspace->name]) }}</h1>
+    <p class="mt-1 mb-6 text-[14px] text-ink-2">{!! __(':name invited :email as :role', ['name' => e($invitation->inviter?->name ?? __('Someone')), 'email' => '<b class="text-ink">'.e($invitation->email).'</b>', 'role' => '<b class="text-ink">'.e(__(\App\Support\Roles::label($invitation->role))).'</b>']) !!}.</p>
     @if (! $matches)
         <p class="mb-4 rounded-xl bg-warn-soft px-4 py-3 text-[13.5px] text-warn" role="alert">{{ __('You are signed in as') }} <b>{{ auth()->user()->email }}</b>{{ __(', but this invitation was sent to a different address. Sign out and use the invited address.') }}</p>
         <form method="post" action="{{ route('logout') }}">@csrf<button class="h-10 w-full rounded-xl border border-line-strong text-[14px] font-medium text-ink-2 transition hover:bg-surface-3" type="submit">{{ __('Sign out') }}</button></form>

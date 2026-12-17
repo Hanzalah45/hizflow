@@ -16,27 +16,27 @@ class ActionLine
         $now ??= now();
         $first = trim((string) $lead->first_name) !== '' ? trim((string) $lead->first_name) : $lead->fullName();
         $owner = $lead->owner?->name;
-        $action = $lead->phone ? 'Call' : 'Email';
-        $ownership = $owner ? "{$owner} owns this lead." : 'Nobody owns this lead yet.';
+        $action = $lead->phone ? __('Call') : __('Email');
+        $ownership = $owner ? __(':name owns this lead.', ['name' => $owner]) : __('Nobody owns this lead yet.');
 
         if ($lead->isClosed()) {
             if ($lead->erased_at !== null) {
-                return 'This person asked for their data to be erased. Nothing more to do here: it stays in your counts and reply times only.';
+                return __('This person asked for their data to be erased. Nothing more to do here: it stays in your counts and reply times only.');
             }
 
-            return "{$first} is closed: ".Lead::closeLabel($lead->closed_reason).'. Reopen it if the conversation starts again.';
+            return __(':name is closed: :reason. Reopen it if the conversation starts again.', ['name' => $first, 'reason' => __(Lead::closeLabel($lead->closed_reason))]);
         }
         if ($lead->first_response_at !== null) {
             // "ago", never "before": a time measured against the moment of reading, not against some other event.
-            return "{$first} was answered ".$lead->first_response_at->diffForHumans($now, ['syntax' => CarbonInterface::DIFF_RELATIVE_TO_NOW]).'.';
+            return __(':name was answered :ago.', ['name' => $first, 'ago' => $lead->first_response_at->diffForHumans($now, ['syntax' => CarbonInterface::DIFF_RELATIVE_TO_NOW])]);
         }
         if ($due === null) {
-            return "{$first} has not been contacted yet. {$ownership} {$action} when you can.";
+            return __(':name has not been contacted yet.', ['name' => $first]).' '.$ownership.' '.__(':action when you can.', ['action' => $action]);
         }
         $span = $due->diffForHumans($now, ['syntax' => CarbonInterface::DIFF_ABSOLUTE, 'parts' => 2, 'join' => ' ']);
 
-        return $due->lt($now)
-            ? "{$first} is {$span} overdue. {$ownership} {$action} now."
-            : "{$first} should hear back within {$span}. {$ownership} {$action} now.";
+        return ($due->lt($now)
+            ? __(':name is :span overdue.', ['name' => $first, 'span' => $span])
+            : __(':name should hear back within :span.', ['name' => $first, 'span' => $span])).' '.$ownership.' '.__(':action now.', ['action' => $action]);
     }
 }

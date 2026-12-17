@@ -6,7 +6,7 @@
         <tbody>
         @forelse ($rows as $w)
             <tr class="border-t border-line align-top">
-                <td class="px-4 py-3"><a href="{{ route('superadmin.workspace', $w->uuid) }}" class="font-medium underline">{{ $w->name }}</a><br><span class="text-[12px] text-ink-3">since {{ $w->created_at?->format('j M Y') }}</span></td>
+                <td class="px-4 py-3"><a href="{{ route('superadmin.workspace', $w->uuid) }}" class="font-medium underline">{{ $w->name }}</a><br><span class="text-[12px] text-ink-3">since {{ $w->created_at?->translatedFormat('j M Y') }}</span></td>
                 <td class="px-4 py-3">
                     @foreach ($w->admins->take(3) as $a)<div>{{ $a->name }} <span class="text-ink-3">{{ $a->email }}</span> @if($a->role === 'admin')<span class="text-[11.5px] text-ink-3">(admin)</span>@endif</div>@endforeach
                     @if ($w->admins->count() > 3)<div class="text-ink-3">+{{ $w->admins->count() - 3 }} more</div>@endif

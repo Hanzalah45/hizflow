@@ -55,11 +55,15 @@ class Automation extends Model
     /** One readable sentence for the list: "When X, if A and B: do C, then D." */
     public function summary(): string
     {
+        $lc = fn (string $s) => app()->getLocale() === 'de' ? $s : lcfirst($s);
         $fields = Automation::FIELDS[self::subjectOf($this->trigger)] ?? [];
-        $conditions = collect($this->conditions ?? [])->map(fn ($c) => lcfirst(trim(Str::before($fields[$c['field']] ?? $c['field'], '('))).' '.(self::OPERATORS[$c['op']] ?? $c['op']).' '.$c['value'])->implode(' and ');
-        $actions = collect($this->actions ?? [])->map(fn ($a) => lcfirst(self::ACTIONS[$a['type']] ?? $a['type']))->implode(', then ');
+        $conditions = collect($this->conditions ?? [])->map(fn ($c) => $lc(trim(Str::before(__($fields[$c['field']] ?? $c['field']), '('))).' '.__(self::OPERATORS[$c['op']] ?? $c['op']).' '.$c['value'])->implode(' '.__('and').' ');
+        $actions = collect($this->actions ?? [])->map(fn ($a) => $lc(__(self::ACTIONS[$a['type']] ?? $a['type'])))->implode(', '.__('then').' ');
+        $trigger = $lc(__(self::TRIGGERS[$this->trigger] ?? $this->trigger));
 
-        return 'When '.lcfirst(self::TRIGGERS[$this->trigger] ?? $this->trigger).($conditions ? ', and '.$conditions : '').': '.$actions.'.';
+        return $conditions
+            ? __('When :trigger, and :conditions: :actions.', ['trigger' => $trigger, 'conditions' => $conditions, 'actions' => $actions])
+            : __('When :trigger: :actions.', ['trigger' => $trigger, 'actions' => $actions]);
     }
 
     public function runs(): HasMany

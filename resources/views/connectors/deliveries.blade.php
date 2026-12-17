@@ -18,7 +18,7 @@
                     <li class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 border-b border-line py-3.5">
                         <div class="min-w-0">
                             <p class="break-words text-[14px] font-medium">{{ $d->lead?->fullName() ?? __('Lead removed') }}</p>
-                            <p class="text-[12.5px] text-ink-3">@if ($d->delivered_at) Sent {{ $d->delivered_at->diffForHumans() }} @else Tried {{ $d->attempts }} time{{ $d->attempts === 1 ? '' : 's' }}@if ($d->next_attempt_at && $d->status === 'pending'), next {{ $d->next_attempt_at->diffForHumans() }}@endif @endif</p>
+                            <p class="text-[12.5px] text-ink-3">@if ($d->delivered_at) {{ __('Sent :ago', ['ago' => $d->delivered_at->diffForHumans()]) }} @else {{ trans_choice('Tried :count time|Tried :count times', $d->attempts) }}@if ($d->next_attempt_at && $d->status === 'pending'), {{ __('next :ago', ['ago' => $d->next_attempt_at->diffForHumans()]) }}@endif @endif</p>
                             @if ($d->error)<p class="mt-0.5 break-words text-[12.5px] text-late">{{ $d->error }}</p>@endif
                         </div>
                         <div class="flex items-center gap-2">

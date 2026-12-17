@@ -22,7 +22,7 @@
     @unless ($admin)<p class="mx-5 mb-3 rounded-xl bg-surface-3 px-4 py-2.5 text-[13px] text-ink-2 md:mx-8" role="note">{{ __('Read-only. Only admins can change automations.') }}</p>@endunless
 
     <section class="shrink-0 border-t border-line" aria-label="{{ __('Your automations') }}">
-        <h2 class="{{ $h }} px-5 pt-5 pb-1 md:px-8">Your automations · {{ $automations->count() }}</h2>
+        <h2 class="{{ $h }} px-5 pt-5 pb-1 md:px-8">{{ __('Your automations · :count', ['count' => $automations->count()]) }}</h2>
         <p class="px-5 pb-2 text-[12.5px] text-ink-3 md:px-8">{{ __('They only act inside your CRM: tasks, notes, owners and deal stages. They never send messages or call other systems.') }}</p>
         <ul role="list">
             @forelse ($automations as $a)
@@ -44,13 +44,13 @@
     </section>
 
     <section class="shrink-0 border-t border-line" aria-label="{{ __('Recent activity') }}">
-        <h2 class="{{ $h }} px-5 pt-5 pb-1 md:px-8">Recent activity · {{ number_format($runs->total()) }}</h2>
-        <p class="px-5 pb-2 text-[12.5px] text-ink-3 md:px-8">Newest first. Each automation acts once for each event. Times are in {{ app(\App\Support\WorkspaceTime::class)->zone() }}.</p>
+        <h2 class="{{ $h }} px-5 pt-5 pb-1 md:px-8">{{ __('Recent activity · :total', ['total' => number_format($runs->total())]) }}</h2>
+        <p class="px-5 pb-2 text-[12.5px] text-ink-3 md:px-8">{{ __('Newest first. Each automation acts once for each event. Times are in :zone.', ['zone' => app(\App\Support\WorkspaceTime::class)->zone()]) }}</p>
         <ul role="list">
             @forelse ($runs as $r)
                 <li class="flex flex-wrap items-start gap-x-4 gap-y-1 border-t border-line px-5 py-3 text-[13.5px] md:px-8">
                     <span class="clock w-36 shrink-0 text-ink-3">{{ app(\App\Support\WorkspaceTime::class)->show($r->created_at, 'j M, H:i:s') }}</span>
-                    <span class="min-w-0 flex-1 basis-56"><span class="font-medium">{{ $r->automation?->name ?? __('Deleted automation') }}</span> <span class="clock text-[12.5px] text-ink-3">for {{ $r->subject }}</span><span class="block text-[13px] text-ink-2">{{ $r->message }}</span></span>
+                    <span class="min-w-0 flex-1 basis-56"><span class="font-medium">{{ $r->automation?->name ?? __('Deleted automation') }}</span> <span class="clock text-[12.5px] text-ink-3">{{ __('for :subject', ['subject' => $r->subject]) }}</span><span class="block text-[13px] text-ink-2">{{ $r->message }}</span></span>
                     <span class="rounded-full px-2.5 py-1 text-[12.5px] font-medium {{ $tone[$r->status] ?? 'bg-surface-3 text-ink-2' }}">{{ ucfirst($r->status) }}</span>
                 </li>
             @empty

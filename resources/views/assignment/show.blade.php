@@ -20,9 +20,9 @@
             <ol class="mt-4 grid list-decimal gap-3 ps-5 text-[14px] text-ink-2">
                 <li><b class="font-medium text-ink">{{ __('Who is available.') }}</b> {{ __('Not paused, not away, and under their daily limit.') }}</li>
                 <li><b class="font-medium text-ink">{{ __('Who covers the country.') }}</b> {{ __('An owner with no countries listed covers anywhere. If nobody covers it, owners who cover anywhere are used.') }}</li>
-                <li><b class="font-medium text-ink">{{ __('Who handles this kind of customer.') }}</b> Hot leads and senior job titles count as large; the rest as small and mid-size.</li>
+                <li><b class="font-medium text-ink">{{ __('Who handles this kind of customer.') }}</b> {{ __('Hot leads and senior job titles count as large; the rest as small and mid-size.') }}</li>
                 <li><b class="font-medium text-ink">{{ __('Fewest leads today.') }}</b> {{ __('The person with the fewest leads so far today gets it. A tie goes to the one added first.') }}</li>
-                <li><b class="font-medium text-ink">{{ __('If nobody qualifies.') }}</b> @if ($catchAll)The lead goes to <b class="font-medium text-ink">{{ $catchAll->name }}</b>, the backup owner (never someone who is paused or away).@else The lead stays unassigned and the manager address is told. You can choose a backup owner on the Lead owners page. A lead nobody has still gets a deadline: when it passes, HizFlow tries again and tells the manager address.@endif</li>
+                <li><b class="font-medium text-ink">{{ __('If nobody qualifies.') }}</b> @if ($catchAll){!! __('The lead goes to :name, the backup owner (never someone who is paused or away).', ['name' => '<b class="font-medium text-ink">'.e($catchAll->name).'</b>']) !!}@else {{ __('The lead stays unassigned and the manager address is told. You can choose a backup owner on the Lead owners page. A lead nobody has still gets a deadline: when it passes, HizFlow tries again and tells the manager address.') }}@endif</li>
             </ol>
             <p class="mt-5 text-[13px] text-ink-3">{{ __('A lead that nobody answers in time moves to the next best owner by the same rules (see') }} <a href="{{ route('alerts.edit') }}" class="underline">{{ __('Alerts') }}</a>{{ __('). A manager or admin can also give any lead to someone by hand on its page.') }}</p>
             @if ($canChange)
@@ -67,7 +67,7 @@
                 @foreach ($rows as $r)
                     <li class="py-3">
                         <p class="text-[14px] font-semibold">{{ $r['owner']->name }}</p>
-                        <p class="text-[12.5px] text-ink-3">Covers {{ $r['covers'] }} · {{ $r['handles'] }} · {{ $r['today'] }} of {{ $r['owner']->capacity_per_day }} leads today</p>
+                        <p class="text-[12.5px] text-ink-3">{{ __('Covers :covers · :handles · :today of :cap leads today', ['covers' => $r['covers'], 'handles' => $r['handles'], 'today' => $r['today'], 'cap' => $r['owner']->capacity_per_day]) }}</p>
                         <span class="mt-1.5 inline-block rounded-md px-2 py-1 text-[12.5px] font-medium {{ $stateChip[$r['state']] }}">{{ $r['note'] }}</span>
                     </li>
                 @endforeach

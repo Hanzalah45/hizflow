@@ -23,7 +23,7 @@
     <form method="post" action="{{ route('my-alerts.update') }}" novalidate class="max-w-xl border-t border-line px-5 py-6 md:px-8">@csrf @method('PUT')
         <section aria-labelledby="quiet-h">
             <h2 id="quiet-h" class="{{ $h }}">{{ __('Quiet hours') }}</h2>
-            <p class="mt-1 text-[13.5px] text-ink-2">Courtesy emails that arrive in these hours wait and are sent when they end. Times are in your workspace's time zone ({{ $zone }}), where it is now {{ $now }}.</p>
+            <p class="mt-1 text-[13.5px] text-ink-2">{{ __('Courtesy emails that arrive in these hours wait and are sent when they end. Times are in your workspace\'s time zone (:zone), where it is now :now.', ['zone' => $zone, 'now' => $now]) }}</p>
             <div class="mt-3 grid grid-cols-2 gap-3">
                 <div>
                     <label for="quiet_from" class="mb-1.5 block text-[13px] font-medium text-ink-2">{{ __('From') }}</label>
@@ -36,8 +36,8 @@
                     @error('quiet_to')<p id="qt-err" class="mt-1.5 text-[12.5px] text-err">{{ $message }}</p>@enderror
                 </div>
             </div>
-            <p class="mt-2 text-[12.5px] text-ink-3">Example: from 22:00 until 07:00 holds emails overnight. Leave both empty for no quiet hours.
-                @if ($prefs->hasQuietHours())<span class="font-medium {{ $quietNow ? 'text-warn' : 'text-ok' }}"> Right now your quiet hours are {{ $quietNow ? 'on: courtesy emails are waiting' : 'off' }}.</span>@endif</p>
+            <p class="mt-2 text-[12.5px] text-ink-3">{{ __('Example: from 22:00 until 07:00 holds emails overnight. Leave both empty for no quiet hours.') }}
+                @if ($prefs->hasQuietHours())<span class="font-medium {{ $quietNow ? 'text-warn' : 'text-ok' }}"> {{ $quietNow ? __('Right now your quiet hours are on: courtesy emails are waiting.') : __('Right now your quiet hours are off.') }}</span>@endif</p>
         </section>
 
         <fieldset class="mt-8">
@@ -46,7 +46,7 @@
                 @foreach ($switches as $key => [$label, $hint])
                     <label class="flex min-h-10 cursor-pointer items-start gap-3 py-2 md:min-h-0">
                         <input type="checkbox" name="{{ $key }}" value="1" @checked($on($key)) class="mt-0.5 size-4 shrink-0 accent-[var(--accent)]">
-                        <span><span class="block text-[14px] font-medium">{{ $label }}</span><span class="block text-[12.5px] text-ink-3">{{ $hint }}</span></span>
+                        <span><span class="block text-[14px] font-medium">{{ __($label) }}</span><span class="block text-[12.5px] text-ink-3">{{ __($hint) }}</span></span>
                     </label>
                 @endforeach
             </div>

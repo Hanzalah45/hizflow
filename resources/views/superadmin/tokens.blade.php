@@ -21,7 +21,7 @@
         @forelse ($tokens as $t)
             <tr class="border-t border-line">
                 <td class="px-4 py-3">{{ $t->name }}</td><td class="px-4 py-3"><code>{{ $t->prefix }}…</code></td><td class="px-4 py-3">{{ $t->user?->email }}</td><td class="px-4 py-3">{{ $t->can_write ? 'Yes' : 'No' }}</td>
-                <td class="px-4 py-3">{{ $t->expires_at?->format('j M Y') ?? 'Never' }}</td><td class="px-4 py-3">{{ $t->last_used_at?->diffForHumans() ?? 'Never' }}</td>
+                <td class="px-4 py-3">{{ $t->expires_at?->translatedFormat('j M Y') ?? 'Never' }}</td><td class="px-4 py-3">{{ $t->last_used_at?->diffForHumans() ?? 'Never' }}</td>
                 <td class="px-4 py-3 text-end"><form method="post" action="{{ route('superadmin.tokens.revoke', $t->id) }}">@csrf @method('delete')<button type="submit" class="text-err underline">Revoke</button></form></td>
             </tr>
         @empty

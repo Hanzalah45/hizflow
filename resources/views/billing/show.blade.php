@@ -17,7 +17,7 @@
     <div class="flex shrink-0 flex-col border-t border-line lg:flex-row">
         <section class="min-w-0 flex-1 px-5 py-6 md:px-8" aria-label="{{ __('Current plan') }}">
             <h2 class="text-[13px] font-semibold text-ink">{{ __('Current plan') }}</h2>
-            <div class="mt-3 flex items-center gap-3"><span class="text-[24px] font-semibold tracking-tight">{{ $plan['name'] }}</span><span class="rounded-full px-2.5 py-1 text-[12.5px] font-medium {{ $state[1] }}">{{ $state[0] }}</span></div>
+            <div class="mt-3 flex items-center gap-3"><span class="text-[24px] font-semibold tracking-tight">{{ __($plan['name']) }}</span><span class="rounded-full px-2.5 py-1 text-[12.5px] font-medium {{ $state[1] }}">{{ $state[0] }}</span></div>
             <div class="mt-3 grid max-w-xl gap-2.5 text-[14px] text-ink-2">
                 @if ($workspace->isTrialing())
                     <p>@if ($workspace->trialExpired()){{ __('The trial ended :when.', ['when' => $workspace->trial_ends_at->diffForHumans()]) }}@else{{ trans_choice(':count day left; it ends :date.|:count days left; it ends :date.', $workspace->trialDaysLeft(), ['date' => $workspace->trial_ends_at->translatedFormat('j M Y')]) }}@endif {{ __('No card is on file and nothing will be charged.') }}</p>
@@ -30,7 +30,7 @@
                 @if ($canManage)
                     <form method="post" action="{{ route('billing.portal') }}" class="flex flex-wrap items-center gap-3">@csrf<button type="submit" class="{{ $btn }}">{{ __('Manage billing') }}</button><span class="text-[12.5px] text-ink-3">{{ __('Card, invoices and cancelling are on the :provider page.', ['provider' => ucfirst($providerName)]) }}</span></form>
                 @endif
-                <p class="text-[12.5px] text-ink-3">@if ($canCheckout)You can change plan below. Card details are typed on {{ ucfirst($providerName) }}'s page and never reach HizFlow.@else To move to a paid plan, choose it below and send the request. Our team switches the plan on and confirms by email, usually within one working day. You are not charged until you have confirmed the plan and price.@endif</p>
+                <p class="text-[12.5px] text-ink-3">@if ($canCheckout){{ __('You can change plan below. Card details are typed on :provider\'s page and never reach HizFlow.', ['provider' => ucfirst($providerName)]) }}@else {{ __('To move to a paid plan, choose it below and send the request. Our team switches the plan on and confirms by email, usually within one working day. You are not charged until you have confirmed the plan and price.') }}@endif</p>
             </div>
         </section>
 
@@ -57,16 +57,16 @@
         <p class="mt-1 text-[12.5px] text-ink-3">{{ $canCheckout ? __('A plan with the Choose button can be bought online.') : __('Prices are per workspace and exclude VAT. Choose a plan to send an upgrade request.') }}</p>
         <nav class="mt-4 inline-flex rounded-xl border border-line p-1 text-[13px] font-medium" aria-label="{{ __('Billing period') }}">
             @foreach (['month' => __('Monthly'), 'year' => __('Yearly')] as $k => $label)
-                <a href="{{ route('billing.show', $k === 'year' ? ['billing' => 'year'] : []) }}" @if ($interval === $k) aria-current="true" @endif class="inline-flex h-9 items-center rounded-lg px-4 transition {{ $interval === $k ? 'bg-accent-soft text-ink' : 'text-ink-3 hover:text-ink' }}">{{ $label }}@if ($k === 'year')<span class="ms-2 text-[12px] font-normal text-ok">{{ __('2 months free') }}</span>@endif</a>
+                <a href="{{ route('billing.show', $k === 'year' ? ['billing' => 'year'] : []) }}" @if ($interval === $k) aria-current="true" @endif class="inline-flex h-9 items-center rounded-lg px-4 transition {{ $interval === $k ? 'bg-accent-soft text-ink' : 'text-ink-3 hover:text-ink' }}">{{ __($label) }}@if ($k === 'year')<span class="ms-2 text-[12px] font-normal text-ok">{{ __('2 months free') }}</span>@endif</a>
             @endforeach
         </nav>
         {{-- One card per plan, so the Choose button is always in view, on a phone and a tablet too. --}}
         <div class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             @foreach ($plans as $key => $p)
                 @php($current = $workspace->plan === $key)
-                <article class="flex flex-col rounded-2xl border {{ $current ? 'border-accent bg-accent-soft/30' : 'border-line bg-surface' }} p-5" aria-label="{{ $p['name'] }}">
+                <article class="flex flex-col rounded-2xl border {{ $current ? 'border-accent bg-accent-soft/30' : 'border-line bg-surface' }} p-5" aria-label="{{ __($p['name']) }}">
                     <div class="flex flex-wrap items-center gap-2">
-                        <h3 class="text-[16px] font-semibold text-ink">{{ $p['name'] }}</h3>
+                        <h3 class="text-[16px] font-semibold text-ink">{{ __($p['name']) }}</h3>
                         @if ($p['draft'])<span class="rounded-md bg-surface-3 px-1.5 py-0.5 text-[12px] text-ink-2">{{ __('draft') }}</span>@endif
                         @if ($current)<span class="rounded-md bg-ok-soft px-1.5 py-0.5 text-[12px] font-medium text-ok">{{ __('Your plan') }}</span>@endif
                     </div>

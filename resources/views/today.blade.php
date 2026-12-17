@@ -17,7 +17,7 @@
         'zone' => $r['zone'],
         'action' => $r['action'],
         'href' => $r['action'] === 'Call' ? 'tel:'.preg_replace('/[^\d+]/', '', (string) ($r['lead']->phone_e164 ?: $r['lead']->phone)) : ($r['action'] === 'Email' ? 'mailto:'.$r['lead']->email : route('leads.focus', $r['lead']->uuid)),
-        'dueAt' => \Illuminate\Support\Carbon::createFromTimestampMs($r['due_ms'])->setTimezone($zone)->format('g:i A, j M'),
+        'dueAt' => \Illuminate\Support\Carbon::createFromTimestampMs($r['due_ms'])->setTimezone($zone)->translatedFormat('g:i A, j M'),
         'phone' => $r['lead']->phone,
         'email' => $r['lead']->email,
         'person' => $r['needs_person'],
@@ -116,7 +116,7 @@
                 <summary class="cursor-pointer"><b class="font-medium">{{ __('Some alerts cannot reach anyone yet.') }}</b> {{ __('Show why') }}</summary>
                 <div class="mt-1 grid gap-0.5">
                 @foreach ($alertProblems as $problem)
-                    <p>{{ $problem['text'] }} <a href="{{ $problem['href'] }}" class="font-medium underline">{{ $problem['link'] }}</a></p>
+                    <p>{{ __($problem['text']) }} <a href="{{ $problem['href'] }}" class="font-medium underline">{{ __($problem['link']) }}</a></p>
                 @endforeach
                 </div>
             </details>
@@ -124,7 +124,7 @@
 
         <div x-show="hasNotice" x-cloak class="mx-5 mb-3 flex items-center gap-3 rounded-xl bg-warn-soft px-4 py-2.5 text-[13px] text-warn md:mx-8" role="status"><span class="flex-1" x-text="notice"></span><button type="button" @click="dismissNotice" class="font-medium underline">{{ __('Dismiss') }}</button></div>
                 <div x-data="filterBox" data-open="{{ $filtering ? 1 : 0 }}">
-            <div class="px-5 pb-3 md:hidden"><button type="button" @click="toggle" class="inline-flex h-10 items-center gap-2 rounded-xl border border-line px-4 text-[13.5px] font-medium text-ink-2" x-text="buttonLabel">{{ __('Filters') }}</button>@if ($filtering)<span class="ms-3 text-[13px] text-ink-3">Showing {{ number_format($matchTotal) }} of {{ number_format($waitingTotal) }}</span>@endif</div>
+            <div class="px-5 pb-3 md:hidden"><button type="button" @click="toggle" class="inline-flex h-10 items-center gap-2 rounded-xl border border-line px-4 text-[13.5px] font-medium text-ink-2" x-text="buttonLabel">{{ __('Filters') }}</button>@if ($filtering)<span class="ms-3 text-[13px] text-ink-3">{{ __('Showing :match_total of :waiting_total', ['match_total' => number_format($matchTotal), 'waiting_total' => number_format($waitingTotal)]) }}</span>@endif</div>
         <form method="get" action="{{ route('today') }}" x-data="autoSubmit" class="flex-wrap items-center gap-2 px-5 pb-4 md:px-8" :class="boxClass" aria-label="{{ __('Filter the waiting leads') }}">
             <div class="relative min-w-[200px] flex-1 md:max-w-[260px]">
                 <svg viewBox="0 0 24 24" class="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-ink-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.5-3.5"/></svg>
@@ -136,7 +136,7 @@
             <button class="sr-only" type="submit">{{ __('Apply filters') }}</button>
             @if ($filtering)
                 <a href="{{ route('today') }}" class="h-10 content-center rounded-xl px-3 text-[13.5px] font-medium text-ink-3 hover:text-ink">{{ __('Clear') }}</a>
-                <span class="hidden text-[13px] text-ink-3 md:inline">Showing {{ number_format($matchTotal) }} of {{ number_format($waitingTotal) }}</span>
+                <span class="hidden text-[13px] text-ink-3 md:inline">{{ __('Showing :match_total of :waiting_total', ['match_total' => number_format($matchTotal), 'waiting_total' => number_format($waitingTotal)]) }}</span>
             @endif
         </form>
         </div>

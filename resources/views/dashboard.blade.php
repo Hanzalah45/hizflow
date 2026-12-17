@@ -46,7 +46,7 @@
         <section class="min-w-0 px-5 py-6 md:px-8 xl:border-e xl:border-line" aria-label="{{ __('Lead flow') }}">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div><h2 class="{{ $h }}">{{ __('Lead flow') }}</h2><p class="mt-1 text-[12.5px] text-ink-3">{{ __('Leads received per day, by tier') }}</p></div>
-                <ul class="flex flex-wrap gap-3 text-[12px] text-ink-2" role="list">@foreach (['hot' => __('Hot'), 'warm' => __('Warm'), 'cold' => __('Cold'), 'spam' => __('Spam')] as $k => $text)<li class="flex items-center gap-1.5"><span class="size-2.5 rounded-sm {{ $tierFill[$k] }}" aria-hidden="true"></span>{{ $text }}</li>@endforeach</ul>
+                <ul class="flex flex-wrap gap-3 text-[12px] text-ink-2" role="list">@foreach (['hot' => __('Hot'), 'warm' => __('Warm'), 'cold' => __('Cold'), 'spam' => __('Spam')] as $k => $text)<li class="flex items-center gap-1.5"><span class="size-2.5 rounded-sm {{ $tierFill[$k] }}" aria-hidden="true"></span>{{ __($text) }}</li>@endforeach</ul>
             </div>
             {{-- Bars are plain boxes: each day's column is as tall as its share of the busiest day. The table below says the same in words. --}}
             <div class="relative mt-4 flex h-56 items-end gap-1.5 border-b border-line" role="img" aria-label="{{ trans_choice('Leads received per day for the last 14 days. The busiest day had :count lead.|Leads received per day for the last 14 days. The busiest day had :count leads.', (int) $series->max('total'), ['count' => number_format((int) $series->max('total'))]) }}">
@@ -71,7 +71,7 @@
             @php($top = max(1, $funnel[0]['value']))
             <ul class="mt-4 grid gap-3" role="list">
                 @foreach ($funnel as $row)
-                    <li><div class="flex items-baseline justify-between gap-3 text-[13.5px]"><span>{{ $row['label'] }}@isset($row['note'])<span class="block text-[12px] text-ink-3">{{ $row['note'] }}</span>@endisset</span><b class="clock">{{ number_format($row['value']) }}</b></div>
+                    <li><div class="flex items-baseline justify-between gap-3 text-[13.5px]"><span>{{ __($row['label']) }}@isset($row['note'])<span class="block text-[12px] text-ink-3">{{ __($row['note']) }}</span>@endisset</span><b class="clock">{{ number_format($row['value']) }}</b></div>
                         <div class="mt-1 h-1.5 overflow-hidden rounded-full bg-surface-3"><div class="h-full rounded-full {{ $loop->last ? 'bg-ok' : 'bg-accent' }}" style="width: {{ round($row['value'] / $top * 100) }}%"></div></div></li>
                 @endforeach
             </ul>
@@ -102,7 +102,7 @@
             @php($smax = max(1, collect($sources)->max('count')))
             <ul class="mt-4 grid gap-3" role="list">
                 @forelse ($sources as $s)
-                    <li><div class="flex items-baseline justify-between gap-3 text-[13.5px]"><span class="min-w-0 truncate font-medium">{{ $s['name'] }}</span><span class="shrink-0"><b class="clock">{{ number_format($s['count']) }}</b> <span class="text-ink-3">· {{ $s['hot'] }} hot</span></span></div><div class="mt-1 h-1.5 overflow-hidden rounded-full bg-surface-3"><div class="h-full rounded-full bg-accent" style="width: {{ $s['count'] / $smax * 100 }}%"></div></div></li>
+                    <li><div class="flex items-baseline justify-between gap-3 text-[13.5px]"><span class="min-w-0 truncate font-medium">{{ $s['name'] }}</span><span class="shrink-0"><b class="clock">{{ number_format($s['count']) }}</b> <span class="text-ink-3">· {{ __(':count hot', ['count' => $s['hot']]) }}</span></span></div><div class="mt-1 h-1.5 overflow-hidden rounded-full bg-surface-3"><div class="h-full rounded-full bg-accent" style="width: {{ $s['count'] / $smax * 100 }}%"></div></div></li>
                 @empty
                     <li class="text-[13.5px] text-ink-3">{{ __('No sources yet.') }}</li>
                 @endforelse
@@ -117,7 +117,7 @@
             </dl>
             <div class="mt-4 border-t border-line pt-3 text-[12.5px]">
                 <div class="flex items-center justify-between gap-2"><span class="font-medium">{{ __('Automatic retries') }}</span>
-                    @if ($age === null)<span class="rounded-full bg-warn-soft px-2 py-0.5 text-[12px] font-medium text-warn">{{ __('never ran') }}</span>@elseif (\App\Services\SchedulerHealth::isStale())<span class="rounded-full bg-warn-soft px-2 py-0.5 text-[12px] font-medium text-warn">idle {{ (int) round($age / 60) }} min</span>@else<span class="rounded-full bg-ok-soft px-2 py-0.5 text-[12px] font-medium text-ok">ran {{ $age }} s ago</span>@endif</div>
+                    @if ($age === null)<span class="rounded-full bg-warn-soft px-2 py-0.5 text-[12px] font-medium text-warn">{{ __('never ran') }}</span>@elseif (\App\Services\SchedulerHealth::isStale())<span class="rounded-full bg-warn-soft px-2 py-0.5 text-[12px] font-medium text-warn">{{ __('idle :minutes min', ['minutes' => (int) round($age / 60)]) }}</span>@else<span class="rounded-full bg-ok-soft px-2 py-0.5 text-[12px] font-medium text-ok">{{ __('ran :seconds s ago', ['seconds' => $age]) }}</span>@endif</div>
                 <p class="mt-2 text-ink-3">{{ __('A lead that could not be saved to the CRM is tried again after 30 seconds, 2 minutes, 10 minutes and 30 minutes. After five tries it moves to Needs attention. Retries also run whenever someone uses the app or a new lead arrives.') }}</p>
             </div>
         </section>

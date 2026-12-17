@@ -16,7 +16,7 @@
     </header>
     <nav class="flex shrink-0 flex-wrap gap-1.5 border-t border-line px-5 py-3 md:px-8" aria-label="{{ __('Filter by outcome') }}">
         @foreach ($tabs as $k => [$text, $n])
-            <a href="{{ route('deliveries.index', array_filter(['outcome' => $k])) }}" @if (($outcome ?: null) === $k) aria-current="page" @endif class="{{ $pill }} {{ ($outcome ?: null) === $k ? 'bg-accent-soft text-accent' : 'text-ink-2 hover:bg-surface-3' }}">{{ $text }} <span class="clock text-[12px] opacity-80">{{ number_format($n) }}</span></a>
+            <a href="{{ route('deliveries.index', array_filter(['outcome' => $k])) }}" @if (($outcome ?: null) === $k) aria-current="page" @endif class="{{ $pill }} {{ ($outcome ?: null) === $k ? 'bg-accent-soft text-accent' : 'text-ink-2 hover:bg-surface-3' }}">{{ __($text) }} <span class="clock text-[12px] opacity-80">{{ number_format($n) }}</span></a>
         @endforeach
     </nav>
 
@@ -27,14 +27,14 @@
             <li class="flex flex-wrap items-start gap-x-4 gap-y-1 border-b border-line px-5 py-3 text-[13.5px] md:px-8 md:flex-nowrap">
                 <span class="w-36 shrink-0"><span class="clock block" title="{{ $d->created_at }}">{{ app(\App\Support\WorkspaceTime::class)->show($d->created_at, 'j M, H:i:s') }}</span><span class="block text-[12px] text-ink-3">{{ $d->created_at->diffForHumans() }}</span></span>
                 <span class="w-36 shrink-0 truncate" title="{{ $d->source?->name ?? $d->source_slug }}">{{ $d->source?->name ?? $d->source_slug }}</span>
-                <span class="min-w-0 flex-1 basis-40"><span class="rounded-full px-2 py-0.5 text-[12px] font-medium {{ $tone[$d->outcome] ?? 'bg-surface-3 text-ink-2' }}">{{ ucfirst(str_replace('_', ' ', $d->outcome)) }}</span>@if ($d->error && $d->outcome !== 'accepted')<span class="mt-1 block break-words text-[12.5px] text-ink-3">{{ ['missing' => __('No signature was sent with this request.'), 'mismatch' => __('The signature did not match this source\'s secret.'), 'expired' => __('The signature was too old.'), 'malformed' => __('The signature was not in the expected form.')][$d->error] ?? $d->error }}</span>@endif</span>
+                <span class="min-w-0 flex-1 basis-40"><span class="rounded-full px-2 py-0.5 text-[12px] font-medium {{ $tone[$d->outcome] ?? 'bg-surface-3 text-ink-2' }}">{{ __(ucfirst(str_replace('_', ' ', $d->outcome))) }}</span>@if ($d->error && $d->outcome !== 'accepted')<span class="mt-1 block break-words text-[12.5px] text-ink-3">{{ ['missing' => __('No signature was sent with this request.'), 'mismatch' => __('The signature did not match this source\'s secret.'), 'expired' => __('The signature was too old.'), 'malformed' => __('The signature was not in the expected form.')][$d->error] ?? $d->error }}</span>@endif</span>
                 <span class="clock w-12 shrink-0" title="{{ __('Answer code sent back') }}">{{ $d->http_status }}</span>
                 <span class="w-36 shrink-0 truncate">@if ($d->lead)<a href="{{ route('leads.show', $d->lead) }}" class="text-accent hover:underline">{{ $d->lead->fullName() }}</a>@else<span class="text-ink-3">{{ __('None') }}</span>@endif</span>
                 <span class="clock w-32 shrink-0 truncate text-ink-3">{{ $d->ip }}</span>
-                <span class="clock w-16 shrink-0 text-end text-ink-3" title="{{ __('Size of the request in bytes') }}">{{ number_format($d->payload_bytes) }} bytes</span>
+                <span class="clock w-16 shrink-0 text-end text-ink-3" title="{{ __('Size of the request in bytes') }}">{{ __(':payload_bytes bytes', ['payload_bytes' => number_format($d->payload_bytes)]) }}</span>
             </li>
         @empty
-            <li class="px-6 py-20 text-center"><p class="text-[15px] font-medium">No deliveries {{ $outcome ? 'in this view' : 'yet' }}.</p></li>
+            <li class="px-6 py-20 text-center"><p class="text-[15px] font-medium">{{ $outcome ? __('No deliveries in this view.') : __('No deliveries yet.') }}</p></li>
         @endforelse
     </ul>
     </div></div>

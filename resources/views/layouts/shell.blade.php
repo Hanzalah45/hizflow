@@ -9,7 +9,7 @@
     <link rel="apple-touch-icon" href="{{ asset('pwa/apple-touch-icon.png') }}">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="HizFlow">
-    <title>@yield('title', 'Today') · HizFlow</title>
+    <title>@yield('title', __('Today')) · HizFlow</title>
     <script nonce="{{ $cspNonce ?? '' }}">
         try { var t = localStorage.getItem('rw-theme'); if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); if (localStorage.getItem('rw-nav') === 'closed') document.documentElement.classList.add('nav-closed'); } catch (e) {}
     </script>
@@ -153,7 +153,7 @@
             $flash = collect(['status' => ['bg-ok-soft text-ok', 'status'], 'notice' => ['bg-accent-soft text-accent', 'status'], 'error' => ['bg-late-soft text-late', 'alert']])->filter(fn ($v, $k) => $flashText[$k]);
         ?>
         <main id="main" tabindex="-1" class="sheet-glow focus:outline-none flex min-h-dvh flex-1 flex-col md:min-h-0 md:overflow-hidden md:border-s md:border-line">
-            @if (config('hizflow.public_demo'))<p class="shrink-0 border-b border-line bg-accent-soft px-5 py-2 text-[13px] text-ink-2 md:px-8" role="note"><strong class="text-ink">{{ __('Public demo.') }}</strong> Synthetic data only. The CRM is a bundled mock, notifications are only recorded, and the data resets daily. You are signed in as an agent, so owner, rule and secret settings are read-only.</p>@endif
+            @if (config('hizflow.public_demo'))<p class="shrink-0 border-b border-line bg-accent-soft px-5 py-2 text-[13px] text-ink-2 md:px-8" role="note"><strong class="text-ink">{{ __('Public demo.') }}</strong> {{ __('Synthetic data only. The CRM is a bundled mock, notifications are only recorded, and the data resets daily. You are signed in as an agent, so owner, rule and secret settings are read-only.') }}</p>@endif
             @include('partials.trial-banner', ['tw' => true])
             @include('partials.search-box', ['id' => 'search-top', 'class' => 'shrink-0 px-5 pt-3 md:hidden'])
             {{-- What just happened sits at the top of the page, in the flow, so it can never cover a title or a button. A message that only repeats
@@ -204,7 +204,7 @@
                         @if ($label === 'Today' && ($navOverdue ?? 0) > 0)<span data-nav-badge title="{{ __('Leads past their reply deadline') }}" class="absolute -end-2.5 -top-1.5 rounded-full bg-late px-1 text-[11px] font-semibold leading-4 text-late-ink">{{ $navOverdue }}</span>@endif
                         @if ($label === 'Mentions' && ($navMentions ?? 0) > 0)<span data-nav-badge title="{{ __('Teammates who asked you to look at a lead') }}" class="absolute -end-2.5 -top-1.5 rounded-full bg-accent px-1 text-[11px] font-semibold leading-4 text-accent-ink">{{ $navMentions }}</span>@endif
                     </span>
-                    {{ $label }}
+                    {{ __($label) }}
                 </a>
             @endforeach
         </nav>

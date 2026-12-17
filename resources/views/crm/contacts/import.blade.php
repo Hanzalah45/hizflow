@@ -18,12 +18,12 @@
         @if ($result['fatal'])
             <p class="mx-5 mb-4 shrink-0 rounded-xl bg-late-soft px-4 py-3 text-[13.5px] text-late md:mx-8" role="alert"><b>{{ __('Nothing was imported.') }}</b> {{ $result['fatal'] }}</p>
         @else
-            <p class="mx-5 mb-4 shrink-0 rounded-xl bg-ok-soft px-4 py-3 text-[13.5px] text-ok md:mx-8" role="status"><b>{{ __('Import finished.') }}</b> {{ number_format($result['created']) }} created, {{ number_format($result['updated']) }} updated, {{ number_format($result['skipped']) }} skipped.</p>
+            <p class="mx-5 mb-4 shrink-0 rounded-xl bg-ok-soft px-4 py-3 text-[13.5px] text-ok md:mx-8" role="status"><b>{{ __('Import finished.') }}</b> {{ __(':created created, :updated updated, :skipped skipped.', ['created' => number_format($result['created']), 'updated' => number_format($result['updated']), 'skipped' => number_format($result['skipped'])]) }}</p>
             @if ($result['errors'])
                 <section class="shrink-0 border-t border-line" aria-label="{{ __('Skipped rows') }}">
-                    <h2 class="{{ $h }} px-5 pt-5 pb-1 md:px-8">Skipped rows · {{ number_format($result['skipped']) }}</h2>
-                    <p class="px-5 pb-2 text-[12.5px] text-ink-3 md:px-8">@if ($result['skipped'] > count($result['errors'])){{ 'Showing the first '.count($result['errors']).' of '.number_format($result['skipped']).' skipped rows. ' }}@endif Fix these lines in your file and import it again. Rows that were fine are already saved; skipped rows are not.</p>
-                    <ul role="list">@foreach ($result['errors'] as $e)<li class="flex gap-4 border-t border-line px-5 py-2.5 text-[13.5px] md:px-8"><span class="clock w-20 shrink-0 text-ink-3">Line {{ $e['line'] }}</span><span>{{ $e['message'] }}</span></li>@endforeach</ul>
+                    <h2 class="{{ $h }} px-5 pt-5 pb-1 md:px-8">{{ __('Skipped rows · :count', ['count' => number_format($result['skipped'])]) }}</h2>
+                    <p class="px-5 pb-2 text-[12.5px] text-ink-3 md:px-8">@if ($result['skipped'] > count($result['errors'])){{ __('Showing the first :shown of :count skipped rows.', ['shown' => count($result['errors']), 'count' => number_format($result['skipped'])]) }} @endif{{ __('Fix these lines in your file and import it again. Rows that were fine are already saved; skipped rows are not.') }}</p>
+                    <ul role="list">@foreach ($result['errors'] as $e)<li class="flex gap-4 border-t border-line px-5 py-2.5 text-[13.5px] md:px-8"><span class="clock w-20 shrink-0 text-ink-3">{{ __('Line :line', ['line' => $e['line']]) }}</span><span>{{ $e['message'] }}</span></li>@endforeach</ul>
                 </section>
             @endif
         @endif
@@ -46,10 +46,10 @@
         </section>
         <aside class="w-full shrink-0 border-t border-line px-5 py-6 lg:w-[420px] lg:border-s lg:border-t-0 lg:px-6" aria-label="{{ __('File format') }}">
             <h2 class="{{ $h }}">{{ __('File format') }}</h2>
-            <p class="mt-3 text-[13.5px] text-ink-2">{{ __('The first row is a header.') }} <b class="text-ink">{{ __('email') }}</b> is required on every row; rows without an email address are skipped. Other columns are optional. A semicolon-separated file from Excel is fine.</p>
+            <p class="mt-3 text-[13.5px] text-ink-2">{{ __('The first row is a header.') }} {!! __(':email is required on every row; rows without an email address are skipped. Other columns are optional. A semicolon-separated file from Excel is fine.', ['email' => '<b class="text-ink">email</b>']) !!}</p>
             <p class="clock mt-2 break-words rounded-lg bg-surface-2 px-3 py-2 text-[12.5px]">{{ implode(', ', $columns) }}</p>
             <ul class="mt-3 grid list-disc gap-1 ps-5 text-[13px] text-ink-2">
-                <li>Up to {{ number_format($maxRows) }} rows and 1 MB per file.</li>
+                <li>{{ __('Up to :max_rows rows and 1 MB per file.', ['max_rows' => number_format($maxRows)]) }}</li>
                 <li>{{ __('A blank cell leaves an existing value unchanged.') }}</li>
                 <li>{{ __('Country is a two-letter code such as US or DE.') }}</li>
                 <li>{{ __('A company is matched by name or created.') }}</li>

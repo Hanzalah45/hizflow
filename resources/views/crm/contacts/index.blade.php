@@ -12,7 +12,7 @@
     <header class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 pt-6 pb-4 md:px-8">
         <div class="min-w-0">
             <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Contacts') }}</h1>
-            <p class="mt-1 text-[14px] text-ink-2">{{ number_format($total) }} {{ $total === 1 ? 'person' : 'people' }}. Leads that pass intake are saved here automatically.</p>
+            <p class="mt-1 text-[14px] text-ink-2">{{ trans_choice(':count person.|:count people.', $total, ['count' => number_format($total)]) }} {{ __('Leads that pass intake are saved here automatically.') }}</p>
         </div>
         @if ($canAct)
         <div class="flex flex-wrap items-center gap-2">

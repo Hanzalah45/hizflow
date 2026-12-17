@@ -15,22 +15,22 @@
 
     <div class="flex shrink-0 flex-col border-t border-line lg:flex-row">
         <section class="min-w-0 flex-1" aria-label="{{ __('Your fields') }}">
-            <h2 class="{{ $h }} px-5 pt-5 pb-2 md:px-8">Your fields · {{ $fields->count() }} of {{ \App\Models\CustomField::MAX_PER_WORKSPACE }}</h2>
+            <h2 class="{{ $h }} px-5 pt-5 pb-2 md:px-8">{{ __('Your fields · :count of :value', ['count' => $fields->count(), 'value' => \App\Models\CustomField::MAX_PER_WORKSPACE]) }}</h2>
             <ul role="list">
                 @forelse ($fields as $f)
                     <li class="flex flex-wrap items-start gap-x-4 gap-y-2 border-t border-line px-5 py-4 md:px-8">
                         <div class="min-w-0 flex-1 basis-56">
                             <p class="truncate text-[15px] font-semibold">{{ $f->name }}</p>
-                            <p class="mt-0.5 text-[12.5px] text-ink-3">{{ \App\Models\CustomField::KINDS[$f->kind] ?? $f->kind }}@if ($f->kind === 'choice') · {{ implode(', ', (array) $f->options) }}@endif</p>
+                            <p class="mt-0.5 text-[12.5px] text-ink-3">{{ __(\App\Models\CustomField::KINDS[$f->kind] ?? $f->kind) }}@if ($f->kind === 'choice') · {{ implode(', ', (array) $f->options) }}@endif</p>
                         </div>
                         <div class="ms-auto flex items-center gap-2">
                             <details class="relative" x-data="closer" @keydown.escape="close">
                                 <summary class="{{ $btn }} cursor-pointer list-none" aria-label="{{ __('Edit the field :name', ['name' => $f->name]) }}">{{ __('Edit') }}</summary>
                                 <button type="button" @click="close" class="fixed inset-0 z-40 cursor-default bg-ink/25" aria-label="{{ __('Close without saving') }}" tabindex="-1"></button>
                                 <form method="post" action="{{ route('custom-fields.update', $f) }}" role="dialog" aria-label="{{ __('Edit the field :name', ['name' => $f->name]) }}" novalidate class="fixed inset-x-4 top-[14%] z-50 mx-auto grid max-h-[75dvh] max-w-sm gap-3 overflow-y-auto rounded-popover border border-line bg-surface p-5 shadow-pop">@csrf @method('PUT')
-                                    <p class="text-[15px] font-semibold">Edit "{{ $f->name }}"</p>
+                                    <p class="text-[15px] font-semibold">{{ __('Edit ":name"', ['name' => $f->name]) }}</p>
                                     <div>
-                                        <label for="fname-{{ $f->id }}" class="mb-1 block text-[13px] font-medium text-ink-2">Name<span class="text-err" aria-hidden="true"> *</span><span class="sr-only"> {{ __('(required)') }}</span></label>
+                                        <label for="fname-{{ $f->id }}" class="mb-1 block text-[13px] font-medium text-ink-2">{{ __('Name') }}<span class="text-err" aria-hidden="true"> *</span><span class="sr-only"> {{ __('(required)') }}</span></label>
                                         <input id="fname-{{ $f->id }}" name="name" value="{{ $f->name }}" required maxlength="40" autocomplete="off" class="h-10 w-full rounded-xl border border-line bg-surface px-3.5 text-[14px] outline-none focus:border-accent">
                                     </div>
                                     @if ($f->kind === 'choice')
@@ -57,12 +57,12 @@
         <aside class="w-full shrink-0 border-t border-line px-5 py-6 lg:w-[400px] lg:border-s lg:border-t-0 lg:px-6" aria-label="{{ __('New field') }}">
             <h2 class="{{ $h }}">{{ __('New field') }}</h2>
             @if ($full)
-                <p class="mt-3 text-[13.5px] text-ink-2">You have reached the limit of {{ \App\Models\CustomField::MAX_PER_WORKSPACE }} fields. Delete one you no longer use to add another.</p>
+                <p class="mt-3 text-[13.5px] text-ink-2">{{ __('You have reached the limit of :value fields. Delete one you no longer use to add another.', ['value' => \App\Models\CustomField::MAX_PER_WORKSPACE]) }}</p>
             @else
                 <form method="post" action="{{ route('custom-fields.store') }}" novalidate class="mt-4 flex flex-col gap-4">@csrf
                     <x-ui.f-input name="name" label="{{ __('Name') }}" required maxlength="40" placeholder="{{ __('Service needed') }}" hint="{{ __('2 to 40 characters. Shown on every lead.') }}"/>
                     <x-ui.f-select name="kind" label="{{ __('What kind') }}" required hint="{{ __('A list gives your team fixed choices, so reports stay clean.') }}">
-                        @foreach (\App\Models\CustomField::KINDS as $key => $label)<option value="{{ $key }}" @selected(old('kind', 'text') === $key)>{{ $label }}</option>@endforeach
+                        @foreach (\App\Models\CustomField::KINDS as $key => $label)<option value="{{ $key }}" @selected(old('kind', 'text') === $key)>{{ __($label) }}</option>@endforeach
                     </x-ui.f-select>
                     <x-ui.f-area name="options" label="{{ __('Options (only for a list)') }}" rows="4" maxlength="2000" :value="old('options')" hint="{{ __('One per line, at least two, each up to 40 characters.') }}"/>
                     <button type="submit" class="h-10 rounded-xl bg-accent text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ __('Add field') }}</button>

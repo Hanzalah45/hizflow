@@ -14,10 +14,10 @@
         <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Outbox') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Alerts to owners and managers, and what happened to each one.') }}</p>
     </header>
-    <p class="mx-5 mb-3 shrink-0 rounded-xl bg-surface-3 px-4 py-2.5 text-[13px] text-ink-2 md:mx-8" role="note"><b class="text-ink">{{ __('Each alert says what happened.') }}</b> "Sent" means the mail service or Slack accepted it. "Skipped" means nothing could carry it, and the reason is shown. @unless (\App\Actions\Leads\SendLeadEmail::delivers())Email sending is not switched on, so email alerts wait here until it is. @endunless @if (config('hizflow.public_demo'))The public demo never sends anything.@endif</p>
+    <p class="mx-5 mb-3 shrink-0 rounded-xl bg-surface-3 px-4 py-2.5 text-[13px] text-ink-2 md:mx-8" role="note"><b class="text-ink">{{ __('Each alert says what happened.') }}</b> {{ __('"Sent" means the mail service or Slack accepted it. "Skipped" means nothing could carry it, and the reason is shown.') }} @unless (\App\Actions\Leads\SendLeadEmail::delivers()){{ __('Email sending is not switched on, so email alerts wait here until it is.') }} @endunless @if (config('hizflow.public_demo')){{ __('The public demo never sends anything.') }}@endif</p>
     <nav class="flex shrink-0 flex-wrap gap-1.5 border-t border-line px-5 py-3 md:px-8" aria-label="{{ __('Filter by channel') }}">
         @foreach ([null => __('All'), 'slack' => 'Slack', 'email' => __('Email')] as $k => $text)
-            <a href="{{ route('outbox.index', array_filter(['channel' => $k])) }}" @if (($channel ?: null) === $k) aria-current="page" @endif class="{{ $pill }} {{ ($channel ?: null) === $k ? 'bg-accent-soft text-accent' : 'text-ink-2 hover:bg-surface-3' }}">{{ $text }}</a>
+            <a href="{{ route('outbox.index', array_filter(['channel' => $k])) }}" @if (($channel ?: null) === $k) aria-current="page" @endif class="{{ $pill }} {{ ($channel ?: null) === $k ? 'bg-accent-soft text-accent' : 'text-ink-2 hover:bg-surface-3' }}">{{ __($text) }}</a>
         @endforeach
     </nav>
 
@@ -33,7 +33,7 @@
                 </div>
             </li>
         @empty
-            <li class="border-t border-line px-6 py-20 text-center"><p class="text-[15px] font-medium">No notifications {{ $channel ? 'on this channel' : 'yet' }}.</p></li>
+            <li class="border-t border-line px-6 py-20 text-center"><p class="text-[15px] font-medium">{{ $channel ? __('No notifications on this channel.') : __('No notifications yet.') }}</p></li>
         @endforelse
     </ul>
     <x-ui.pager :page="$messages" noun="alerts"/>

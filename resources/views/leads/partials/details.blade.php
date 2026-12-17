@@ -22,7 +22,7 @@
                         <select id="cf-{{ $f->id }}" name="{{ $name }}" class="{{ $cls }}" @if ($err) aria-invalid="true" @endif>
                             <option value="">{{ __('Not set') }}</option>
                             @foreach ((array) $f->options as $opt)<option value="{{ $opt }}" @selected((string) $val === (string) $opt)>{{ $opt }}</option>@endforeach
-                            @if ($val !== '' && $val !== null && ! in_array($val, (array) $f->options, true))<option value="{{ $val }}" selected>{{ $val }} (no longer in the list)</option>@endif
+                            @if ($val !== '' && $val !== null && ! in_array($val, (array) $f->options, true))<option value="{{ $val }}" selected>{{ __(':val (no longer in the list)', ['val' => $val]) }}</option>@endif
                         </select>
                     @elseif ($f->kind === 'yes_no')
                         <select id="cf-{{ $f->id }}" name="{{ $name }}" class="{{ $cls }}" @if ($err) aria-invalid="true" @endif>

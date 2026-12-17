@@ -12,7 +12,7 @@
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
         <a href="{{ route('deals.focus') }}" class="-my-3 inline-block py-3 text-[13px] text-ink-3 transition hover:text-ink"><svg viewBox="0 0 24 24" class="me-1 inline size-3.5 -translate-y-px rtl:-scale-x-100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>{{ __('Pipeline') }}</a>
         <h1 class="mt-3 text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Pipeline stages') }}</h1>
-        <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ $pipeline->name }}. Win probability is your estimate of how often a deal in that stage is won; the pipeline report uses it. Save your name changes before you move or delete a stage: moving reloads the page.</p>
+        <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __(':name. Win probability is your estimate of how often a deal in that stage is won; the pipeline report uses it. Save your name changes before you move or delete a stage: moving reloads the page.', ['name' => $pipeline->name]) }}</p>
     </header>
 
     <section class="shrink-0 border-t border-line px-5 py-4 md:px-8" aria-label="{{ __('Your pipelines') }}">
@@ -28,15 +28,15 @@
             </form>
             @if (! $pipeline->is_default)
                 @if ($dealCount === 0)
-                    <x-ui.confirm-delete :action="route('pipelines.destroy', $pipeline)" :message="'The pipeline \''.$pipeline->name.'\' and its stages are deleted. It has no deals.'" label="{{ __('Delete this pipeline') }}" confirm="{{ __('Yes, delete it') }}"/>
+                    <x-ui.confirm-delete :action="route('pipelines.destroy', $pipeline)" :message="__('The pipeline \':name\' and its stages are deleted. It has no deals.', ['name' => $pipeline->name])" label="{{ __('Delete this pipeline') }}" confirm="{{ __('Yes, delete it') }}"/>
                 @else
-                    <p class="text-[12.5px] text-ink-3">{{ number_format($dealCount) }} {{ $dealCount === 1 ? 'deal is' : 'deals are' }} in this pipeline, so it cannot be deleted yet.</p>
+                    <p class="text-[12.5px] text-ink-3">{{ trans_choice(':count deal is in this pipeline, so it cannot be deleted yet.|:count deals are in this pipeline, so it cannot be deleted yet.', $dealCount, ['count' => number_format($dealCount)]) }}</p>
                 @endif
             @endif
         </div>
         @if ($pipelines->count() < $maxPipelines)
             <form method="post" action="{{ route('pipelines.store') }}" class="mt-4 flex flex-wrap items-end gap-2" novalidate>@csrf
-                <div><label for="new-pipeline" class="mb-1 block text-[12.5px] font-medium text-ink-2">Add another pipeline (up to {{ $maxPipelines }})</label><input id="new-pipeline" name="name" required minlength="2" maxlength="60" placeholder="{{ __('Renewals') }}" class="h-10 w-56 rounded-xl border border-line bg-surface px-3 text-[14px] outline-none placeholder:text-ink-3 focus:border-accent"></div>
+                <div><label for="new-pipeline" class="mb-1 block text-[12.5px] font-medium text-ink-2">{{ __('Add another pipeline (up to :max_pipelines)', ['max_pipelines' => $maxPipelines]) }}</label><input id="new-pipeline" name="name" required minlength="2" maxlength="60" placeholder="{{ __('Renewals') }}" class="h-10 w-56 rounded-xl border border-line bg-surface px-3 text-[14px] outline-none placeholder:text-ink-3 focus:border-accent"></div>
                 <button type="submit" class="h-10 rounded-xl border border-line-strong px-3.5 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Add pipeline') }}</button>
             </form>
         @endif
@@ -48,21 +48,21 @@
             <form method="post" action="{{ route('pipeline.update') }}" novalidate>
                 @csrf @method('PUT')
                 <input type="hidden" name="pipeline" value="{{ $pipeline->id }}">
-                <h2 class="{{ $h }} px-5 pt-5 pb-2 md:px-8">Stages · {{ $pipeline->stages->count() }}</h2>
+                <h2 class="{{ $h }} px-5 pt-5 pb-2 md:px-8">{{ __('Stages · :count', ['count' => $pipeline->stages->count()]) }}</h2>
                 <ul role="list">
                     @foreach ($pipeline->stages as $s)
                         <li class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line px-5 py-3 md:px-8">
                             <span class="min-w-0 flex-1 basis-32">
-                                <label class="sr-only" for="n-{{ $s->id }}">Name of stage {{ $loop->iteration }} (required)</label>
+                                <label class="sr-only" for="n-{{ $s->id }}">{{ __('Name of stage :n (required)', ['n' => $loop->iteration]) }}</label>
                                 <input class="{{ $field }} @error('stages.'.$s->id.'.name') border-err @else border-line @enderror" id="n-{{ $s->id }}" name="stages[{{ $s->id }}][name]" value="{{ old('stages.'.$s->id.'.name', $s->name) }}" maxlength="60" required aria-required="true">
-                                @if ($s->kind !== 'open')<span class="mt-1 inline-block rounded-full px-2 py-0.5 text-[12px] font-medium {{ $s->kind === 'won' ? 'bg-ok-soft text-ok' : 'bg-late-soft text-late' }}">{{ ucfirst($s->kind) }} stage</span>@endif
+                                @if ($s->kind !== 'open')<span class="mt-1 inline-block rounded-full px-2 py-0.5 text-[12px] font-medium {{ $s->kind === 'won' ? 'bg-ok-soft text-ok' : 'bg-late-soft text-late' }}">{{ __(':kind stage', ['kind' => ucfirst($s->kind)]) }}</span>@endif
                             </span>
                             <span class="w-36 shrink-0">
                                 @if ($s->kind === 'open')
-                                    <label class="sr-only" for="p-{{ $s->id }}">Win probability of {{ $s->name }}, percent</label>
+                                    <label class="sr-only" for="p-{{ $s->id }}">{{ __('Win probability of :name, percent', ['name' => $s->name]) }}</label>
                                     <span class="flex items-center gap-2"><input class="{{ $field }} clock w-20 border-line text-end" id="p-{{ $s->id }}" type="number" inputmode="numeric" step="1" min="0" max="100" name="stages[{{ $s->id }}][probability]" value="{{ old('stages.'.$s->id.'.probability', $s->probability) }}"><span class="whitespace-nowrap text-[13px] text-ink-3">{{ __('% chance') }}</span></span>
                                 @else
-                                    <span class="text-[13px] text-ink-3">{{ $s->probability }}% chance (fixed)</span>
+                                    <span class="text-[13px] text-ink-3">{{ __(':probability% chance (fixed)', ['probability' => $s->probability]) }}</span>
                                 @endif
                             </span>
                             <span class="w-16 shrink-0 text-[13px] text-ink-3"><span class="clock text-ink-2">{{ number_format($s->deals_count) }}</span> {{ $s->deals_count === 1 ? 'deal' : 'deals' }}</span>
@@ -70,12 +70,12 @@
                                 @if ($s->kind === 'open')
                                     @php($openIds = $pipeline->stages->where('kind', 'open')->pluck('id')->values())
                                     @if ($s->id !== $openIds->first())
-                                    <button type="submit" form="move-up-{{ $s->id }}" class="{{ $icon }}" aria-label="Move {{ $s->name }} up" title="Move up"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+                                    <button type="submit" form="move-up-{{ $s->id }}" class="{{ $icon }}" aria-label="{{ __('Move :name up', ['name' => $s->name]) }}" title="{{ __('Move up') }}"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
                                     @endif
                                     @if ($s->id !== $openIds->last())
-                                    <button type="submit" form="move-down-{{ $s->id }}" class="{{ $icon }}" aria-label="Move {{ $s->name }} down" title="Move down"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+                                    <button type="submit" form="move-down-{{ $s->id }}" class="{{ $icon }}" aria-label="{{ __('Move :name down', ['name' => $s->name]) }}" title="{{ __('Move down') }}"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
                                     @endif
-                                    @if ($s->deals_count === 0)<button type="submit" form="del-{{ $s->id }}" class="{{ $icon }} hover:text-err" aria-label="{{ __('Delete :name', ['name' => $s->name]) }}" title="Delete this stage"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg></button>@endif
+                                    @if ($s->deals_count === 0)<button type="submit" form="del-{{ $s->id }}" class="{{ $icon }} hover:text-err" aria-label="{{ __('Delete :name', ['name' => $s->name]) }}" title="{{ __('Delete this stage') }}"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg></button>@endif
                                 @endif
                             </span>
                         </li>
@@ -86,7 +86,7 @@
             @foreach ($pipeline->stages->where('kind', 'open') as $s)
                 <form id="move-up-{{ $s->id }}" method="post" action="{{ route('pipeline.stages.move', $s) }}">@csrf <input type="hidden" name="direction" value="up"></form>
                 <form id="move-down-{{ $s->id }}" method="post" action="{{ route('pipeline.stages.move', $s) }}">@csrf <input type="hidden" name="direction" value="down"></form>
-                @if ($s->deals_count === 0)<form id="del-{{ $s->id }}" method="post" action="{{ route('pipeline.stages.destroy', $s) }}" x-data="confirmForm" @submit="ask" data-confirm="Delete the stage &quot;{{ $s->name }}&quot;? It has no deals. This cannot be undone.">@csrf @method('DELETE')</form>@endif
+                @if ($s->deals_count === 0)<form id="del-{{ $s->id }}" method="post" action="{{ route('pipeline.stages.destroy', $s) }}" x-data="confirmForm" @submit="ask" data-confirm="{{ __('Delete the stage ":name"? It has no deals. This cannot be undone.', ['name' => $s->name]) }}">@csrf @method('DELETE')</form>@endif
             @endforeach
         </section>
 

@@ -5,7 +5,7 @@
     <ul class="mt-2 flex flex-wrap gap-1.5" role="list">
         @forelse ($lead->tags as $t)
             <li class="inline-flex items-center rounded-full bg-surface-3 ps-3 text-[13px] {{ $canTag ? 'pe-0.5' : 'pe-3' }}">
-                <a href="{{ route('leads.list', ['tag' => $t->name]) }}" class="py-1 hover:underline" title="Show every lead with this tag">{{ $t->name }}</a>
+                <a href="{{ route('leads.list', ['tag' => $t->name]) }}" class="py-1 hover:underline" title="{{ __('Show every lead with this tag') }}">{{ $t->name }}</a>
                 @if ($canTag)
                     <form method="post" action="{{ route('leads.tags.destroy', [$lead->uuid, $t->id]) }}">@csrf @method('DELETE')
                         <button type="submit" class="grid size-8 place-items-center rounded-full text-ink-3 transition hover:bg-surface hover:text-err" aria-label="{{ __('Remove the tag :name', ['name' => $t->name]) }}"><svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>

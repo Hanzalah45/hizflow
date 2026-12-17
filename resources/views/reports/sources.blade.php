@@ -41,13 +41,13 @@
                     <td class="px-3 py-3 ps-5 font-medium md:ps-8">{{ $r['name'] }}</td>
                     <td class="{{ $td }}">{{ number_format($r['received']) }}</td>
                     <td class="{{ $td }}">{{ number_format($r['qualified']) }}</td>
-                    <td class="{{ $td }}"><b>{{ number_format($r['hot']) }}</b>@if ($r['qualified'] > 0)<span class="block text-[12px] font-normal text-ink-3">{{ (int) round($r['hot'] / $r['qualified'] * 100) }}% of qualified</span>@endif</td>
+                    <td class="{{ $td }}"><b>{{ number_format($r['hot']) }}</b>@if ($r['qualified'] > 0)<span class="block text-[12px] font-normal text-ink-3">{{ __(':percent% of qualified', ['percent' => (int) round($r['hot'] / $r['qualified'] * 100)]) }}</span>@endif</td>
                     <td class="{{ $td }}">{{ number_format($r['buying']) }}</td>
                     <td class="{{ $td }}">{{ number_format($r['fast']) }}</td>
                     <td class="{{ $td }}">{{ number_format($r['synced']) }}</td>
                     <td class="{{ $td }}">@if ($r['junk_pct'] === null)<span class="text-ink-3">{{ __('No leads') }}</span>@else<span class="{{ $pill($r['junk_pct'] >= 30 ? 'bg-late-soft text-late' : 'bg-surface-3 text-ink-2') }}">{{ $r['junk_pct'] }}%</span>@endif</td>
                     <td class="{{ $td }}">{{ $r['avg_score'] ?? '–' }}</td>
-                    <td class="{{ $td }}">{{ number_format($r['won']) }}@if ($r['lost'] > 0)<span class="block text-[12px] font-normal text-ink-3">{{ number_format($r['lost']) }} lost</span>@endif</td>
+                    <td class="{{ $td }}">{{ number_format($r['won']) }}@if ($r['lost'] > 0)<span class="block text-[12px] font-normal text-ink-3">{{ __(':count lost', ['count' => number_format($r['lost'])]) }}</span>@endif</td>
                     <td class="{{ $td }}">@if ($r['win_rate'] === null)<span class="text-ink-3">{{ __('No deals decided') }}</span>@else<span class="{{ $pill($r['win_rate'] >= 50 ? 'bg-ok-soft text-ok' : 'bg-surface-3 text-ink-2') }}">{{ $r['win_rate'] }}%</span>@endif</td>
                     <td class="{{ $td }}">{{ \App\Services\Engage\SlaMetrics::human($r['median']) }}</td>
                     <td class="{{ $td }} pe-5 md:pe-8">@if ($r['met_pct'] === null)<span class="text-ink-3">{{ __('No lead contacted yet') }}</span>@else<span class="{{ $pill($r['met_pct'] >= 80 ? 'bg-ok-soft text-ok' : ($r['met_pct'] >= 50 ? 'bg-warn-soft text-warn' : 'bg-late-soft text-late')) }}">{{ $r['met_pct'] }}%</span>@endif</td>
@@ -59,6 +59,6 @@
         </table>
     </div>
 
-    <p class="max-w-4xl shrink-0 px-5 py-5 text-[12.5px] leading-5 text-ink-3 md:px-8">{{ number_format($total) }} {{ $total === 1 ? 'lead' : 'leads' }} in this period. <b class="text-ink-2">{{ __('Qualified') }}</b> {{ __('excludes spam, duplicates and leads without consent.') }} <b class="text-ink-2">{{ __('Buying intent') }}</b> {{ __('comes from the message reader (rule-based unless an AI provider is set up).') }} <b class="text-ink-2">{{ __('Within deadline') }}</b> {{ __('counts leads whose clock has finished or been missed. Won and lost deals are not tracked here, so this shows lead quality, not revenue.') }}</p>
+    <p class="max-w-4xl shrink-0 px-5 py-5 text-[12.5px] leading-5 text-ink-3 md:px-8">{{ trans_choice(':count lead in this period.|:count leads in this period.', $total, ['count' => number_format($total)]) }} <b class="text-ink-2">{{ __('Qualified') }}</b> {{ __('excludes spam, duplicates and leads without consent.') }} <b class="text-ink-2">{{ __('Buying intent') }}</b> {{ __('comes from the message reader (rule-based unless an AI provider is set up).') }} <b class="text-ink-2">{{ __('Within deadline') }}</b> {{ __('counts leads whose clock has finished or been missed. Won and lost deals are not tracked here, so this shows lead quality, not revenue.') }}</p>
 </div>
 @endsection

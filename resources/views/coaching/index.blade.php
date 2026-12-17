@@ -16,7 +16,7 @@
     @if ($canReview)
         <nav class="flex shrink-0 flex-wrap gap-1.5 border-t border-line px-5 py-3 md:px-8" aria-label="{{ __('View') }}">
             <a href="{{ route('coaching.index') }}" @if ($view === 'all') aria-current="page" @endif class="{{ $pill }} {{ $view === 'all' ? 'bg-accent-soft text-accent' : 'text-ink-2 hover:bg-surface-3' }}">{{ __('All scorecards') }}</a>
-            <a href="{{ route('coaching.index', ['view' => 'mine']) }}" @if ($view === 'mine') aria-current="page" @endif class="{{ $pill }} {{ $view === 'mine' ? 'bg-accent-soft text-accent' : 'text-ink-2 hover:bg-surface-3' }}">Notes for me @if ($unread > 0)<span class="clock rounded-full bg-late px-1.5 text-[11.5px] text-late-ink" title="{{ __('Not marked as read yet') }}">{{ $unread }}</span>@endif</a>
+            <a href="{{ route('coaching.index', ['view' => 'mine']) }}" @if ($view === 'mine') aria-current="page" @endif class="{{ $pill }} {{ $view === 'mine' ? 'bg-accent-soft text-accent' : 'text-ink-2 hover:bg-surface-3' }}">{{ __('Notes for me') }} @if ($unread > 0)<span class="clock rounded-full bg-late px-1.5 text-[11.5px] text-late-ink" title="{{ __('Not marked as read yet') }}">{{ $unread }}</span>@endif</a>
         </nav>
     @endif
 
@@ -29,9 +29,9 @@
                 <ul role="list">
                     @forelse ($rows as $s)
                         <li class="border-t border-line px-5 py-4 md:px-8">
-                            <div class="flex items-center justify-between gap-3"><b class="truncate text-[14px]">{{ $s->call?->lead?->fullName() ?? __('A call') }}</b><span class="rounded-full px-2.5 py-1 text-[12.5px] font-medium {{ $tone($s->percent) }}" title="Score of this call, out of 100 percent">{{ $s->percent }}%</span></div>
+                            <div class="flex items-center justify-between gap-3"><b class="truncate text-[14px]">{{ $s->call?->lead?->fullName() ?? __('A call') }}</b><span class="rounded-full px-2.5 py-1 text-[12.5px] font-medium {{ $tone($s->percent) }}" title="{{ __('Score of this call, out of 100 percent') }}">{{ $s->percent }}%</span></div>
                             <p class="mt-1.5 whitespace-pre-line break-words text-[14px]">{{ $s->coaching_note }}</p>
-                            <p class="mt-1 text-[12.5px] text-ink-3">From {{ $s->scorer?->name ?? 'a manager' }}, {{ $s->created_at->diffForHumans() }}@if ($s->call?->lead) · <a href="{{ route('leads.show', $s->call->lead) }}#calls" class="text-accent hover:underline">{{ __('Open the call') }}</a>@endif</p>
+                            <p class="mt-1 text-[12.5px] text-ink-3">{{ __('From :name, :ago', ['name' => $s->scorer?->name ?? __('a manager'), 'ago' => $s->created_at->diffForHumans()]) }}@if ($s->call?->lead) · <a href="{{ route('leads.show', $s->call->lead) }}#calls" class="text-accent hover:underline">{{ __('Open the call') }}</a>@endif</p>
                             @if ($s->coaching_seen_at)
                                 <p class="mt-2 text-[12.5px] text-ink-3">{{ __('You marked this as read.') }}</p>
                             @else
@@ -54,7 +54,7 @@
                     <li class="flex flex-wrap items-start gap-x-4 gap-y-1 border-b border-line px-5 py-3 text-[13.5px] md:px-8 md:flex-nowrap">
                         <span class="w-40 shrink-0 truncate">@if ($s->call?->lead)<a href="{{ route('leads.show', $s->call->lead) }}#calls" class="text-accent hover:underline">{{ $s->call->lead->fullName() }}</a>@else<span class="text-ink-3">{{ __('No lead') }}</span>@endif</span>
                         <span class="w-32 shrink-0 truncate">{{ $s->coachee?->name ?? __('Unassigned') }}</span>
-                        <span class="w-16 shrink-0 text-end"><span class="clock rounded-full px-2 py-0.5 text-[12px] font-medium {{ $tone($s->percent) }}" title="Score out of 100 percent">{{ $s->percent }}%</span></span>
+                        <span class="w-16 shrink-0 text-end"><span class="clock rounded-full px-2 py-0.5 text-[12px] font-medium {{ $tone($s->percent) }}" title="{{ __('Score out of 100 percent') }}">{{ $s->percent }}%</span></span>
                         <span class="w-36 shrink-0"><span class="block truncate">{{ $s->scorer?->name }}</span><span class="block text-[12px] text-ink-3">{{ $s->created_at->diffForHumans() }}</span></span>
                         <span class="min-w-0 flex-1 basis-48 whitespace-pre-line break-words text-ink-2">{{ $s->coaching_note ?? __('No note') }}</span>
                         <span class="w-16 shrink-0">@if (! $s->coaching_note)<span class="text-ink-3">{{ __('No note') }}</span>@elseif ($s->coaching_seen_at)<span class="rounded-full bg-ok-soft px-2 py-0.5 text-[12px] font-medium text-ok">{{ __('Read') }}</span>@else<span class="rounded-full bg-surface-3 px-2 py-0.5 text-[12px] font-medium text-ink-2">{{ __('Not yet') }}</span>@endif</span>

@@ -19,7 +19,7 @@
             <x-brand-mark class="size-9"/>
             <span class="text-[19px] font-semibold tracking-tight">{{ __('HizFlow') }}</span>
         </a>
-        <p class="clock mt-10 text-[56px] font-semibold leading-none tracking-tight text-ink-3" aria-label="Error code @yield('code')">@yield('code')</p>
+        <p class="clock mt-10 text-[56px] font-semibold leading-none tracking-tight text-ink-3" aria-label="{{ __('Error code') }} @yield('code')">@yield('code')</p>
         <h1 class="mt-4 text-[22px] font-semibold leading-8 tracking-[-0.015em]">@yield('title')</h1>
         <p class="mt-2 text-[15px] leading-relaxed text-ink-2">@yield('message')</p>
         @hasSection('extra')<p class="mt-2 text-[14px] leading-relaxed text-ink-3">@yield('extra')</p>@endif

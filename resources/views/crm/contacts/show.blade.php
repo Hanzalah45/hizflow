@@ -26,7 +26,7 @@
         <div class="flex flex-wrap items-center gap-1">
             <a href="{{ route('deals.create', ['contact' => $contact->uuid]) }}" class="{{ $btn }}">{{ __('New deal') }}</a>
             <a href="{{ route('contacts.edit', $contact) }}" class="{{ $btn }}">{{ __('Edit') }}</a>
-            @if (app(\App\Support\RecordVisibility::class)->canDelete($contact))<x-ui.confirm-delete :action="route('contacts.destroy', $contact)" :message="$contact->fullName().' will move to the trash with the notes written only on them. Their deals are kept. You can bring it back for 30 days.'"/>@endif
+            @if (app(\App\Support\RecordVisibility::class)->canDelete($contact))<x-ui.confirm-delete :action="route('contacts.destroy', $contact)" :message="__(':name will move to the trash with the notes written only on them. Their deals are kept. You can bring it back for 30 days.', ['name' => $contact->fullName()])"/>@endif
         </div>
         @endif
     </header>
@@ -40,13 +40,13 @@
             <h2 class="text-[13px] font-semibold text-ink">{{ __('About') }}</h2>
             <dl class="mt-4 grid gap-4 text-[13.5px]">
                 @foreach ([['Email', $contact->email], ['Phone', $contact->phone], ['Country', $contact->country ? (\App\Support\Countries::all()[$contact->country] ?? $contact->country) : null], ['Owner', $contact->owner?->name], ['Source', $contact->source ?? 'manual']] as [$label, $value])
-                    <div><dt class="text-[12px] text-ink-3">{{ $label }}</dt><dd class="truncate {{ $value ? '' : 'text-ink-3' }}">{{ $value ?: __('Not on file') }}</dd></div>
+                    <div><dt class="text-[12px] text-ink-3">{{ __($label) }}</dt><dd class="truncate {{ $value ? '' : 'text-ink-3' }}">{{ $value ?: __('Not on file') }}</dd></div>
                 @endforeach
                 <div><dt class="text-[12px] text-ink-3">{{ __('Company') }}</dt><dd>@if ($contact->company)<a href="{{ route('companies.show', $contact->company) }}" class="text-accent hover:underline">{{ $contact->company->name }}</a>@else<span class="text-ink-3">{{ __('Not on file') }}</span>@endif</dd></div>
                 @if (isset($contact->properties['lead_tier']))<div><dt class="text-[12px] text-ink-3">{{ __('Lead score') }}</dt><dd>{{ $contact->properties['lead_score'] ?? '' }} ({{ $contact->properties['lead_tier'] }})</dd></div>@endif
             </dl>
 
-            <h2 class="mt-8 text-[13px] font-semibold text-ink">Deals · {{ $contact->deals->count() }}</h2>
+            <h2 class="mt-8 text-[13px] font-semibold text-ink">{{ __('Deals · :count', ['count' => $contact->deals->count()]) }}</h2>
             @forelse ($contact->deals as $d)
                 <a href="{{ route('deals.show', $d) }}" class="mt-3 flex items-center justify-between gap-3 rounded-xl border border-line px-3.5 py-3 transition hover:bg-surface-2">
                     <span class="min-w-0"><span class="block truncate text-[14px] font-medium">{{ $d->name }}</span><span class="block text-[12.5px] text-ink-3">{{ $d->stage->name }}</span></span>

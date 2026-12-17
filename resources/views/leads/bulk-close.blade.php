@@ -10,9 +10,9 @@
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
         <a href="{{ route('leads.list') }}" class="-my-3 inline-block py-3 text-[13px] text-ink-3 hover:text-ink"><span class="rtl:hidden">‹</span><span class="hidden rtl:inline">›</span> {{ __('Leads') }}</a>
-        <h1 class="mt-1 text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">Close {{ number_format($leads->count()) }} {{ $leads->count() === 1 ? 'lead' : 'leads' }}</h1>
+        <h1 class="mt-1 text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ trans_choice('Close :count lead|Close :count leads', $leads->count(), ['count' => number_format($leads->count())]) }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Check the list and choose why they are closed. Closing cancels each lead\'s planned follow-ups, stops its reply alerts and takes it off Today. Each one can be reopened later. Nothing changes until you press the button.') }}</p>
-        @if ($tooMany)<p class="mt-2 max-w-2xl rounded-xl bg-warn-soft px-4 py-2.5 text-[13px] text-warn" role="note">You ticked more than {{ $max }}. Only the first {{ $max }} are listed here. Do the rest afterwards.</p>@endif
+        @if ($tooMany)<p class="mt-2 max-w-2xl rounded-xl bg-warn-soft px-4 py-2.5 text-[13px] text-warn" role="note">{{ __('You ticked more than :max. Only the first :max are listed here. Do the rest afterwards.', ['max' => $max]) }}</p>@endif
     </header>
 
     <form method="post" action="{{ route('leads.bulk-close.store') }}" novalidate class="border-t border-line">@csrf
@@ -22,7 +22,7 @@
                     <label for="reason" class="mb-1.5 block text-[13px] font-medium text-ink-2">{{ __('Why are they closed') }}<span class="text-err" aria-hidden="true"> *</span><span class="sr-only"> {{ __('(required)') }}</span></label>
                     <select id="reason" name="reason" required @error('reason') aria-invalid="true" aria-describedby="reason-err" @enderror class="h-10 w-full rounded-xl border bg-surface px-3.5 text-[14px] {{ $errors->has('reason') ? 'border-err' : 'border-line' }}">
                         <option value="" disabled @selected(! old('reason'))>{{ __('Choose a reason…') }}</option>
-                        @foreach (\App\Models\Lead::CLOSE_REASONS as $key => $label)<option value="{{ $key }}" @selected(old('reason') === $key)>{{ $label }}</option>@endforeach
+                        @foreach (\App\Models\Lead::CLOSE_REASONS as $key => $label)<option value="{{ $key }}" @selected(old('reason') === $key)>{{ __($label) }}</option>@endforeach
                     </select>
                     @error('reason')<p id="reason-err" class="mt-1.5 text-[12.5px] text-err">{{ $message }}</p>@enderror
                 </div>
@@ -32,24 +32,24 @@
                     <p class="mt-1.5 text-[12.5px] text-ink-3">{{ __('Written on each lead\'s history.') }}</p>
                 </div>
             </div>
-            @if ($open < $leads->count())<p class="mt-4 max-w-xl text-[13px] text-ink-2" role="note">{{ $leads->count() - $open }} of these {{ $leads->count() - $open === 1 ? 'is' : 'are' }} already closed and will be left alone.</p>@endif
+            @if ($open < $leads->count())<p class="mt-4 max-w-xl text-[13px] text-ink-2" role="note">{{ trans_choice(':count of these is already closed and will be left alone.|:count of these are already closed and will be left alone.', $leads->count() - $open) }}</p>@endif
         </section>
 
         <section class="border-t border-line" aria-label="{{ __('The leads') }}">
-            <h2 class="{{ $h }} px-5 pt-5 pb-2 md:px-8">The {{ $leads->count() }} {{ $leads->count() === 1 ? 'lead' : 'leads' }}</h2>
+            <h2 class="{{ $h }} px-5 pt-5 pb-2 md:px-8">{{ trans_choice('The :count lead|The :count leads', $leads->count()) }}</h2>
             <ul role="list">
                 @foreach ($leads as $l)
                     <li class="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line px-5 py-2.5 md:px-8">
                         <input type="hidden" name="ids[]" value="{{ $l->uuid }}">
                         <span class="min-w-0 flex-1 basis-48 truncate text-[14px] font-medium">{{ $l->fullName() }}@if ($l->isClosed()) <span class="ms-1 rounded-md bg-surface-3 px-1.5 py-0.5 text-[11px] font-medium text-ink-2">{{ __('Closed') }}</span>@endif</span>
-                        <span class="w-44 shrink-0 truncate text-[12.5px] text-ink-3">Owner: {{ $l->owner?->name ?? __('Unassigned') }}</span>
+                        <span class="w-44 shrink-0 truncate text-[12.5px] text-ink-3">{{ __('Owner: :name', ['name' => $l->owner?->name ?? __('Unassigned')]) }}</span>
                     </li>
                 @endforeach
             </ul>
         </section>
 
         <div class="sticky bottom-0 flex flex-wrap items-center gap-3 border-t border-line bg-surface/95 px-5 py-3 backdrop-blur md:px-8">
-            <button type="submit" class="h-10 rounded-xl bg-accent px-5 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">Close {{ $leads->count() === 1 ? 'this lead' : 'these '.$leads->count().' leads' }}</button>
+            <button type="submit" class="h-10 rounded-xl bg-accent px-5 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]">{{ trans_choice('Close this lead|Close these :count leads', $leads->count()) }}</button>
             <a href="{{ route('leads.list') }}" class="text-[13.5px] text-ink-3 hover:text-ink">{{ __('Cancel') }}</a>
         </div>
     </form>

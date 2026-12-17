@@ -2,7 +2,7 @@
 
 namespace App\Support;
 
-/** ISO 3166-1 country names for the signup form (no PHP intl extension needed). */
+/** ISO 3166-1 country names. English is written here; other languages come from the intl extension when it is installed, and fall back to English. */
 class Countries
 {
     /** @return array<string,string> code => name, sorted by name */
@@ -28,7 +28,20 @@ class Countries
             'UA' => 'Ukraine', 'AE' => 'United Arab Emirates', 'GB' => 'United Kingdom', 'US' => 'United States', 'UY' => 'Uruguay', 'UZ' => 'Uzbekistan',
             'VE' => 'Venezuela', 'VN' => 'Vietnam', 'YE' => 'Yemen', 'ZM' => 'Zambia', 'ZW' => 'Zimbabwe',
         ];
-        asort($list);
+        $locale = app()->getLocale();
+        if ($locale !== 'en' && class_exists(\Locale::class)) {
+            foreach ($list as $code => $name) {
+                $local = \Locale::getDisplayRegion('-'.$code, $locale);
+                if ($local !== '' && $local !== $code) {
+                    $list[$code] = $local;
+                }
+            }
+        }
+        if (class_exists(\Collator::class) && ($collator = \Collator::create($locale)) !== null) {
+            $collator->asort($list);
+        } else {
+            asort($list);
+        }
 
         return $list;
     }

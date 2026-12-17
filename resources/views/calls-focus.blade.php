@@ -21,7 +21,7 @@
             @foreach (['all' => __('All calls'), 'unmatched' => __('Needs a lead'), 'unreviewed' => __('Not reviewed')] as $key => $label)
                 @continue($key === 'unmatched' && ! $review)
                 <a href="{{ route('calls.focus', ['tab' => $key]) }}" @if($tab === $key) aria-current="page" @endif
-                   class="whitespace-nowrap rounded-lg px-3 py-2.5 font-medium transition md:py-1.5 {{ $tab === $key ? 'bg-surface-3 text-ink' : 'text-ink-3 hover:text-ink' }}">{{ $label }} <span class="ms-1 text-ink-3">{{ $counts[$key] }}</span></a>
+                   class="whitespace-nowrap rounded-lg px-3 py-2.5 font-medium transition md:py-1.5 {{ $tab === $key ? 'bg-surface-3 text-ink' : 'text-ink-3 hover:text-ink' }}">{{ __($label) }} <span class="ms-1 text-ink-3">{{ $counts[$key] }}</span></a>
             @endforeach
         </nav>
     </header>
@@ -54,13 +54,13 @@
                         <p class="truncate text-[13px] text-ink-3">
                             {{ ['inbound' => __('Incoming'), 'outbound' => __('Outgoing'), 'unknown' => __('Call')][$c->direction] ?? __('Call') }}
                             @if ($c->lead) · <span class="clock">{{ $who ?: '—' }}</span>@endif
-                            @if ($c->match_state === 'manual') · attached by a person @endif
+                            @if ($c->match_state === 'manual') · {{ __('attached by a person') }} @endif
                             @if (! $c->lead) · {{ $c->match_state === 'ambiguous' ? __('More than one lead has this number') : __('No lead has this number') }} @endif
                         </p>
                     </div>
                     <div class="w-36 shrink-0 text-[13px]">
-                        <p class="{{ $missed ? 'font-medium text-late' : 'text-ink' }}">{{ \App\Models\CallRecord::STATUSES[$c->status] ?? ucfirst((string) $c->status) }}</p>
-                        <p class="text-ink-3">{{ $dur($c->talk_seconds) ?? ($missed ? 'not answered' : '') }}</p>
+                        <p class="{{ $missed ? 'font-medium text-late' : 'text-ink' }}">{{ __(\App\Models\CallRecord::STATUSES[$c->status] ?? ucfirst((string) $c->status)) }}</p>
+                        <p class="text-ink-3">{{ $dur($c->talk_seconds) ?? ($missed ? __('not answered') : '') }}</p>
                     </div>
                     <p class="w-36 shrink-0 text-[13px] text-ink-3">{{ $time->show($c->started_at ?? $c->created_at, 'j M, H:i') }}</p>
                     <div class="flex w-full shrink-0 items-center gap-2 xl:w-60 xl:justify-end">
@@ -90,7 +90,7 @@
             @endforelse
         </ul>
         <x-ui.pager :page="$rows" noun="calls"/>
-        @if ($review)<p class="px-5 pb-6 text-[13px] text-ink-3 md:px-8"><a href="{{ route('calls.index') }}" class="underline hover:text-ink">{{ __('Call settings, scorecards and recordings') }}</a> are on their own page.</p>@endif
+        @if ($review)<p class="px-5 pb-6 text-[13px] text-ink-3 md:px-8">{!! __(':link are on their own page.', ['link' => '<a href="'.e(route('calls.index')).'" class="underline hover:text-ink">'.e(__('Call settings, scorecards and recordings')).'</a>']) !!}</p>@endif
     </div>
 </div>
 @endsection

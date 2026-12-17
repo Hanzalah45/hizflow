@@ -14,7 +14,7 @@ final class Roles
     public static function label(?string $role): string
     {
         return match ($role) {
-            'owner' => 'Account owner',
+            'owner' => __('Account owner'),
             null, '' => '',
             default => ucfirst($role),
         };

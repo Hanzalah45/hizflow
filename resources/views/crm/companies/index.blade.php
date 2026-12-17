@@ -8,7 +8,7 @@
     <header class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 pt-6 pb-4 md:px-8">
         <div class="min-w-0">
             <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Companies') }}</h1>
-            <p class="mt-1 text-[14px] text-ink-2">{{ number_format($total) }} {{ $total === 1 ? 'company' : 'companies' }}. A new lead is matched to a company by its exact name or web domain, so names spelled differently can still appear twice.</p>
+            <p class="mt-1 text-[14px] text-ink-2">{{ trans_choice(':count company.|:count companies.', $total, ['count' => number_format($total)]) }} {{ __('A new lead is matched to a company by its exact name or web domain, so names spelled differently can still appear twice.') }}</p>
         </div>
         @if ($canAct)
             <a href="{{ route('companies.create') }}" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>{{ __('Add company') }}</a>
@@ -36,8 +36,8 @@
                             <span class="block truncate text-[13px] text-ink-3">{{ $c->domain ?? __('No domain') }}</span>
                         </span>
                         <span class="hidden w-44 shrink-0 truncate text-[13px] text-ink-2 md:block">{{ $c->industry ?? '—' }}</span>
-                        <span class="w-28 shrink-0 text-[13px] text-ink-2">{{ $c->contacts_count }} {{ $c->contacts_count === 1 ? 'contact' : 'contacts' }}</span>
-                        <span class="hidden w-24 shrink-0 text-[13px] text-ink-2 sm:block">{{ $c->deals_count }} {{ $c->deals_count === 1 ? 'deal' : 'deals' }}</span>
+                        <span class="w-28 shrink-0 text-[13px] text-ink-2">{{ trans_choice(':count contact|:count contacts', $c->contacts_count) }}</span>
+                        <span class="hidden w-24 shrink-0 text-[13px] text-ink-2 sm:block">{{ trans_choice(':count deal|:count deals', $c->deals_count) }}</span>
                         <span class="hidden w-36 shrink-0 truncate text-[13px] text-ink-2 lg:block">{{ $c->owner?->name ?? __('Unassigned') }}</span>
                     </a>
                 </li>

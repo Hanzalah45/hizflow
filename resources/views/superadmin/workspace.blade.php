@@ -9,9 +9,9 @@
     @if($workspace->status === 'suspended')<span class="rounded-full bg-late-soft px-2.5 py-0.5 text-[12.5px] text-late">Suspended</span>@else<span class="rounded-full bg-ok-soft px-2.5 py-0.5 text-[12.5px] text-ok">Active</span>@endif
     @if($workspace->isReadOnly())<span class="rounded-full bg-warn-soft px-2.5 py-0.5 text-[12.5px] text-warn">Read-only</span>@endif
 </div>
-<p class="mt-1 text-[13.5px] text-ink-3">Created {{ $workspace->created_at?->format('j M Y') }} · {{ number_format($leads_total) }} enquiries received
-    @if($workspace->trial_ends_at) · trial ends {{ $workspace->trial_ends_at->format('j M Y') }} @endif
-    @if($subscription?->current_period_ends_at) · paid until {{ $subscription->current_period_ends_at->format('j M Y') }} @endif</p>
+<p class="mt-1 text-[13.5px] text-ink-3">Created {{ $workspace->created_at?->translatedFormat('j M Y') }} · {{ number_format($leads_total) }} enquiries received
+    @if($workspace->trial_ends_at) · trial ends {{ $workspace->trial_ends_at->translatedFormat('j M Y') }} @endif
+    @if($subscription?->current_period_ends_at) · paid until {{ $subscription->current_period_ends_at->translatedFormat('j M Y') }} @endif</p>
 
 <div class="mt-6 grid gap-5 lg:grid-cols-[1fr_340px]">
     <div>
@@ -42,7 +42,7 @@
         <h2 class="mt-7 text-[16px] font-semibold">Platform and billing history</h2>
         <ul class="mt-3 space-y-1.5 text-[13.5px]">
             @forelse ($actions as $a)
-                <li><span class="text-ink-3">{{ $a->created_at?->format('j M Y H:i') }}</span> · {{ \App\Models\AuditLog::label($a->action) }} @if(! empty($a->meta['reason'])) <span class="text-ink-2">({{ $a->meta['reason'] }})</span>@endif @if(! empty($a->meta['plan'])) <span class="text-ink-2">({{ $a->meta['plan'] }}, {{ $a->meta['days'] ?? '?' }} days)</span>@endif</li>
+                <li><span class="text-ink-3">{{ $a->created_at?->translatedFormat('j M Y H:i') }}</span> · {{ \App\Models\AuditLog::label($a->action) }} @if(! empty($a->meta['reason'])) <span class="text-ink-2">({{ $a->meta['reason'] }})</span>@endif @if(! empty($a->meta['plan'])) <span class="text-ink-2">({{ $a->meta['plan'] }}, {{ $a->meta['days'] ?? '?' }} days)</span>@endif</li>
             @empty
                 <li class="text-ink-3">Nothing yet.</li>
             @endforelse

@@ -73,7 +73,7 @@
                         <legend class="mb-2 text-[13px] font-medium text-ink-2">{{ __('Working days') }}</legend>
                         <div class="flex flex-wrap gap-x-5 gap-y-2">
                             @foreach ($dayNames as $n => $label)
-                                <label class="{{ $box }}"><input type="checkbox" name="hours_days[]" value="{{ $n }}" class="{{ $chk }}" @checked(in_array($n, session()->hasOldInput() ? (array) old('hours_days', []) : $hours['days']))>{{ $label }}</label>
+                                <label class="{{ $box }}"><input type="checkbox" name="hours_days[]" value="{{ $n }}" class="{{ $chk }}" @checked(in_array($n, session()->hasOldInput() ? (array) old('hours_days', []) : $hours['days']))>{{ __($label) }}</label>
                             @endforeach
                         </div>
                         @error('hours_days')<p class="mt-1.5 text-[12.5px] text-err">{{ $message }}</p>@enderror
@@ -85,10 +85,10 @@
 
                 <section class="border-t border-line px-5 py-6 md:px-8" aria-label="{{ __('Instant reply') }}">
                     <h2 class="{{ $h }}">{{ __('Instant reply') }}</h2>
-                    <p class="mt-1 text-[12.5px] text-ink-3">Sent within seconds to leads who gave consent and a valid phone number. @unless (\App\Services\Messaging\WhatsAppConnection::isConnected())WhatsApp is not connected, so for now this reply is only recorded on the lead, not sent. Connect WhatsApp under Integrations.@endunless</p>
+                    <p class="mt-1 text-[12.5px] text-ink-3">{{ __('Sent within seconds to leads who gave consent and a valid phone number.') }} @unless (\App\Services\Messaging\WhatsAppConnection::isConnected()){{ __('WhatsApp is not connected, so for now this reply is only recorded on the lead, not sent. Connect WhatsApp under Integrations.') }}@endunless</p>
                     <label class="{{ $box }} mt-4"><input type="checkbox" id="auto_reply" name="auto_reply" value="1" class="{{ $chk }}" @checked(session()->hasOldInput() ? old('auto_reply') : $autoReply)>{{ __('Send an automatic first reply') }}</label>
                     <div class="mt-4 max-w-md grid gap-5">
-                        <x-ui.f-input name="brand" label="{{ __('Name used in the message') }}" required maxlength="60" :value="$brand" :hint="'Preview: “Hi Ellen, thanks for contacting '.$brand.'! …” The automatic reply never counts as first contact. Only a person does.'"/>
+                        <x-ui.f-input name="brand" label="{{ __('Name used in the message') }}" required maxlength="60" :value="$brand" :hint="__('Preview: “Hi Ellen, thanks for contacting :brand! …” The automatic reply never counts as first contact. Only a person does.', ['brand' => $brand])"/>
                     </div>
                 </section>
 

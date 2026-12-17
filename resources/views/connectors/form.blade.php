@@ -4,7 +4,7 @@
 @section('content')
 <div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
-        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ $connector ? $connector->name : 'Connect '.$kinds[$kind] }}</h1>
+        <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ $connector ? $connector->name : __('Connect :name', ['name' => $kinds[$kind]]) }}</h1>
         <p class="mt-1 text-[14px] text-ink-2"><a href="{{ route('connectors.index') }}" class="underline">{{ __('Your other tools') }}</a> · {{ $kinds[$kind] }}</p>
     </header>
 
@@ -16,13 +16,13 @@
                 <input type="text" readonly value="{{ session('signing_secret') }}" aria-label="{{ __('Signing key') }}" class="mt-3 h-10 w-full select-all rounded-lg border border-line bg-surface px-3 font-mono text-[13px]">
             </div>
         @endif
-        @if ($connector?->last_error)<p class="mb-4 rounded-xl bg-late-soft px-4 py-3 text-[13.5px] text-late" role="alert">Last problem: {{ $connector->last_error }}</p>@endif
+        @if ($connector?->last_error)<p class="mb-4 rounded-xl bg-late-soft px-4 py-3 text-[13.5px] text-late" role="alert">{{ __('Last problem: :last_error', ['last_error' => $connector->last_error]) }}</p>@endif
 
         <form method="post" action="{{ $connector ? route('connectors.update', $connector->uuid) : route('connectors.store') }}" novalidate>@csrf @if ($connector) @method('PUT') @else <input type="hidden" name="kind" value="{{ $kind }}"> @endif
             <div class="flex flex-col gap-5">
                 <x-ui.f-input name="name" label="{{ __('Name (only for you)') }}" :value="$connector?->name ?? ($kind === 'webhook' ? __('Web address') : $kinds[$kind])" maxlength="80" required/>
                 @if ($kind === 'webhook')
-                    <x-ui.f-input name="url" label="{{ __('Web address that receives each lead') }}" type="url" maxlength="500" :required="! $connector" placeholder="https://hooks.zapier.com/hooks/catch/..." :hint="$connector ? 'Now sending to '.$host.'. Leave empty to keep the saved address.' : __('Paste the address from Zapier, Make, n8n or your Google Apps Script. It must start with https://')"/>
+                    <x-ui.f-input name="url" label="{{ __('Web address that receives each lead') }}" type="url" maxlength="500" :required="! $connector" placeholder="https://hooks.zapier.com/hooks/catch/..." :hint="$connector ? __('Now sending to :host. Leave empty to keep the saved address.', ['host' => $host]) : __('Paste the address from Zapier, Make, n8n or your Google Apps Script. It must start with https://')"/>
                 @else
                     <x-ui.f-input name="token" label="{{ $kind === 'hubspot' ? __('HubSpot private app token') : __('Pipedrive API token') }}" type="password" maxlength="300" :required="! $connector" autocomplete="off"
                         :hint="$connector ? __('Saved and hidden. Leave empty to keep it.') : ($kind === 'hubspot' ? __('In HubSpot: Settings, Integrations, Private apps. Give it the scopes crm.objects.contacts read and write.') : __('In Pipedrive: your name, Personal preferences, API. Copy the personal API token.'))"/>
@@ -47,9 +47,9 @@
 
             <h2 class="mt-8 text-[15px] font-semibold">{{ __('Copy earlier leads') }}</h2>
             @if ($backfillCount > 0)
-                <p class="mt-1 text-[13.5px] text-ink-2">{{ number_format($backfillCount) }} saved lead{{ $backfillCount === 1 ? '' : 's' }} {{ $backfillCount === 1 ? 'has' : 'have' }} not been sent here @if ($backfillCount >= 500) (up to 500 at a time)@endif. This puts real contacts into your {{ $kinds[$kind] }} account.</p>
+                <p class="mt-1 text-[13.5px] text-ink-2">{{ trans_choice(':count saved lead has not been sent here.|:count saved leads have not been sent here.', $backfillCount, ['count' => number_format($backfillCount)]) }}@if ($backfillCount >= 500) {{ __('Up to 500 are sent at a time.') }}@endif {{ __('This puts real contacts into your :tool account.', ['tool' => $kinds[$kind]]) }}</p>
                 <form method="post" action="{{ route('connectors.backfill', $connector->uuid) }}" class="mt-3">@csrf
-                    <label class="flex items-start gap-3 text-[14px]"><input type="checkbox" name="confirm" value="1" class="mt-1 h-5 w-5"><span>Yes, copy these leads to {{ $kinds[$kind] }}.</span></label>
+                    <label class="flex items-start gap-3 text-[14px]"><input type="checkbox" name="confirm" value="1" class="mt-1 h-5 w-5"><span>{{ __('Yes, copy these leads to :kind.', ['kind' => $kinds[$kind]]) }}</span></label>
                     @error('confirm')<p class="mt-1 text-[12.5px] text-err">{{ $message }}</p>@enderror
                     <button type="submit" class="mt-3 h-10 rounded-xl border border-line-strong px-4 text-[13.5px] font-medium text-ink-2 hover:bg-surface-3">{{ __('Copy earlier leads') }}</button>
                 </form>

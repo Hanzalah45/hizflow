@@ -46,14 +46,14 @@
     <div class="shrink-0 space-y-3 px-5 pb-4 empty:hidden md:px-8">
         @if ($lead->handover_at)
             <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-warn-soft px-4 py-3 text-[13.5px] text-warn" role="alert">
-                <p class="min-w-0 flex-1"><b>{{ __('Needs a person.') }}</b> {{ $lead->handover_reason }}. Flagged {{ $lead->handover_at->diffForHumans() }}. HizFlow does not reply to this on its own.</p>
+                <p class="min-w-0 flex-1"><b>{{ __('Needs a person.') }}</b> {{ __(':handover_reason. Flagged :ago. HizFlow does not reply to this on its own.', ['handover_reason' => $lead->handover_reason, 'ago' => $lead->handover_at->diffForHumans()]) }}</p>
                 @if ($canAct)<form method="post" action="{{ route('leads.handled', $lead) }}">@csrf<button type="submit" class="{{ $btn }} bg-surface">{{ __('Mark as handled') }}</button></form>@endif
             </div>
         @endif
         @if ($lead->status === 'dead')
-            <p class="rounded-xl bg-late-soft px-4 py-3 text-[13.5px] text-late" role="alert"><b>{{ __('This lead is not in the CRM.') }}</b> {{ \App\Support\HumanEvent::crmError($lead->last_error) }} Fix the cause, then use <b>{{ __('Retry CRM sync') }}</b>.</p>
+            <p class="rounded-xl bg-late-soft px-4 py-3 text-[13.5px] text-late" role="alert"><b>{{ __('This lead is not in the CRM.') }}</b> {{ \App\Support\HumanEvent::crmError($lead->last_error) }} {!! __('Fix the cause, then use :button.', ['button' => '<b>'.e(__('Retry CRM sync')).'</b>']) !!}</p>
         @elseif ($lead->status === 'retrying')
-            <p class="rounded-xl bg-warn-soft px-4 py-3 text-[13.5px] text-warn" role="status"><b>{{ __('Waiting to retry.') }}</b> Attempt {{ $lead->sync_attempts }} of {{ config('hizflow.crm.max_attempts') }} failed: {{ \App\Support\HumanEvent::crmError($lead->last_error) }} Next attempt {{ $lead->next_retry_at?->diffForHumans() }}.</p>
+            <p class="rounded-xl bg-warn-soft px-4 py-3 text-[13.5px] text-warn" role="status"><b>{{ __('Waiting to retry.') }}</b> {{ __('Attempt :n of :max failed: :error Next attempt :ago.', ['n' => $lead->sync_attempts, 'max' => config('hizflow.crm.max_attempts'), 'error' => \App\Support\HumanEvent::crmError($lead->last_error), 'ago' => $lead->next_retry_at?->diffForHumans()]) }}</p>
         @elseif ($lead->status === 'held')
             <p class="rounded-xl bg-surface-3 px-4 py-3 text-[13.5px] text-ink-2" role="note"><b>{{ __('Held.') }}</b> {{ __('This person did not consent to be contacted, so the lead is stored but never routed or sent to the CRM.') }}</p>
         @elseif ($lead->status === 'duplicate' && $lead->duplicateOf)
@@ -88,13 +88,13 @@
                 @php($ai = $lead->ai)
                 <section class="border-t border-line px-5 py-6 md:px-8" aria-label="{{ __('Qualification') }}">
                     <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div><h2 class="{{ $h }}">{{ __('Qualification') }}</h2><p class="mt-1 text-[12.5px] text-ink-3">{{ $lead->ai_provider }}@unless ($ai['is_ai'] ?? false) · simple keyword check, not AI @endunless</p></div>
+                        <div><h2 class="{{ $h }}">{{ __('Qualification') }}</h2><p class="mt-1 text-[12.5px] text-ink-3">{{ $lead->ai_provider }}@unless ($ai['is_ai'] ?? false) · {{ __('simple keyword check, not AI') }} @endunless</p></div>
                         @can('act')<form method="post" action="{{ route('leads.requalify', $lead) }}" x-data="busyForm" x-on:submit="start" data-busy="Reading…">@csrf<button type="submit" class="{{ $btn }}">{{ __('Read again') }}</button></form>@endcan
                     </div>
                     <p class="mt-3 max-w-3xl text-[14px] font-medium">{{ $ai['summary'] }}</p>
                     <dl class="mt-4 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-3">
                         @foreach ([['Intent', \App\Services\Ai\LeadQualifier::INTENT_LABELS[$ai['intent']] ?? ucfirst($ai['intent'])], ['Urgency', ucfirst($ai['urgency'])], ['Budget', ['explicit' => __('Stated'), 'implied' => __('Implied'), 'none' => __('None')][$ai['budget_signal']] ?? __('Unknown')], ['Timeline', $ai['timeline'] ?? __('Unknown')], ['Team size', $ai['team_size'] ?? __('Unknown')], ['Confidence', (int) round(($ai['confidence'] ?? 0) * 100).'%']] as [$k, $v])
-                            <div class="rounded-xl border border-line px-3 py-2"><dt class="text-[12px] text-ink-3">{{ $k }}</dt><dd class="text-[14px] font-medium">{{ $v }}</dd></div>
+                            <div class="rounded-xl border border-line px-3 py-2"><dt class="text-[12px] text-ink-3">{{ __($k) }}</dt><dd class="text-[14px] font-medium">{{ __((string) $v) }}</dd></div>
                         @endforeach
                     </dl>
                     <p class="mt-3 text-[13.5px]"><b>{{ __('Suggested next step:') }}</b> {{ $ai['next_step'] }}</p>
@@ -108,7 +108,7 @@
             <section class="border-t border-line px-5 py-6 md:px-8" aria-label="{{ __('Temperature') }}">
                 <h2 class="{{ $h }}">{{ __('Temperature') }} <span class="normal-case tracking-normal">{{ __('· your judgement, kept apart from the score') }}</span></h2>
                 <div class="mt-3 flex flex-wrap items-center gap-2 text-[13.5px]"><span class="text-ink-3">{{ __('Calculated') }}</span><x-ui.tier :tier="$lead->tier"/><span class="ms-2 text-ink-3">{{ __('Set by hand') }}</span>@if ($lead->temperature)<x-ui.tier :tier="$lead->temperature"/>@else<span>{{ __('Not set') }}</span>@endif</div>
-                @if ($lead->temperature)<p class="mt-2 text-[13px] text-ink-3">Set by {{ $temperatureSetBy ?? 'a former team member' }} on {{ app(\App\Support\WorkspaceTime::class)->show($lead->temperature_set_at, 'j M Y, H:i') }}.@if ($lead->temperature_reason) Reason: {{ $lead->temperature_reason }}@endif</p>@endif
+                @if ($lead->temperature)<p class="mt-2 text-[13px] text-ink-3">{{ __('Set by :name on :date.', ['name' => $temperatureSetBy ?? __('a former team member'), 'date' => app(\App\Support\WorkspaceTime::class)->show($lead->temperature_set_at, 'j M Y, H:i')]) }}@if ($lead->temperature_reason) {{ __('Reason: :reason', ['reason' => $lead->temperature_reason]) }}@endif</p>@endif
                 @can('act')
                     <form method="post" action="{{ route('leads.temperature', $lead) }}" class="mt-3 grid max-w-md gap-2">
                         @csrf
@@ -123,7 +123,7 @@
 
             <section class="border-t border-line px-5 py-6 md:px-8" aria-label="{{ __('Score') }}">
                 <h2 class="{{ $h }}">{{ __('Score') }} <span class="normal-case tracking-normal">{{ __('· rule based, every point is listed') }}</span></h2>
-                <div class="mt-3 flex flex-wrap items-center gap-3"><span class="clock text-[36px] font-medium leading-none">{{ $lead->score }}</span><span class="text-[13px] text-ink-3">{{ __('of 100') }}</span><x-ui.tier :tier="$lead->tier"/><span class="text-[12.5px] text-ink-3">Hot from {{ config('hizflow.tiers.hot') }} points, warm from {{ config('hizflow.tiers.warm') }}.</span></div>
+                <div class="mt-3 flex flex-wrap items-center gap-3"><span class="clock text-[36px] font-medium leading-none">{{ $lead->score }}</span><span class="text-[13px] text-ink-3">{{ __('of 100') }}</span><x-ui.tier :tier="$lead->tier"/><span class="text-[12.5px] text-ink-3">{{ __('Hot from :hot points, warm from :warm.', ['hot' => config('hizflow.tiers.hot'), 'warm' => config('hizflow.tiers.warm')]) }}</span></div>
                 <ul role="list" class="mt-3 max-w-2xl">
                     @forelse ($lead->score_breakdown ?? [] as $line)
                         <li class="flex items-start justify-between gap-3 border-t border-line py-2.5"><span class="min-w-0"><span class="block text-[14px] font-medium">{{ $line['label'] }}</span><span class="block text-[12.5px] text-ink-3">{{ $line['detail'] }}</span></span><span class="clock text-[14px] font-semibold {{ $line['points'] >= 0 ? 'text-ok' : 'text-late' }}">{{ $line['points'] > 0 ? '+' : '' }}{{ $line['points'] }}</span></li>
@@ -152,15 +152,15 @@
                     <div class="flex items-center justify-between gap-2"><h2 class="{{ $h }}">{{ __('Speed to lead') }}</h2>@if ($lead->emergency)<span class="{{ $chip }} bg-late-soft text-late" title="{{ __('The message says “:word”', ['word' => $lead->emergency_reason]) }}">{{ __('Emergency') }}</span>@elseif ($lead->fast_track)<span class="{{ $chip }} bg-warn-soft text-warn">{{ __('Fast track') }}</span>@endif</div>
                     @if ($lead->first_response_at)
                         <p class="mt-3 text-[22px] font-semibold {{ $lead->sla_status === 'met' ? 'text-ok' : 'text-late' }}">{{ \App\Services\Engage\SlaMetrics::human((int) $lead->received_at->diffInSeconds($lead->first_response_at, true)) }}</p>
-                        <p class="text-[13px] text-ink-2">to first contact by {{ $lead->first_response_by }} ({{ $lead->first_response_channel }}), {{ $lead->sla_status === 'met' ? 'within the deadline' : 'after the deadline' }}</p>
+                        <p class="text-[13px] text-ink-2">{{ $lead->sla_status === 'met' ? __('to first contact by :name (:channel), within the deadline', ['name' => $lead->first_response_by, 'channel' => __($lead->first_response_channel)]) : __('to first contact by :name (:channel), after the deadline', ['name' => $lead->first_response_by, 'channel' => __($lead->first_response_channel)]) }}</p>
                     @elseif ($due)
-                        <p class="mt-3 text-[22px] font-semibold {{ $due->isPast() ? 'text-late' : 'text-ink' }}">{{ $due->isPast() ? 'Overdue by '.$due->diffForHumans(null, true) : 'Due in '.$due->diffForHumans(null, true) }}</p>
-                        <p class="text-[13px] text-ink-2">{{ $lead->owner?->name ?? __('The owner') }} should make first contact by {{ app(\App\Support\WorkspaceTime::class)->show($due, 'j M, H:i') }}.</p>
+                        <p class="mt-3 text-[22px] font-semibold {{ $due->isPast() ? 'text-late' : 'text-ink' }}">{{ $due->isPast() ? __('Overdue by :time', ['time' => $due->diffForHumans(null, true)]) : __('Due in :time', ['time' => $due->diffForHumans(null, true)]) }}</p>
+                        <p class="text-[13px] text-ink-2">{{ __(':name should make first contact by :date.', ['name' => $lead->owner?->name ?? __('The owner'), 'date' => app(\App\Support\WorkspaceTime::class)->show($due, 'j M, H:i')]) }}</p>
                     @else
                         <p class="mt-3 text-[22px] font-semibold text-late">{{ __('Missed both deadlines') }}</p>
                         <p class="text-[13px] text-ink-2">{{ __('The manager has been alerted. Contact the lead to close this.') }}</p>
                     @endif
-                    @if ($lead->escalation_level >= 1)<p class="mt-2 text-[12.5px] text-ink-3">Escalated {{ $lead->escalated_at?->diffForHumans() }} (level {{ $lead->escalation_level }}).</p>@endif
+                    @if ($lead->escalation_level >= 1)<p class="mt-2 text-[12.5px] text-ink-3">{{ __('Escalated :ago (level :escalation_level).', ['ago' => $lead->escalated_at?->diffForHumans(), 'escalation_level' => $lead->escalation_level]) }}</p>@endif
                     @if ($nextStep)<p class="mt-2 rounded-lg bg-surface-3 px-3 py-2 text-[12.5px] text-ink-2"><b class="font-medium text-ink">{{ __('What happens next.') }}</b> {{ $nextStep }} <a href="{{ route('alerts.edit') }}" class="underline">{{ __('Change this') }}</a></p>@endif
                     @unless ($lead->first_response_at)
                         <form method="post" action="{{ route('leads.contacted', $lead) }}" class="mt-3 grid gap-2 sm:grid-cols-[110px_1fr]">@csrf
@@ -177,7 +177,7 @@
             @if ($lead->sla_status === 'none' && ! $lead->first_response_at && $canAct)
                 <section class="px-5 py-6 lg:px-6" aria-label="{{ __('Contacted') }}">
                     <h2 class="{{ $h }}">{{ __('First contact') }}</h2>
-                    <p class="mt-1 text-[13px] text-ink-2">{{ $lead->first_name ?: __('This lead') }} has not been contacted yet. If you already did, record it here.</p>
+                    <p class="mt-1 text-[13px] text-ink-2">{{ __(':first_name has not been contacted yet. If you already did, record it here.', ['first_name' => $lead->first_name ?: __('This lead')]) }}</p>
                     <form method="post" action="{{ route('leads.contacted', $lead) }}" class="mt-3 grid gap-2 sm:grid-cols-[170px_1fr]">@csrf
                         <label class="sr-only" for="ct2-channel">{{ __('How you made contact (required)') }}</label>
                         <select id="ct2-channel" name="channel" required class="{{ $in }}"><option value="" selected disabled>{{ __('How? *') }}</option><option value="call">{{ __('Call') }}</option><option value="whatsapp">{{ __('WhatsApp') }}</option><option value="email">{{ __('Email') }}</option><option value="meeting">{{ __('Meeting') }}</option></select>
@@ -187,7 +187,7 @@
                     </form>
                 </section>
             @endif
-            <section class="{{ $lead->sla_status !== 'none' ? 'border-t border-line ' : '' }}px-5 py-6 lg:px-6" aria-label="Owner and CRM">
+            <section class="{{ $lead->sla_status !== 'none' ? 'border-t border-line ' : '' }}px-5 py-6 lg:px-6" aria-label="{{ __('Owner and CRM') }}">
                 <h2 class="{{ $h }}">{{ __('Owner and CRM') }}</h2>
                 @if ($canAct && app(\App\Support\RecordVisibility::class)->canReassign())
                     <form method="post" action="{{ route('leads.assign', $lead) }}" class="mt-3 flex gap-2">
@@ -216,7 +216,7 @@
 
                 @php($waMessages = $lead->messages->where('channel', 'whatsapp'))
                 <section class="border-t border-line px-5 py-6 lg:px-6" id="conversation" aria-label="{{ __('Conversation') }}">
-                    <h2 class="{{ $h }}">{{ __('Conversation') }} <span class="normal-case tracking-normal">· {{ $channel->name() }}@if ($channel->isSimulated()), nothing is actually sent @endif</span></h2>
+                    <h2 class="{{ $h }}">{{ __('Conversation') }} <span class="normal-case tracking-normal">· {{ __($channel->name()) }}@if ($channel->isSimulated()), {{ __('nothing is actually sent') }} @endif</span></h2>
                     @if ($waMessages->isEmpty())
                         <p class="mt-3 text-[13.5px] text-ink-3">{{ __('No messages yet.') }}</p>
                     @else
@@ -225,14 +225,14 @@
                                 <li class="max-w-[88%] rounded-2xl px-3.5 py-2 text-[13.5px] {{ $m->direction === 'in' ? 'me-auto bg-surface-3' : 'ms-auto bg-accent-soft' }}"><span class="whitespace-pre-line break-words">{{ $m->body }}</span><span class="mt-0.5 block text-[11.5px] text-ink-3">{{ $m->sender }} · {{ app(\App\Support\WorkspaceTime::class)->show($m->created_at, 'j M, H:i') }} · {{ $m->status === 'recorded' ? 'simulated' : $m->status }}@if ($m->error) · {{ $m->error }}@endif</span></li>
                             @endforeach
                         </ul>
-                        @if ($messagesTotal > $lead->messages->count())<p class="mt-2 text-[12.5px] text-ink-3">Showing the newest {{ $lead->messages->count() }} of {{ number_format($messagesTotal) }} messages (all channels). <a href="{{ request()->fullUrlWithQuery(['history' => min(400, $historySize + 40)]) }}" class="font-medium text-accent hover:underline">Show 40 more</a></p>@endif
+                        @if ($messagesTotal > $lead->messages->count())<p class="mt-2 text-[12.5px] text-ink-3">{{ __('Showing the newest :count of :messages_total messages (all channels).', ['count' => $lead->messages->count(), 'messages_total' => number_format($messagesTotal)]) }} <a href="{{ request()->fullUrlWithQuery(['history' => min(400, $historySize + 40)]) }}" class="font-medium text-accent hover:underline">{{ __('Show 40 more') }}</a></p>@endif
                     @endif
                     @if ($canMessage)
                         @php($waDraft = session('draft.channel') === 'whatsapp' ? session('draft') : null)
                         @if ($waDraft)<div class="mt-3">@include('leads.partials.draft-notice', ['draft' => $waDraft])</div>@endif
                         <form method="post" action="{{ route('leads.message', $lead) }}" class="mt-3 flex gap-2" x-data="busyForm" @submit="start" data-busy="Sending…">@csrf<input type="hidden" name="_f" value="wa">@if (($waDraft["kind"] ?? null) === "review" || (old("_f") === "wa" && old("review_request")))<input type="hidden" name="review_request" value="1">@endif
                             <label class="sr-only" for="wa-body">{{ __('Message (required)') }}</label>
-                            <input id="wa-body" name="body" class="{{ $in }} h-10" maxlength="1000" required value="{{ old('_f') === 'wa' ? old('body') : ($waDraft['body'] ?? '') }}" placeholder="Write to {{ $lead->first_name ?: 'the lead' }}. Sending counts as first contact.">
+                            <input id="wa-body" name="body" class="{{ $in }} h-10" maxlength="1000" required value="{{ old('_f') === 'wa' ? old('body') : ($waDraft['body'] ?? '') }}" placeholder="{{ $lead->first_name ? __('Write to :name. Sending counts as first contact.', ['name' => $lead->first_name]) : __('Write to the lead. Sending counts as first contact.') }}">
                             <button type="submit" class="h-10 shrink-0 rounded-xl border border-line-strong px-4 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Send') }}</button>
                         </form>
                         @if ($canAct)
@@ -266,7 +266,7 @@
             @endcan
             <section class="border-t border-line px-5 py-6 lg:px-6" aria-label="{{ __('Timeline') }}">
                 <h2 class="{{ $h }}">{{ __('Timeline') }} <span class="normal-case tracking-normal">{{ __('· oldest first') }}</span></h2>
-                @if ($eventsTotal > $lead->events->count())<p class="mt-1 text-[12.5px] text-ink-3">Showing the newest {{ $lead->events->count() }} of {{ number_format($eventsTotal) }} events. <a href="{{ request()->fullUrlWithQuery(['history' => min(400, $historySize + 40)]) }}" class="font-medium text-accent hover:underline">Show 40 more</a></p>@endif
+                @if ($eventsTotal > $lead->events->count())<p class="mt-1 text-[12.5px] text-ink-3">{{ __('Showing the newest :count of :events_total events.', ['count' => $lead->events->count(), 'events_total' => number_format($eventsTotal)]) }} <a href="{{ request()->fullUrlWithQuery(['history' => min(400, $historySize + 40)]) }}" class="font-medium text-accent hover:underline">{{ __('Show 40 more') }}</a></p>@endif
                 <ul class="mt-3 grid gap-2" role="list">
                     @foreach ($lead->events as $event)
                         <li class="grid grid-cols-[96px_1fr] gap-3 text-[13px]"><span class="clock text-ink-3">{{ app(\App\Support\WorkspaceTime::class)->show($event->created_at, 'j M, H:i:s') }}</span><span class="min-w-0 [overflow-wrap:anywhere]">{{ $event->text() }}</span></li>

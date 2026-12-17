@@ -21,7 +21,7 @@
     @if ($canTag)
         @php($known = \App\Models\Tag::orderBy('name')->pluck('name'))
         <form method="post" action="{{ route($routeBase.'.tags.store', $record) }}" class="mt-2 flex items-center gap-2" novalidate>@csrf
-            <label for="{{ $tagInput }}" class="sr-only">Add a tag to this {{ $noun }} (1 to 30 characters)</label>
+            <label for="{{ $tagInput }}" class="sr-only">{{ __('Add a tag to this :noun (1 to 30 characters)', ['noun' => $noun]) }}</label>
             <input id="{{ $tagInput }}" name="name" maxlength="30" required autocomplete="off" list="{{ $tagInput }}-options" placeholder="{{ __('Add a tag, e.g. VIP') }}" class="h-10 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3.5 text-[14px] outline-none placeholder:text-ink-3 focus:border-accent">
             <datalist id="{{ $tagInput }}-options">@foreach ($known as $k)<option value="{{ $k }}"></option>@endforeach</datalist>
             <button type="submit" class="h-10 shrink-0 rounded-xl border border-line-strong px-3.5 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Add') }}</button>

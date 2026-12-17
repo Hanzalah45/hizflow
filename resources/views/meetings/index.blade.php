@@ -5,13 +5,13 @@
 <div class="flex min-h-0 flex-1 flex-col">
     <header class="px-5 pt-6 pb-4 md:px-8">
         <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Meetings') }}</h1>
-        <p class="mt-1 text-[14px] text-ink-2">Meetings planned with leads, in {{ $time->zone() }}. This is HizFlow's own list: nothing is written to Google or Outlook, and nobody is invited by it.</p>
+        <p class="mt-1 text-[14px] text-ink-2">{{ __('Meetings planned with leads, in :zone. This is HizFlow\'s own list: nothing is written to Google or Outlook, and nobody is invited by it.', ['zone' => $time->zone()]) }}</p>
     </header>
 
     <p class="px-5 pb-2 text-[13px] md:px-8"><a href="{{ route('calendar.month') }}" class="font-medium text-accent hover:underline">{{ __('See them in a month calendar') }}</a></p>
     <nav class="flex gap-1 overflow-x-auto px-5 pb-3 md:px-8" aria-label="{{ __('Meeting lists') }}">
         @foreach ($tabs as $key => $label)
-            <a href="{{ route('meetings.index', ['tab' => $key]) }}" class="inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-3.5 text-[13.5px] font-medium transition {{ $tab === $key ? 'bg-accent-soft text-accent' : 'text-ink-2 hover:bg-surface-3' }}">{{ $label }}<span class="text-[12px] {{ $tab === $key ? 'opacity-70' : 'text-ink-3' }}">{{ $counts[$key] }}</span></a>
+            <a href="{{ route('meetings.index', ['tab' => $key]) }}" class="inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-3.5 text-[13.5px] font-medium transition {{ $tab === $key ? 'bg-accent-soft text-accent' : 'text-ink-2 hover:bg-surface-3' }}">{{ __($label) }}<span class="text-[12px] {{ $tab === $key ? 'opacity-70' : 'text-ink-3' }}">{{ $counts[$key] }}</span></a>
         @endforeach
     </nav>
 
@@ -31,8 +31,8 @@
                         @if ($m->isOpen())
                             @if ($m->starts_at->isPast())
                                 <form method="post" action="{{ route('meetings.close', $m) }}" class="flex w-full flex-wrap items-center gap-2 md:w-auto" x-data="busyForm" @submit="start" data-busy="Saving…">@csrf
-                                    <label class="sr-only" for="mo-{{ $m->id }}">What happened (optional)</label>
-                                    <input id="mo-{{ $m->id }}" name="outcome" maxlength="300" placeholder="What happened (optional)" class="h-9 w-44 rounded-lg border border-line bg-surface-2 px-3 text-[13px] outline-none focus:border-accent">
+                                    <label class="sr-only" for="mo-{{ $m->id }}">{{ __('What happened (optional)') }}</label>
+                                    <input id="mo-{{ $m->id }}" name="outcome" maxlength="300" placeholder="{{ __('What happened (optional)') }}" class="h-9 w-44 rounded-lg border border-line bg-surface-2 px-3 text-[13px] outline-none focus:border-accent">
                                     <button type="submit" name="result" value="held" class="h-9 rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('It was held') }}</button>
                                     <button type="submit" name="result" value="no_show" class="h-9 rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('No-show') }}</button>
                                 </form>

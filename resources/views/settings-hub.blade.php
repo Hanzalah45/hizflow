@@ -83,15 +83,15 @@
         @foreach ($groups as [$title, $items])
             @php($visible = collect($items)->filter(fn ($i) => $i[4]))
             @continue($visible->isEmpty())
-            <section aria-label="{{ $title }}">
-                <h2 class="text-[13px] font-semibold text-ink">{{ $title }}</h2>
+            <section aria-label="{{ __($title) }}">
+                <h2 class="text-[13px] font-semibold text-ink">{{ __($title) }}</h2>
                 <ul class="mt-3" role="list">
                     @foreach ($visible as [$icon, $name, $desc, $href])
                         <li>
                             <a href="{{ $href }}" class="group flex items-center gap-4 rounded-xl px-3 py-3 transition-colors hover:bg-surface-2">
                                 <span class="min-w-0 flex-1">
-                                    <span class="block text-[14px] font-medium">{{ $name }}</span>
-                                    <span class="block text-[13px] text-ink-3">{{ $desc }}</span>
+                                    <span class="block text-[14px] font-medium">{{ __($name) }}</span>
+                                    <span class="block text-[13px] text-ink-3">{{ __($desc) }}</span>
                                 </span>
                                 <svg viewBox="0 0 24 24" class="size-4 shrink-0 text-ink-3 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $ic['chev'] }}"/></svg>
                             </a>
@@ -107,7 +107,7 @@
         <p class="mt-2 text-[13px] text-ink-3">{{ __('More screens: contacts, companies, reports and logs.') }}</p>
         <ul class="mt-4 grid gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3" role="list">
             @foreach (collect($more)->filter(fn ($m) => $m[2]) as [$name, $href])
-                <li><a href="{{ $href }}" class="block rounded-lg px-3 py-2 text-[13.5px] text-ink-2 transition hover:bg-surface-2 hover:text-ink">{{ $name }}</a></li>
+                <li><a href="{{ $href }}" class="block rounded-lg px-3 py-2 text-[13.5px] text-ink-2 transition hover:bg-surface-2 hover:text-ink">{{ __($name) }}</a></li>
             @endforeach
         </ul>
     </details>

@@ -19,7 +19,7 @@
             <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('What is in the pipeline, what has closed, and where deals are stuck. Amounts are added up per currency and never converted.') }}</p>
         </div>
         <x-ui.period :options="$periods" :value="$r['days']"/>
-        @if ($r['capped'])<p class="mt-3 rounded-xl border border-warn/40 bg-warn/10 px-4 py-3 text-[13.5px] text-ink-2" role="status">This workspace has more deals than one report can read ({{ number_format($r['capped']['open']) }} open, {{ number_format($r['capped']['closed']) }} closed in this period). The figures below use the newest {{ number_format($r['capped']['limit']) }} of each, so they are lower than the real totals. Use a shorter period to see everything.</p>@endif
+        @if ($r['capped'])<p class="mt-3 rounded-xl border border-warn/40 bg-warn/10 px-4 py-3 text-[13.5px] text-ink-2" role="status">{{ __('This workspace has more deals than one report can read (:open open, :closed closed in this period). The figures below use the newest :limit of each, so they are lower than the real totals. Use a shorter period to see everything.', ['open' => number_format($r['capped']['open']), 'closed' => number_format($r['capped']['closed']), 'limit' => number_format($r['capped']['limit'])]) }}</p>@endif
         @php($noAmount = $r['open']['count'] > 0 && empty($r['open']['totals']))
         @if ($noAmount)<p class="mt-3 rounded-xl bg-surface-2 px-4 py-3 text-[13.5px] text-ink-2" role="note">{{ __('Your open deals have no amount yet, so the value cards are empty. Open a deal and add an amount and an expected close date to see value and the forecast here.') }}</p>@endif
     </header>
@@ -27,8 +27,8 @@
     <div class="grid shrink-0 gap-3 border-t border-line px-5 py-5 sm:grid-cols-2 xl:grid-cols-4 md:px-8">
         <x-ui.stat label="{{ __('Open deals') }}"><span>{{ number_format($r['open']['count']) }}</span><x-slot:note>@include('crm.partials.money-split', ['value' => $r['open']['value']])</x-slot:note></x-ui.stat>
         <x-ui.stat label="{{ __('Weighted value of open deals') }}" note="{{ __('Not a prediction. See the notes below.') }}"><span class="text-[20px]">@include('crm.partials.money-list', ['totals' => $r['open']['weighted']])</span></x-ui.stat>
-        <x-ui.stat label="Win rate, {{ strtolower($periods[$r['days']] ?? '') }}" :note="$r['results']['won'].' won, '.$r['results']['lost'].' lost'">{{ $r['results']['winRate'] === null ? __('None closed in this period') : $r['results']['winRate'].'%' }}</x-ui.stat>
-        <x-ui.stat label="{{ __('Won revenue') }}" :note="$r['results']['avgDaysToWin'] === null ? __('No deals won in this period') : 'About '.$r['results']['avgDaysToWin'].' days from created to won'"><span class="text-[20px]">@include('crm.partials.money-split', ['value' => $r['results']['wonValue']])</span></x-ui.stat>
+        <x-ui.stat label="{{ __('Win rate, :period', ['period' => mb_strtolower($periods[$r['days']] ?? '')]) }}" :note="__(':won won, :lost lost', ['won' => $r['results']['won'], 'lost' => $r['results']['lost']])">{{ $r['results']['winRate'] === null ? __('None closed in this period') : $r['results']['winRate'].'%' }}</x-ui.stat>
+        <x-ui.stat label="{{ __('Won revenue') }}" :note="$r['results']['avgDaysToWin'] === null ? __('No deals won in this period') : __('About :days days from created to won', ['days' => $r['results']['avgDaysToWin']])"><span class="text-[20px]">@include('crm.partials.money-split', ['value' => $r['results']['wonValue']])</span></x-ui.stat>
     </div>
 
     <div class="grid shrink-0 border-t border-line xl:grid-cols-2">
@@ -44,7 +44,7 @@
             <h2 class="{{ $h }} px-5 pt-5 pb-2 md:px-8">{{ __('Forecast by expected close date') }} <span class="normal-case tracking-normal">{{ __('(open deals only)') }}</span></h2>
             <div class="overflow-x-auto"><table class="w-full min-w-[460px] text-[13.5px]">
                 <thead><tr class="border-y border-line bg-surface-2"><th class="{{ $thl }} ps-5 md:ps-8">{{ __('When') }}</th><th class="{{ $th }}">{{ __('Deals') }}</th><th class="{{ $th }}">{{ __('Value') }}</th><th class="{{ $th }} pe-5 md:pe-8" title="{{ __('Amount times the stage\'s win probability') }}">{{ __('Weighted') }}</th></tr></thead>
-                <tbody>@forelse ($r['forecast'] as $f)<tr class="border-b border-line"><td class="{{ $tdl }} ps-5 md:ps-8">{{ $f['label'] }}</td><td class="{{ $td }}">{{ number_format($f['count']) }}</td><td class="px-3 py-3 text-end align-top">@include('crm.partials.money-split', ['value' => $f['value']])</td><td class="px-3 py-3 pe-5 text-end align-top md:pe-8">@include('crm.partials.money-list', ['totals' => $f['weighted']])</td></tr>
+                <tbody>@forelse ($r['forecast'] as $f)<tr class="border-b border-line"><td class="{{ $tdl }} ps-5 md:ps-8">{{ __($f['label']) }}</td><td class="{{ $td }}">{{ number_format($f['count']) }}</td><td class="px-3 py-3 text-end align-top">@include('crm.partials.money-split', ['value' => $f['value']])</td><td class="px-3 py-3 pe-5 text-end align-top md:pe-8">@include('crm.partials.money-list', ['totals' => $f['weighted']])</td></tr>
                 @empty{!! $none(4, 'No open deals.') !!}@endforelse</tbody>
             </table></div>
         </section>
@@ -71,10 +71,10 @@
         </section>
         <section class="min-w-0 border-t border-line xl:border-t-0" aria-label="{{ __('Stalled deals') }}">
             <h2 class="{{ $h }} px-5 pt-5 pb-1 md:px-8">{{ __('Stalled deals') }}</h2>
-            <p class="px-5 pb-2 text-[12.5px] text-ink-3 md:px-8">Open and untouched for {{ $stalledDays }} days or more.</p>
+            <p class="px-5 pb-2 text-[12.5px] text-ink-3 md:px-8">{{ __('Open and untouched for :stalled_days days or more.', ['stalled_days' => $stalledDays]) }}</p>
             <ul role="list">
                 @forelse ($r['stalled'] as $d)
-                    <li class="border-t border-line"><a href="{{ route('deals.show', $d) }}" class="flex items-center justify-between gap-4 px-5 py-3 transition hover:bg-surface-2 md:px-8"><span class="min-w-0"><span class="block truncate text-[14px] font-medium">{{ $d->name }}</span><span class="block truncate text-[12.5px] text-ink-3">{{ $d->stage->name }} · {{ $d->owner?->name ?? __('Unassigned') }}</span></span><span class="shrink-0 text-[12.5px] text-ink-3">Last touched {{ $d->last_touch->diffForHumans() }}</span></a></li>
+                    <li class="border-t border-line"><a href="{{ route('deals.show', $d) }}" class="flex items-center justify-between gap-4 px-5 py-3 transition hover:bg-surface-2 md:px-8"><span class="min-w-0"><span class="block truncate text-[14px] font-medium">{{ $d->name }}</span><span class="block truncate text-[12.5px] text-ink-3">{{ $d->stage->name }} · {{ $d->owner?->name ?? __('Unassigned') }}</span></span><span class="shrink-0 text-[12.5px] text-ink-3">{{ __('Last touched :ago', ['ago' => $d->last_touch->diffForHumans()]) }}</span></a></li>
                 @empty
                     <li class="border-t border-line px-6 py-10 text-center text-[13.5px] text-ink-3">{{ __('Nothing is stuck.') }}</li>
                 @endforelse

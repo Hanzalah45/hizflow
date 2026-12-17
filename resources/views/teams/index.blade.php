@@ -13,11 +13,11 @@
         <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Teams') }}</h1>
         <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('Group lead owners. When access is set to the team, a member sees the leads of everyone in their team.') }}</p>
     </header>
-    @if ($scope !== 'team')<p class="mx-5 mb-3 rounded-xl bg-warn-soft px-4 py-2.5 text-[13px] text-warn md:mx-8" role="note">Teams do not limit what people see right now: members see {{ $scope === 'own' ? 'only their own leads' : 'every lead' }}. Choose "Their own and their team's leads" in <a href="{{ route('workspace.edit') }}" class="font-medium underline">{{ __('Workspace settings') }}</a>.</p>@endif
+    @if ($scope !== 'team')<p class="mx-5 mb-3 rounded-xl bg-warn-soft px-4 py-2.5 text-[13px] text-warn md:mx-8" role="note">{{ $scope === 'own' ? __('Teams do not limit what people see right now: members see only their own leads.') : __('Teams do not limit what people see right now: members see every lead.') }} {!! __('Choose ":option" in :link.', ['option' => e(__('Their own and their team\'s leads')), 'link' => '<a href="'.e(route('workspace.edit')).'" class="font-medium underline">'.e(__('Workspace settings')).'</a>']) !!}</p>@endif
 
     <div class="flex shrink-0 flex-col border-t border-line lg:flex-row">
         <section class="min-w-0 flex-1" aria-label="{{ __('Teams') }}">
-            <h2 class="{{ $h }} px-5 pt-5 pb-2 md:px-8">Teams · {{ $teams->count() }}</h2>
+            <h2 class="{{ $h }} px-5 pt-5 pb-2 md:px-8">{{ __('Teams · :count', ['count' => $teams->count()]) }}</h2>
             <ul role="list">
                 @forelse ($teams as $t)
                     <li class="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line px-5 py-3 md:px-8">
@@ -44,14 +44,14 @@
         </section>
 
         <section class="w-full shrink-0 border-t border-line lg:w-[460px] lg:border-s lg:border-t-0" aria-label="{{ __('Owner profiles') }}">
-            <h2 class="{{ $h }} px-5 pt-5 pb-1 md:px-6">Owner profiles · {{ number_format($owners->total()) }}</h2>
+            <h2 class="{{ $h }} px-5 pt-5 pb-1 md:px-6">{{ __('Owner profiles · :total', ['total' => number_format($owners->total())]) }}</h2>
             <p class="px-5 pb-2 text-[12.5px] text-ink-3 md:px-6">{{ __('Each profile is in one team, or none.') }}</p>
             <ul role="list">
                 @foreach ($owners as $o)
                     <li class="border-t border-line px-5 py-3 md:px-6">
                         <form method="post" action="{{ route('teams.assign', $o) }}" class="flex items-center gap-2">@csrf @method('PUT')
                             <span class="min-w-0 flex-1 truncate text-[14px] font-medium">{{ $o->name }}</span>
-                            <label class="sr-only" for="team-{{ $o->id }}">Team of {{ $o->name }}</label>
+                            <label class="sr-only" for="team-{{ $o->id }}">{{ __('Team of :name', ['name' => $o->name]) }}</label>
                             <select id="team-{{ $o->id }}" name="team" class="h-9 w-40 rounded-lg border border-line bg-surface px-2 text-[13px] outline-none focus:border-accent"><option value="">{{ __('No team') }}</option>@foreach ($teams as $t)<option value="{{ $t->uuid }}" @selected($o->team_id === $t->id)>{{ $t->name }}</option>@endforeach</select>
                             <button type="submit" class="{{ $btn }}" aria-label="{{ __('Save team of :name', ['name' => $o->name]) }}">{{ __('Save') }}</button>
                         </form>

@@ -29,15 +29,15 @@
     </section>
 
     <section class="border-t border-line" aria-label="{{ __('The list') }}">
-        <h2 class="{{ $h }} px-5 pt-5 pb-2 md:px-8">On the list · {{ number_format($total) }}</h2>
+        <h2 class="{{ $h }} px-5 pt-5 pb-2 md:px-8">{{ __('On the list · :total', ['total' => number_format($total)]) }}</h2>
         <ul role="list">
             @forelse ($blocks as $b)
                 <li class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line px-5 py-3 md:px-8">
                     <div class="min-w-0 flex-1 basis-56">
                         <span class="block truncate text-[15px] font-semibold">{{ $b->value }}</span>
-                        <span class="text-[12.5px] text-ink-3">{{ $b->kind === 'email' ? __('Email') : __('Phone') }}@if ($b->reason) · {{ $b->reason }}@endif · added {{ $b->created_at->format('j M Y') }}@if ($b->created_by) by {{ $b->created_by }}@endif</span>
+                        <span class="text-[12.5px] text-ink-3">{{ $b->kind === 'email' ? __('Email') : __('Phone') }}@if ($b->reason) · {{ $b->reason }}@endif · {{ __('added :date', ['date' => $b->created_at->translatedFormat('j M Y')]) }}@if ($b->created_by) {{ __('by :name', ['name' => $b->created_by]) }}@endif</span>
                     </div>
-                    <x-ui.confirm-delete :action="route('contact-blocks.destroy', $b)" :message="'New enquiries from '.$b->value.' will be handled normally again. Leads already marked as not to be contacted stay that way until you allow them one by one.'" label="{{ __('Remove') }}" confirm="{{ __('Yes, remove') }}"/>
+                    <x-ui.confirm-delete :action="route('contact-blocks.destroy', $b)" :message="__('New enquiries from :value will be handled normally again. Leads already marked as not to be contacted stay that way until you allow them one by one.', ['value' => $b->value])" label="{{ __('Remove') }}" confirm="{{ __('Yes, remove') }}"/>
                 </li>
             @empty
                 <li class="border-t border-line px-6 py-10 text-center text-[13.5px] text-ink-3">{{ __('Nobody is on the list. Add an address above, or open a lead and choose "Do not contact".') }}</li>

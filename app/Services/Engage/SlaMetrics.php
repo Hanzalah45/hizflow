@@ -76,16 +76,16 @@ class SlaMetrics
             return '—';
         }
         if ($seconds < 90) {
-            return $seconds.' s';
+            return __(':count s', ['count' => $seconds]);
         }
         $minutes = (int) round($seconds / 60);
         if ($minutes < 60) {
-            return $minutes.' min';
+            return __(':count min', ['count' => $minutes]);
         }
         if ($minutes < 60 * 24) {
-            return intdiv($minutes, 60).' h '.str_pad((string) ($minutes % 60), 2, '0', STR_PAD_LEFT).' min';
+            return __(':hours h :minutes min', ['hours' => intdiv($minutes, 60), 'minutes' => str_pad((string) ($minutes % 60), 2, '0', STR_PAD_LEFT)]);
         }
 
-        return intdiv($minutes, 1440).' d '.intdiv($minutes % 1440, 60).' h';
+        return __(':days d :hours h', ['days' => intdiv($minutes, 1440), 'hours' => intdiv($minutes % 1440, 60)]);
     }
 }

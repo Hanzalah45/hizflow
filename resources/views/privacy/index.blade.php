@@ -37,12 +37,12 @@
                 <h2 class="{{ $h }}">{{ __('Held about') }} <span class="normal-case tracking-normal text-ink-2">{{ $id['shown'] }}</span></h2>
                 <dl class="mt-3 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
                     @foreach ($labels as $key => $label)
-                        @if (! empty($c[$key]))<div><dt class="text-[12.5px] text-ink-3">{{ $label }}</dt><dd class="text-[18px] font-semibold">{{ number_format($c[$key]) }}</dd></div>@endif
+                        @if (! empty($c[$key]))<div><dt class="text-[12.5px] text-ink-3">{{ __($label) }}</dt><dd class="text-[18px] font-semibold">{{ number_format($c[$key]) }}</dd></div>@endif
                     @endforeach
                 </dl>
 
                 <ul class="mt-5 grid max-w-2xl gap-1.5" role="list">
-                    @foreach ($found['leads'] as $l)<li class="text-[13.5px] text-ink-2"><span class="rounded-full bg-surface-3 px-2 py-0.5 text-[11.5px] font-medium">{{ __('Lead') }}</span> {{ $l->fullName() }} · received {{ $l->received_at?->format('j M Y') }}</li>@endforeach
+                    @foreach ($found['leads'] as $l)<li class="text-[13.5px] text-ink-2"><span class="rounded-full bg-surface-3 px-2 py-0.5 text-[11.5px] font-medium">{{ __('Lead') }}</span> {{ __(':full_name · received :date', ['full_name' => $l->fullName(), 'date' => $l->received_at?->translatedFormat('j M Y')]) }}</li>@endforeach
                     @foreach ($found['contacts'] as $ct)<li class="text-[13.5px] text-ink-2"><span class="rounded-full bg-surface-3 px-2 py-0.5 text-[11.5px] font-medium">{{ __('Contact') }}</span> {{ $ct->fullName() }}</li>@endforeach
                 </ul>
 
@@ -50,7 +50,7 @@
                     <p class="mt-5 max-w-2xl rounded-xl bg-warn-soft px-4 py-3 text-[13.5px] text-warn" role="note">{{ __('This address belongs to a member of your team. It cannot be erased here: remove them on the') }} <a href="{{ route('members.index') }}" class="font-medium underline">{{ __('People') }}</a> {{ __('page.') }}</p>
                 @endif
                 @if ($externalCrm && $found['sent_to_crm'] > 0)
-                    <p class="mt-5 max-w-2xl rounded-xl bg-surface-2 px-4 py-3 text-[13.5px] text-ink-2" role="note">{{ $found['sent_to_crm'] }} of these leads {{ $found['sent_to_crm'] === 1 ? 'was' : 'were' }} sent to your CRM. If that is a CRM outside HizFlow, delete the person there too: erasing here cannot reach it.</p>
+                    <p class="mt-5 max-w-2xl rounded-xl bg-surface-2 px-4 py-3 text-[13.5px] text-ink-2" role="note">{{ trans_choice(':count of these leads was sent to your CRM.|:count of these leads were sent to your CRM.', $found['sent_to_crm']) }} {{ __('If that is a CRM outside HizFlow, delete the person there too: erasing here cannot reach it.') }}</p>
                 @endif
 
                 <div class="mt-6 flex flex-wrap items-center gap-3">
@@ -62,7 +62,7 @@
                             <form method="post" action="{{ route('privacy.erase') }}" role="alertdialog" aria-label="{{ __('Erase their data') }}" class="fixed inset-x-4 top-[12%] z-50 mx-auto grid max-h-[80dvh] max-w-md gap-3 overflow-y-auto rounded-popover border border-line bg-surface p-5 shadow-pop" novalidate>
                                 @csrf
                                 <input type="hidden" name="q" value="{{ $q }}">
-                                <p class="text-[15px] font-semibold">Erase everything that identifies {{ $id['shown'] }}?</p>
+                                <p class="text-[15px] font-semibold">{{ __('Erase everything that identifies :who?', ['who' => $id['shown']]) }}</p>
                                 <ul class="list-disc ps-5 text-[13.5px] text-ink-2">
                                     <li>{{ __('Their name, email, phone, what they wrote, and the text of their messages and calls are removed.') }}</li>
                                     <li>{{ __('Their leads stay as "Erased person", so your counts and reply times stay true.') }}</li>
@@ -94,13 +94,13 @@
             @forelse ($recent as $a)
                 <li class="border-t border-line px-5 py-3 text-[13.5px] md:px-8">
                     <span class="font-medium">{{ \App\Models\AuditLog::label($a->action) }}</span> · {{ $a->user?->name ?? __('Someone') }} · {{ $a->created_at->diffForHumans() }}
-                    <span class="block text-[12.5px] text-ink-3">Reference code {{ $a->meta['fingerprint'] ?? 'n/a' }}@if (! empty($a->meta['reference'])) · {{ $a->meta['reference'] }}@endif</span>
+                    <span class="block text-[12.5px] text-ink-3">{{ __('Reference code :code', ['code' => $a->meta['fingerprint'] ?? 'n/a']) }}@if (! empty($a->meta['reference'])) · {{ $a->meta['reference'] }}@endif</span>
                 </li>
             @empty
                 <li class="border-t border-line px-6 py-8 text-center text-[13.5px] text-ink-3">{{ __('No privacy requests handled yet.') }}</li>
             @endforelse
         </ul>
-        @if ($recent->count() === 20)<p class="px-5 py-3 text-[12.5px] text-ink-3 md:px-8">Showing the latest 20. The full list is in the <a href="{{ route('audit.index') }}" class="font-medium text-accent hover:underline">{{ __('audit log') }}</a>.</p>@endif
+        @if ($recent->count() === 20)<p class="px-5 py-3 text-[12.5px] text-ink-3 md:px-8">{!! __('Showing the latest 20. The full list is in the :log.', ['log' => '<a href="'.e(route('audit.index')).'" class="font-medium text-accent hover:underline">'.e(__('audit log')).'</a>']) !!}</p>@endif
     </section>
 </div>
 @endsection

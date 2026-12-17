@@ -16,13 +16,13 @@
 
     <div class="flex shrink-0 flex-col border-t border-line lg:flex-row">
         <section class="min-w-0 flex-1" aria-label="{{ __('Your saved replies') }}">
-            <h2 class="{{ $h }} px-5 pt-5 pb-2 md:px-8">Your saved replies · {{ $replies->count() }} of {{ \App\Models\SavedReply::MAX_PER_WORKSPACE }}</h2>
+            <h2 class="{{ $h }} px-5 pt-5 pb-2 md:px-8">{{ __('Your saved replies · :count of :value', ['count' => $replies->count(), 'value' => \App\Models\SavedReply::MAX_PER_WORKSPACE]) }}</h2>
             <ul role="list">
                 @forelse ($replies as $r)
                     <li class="flex flex-wrap items-start gap-x-4 gap-y-2 border-t border-line px-5 py-4 md:px-8">
                         <div class="min-w-0 flex-1 basis-64">
                             <p class="truncate text-[15px] font-semibold">{{ $r->title }}</p>
-                            <p class="mt-0.5 text-[12.5px] text-ink-3">{{ \App\Models\SavedReply::CHANNELS[$r->channel] ?? $r->channel }}@if ($r->subject) · Subject: {{ $r->subject }}@endif</p>
+                            <p class="mt-0.5 text-[12.5px] text-ink-3">{{ __(\App\Models\SavedReply::CHANNELS[$r->channel] ?? $r->channel) }}@if ($r->subject) · {{ __('Subject: :subject', ['subject' => $r->subject]) }}@endif</p>
                             <p class="mt-1 whitespace-pre-line break-words text-[13.5px] text-ink-2">{{ \Illuminate\Support\Str::limit($r->body, 220) }}</p>
                         </div>
                         <div class="ms-auto flex items-center gap-2">
@@ -39,7 +39,7 @@
         <aside class="w-full shrink-0 border-t border-line px-5 py-6 lg:w-[400px] lg:border-s lg:border-t-0 lg:px-6" aria-label="{{ __('New saved reply') }}">
             <h2 class="{{ $h }}">{{ __('New saved reply') }}</h2>
             @if ($full)
-                <p class="mt-3 text-[13.5px] text-ink-2">You have reached the limit of {{ \App\Models\SavedReply::MAX_PER_WORKSPACE }} saved replies. Delete one you no longer use to add another.</p>
+                <p class="mt-3 text-[13.5px] text-ink-2">{{ __('You have reached the limit of :value saved replies. Delete one you no longer use to add another.', ['value' => \App\Models\SavedReply::MAX_PER_WORKSPACE]) }}</p>
             @else
                 <form method="post" action="{{ route('saved-replies.store') }}" novalidate class="mt-4 grid gap-4">@csrf
                     @include('saved-replies._fields', ['reply' => $blank])

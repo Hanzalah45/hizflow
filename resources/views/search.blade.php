@@ -4,7 +4,7 @@
 @php
     $h = 'text-[13px] font-semibold text-ink';
     $row = 'flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line px-5 py-3 transition-colors hover:bg-surface-2 md:px-8';
-    $more = fn ($count) => $count > $show ? 'Showing the first '.$show.' of '.number_format($count) : null;
+    $more = fn ($count) => $count > $show ? __('Showing the first :shown of :count.', ['shown' => $show, 'count' => number_format($count)]) : null;
 @endphp
 
 @section('content')
@@ -34,8 +34,8 @@
             ] as $key => [$title, $link, $all])
                 @php([$count, $items] = $results[$key])
                 @if ($count > 0)
-                    <section class="shrink-0 pb-6" aria-label="{{ $title }}">
-                        <h2 class="{{ $h }} px-5 pb-2 md:px-8">{{ $title }} · {{ number_format($count) }}</h2>
+                    <section class="shrink-0 pb-6" aria-label="{{ __($title) }}">
+                        <h2 class="{{ $h }} px-5 pb-2 md:px-8">{{ __($title) }} · {{ number_format($count) }}</h2>
                         <ul role="list">
                             @foreach ($items as $it)
                                 <li>
@@ -51,14 +51,14 @@
                                         @elseif ($key === 'deals')
                                             <span class="min-w-0 flex-1 basis-56"><span class="block truncate text-[14px] font-semibold">{{ $it->name }}</span><span class="block truncate text-[13px] text-ink-3">{{ ucfirst((string) $it->status) }}</span></span>
                                         @else
-                                            <span class="min-w-0 flex-1 basis-56"><span class="block truncate text-[14px] font-semibold">{{ $it->name }}</span><span class="block truncate text-[13px] text-ink-3">{{ number_format($it->leads_count) }} {{ $it->leads_count === 1 ? 'lead' : 'leads' }} · show them</span></span>
+                                            <span class="min-w-0 flex-1 basis-56"><span class="block truncate text-[14px] font-semibold">{{ $it->name }}</span><span class="block truncate text-[13px] text-ink-3">{{ trans_choice(':count lead · show it|:count leads · show them', $it->leads_count, ['count' => number_format($it->leads_count)]) }}</span></span>
                                         @endif
                                     </a>
                                 </li>
                             @endforeach
                         </ul>
                         @if ($more($count))
-                            <p class="border-t border-line px-5 pt-3 text-[12.5px] text-ink-3 md:px-8">{{ $more($count) }}.@if ($all) <a href="{{ $all }}" class="font-medium text-accent hover:underline">See all {{ strtolower($title) }}</a>@endif</p>
+                            <p class="border-t border-line px-5 pt-3 text-[12.5px] text-ink-3 md:px-8">{{ $more($count) }}.@if ($all) <a href="{{ $all }}" class="font-medium text-accent hover:underline">{{ __('See all :title', ['title' => mb_strtolower(__($title))]) }}</a>@endif</p>
                         @endif
                     </section>
                 @endif

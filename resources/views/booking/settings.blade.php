@@ -20,9 +20,9 @@
             <x-ui.f-input name="where" label="{{ __('Place or video link (optional)') }}" :value="$s->where()" maxlength="150" hint="{{ __('Shown to the customer in the confirmation. For a visit at their home you can write that.') }}"/>
 
             <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                <x-ui.f-select name="minutes" label="{{ __('Length') }}" required>@foreach (\App\Models\Meeting::MINUTES as $m)<option value="{{ $m }}" @selected((int) old('minutes', $s->minutes()) === $m)>{{ $m }} minutes</option>@endforeach</x-ui.f-select>
-                <x-ui.f-select name="notice_hours" label="{{ __('Earliest booking') }}" required hint="{{ __('How soon from now a customer may book.') }}">@foreach (\App\Services\Booking\BookingSettings::NOTICE_HOURS as $h)<option value="{{ $h }}" @selected((int) old('notice_hours', $s->noticeHours()) === $h)>{{ $h }} {{ $h === 1 ? 'hour' : 'hours' }} ahead</option>@endforeach</x-ui.f-select>
-                <x-ui.f-select name="days_ahead" label="{{ __('How far ahead') }}" required>@foreach (\App\Services\Booking\BookingSettings::DAYS_AHEAD as $d)<option value="{{ $d }}" @selected((int) old('days_ahead', $s->daysAhead()) === $d)>{{ $d }} days</option>@endforeach</x-ui.f-select>
+                <x-ui.f-select name="minutes" label="{{ __('Length') }}" required>@foreach (\App\Models\Meeting::MINUTES as $m)<option value="{{ $m }}" @selected((int) old('minutes', $s->minutes()) === $m)>{{ __(':value minutes', ['value' => $m]) }}</option>@endforeach</x-ui.f-select>
+                <x-ui.f-select name="notice_hours" label="{{ __('Earliest booking') }}" required hint="{{ __('How soon from now a customer may book.') }}">@foreach (\App\Services\Booking\BookingSettings::NOTICE_HOURS as $h)<option value="{{ $h }}" @selected((int) old('notice_hours', $s->noticeHours()) === $h)>{{ trans_choice(':count hour ahead|:count hours ahead', $h) }}</option>@endforeach</x-ui.f-select>
+                <x-ui.f-select name="days_ahead" label="{{ __('How far ahead') }}" required>@foreach (\App\Services\Booking\BookingSettings::DAYS_AHEAD as $d)<option value="{{ $d }}" @selected((int) old('days_ahead', $s->daysAhead()) === $d)>{{ __(':value days', ['value' => $d]) }}</option>@endforeach</x-ui.f-select>
                 <x-ui.f-select name="capacity" label="{{ __('Visits at the same time') }}" required hint="{{ __('How many people can take a visit at once.') }}">@for ($c = 1; $c <= \App\Services\Booking\BookingSettings::MAX_CAPACITY; $c++)<option value="{{ $c }}" @selected((int) old('capacity', $s->capacity()) === $c)>{{ $c }}</option>@endfor</x-ui.f-select>
             </div>
 
@@ -34,8 +34,8 @@
                     @foreach (\App\Services\Booking\BookingSettings::DAYS as $key => $label)
                         @php $row = $hours[$key]; $on = (bool) old("hours.$key.on", $row ? 1 : 0); @endphp
                         <div class="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-line px-3 py-2">
-                            <label class="flex w-32 items-center gap-2 text-[14px]"><input type="checkbox" name="hours[{{ $key }}][on]" value="1" class="h-5 w-5" @checked($on)>{{ $label }}</label>
-                            <span class="flex items-center gap-2"><input type="time" name="hours[{{ $key }}][open]" value="{{ old("hours.$key.open", $row[0] ?? '09:00') }}" aria-label="{{ $label }} opens" class="h-10 rounded-lg border border-line bg-surface px-2 text-[14px]"> {{ __('to') }} <input type="time" name="hours[{{ $key }}][close]" value="{{ old("hours.$key.close", $row[1] ?? '17:00') }}" aria-label="{{ $label }} closes" class="h-10 rounded-lg border border-line bg-surface px-2 text-[14px]"></span>
+                            <label class="flex w-32 items-center gap-2 text-[14px]"><input type="checkbox" name="hours[{{ $key }}][on]" value="1" class="h-5 w-5" @checked($on)>{{ __($label) }}</label>
+                            <span class="flex items-center gap-2"><input type="time" name="hours[{{ $key }}][open]" value="{{ old("hours.$key.open", $row[0] ?? '09:00') }}" aria-label="{{ __(':label opens', ['label' => $label]) }}" class="h-10 rounded-lg border border-line bg-surface px-2 text-[14px]"> {{ __('to') }} <input type="time" name="hours[{{ $key }}][close]" value="{{ old("hours.$key.close", $row[1] ?? '17:00') }}" aria-label="{{ __(':label closes', ['label' => $label]) }}" class="h-10 rounded-lg border border-line bg-surface px-2 text-[14px]"></span>
                             @error("hours.$key.open")<p class="w-full text-[12.5px] text-err">{{ $message }}</p>@enderror
                             @error("hours.$key.close")<p class="w-full text-[12.5px] text-err">{{ $message }}</p>@enderror
                         </div>

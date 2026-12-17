@@ -20,7 +20,7 @@
         @if (session('status'))<p class="mb-4 rounded-xl bg-ok-soft px-4 py-3 text-[13.5px] text-ok" role="status">{{ session('status') }}</p>@endif
 
         @if ($feed)
-            <p class="mt-5 text-[14px]">{{ __('Your calendar address is') }} <b>{{ __('on') }}</b>@if ($feed->last_used_at), last read {{ $feed->last_used_at->diffForHumans() }}@else, not read yet{{ '' }}@endif. Made {{ $feed->created_at->format('j M Y') }}.</p>
+            <p class="mt-5 text-[14px]">{{ __('Your calendar address is') }} <b>{{ __('on') }}</b>@if ($feed->last_used_at), {{ __('last read :ago', ['ago' => $feed->last_used_at->diffForHumans()]) }}@else, {{ __('not read yet') }}@endif. {{ __('Made :date.', ['date' => $feed->created_at->translatedFormat('j M Y')]) }}</p>
             <div class="mt-4 flex flex-wrap gap-3">
                 <form method="post" action="{{ route('calendar.create') }}">@csrf<button type="submit" class="h-10 rounded-xl border border-line-strong px-5 text-[14px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Make a new address') }}</button></form>
                 <form method="post" action="{{ route('calendar.destroy') }}">@csrf @method('DELETE')<button type="submit" class="h-10 rounded-xl border border-line-strong px-5 text-[14px] font-medium text-err transition hover:bg-surface-3">{{ __('Switch it off') }}</button></form>

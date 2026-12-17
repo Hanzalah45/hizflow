@@ -14,7 +14,7 @@
     </header>
 
     <section class="border-t border-line" aria-label="{{ __('Your tags') }}">
-        <h2 class="{{ $h }} px-5 pt-5 pb-2 md:px-8">Your tags · {{ number_format($total) }} of {{ \App\Models\Tag::MAX_PER_WORKSPACE }}</h2>
+        <h2 class="{{ $h }} px-5 pt-5 pb-2 md:px-8">{{ __('Your tags · :total of :value', ['total' => number_format($total), 'value' => \App\Models\Tag::MAX_PER_WORKSPACE]) }}</h2>
         <ul role="list">
             @forelse ($tags as $t)
                 <li class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line px-5 py-3 md:px-8">
@@ -27,16 +27,16 @@
                             <summary class="{{ $btn }} cursor-pointer list-none" aria-label="{{ __('Rename the tag :name', ['name' => $t->name]) }}">{{ __('Rename') }}</summary>
                             <button type="button" @click="close" class="fixed inset-0 z-40 cursor-default bg-ink/25" aria-label="{{ __('Close without saving') }}" tabindex="-1"></button>
                             <form method="post" action="{{ route('tags.update', $t) }}" role="dialog" aria-label="{{ __('Rename the tag :name', ['name' => $t->name]) }}" novalidate class="fixed inset-x-4 top-[24%] z-50 mx-auto grid max-w-sm gap-3 rounded-popover border border-line bg-surface p-5 shadow-pop">@csrf @method('PUT')
-                                <p class="text-[15px] font-semibold">Rename "{{ $t->name }}"</p>
+                                <p class="text-[15px] font-semibold">{{ __('Rename ":name"', ['name' => $t->name]) }}</p>
                                 <div>
-                                    <label for="rename-{{ $t->id }}" class="mb-1 block text-[13px] font-medium text-ink-2">New name<span class="text-err" aria-hidden="true"> *</span><span class="sr-only"> {{ __('(required)') }}</span></label>
+                                    <label for="rename-{{ $t->id }}" class="mb-1 block text-[13px] font-medium text-ink-2">{{ __('New name') }}<span class="text-err" aria-hidden="true"> *</span><span class="sr-only"> {{ __('(required)') }}</span></label>
                                     <input id="rename-{{ $t->id }}" name="name" value="{{ $t->name }}" required maxlength="30" autocomplete="off" class="h-10 w-full rounded-xl border border-line bg-surface px-3.5 text-[14px] outline-none focus:border-accent">
                                 </div>
                                 <button type="submit" class="h-10 rounded-xl bg-accent text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover">{{ __('Save name') }}</button>
                                 <button type="button" @click="close" class="h-10 rounded-xl text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Cancel') }}</button>
                             </form>
                         </details>
-                        <x-ui.confirm-delete :action="route('tags.destroy', $t)" :message="'The tag \"'.$t->name.'\" will be taken off '.number_format($t->leads_count).' '.($t->leads_count === 1 ? 'lead' : 'leads').'. The leads stay.'" label="Delete" confirm="Yes, delete tag"/>
+                        <x-ui.confirm-delete :action="route('tags.destroy', $t)" :message="'The tag \"'.$t->name.'\" will be taken off '.number_format($t->leads_count).' '.($t->leads_count === 1 ? 'lead' : 'leads').'. The leads stay.'" label="{{ __('Delete') }}" confirm="{{ __('Yes, delete tag') }}"/>
                     </div>
                 </li>
             @empty

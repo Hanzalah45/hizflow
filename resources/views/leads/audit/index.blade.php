@@ -19,7 +19,7 @@
         <form method="post" action="{{ route('leads.audit.store') }}" enctype="multipart/form-data" novalidate class="mt-4 grid max-w-xl gap-3" x-data="busyForm" @submit="start" data-busy="Reading the file...">
             @csrf
             <div>
-                <label class="mb-1.5 block text-[13px] font-medium text-ink-2" for="file">CSV or Excel file (up to 2 MB, {{ number_format($maxRows) }} rows) <span class="text-late" aria-hidden="true">*</span><span class="sr-only">{{ __('(required)') }}</span></label>
+                <label class="mb-1.5 block text-[13px] font-medium text-ink-2" for="file">{{ __('CSV or Excel file (up to 2 MB, :max_rows rows)', ['max_rows' => number_format($maxRows)]) }} <span class="text-late" aria-hidden="true">*</span><span class="sr-only">{{ __('(required)') }}</span></label>
                 <input id="file" type="file" name="file" accept=".csv,.xlsx,text/csv" required aria-required="true" @error('file') aria-invalid="true" @enderror class="block w-full rounded-xl border @error('file') border-err @else border-line @enderror bg-surface px-3 py-2 text-[13.5px]">
                 @error('file')<p class="mt-1.5 text-[12.5px] text-err">{{ $message }}</p>@enderror
             </div>

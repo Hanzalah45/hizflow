@@ -8,13 +8,13 @@
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
         <a href="{{ route('leads.import') }}" class="text-[13px] text-ink-3 transition hover:text-ink"><svg viewBox="0 0 24 24" class="me-1 inline size-3.5 -translate-y-px rtl:-scale-x-100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>{{ __('Import or export') }}</a>
         <h1 class="mt-3 text-[22px] font-semibold leading-[34px] tracking-[-0.015em]"><span class="text-ink-3">{{ __('4 of 4 ·') }}</span> {{ __('Import result') }}</h1>
-        <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ $import->filename }} · started by {{ $import->user?->name ?? 'a removed user' }} · {{ app(\App\Support\WorkspaceTime::class)->show($import->created_at, 'j M Y, H:i') }}</p>
+        <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ $import->filename }} · {{ __('started by :name', ['name' => $import->user?->name ?? __('a removed user')]) }} · {{ app(\App\Support\WorkspaceTime::class)->show($import->created_at, 'j M Y, H:i') }}</p>
     </header>
 
     @if ($import->status === 'failed')
-        <p class="mx-5 mb-4 shrink-0 rounded-xl bg-late-soft px-4 py-3 text-[13.5px] text-late md:mx-8" role="alert"><b>{{ __('The import did not finish.') }}</b> {{ $import->fatal }} Leads saved before it stopped are kept. Run the file again: rows that were already saved are not created twice.</p>
+        <p class="mx-5 mb-4 shrink-0 rounded-xl bg-late-soft px-4 py-3 text-[13.5px] text-late md:mx-8" role="alert"><b>{{ __('The import did not finish.') }}</b> {{ __(':fatal Leads saved before it stopped are kept. Run the file again: rows that were already saved are not created twice.', ['fatal' => $import->fatal]) }}</p>
     @elseif (in_array($import->status, ['queued', 'running'], true))
-        <p class="mx-5 mb-4 shrink-0 rounded-xl bg-warn-soft px-4 py-3 text-[13.5px] text-warn md:mx-8" role="status"><b>{{ $import->status === 'queued' ? __('Waiting to start.') : __('Importing.') }}</b> {{ number_format($import->processed_rows) }} of {{ number_format($import->total_rows) }} rows done so far. Reload this page to see progress. If the number does not move after a few minutes, ask your admin to check that background jobs are running.</p>
+        <p class="mx-5 mb-4 shrink-0 rounded-xl bg-warn-soft px-4 py-3 text-[13.5px] text-warn md:mx-8" role="status"><b>{{ $import->status === 'queued' ? __('Waiting to start.') : __('Importing.') }}</b> {{ __(':processed_rows of :total_rows rows done so far. Reload this page to see progress. If the number does not move after a few minutes, ask your admin to check that background jobs are running.', ['processed_rows' => number_format($import->processed_rows), 'total_rows' => number_format($import->total_rows)]) }}</p>
     @else
         <p class="mx-5 mb-4 shrink-0 rounded-xl bg-ok-soft px-4 py-3 text-[13.5px] text-ok md:mx-8" role="status"><b>{{ __('Import finished.') }}</b> {{ __('Every row is accounted for below.') }}</p>
     @endif

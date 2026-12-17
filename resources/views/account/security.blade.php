@@ -56,7 +56,7 @@
         @endif
 
         @if ($user->hasTwoFactor())
-            <p class="mt-4 text-[14px] text-ink-2">{{ __('Sign-in asks for a code from your app. You have') }} <b class="text-ink">{{ $left }}</b> unused recovery {{ $left === 1 ? 'code' : 'codes' }}.</p>
+            <p class="mt-4 text-[14px] text-ink-2">{{ trans_choice('Sign-in asks for a code from your app. You have :count unused recovery code.|Sign-in asks for a code from your app. You have :count unused recovery codes.', $left) }}</p>
 
             <form method="post" action="{{ route('security.regenerate') }}" novalidate class="mt-6 grid max-w-xl gap-3 sm:grid-cols-[1fr_auto] sm:items-end" x-data="busyForm" @submit="start" data-busy="Working…">@csrf
                 <x-ui.f-input name="regen_password" id="rg-pw" label="{{ __('Password, to make new recovery codes') }}" type="password" required autocomplete="current-password" maxlength="200"/>

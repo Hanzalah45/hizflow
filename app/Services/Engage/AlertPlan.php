@@ -79,13 +79,13 @@ class AlertPlan
     {
         $who = [];
         if ($plan['assignee']) {
-            $who[] = $event === 'missed_first' && $reassign ? 'the new owner' : 'the assigned owner';
+            $who[] = $event === 'missed_first' && $reassign ? __('the new owner') : __('the assigned owner');
         }
         if ($plan['previous']) {
-            $who[] = 'the previous owner';
+            $who[] = __('the previous owner');
         }
         if ($plan['manager']) {
-            $who[] = 'the manager address';
+            $who[] = __('the manager address');
         }
         foreach ($plan['users'] as $id) {
             if (isset($names[$id])) {
@@ -99,23 +99,23 @@ class AlertPlan
         }
         $parts = [];
         if ($who !== []) {
-            $parts[] = 'An email goes to '.$this->join($who).'.';
+            $parts[] = __('An email goes to :who.', ['who' => $this->join($who)]);
         }
         if (! empty($plan['whatsapp'])) {
-            $parts[] = 'Owners who allowed it also get it on WhatsApp.';
+            $parts[] = __('Owners who allowed it also get it on WhatsApp.');
         }
-        $also = $who === [] ? '' : 'also ';
+        $also = $who !== [];
         $parts[] = match ($plan['slack']) {
-            'hot' => "Hot leads are {$also}posted to Slack.",
-            'all' => ($event === 'arrived' ? 'Every new lead is ' : 'This is ').$also.'posted to Slack.',
-            default => 'Slack is off.',
+            'hot' => $also ? __('Hot leads are also posted to Slack.') : __('Hot leads are posted to Slack.'),
+            'all' => $event === 'arrived' ? ($also ? __('Every new lead is also posted to Slack.') : __('Every new lead is posted to Slack.')) : ($also ? __('This is also posted to Slack.') : __('This is posted to Slack.')),
+            default => __('Slack is off.'),
         };
 
-        return $who === [] && $plan['slack'] === 'off' ? 'Nobody is alerted at this step.' : implode(' ', $parts);
+        return $who === [] && $plan['slack'] === 'off' ? __('Nobody is alerted at this step.') : implode(' ', $parts);
     }
 
     private function join(array $items): string
     {
-        return count($items) <= 1 ? (string) ($items[0] ?? '') : implode(', ', array_slice($items, 0, -1)).' and '.end($items);
+        return count($items) <= 1 ? (string) ($items[0] ?? '') : implode(', ', array_slice($items, 0, -1)).' '.__('and').' '.end($items);
     }
 }

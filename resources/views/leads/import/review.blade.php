@@ -14,7 +14,7 @@
     <header class="shrink-0 px-5 pt-6 pb-4 md:px-8">
         <a href="{{ route('leads.import') }}" class="text-[13px] text-ink-3 transition hover:text-ink"><svg viewBox="0 0 24 24" class="me-1 inline size-3.5 -translate-y-px rtl:-scale-x-100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>{{ __('Import or export') }}</a>
         <h1 class="mt-3 text-[22px] font-semibold leading-[34px] tracking-[-0.015em]"><span class="text-ink-3">{{ __('3 of 4 ·') }}</span> {{ __('Review before importing') }}</h1>
-        <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ $import->filename }}. Nothing has been saved yet.</p>
+        <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __(':filename. Nothing has been saved yet.', ['filename' => $import->filename]) }}</p>
     </header>
 
     <div class="grid shrink-0 gap-3 border-t border-line px-5 py-5 sm:grid-cols-2 xl:grid-cols-5 md:px-8">
@@ -44,10 +44,10 @@
         </section>
         <section class="min-w-0 border-t border-line xl:border-t-0" aria-label="{{ __('What needs attention') }}">
             <h2 class="{{ $h }} px-5 pt-5 pb-1 md:px-8 xl:px-6">{{ __('What needs attention') }}</h2>
-            <p class="px-5 pb-2 text-[12.5px] text-ink-3 md:px-8 xl:px-6">@if (count($a['problems']) < $a['invalid'] + $a['in_file_duplicates'])The first {{ count($a['problems']) }} are shown here. Every problem row is in the file you can download after the import.@else All problems are shown.@endif</p>
+            <p class="px-5 pb-2 text-[12.5px] text-ink-3 md:px-8 xl:px-6">@if (count($a['problems']) < $a['invalid'] + $a['in_file_duplicates']){{ __('The first :count are shown here. Every problem row is in the file you can download after the import.', ['count' => count($a['problems'])]) }}@else {{ __('All problems are shown.') }}@endif</p>
             <ul role="list">
                 @forelse ($a['problems'] as $p)
-                    <li class="border-t border-line px-5 py-2.5 text-[13px] md:px-8 xl:px-6"><b>Line {{ $p['line'] }}</b> <span class="{{ ! empty($p['note']) ? 'text-warn' : 'text-ink-2' }}">{{ $p['message'] }}</span></li>
+                    <li class="border-t border-line px-5 py-2.5 text-[13px] md:px-8 xl:px-6"><b>{{ __('Line :line', ['line' => $p['line']]) }}</b> <span class="{{ ! empty($p['note']) ? 'text-warn' : 'text-ink-2' }}">{{ $p['message'] }}</span></li>
                 @empty
                     <li class="border-t border-line px-6 py-10 text-center text-[13.5px] text-ink-3">{{ __('No problems found.') }}</li>
                 @endforelse
@@ -55,11 +55,11 @@
         </section>
     </div>
 
-    <p class="max-w-4xl shrink-0 border-t border-line px-5 py-5 text-[12.5px] leading-5 text-ink-3 md:px-8">Rows that are skipped or fail are listed in a file you can download after the import, with the reason for each. Imported leads are scored and routed like any other lead, saved to the CRM, and no automatic message is sent to them. Plan limits still apply.@if ($import->total_rows > 500) This file is large, so it imports in the background. You can leave this page and come back to see progress.@endif</p>
+    <p class="max-w-4xl shrink-0 border-t border-line px-5 py-5 text-[12.5px] leading-5 text-ink-3 md:px-8">{{ __('Rows that are skipped or fail are listed in a file you can download after the import, with the reason for each. Imported leads are scored and routed like any other lead, saved to the CRM, and no automatic message is sent to them. Plan limits still apply.') }}@if ($import->total_rows > 500) {{ __('This file is large, so it imports in the background. You can leave this page and come back to see progress.') }}@endif</p>
 
     <form method="post" action="{{ route('leads.import.confirm', $import) }}" x-data="busyForm" x-on:submit="start" data-busy="Importing…" class="flex shrink-0 items-center gap-3 border-t border-line px-5 py-5 md:px-8">
         @csrf
-        <button type="submit" @disabled($blocked) class="h-10 rounded-xl bg-accent px-6 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50">Import {{ number_format($a['ready']) }} {{ $a['ready'] === 1 ? 'lead' : 'leads' }}</button>
+        <button type="submit" @disabled($blocked) class="h-10 rounded-xl bg-accent px-6 text-[14px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50">{{ trans_choice('Import :count lead|Import :count leads', $a['ready'], ['count' => number_format($a['ready'])]) }}</button>
         <a href="{{ route('leads.import.map', $import) }}" class="inline-flex h-10 items-center rounded-xl border border-line-strong px-5 text-[14px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Change the columns') }}</a>
         @if ($blocked)<span class="text-[12.5px] text-ink-3">{{ __('Nothing here can be imported. Change the columns or the file.') }}</span>@endif
     </form>

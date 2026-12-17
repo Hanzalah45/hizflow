@@ -31,7 +31,7 @@
                             <select class="form-select @error('interest') is-invalid @enderror" id="interest" name="interest" required @error('interest') aria-invalid="true" aria-describedby="interest-err" @enderror>
                                 @unless ($interest)<option value="" @selected(! old('interest'))>{{ __('Choose…') }}</option>@endunless
                                 @foreach(\App\Models\ContactRequest::INTERESTS as $key => $label)
-                                    <option value="{{ $key }}" @selected(old('interest', $interest) === $key)>{{ $label }}</option>
+                                    <option value="{{ $key }}" @selected(old('interest', $interest) === $key)>{{ __($label) }}</option>
                                 @endforeach
                             </select>
                             @error('interest')<div class="invalid-feedback" id="interest-err">{{ $message }}</div>@enderror

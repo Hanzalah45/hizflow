@@ -18,7 +18,7 @@
         </a>
         <nav class="flex flex-wrap gap-1 text-[14px]" aria-label="Super admin">
             @foreach (['superadmin.overview' => 'Overview', 'superadmin.workspaces' => 'Companies', 'superadmin.admins' => 'Admins', 'superadmin.tokens' => 'API tokens'] as $route => $label)
-                <a href="{{ route($route) }}" @class(['rounded-lg px-3 py-1.5', 'bg-surface-2 font-medium' => request()->routeIs($route) || ($route === 'superadmin.workspaces' && request()->routeIs('superadmin.workspace')), 'text-ink-2 hover:bg-surface-2' => ! request()->routeIs($route)]) @if(request()->routeIs($route)) aria-current="page" @endif>{{ $label }}</a>
+                <a href="{{ route($route) }}" @class(['rounded-lg px-3 py-1.5', 'bg-surface-2 font-medium' => request()->routeIs($route) || ($route === 'superadmin.workspaces' && request()->routeIs('superadmin.workspace')), 'text-ink-2 hover:bg-surface-2' => ! request()->routeIs($route)]) @if(request()->routeIs($route)) aria-current="page" @endif>{{ __($label) }}</a>
             @endforeach
             <a href="{{ route('api-docs') }}" class="rounded-lg px-3 py-1.5 text-ink-2 hover:bg-surface-2">API reference</a>
         </nav>

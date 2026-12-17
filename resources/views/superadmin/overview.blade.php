@@ -74,7 +74,7 @@
         <thead class="border-b border-line text-[12px] text-ink-3"><tr><th class="px-4 py-3 font-medium">When</th><th class="px-4 py-3 font-medium">Company</th><th class="px-4 py-3 font-medium">What happened</th></tr></thead>
         <tbody>
         @forelse ($stats['payments'] as $e)
-            <tr class="border-t border-line"><td class="px-4 py-3 whitespace-nowrap">{{ $e->created_at?->format('j M Y, H:i') }}</td><td class="px-4 py-3">@if ($e->workspace_uuid)<a class="underline" href="{{ route('superadmin.workspace', $e->workspace_uuid) }}">{{ $e->workspace_name }}</a>@else<span class="text-ink-3">None</span>@endif</td><td class="px-4 py-3">{{ str_replace(['stripe:', '_', '.'], ['Stripe: ', ' ', ' '], $e->type) }}</td></tr>
+            <tr class="border-t border-line"><td class="px-4 py-3 whitespace-nowrap">{{ $e->created_at?->translatedFormat('j M Y, H:i') }}</td><td class="px-4 py-3">@if ($e->workspace_uuid)<a class="underline" href="{{ route('superadmin.workspace', $e->workspace_uuid) }}">{{ $e->workspace_name }}</a>@else<span class="text-ink-3">None</span>@endif</td><td class="px-4 py-3">{{ str_replace(['stripe:', '_', '.'], ['Stripe: ', ' ', ' '], $e->type) }}</td></tr>
         @empty
             <tr><td colspan="3" class="px-4 py-6 text-center text-ink-3">No payments or plan changes yet.</td></tr>
         @endforelse

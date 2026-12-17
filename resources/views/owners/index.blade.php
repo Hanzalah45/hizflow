@@ -12,7 +12,7 @@
         <div class="min-w-0">
             <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Lead owners') }}</h1>
             <p class="mt-1 max-w-2xl text-[14px] text-ink-2">{{ __('The people new leads are given to. HizFlow picks by country, then by customer type, then the person with the fewest leads today.') }} <a href="{{ route('assignment.show') }}" class="underline">{{ __('See how and try it') }}</a>.</p>
-            <p class="mt-1 max-w-2xl text-[13px] text-ink-3">{{ __('A lead owner is not the same as someone who can sign in. Who can sign in, and what they may do, is on') }} <a href="{{ route('members.index') }}" class="underline">{{ __('People and roles') }}</a>; link a lead owner to a login here if the same person does both.</p>
+            <p class="mt-1 max-w-2xl text-[13px] text-ink-3">{!! __('A lead owner is not the same as someone who can sign in. Who can sign in, and what they may do, is on :link; link a lead owner to a login here if the same person does both.', ['link' => '<a href="'.e(route('members.index')).'" class="underline">'.e(__('People and roles')).'</a>']) !!}</p>
         </div>
         @if ($admin)
             <a href="{{ route('owners.create') }}" class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover active:scale-[.98]"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>{{ __('Add lead owner') }}</a>
@@ -25,8 +25,8 @@
         @foreach ($paused as $po)
             @if (($held[$po->id] ?? 0) > 0)
                 <div class="mx-5 mb-3 flex flex-wrap items-center gap-3 rounded-xl bg-warn-soft px-4 py-3 text-[13.5px] text-warn md:mx-8" role="alert">
-                    <p class="min-w-0 flex-1"><b>{{ $po->name }}</b> is {{ $po->active ? 'away until '.app(\App\Support\WorkspaceTime::class)->show($po->away_until, 'j M, H:i') : 'paused' }} and still has <b>{{ $held[$po->id] }}</b> {{ $held[$po->id] === 1 ? 'lead' : 'leads' }} assigned. {{ $po->active ? __('Nobody is answering these while they are away.') : __('A paused owner is not receiving new leads or answering these.') }}</p>
-                    <form method="post" action="{{ route('owners.handover', $po) }}" class="flex items-center gap-2" x-data="confirmForm" @submit="ask" data-confirm="Move all of {{ $po->name }}'s open leads and planned meetings to the person you chose? This cannot be undone.">@csrf
+                    <p class="min-w-0 flex-1">{!! $po->active ? trans_choice(':name is away until :date and still has :count lead assigned.|:name is away until :date and still has :count leads assigned.', $held[$po->id], ['name' => '<b>'.e($po->name).'</b>', 'date' => e(app(\App\Support\WorkspaceTime::class)->show($po->away_until, 'j M, H:i')), 'count' => '<b>'.$held[$po->id].'</b>']) : trans_choice(':name is paused and still has :count lead assigned.|:name is paused and still has :count leads assigned.', $held[$po->id], ['name' => '<b>'.e($po->name).'</b>', 'count' => '<b>'.$held[$po->id].'</b>']) !!} {{ $po->active ? __('Nobody is answering these while they are away.') : __('A paused owner is not receiving new leads or answering these.') }}</p>
+                    <form method="post" action="{{ route('owners.handover', $po) }}" class="flex items-center gap-2" x-data="confirmForm" @submit="ask" data-confirm="{{ __('Move all of :name\'s open leads and planned meetings to the person you chose? This cannot be undone.', ['name' => $po->name]) }}">@csrf
                         <label class="sr-only" for="to-{{ $po->id }}">{{ __('Hand over to') }}</label>
                         <select id="to-{{ $po->id }}" name="to" required class="h-9 rounded-lg border border-line bg-surface px-2 text-[13px] text-ink"><option value="" selected>{{ __('Choose who takes them…') }}</option><option value="none">{{ __('Nobody (unassigned)') }}</option>@foreach ($assignable as $ao)<option value="{{ $ao->id }}">{{ $ao->name }}</option>@endforeach</select>
                         <button type="submit" class="h-9 rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Hand over') }}</button>
@@ -60,7 +60,7 @@
                 <li class="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line px-5 py-3.5 md:px-8 {{ $o->active ? '' : 'opacity-60' }}">
                     <span class="av av-{{ crc32($o->name) % 6 }} grid size-10 shrink-0 place-items-center rounded-full text-[13px] font-semibold">{{ $o->initials() }}</span>
                     <span class="min-w-0 flex-1 basis-48">
-                        <span class="flex items-center gap-2"><span class="truncate text-[14px] font-semibold">{{ $o->name }}</span>@unless ($o->active)<span class="shrink-0 rounded-md bg-surface-3 px-1.5 py-0.5 text-[12px] font-medium text-ink-2">{{ __('Paused') }}</span>@endunless @if ($o->active && $o->isAway())<span class="shrink-0 rounded-md bg-warn-soft px-1.5 py-0.5 text-[12px] font-medium text-warn">Away until {{ app(\App\Support\WorkspaceTime::class)->show($o->away_until, 'j M, H:i') }}</span>@endif @if (! $o->user_id)<span class="shrink-0 rounded-md bg-surface-3 px-1.5 py-0.5 text-[12px] font-medium text-ink-2" title="{{ __('This person has no login linked. Alerts reach their email only, and they cannot see their own leads in HizFlow. Link a login with Edit.') }}">{{ __('No login linked') }}</span>@endif</span>
+                        <span class="flex items-center gap-2"><span class="truncate text-[14px] font-semibold">{{ $o->name }}</span>@unless ($o->active)<span class="shrink-0 rounded-md bg-surface-3 px-1.5 py-0.5 text-[12px] font-medium text-ink-2">{{ __('Paused') }}</span>@endunless @if ($o->active && $o->isAway())<span class="shrink-0 rounded-md bg-warn-soft px-1.5 py-0.5 text-[12px] font-medium text-warn">{{ __('Away until :date', ['date' => app(\App\Support\WorkspaceTime::class)->show($o->away_until, 'j M, H:i')]) }}</span>@endif @if (! $o->user_id)<span class="shrink-0 rounded-md bg-surface-3 px-1.5 py-0.5 text-[12px] font-medium text-ink-2" title="{{ __('This person has no login linked. Alerts reach their email only, and they cannot see their own leads in HizFlow. Link a login with Edit.') }}">{{ __('No login linked') }}</span>@endif</span>
                         <span class="block truncate text-[13px] text-ink-3">{{ $o->email }}</span>
                     </span>
                     <span class="hidden w-40 shrink-0 flex-wrap gap-1 lg:flex">@forelse ($o->regionList() as $r)<span title="{{ $r }}" class="rounded-md bg-surface-3 px-1.5 py-0.5 text-[12px] font-medium text-ink-2">{{ \App\Support\Countries::all()[$r] ?? $r }}</span>@empty<span class="text-[13px] text-ink-3">{{ __('Anywhere') }}</span>@endforelse</span>
@@ -69,7 +69,7 @@
                         <span class="flex items-center justify-between text-[12.5px]"><span class="clock font-medium {{ $t >= $o->capacity_per_day ? 'text-late' : 'text-ink' }}">{{ $t }} of {{ $o->capacity_per_day }}</span>@if ($t >= $o->capacity_per_day)<span class="text-[12px] text-late">{{ __('full') }}</span>@endif</span>
                         <span class="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-surface-3"><span class="block h-full rounded-full {{ $t >= $o->capacity_per_day ? 'bg-late' : 'bg-accent' }}" style="width: {{ min(100, $t / max(1, $o->capacity_per_day) * 100) }}%"></span></span>
                     </span>
-                    <span class="w-28 shrink-0 text-end text-[13px] text-ink-2">{{ $week[$o->id] ?? 0 }} <span class="text-ink-3">({{ $hot[$o->id] ?? 0 }} hot)</span></span>
+                    <span class="w-28 shrink-0 text-end text-[13px] text-ink-2">{{ $week[$o->id] ?? 0 }} <span class="text-ink-3">{{ __('(:id hot)', ['id' => $hot[$o->id] ?? 0]) }}</span></span>
                     @if ($admin)<a href="{{ route('owners.edit', $o) }}" class="{{ $btn }} w-16 shrink-0 justify-center" aria-label="{{ __('Edit :name', ['name' => $o->name]) }}">{{ __('Edit') }}</a>@endif
                 </li>
             @empty
@@ -77,7 +77,7 @@
             @endforelse
         </ul>
         <x-ui.pager :page="$owners" noun="owners"/>
-        <p class="px-5 py-4 text-[12.5px] text-ink-3 md:px-8">{{ __('An owner with no countries covers anywhere and is used when nobody covers the lead\'s country. Customer type is') }} <b>{{ __('Large') }}</b> {{ __('(hot leads and senior job titles) or') }} <b>{{ __('Small and mid-size') }}</b>; an owner who handles both shows as "Any customer type".</p>
+        <p class="px-5 py-4 text-[12.5px] text-ink-3 md:px-8">{{ __('An owner with no countries covers anywhere and is used when nobody covers the lead\'s country. Customer type is') }} <b>{{ __('Large') }}</b> {{ __('(hot leads and senior job titles) or') }} <b>{{ __('Small and mid-size') }}</b>{{ __('; an owner who handles both shows as "Any customer type".') }}</p>
     </div>
 </div>
 @endsection

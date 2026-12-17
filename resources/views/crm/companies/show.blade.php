@@ -25,14 +25,14 @@
         @if ($canAct)
         <div class="flex flex-wrap items-center gap-1">
             <a href="{{ route('companies.edit', $company) }}" class="{{ $btn }}">{{ __('Edit') }}</a>
-            @if (app(\App\Support\RecordVisibility::class)->canDelete($company))<x-ui.confirm-delete :action="route('companies.destroy', $company)" :message="$company->name.' will move to the trash. Its contacts and deals are kept. You can bring it back for 30 days.'"/>@endif
+            @if (app(\App\Support\RecordVisibility::class)->canDelete($company))<x-ui.confirm-delete :action="route('companies.destroy', $company)" :message="__(':name will move to the trash. Its contacts and deals are kept. You can bring it back for 30 days.', ['name' => $company->name])"/>@endif
         </div>
         @endif
     </header>
 
     <div class="flex min-h-0 flex-1 flex-col border-t border-line lg:flex-row">
         <div class="min-w-0 flex-1 px-5 py-6 md:px-8"><div class="max-w-2xl">
-            <h2 class="text-[13px] font-semibold text-ink">Contacts · {{ $company->contacts->count() }}</h2>
+            <h2 class="text-[13px] font-semibold text-ink">{{ __('Contacts · :count', ['count' => $company->contacts->count()]) }}</h2>
             @forelse ($company->contacts as $c)
                 <a href="{{ route('contacts.show', $c) }}" class="mt-3 flex items-center gap-3.5 rounded-xl border border-line px-3.5 py-3 transition hover:bg-surface-2">
                     <span class="av av-{{ crc32($c->fullName()) % 6 }} grid size-9 shrink-0 place-items-center rounded-full text-[12px] font-semibold">{{ $c->initials() }}</span>
@@ -42,7 +42,7 @@
                 <p class="mt-3 text-[13.5px] text-ink-3">{{ __('No contacts at this company yet.') }}</p>
             @endforelse
 
-            <h2 class="mt-8 text-[13px] font-semibold text-ink">Deals · {{ $company->deals->count() }}</h2>
+            <h2 class="mt-8 text-[13px] font-semibold text-ink">{{ __('Deals · :count', ['count' => $company->deals->count()]) }}</h2>
             @forelse ($company->deals as $d)
                 <a href="{{ route('deals.show', $d) }}" class="mt-3 flex items-center justify-between gap-3 rounded-xl border border-line px-3.5 py-3 transition hover:bg-surface-2">
                     <span class="min-w-0"><span class="block truncate text-[14px] font-medium">{{ $d->name }}</span><span class="block text-[12.5px] text-ink-3">{{ $d->stage->name }}</span></span>
@@ -58,7 +58,7 @@
             <h2 class="text-[13px] font-semibold text-ink">{{ __('About') }}</h2>
             <dl class="mt-4 grid gap-4 text-[13.5px]">
                 @foreach ([['Domain', $company->domain], ['Industry', $company->industry], ['Country', $company->country], ['Owner', $company->owner?->name]] as [$label, $value])
-                    <div><dt class="text-[12px] text-ink-3">{{ $label }}</dt><dd class="truncate {{ $value ? '' : 'text-ink-3' }}">{{ $value ?: __('Not on file') }}</dd></div>
+                    <div><dt class="text-[12px] text-ink-3">{{ __($label) }}</dt><dd class="truncate {{ $value ? '' : 'text-ink-3' }}">{{ $value ?: __('Not on file') }}</dd></div>
                 @endforeach
                 @if ($company->notes)<div><dt class="text-[12px] text-ink-3">{{ __('Notes') }}</dt><dd class="whitespace-pre-line">{{ $company->notes }}</dd></div>@endif
             </dl>

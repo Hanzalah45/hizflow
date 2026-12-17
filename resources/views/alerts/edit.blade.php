@@ -23,7 +23,7 @@
     @if (! $emailOn || ! $slackOn)
         <div class="mx-5 mb-3 grid gap-1 rounded-xl bg-warn-soft px-4 py-2.5 text-[13px] text-warn md:mx-8" role="note">
             <p class="font-medium">{{ __('Not sending yet. Your choices are saved, but:') }}</p>
-            @unless ($emailOn)<p>Email sending is not set up, so email alerts are only recorded in the <a href="{{ route('outbox.index') }}" class="underline">{{ __('Outbox') }}</a>.</p>@endunless
+            @unless ($emailOn)<p>{!! __('Email sending is not set up, so email alerts are only recorded in the :outbox.', ['outbox' => '<a href="'.e(route('outbox.index')).'" class="underline">'.e(__('Outbox')).'</a>']) !!}</p>@endunless
             @unless ($slackOn)<p>{{ __('Slack is not connected, so Slack posts are skipped.') }}</p>@endunless
             <p>{{ __('Set them up under') }} <a href="{{ route('integrations.index') }}" class="underline">{{ __('Integrations') }}</a>.</p>
         </div>
@@ -35,14 +35,14 @@
         </div>
     @endif
     <p class="mx-5 mb-3 text-[12.5px] text-ink-3 md:mx-8">{{ __('Alerts of the last 24 hours:') }}
-        <b class="font-medium text-ink-2">{{ $recent['sent'] }} sent</b>, {{ $recent['pending'] }} {{ $emailOn ? 'waiting' : 'saved, not sent' }}, {{ $recent['skipped'] }} skipped, <span @class(['text-late font-medium' => $recent['failed'] > 0])>{{ $recent['failed'] }} failed</span>.
+        <b class="font-medium text-ink-2">{{ __(':count sent', ['count' => $recent['sent']]) }}</b>, {{ $emailOn ? __(':count waiting', ['count' => $recent['pending']]) : __(':count saved, not sent', ['count' => $recent['pending']]) }}, {{ __(':count skipped', ['count' => $recent['skipped']]) }}, <span @class(['text-late font-medium' => $recent['failed'] > 0])>{{ __(':count failed', ['count' => $recent['failed']]) }}</span>.
         <a href="{{ route('outbox.index') }}" class="underline">{{ __('See each one in the Outbox') }}</a>.</p>
 
     <section class="mx-5 mb-4 rounded-2xl border border-line bg-surface-2 p-4 md:mx-8" aria-labelledby="alerts-overview">
         <h2 id="alerts-overview" class="{{ $h }}">{{ $emailOn && $slackOn ? __('What happens now') : __('Saved settings') }}</h2>
         <ol class="mt-3 grid gap-2.5 text-[13.5px] text-ink-2">
             @foreach ($events as $key => $title)
-                <li class="flex gap-3"><span class="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-accent-soft text-[11.5px] font-semibold text-accent" aria-hidden="true">{{ $loop->iteration }}</span><span class="min-w-0"><b class="font-medium text-ink">{{ $title }}.</b> {{ $summaries[$key] }}@if ($key === 'missed_second') After this the timer stops and the lead stays where it is.@endif</span></li>
+                <li class="flex gap-3"><span class="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-accent-soft text-[11.5px] font-semibold text-accent" aria-hidden="true">{{ $loop->iteration }}</span><span class="min-w-0"><b class="font-medium text-ink">{{ __($title) }}.</b> {{ __($summaries[$key]) }}@if ($key === 'missed_second') {{ __('After this the timer stops and the lead stays where it is.') }}@endif</span></li>
             @endforeach
         </ol>
     </section>
@@ -54,14 +54,14 @@
                 @foreach ($events as $key => $title)
                     @php($p = $plans[$key])
                     <section class="@if (! $loop->first) border-t border-line @endif px-5 py-6 md:px-8" aria-labelledby="alert-{{ $key }}">
-                        <h2 id="alert-{{ $key }}" class="flex items-center gap-2.5 text-[15.5px] font-semibold"><span class="grid size-6 shrink-0 place-items-center rounded-full bg-accent text-[12px] font-semibold text-accent-ink" aria-hidden="true">{{ $loop->iteration }}</span><span><span class="sr-only">Step {{ $loop->iteration }}: </span>{{ $title }}</span></h2>
+                        <h2 id="alert-{{ $key }}" class="flex items-center gap-2.5 text-[15.5px] font-semibold"><span class="grid size-6 shrink-0 place-items-center rounded-full bg-accent text-[12px] font-semibold text-accent-ink" aria-hidden="true">{{ $loop->iteration }}</span><span><span class="sr-only">{{ __('Step :n:', ['n' => $loop->iteration]) }} </span>{{ __($title) }}</span></h2>
 
                         <div class="mt-3 grid max-w-3xl gap-0.5 md:mt-4 md:gap-2">
-                            <label class="{{ $box }}"><input type="checkbox" name="{{ $key }}[assignee]" value="1" class="{{ $chk }}" @checked($old ? old("{$key}.assignee") : $p['assignee'])><span>Email {{ $assigneeLabel }}@if ($key === 'missed_first')<span class="block text-[12.5px] text-ink-3">{{ __('After the lead moves, that is the new owner.') }}</span>@endif</span></label>
+                            <label class="{{ $box }}"><input type="checkbox" name="{{ $key }}[assignee]" value="1" class="{{ $chk }}" @checked($old ? old("{$key}.assignee") : $p['assignee'])><span>{{ __('Email :who', ['who' => __($assigneeLabel)]) }}@if ($key === 'missed_first')<span class="block text-[12.5px] text-ink-3">{{ __('After the lead moves, that is the new owner.') }}</span>@endif</span></label>
                             @if ($key === 'missed_first')
                                 <label class="{{ $box }}"><input type="checkbox" name="{{ $key }}[previous]" value="1" class="{{ $chk }}" @checked($old ? old("{$key}.previous") : $p['previous'])><span>{{ __('Email the person who had it before') }}<span class="block text-[12.5px] text-ink-3">{{ __('Only when “Move the lead to the next best owner” (below) is on and someone else takes the lead.') }}</span></span></label>
                             @endif
-                            <label class="{{ $box }}"><input type="checkbox" name="{{ $key }}[manager]" value="1" class="{{ $chk }}" @checked($old ? old("{$key}.manager") : $p['manager'])><span>{{ __('Email the manager address') }}<span class="block text-[12.5px] text-ink-3">@if ($admin){{ $manager ?: __('No address set') }}. @endif Change it on the <a href="{{ route('engage.settings') }}" class="underline">{{ __('Response time') }}</a> page.</span></span></label>
+                            <label class="{{ $box }}"><input type="checkbox" name="{{ $key }}[manager]" value="1" class="{{ $chk }}" @checked($old ? old("{$key}.manager") : $p['manager'])><span>{{ __('Email the manager address') }}<span class="block text-[12.5px] text-ink-3">@if ($admin){{ $manager ?: __('No address set') }}. @endif {!! __('Change it on the :page page.', ['page' => '<a href="'.e(route('engage.settings')).'" class="underline">'.e(__('Response time')).'</a>']) !!}</span></span></label>
                         </div>
 
                         @php($pickedUsers = $old ? array_map('intval', (array) old("{$key}.users", [])) : $p['users'])
@@ -81,11 +81,11 @@
                                     <div class="grid gap-1">
                                         @if ($members->isNotEmpty())<p class="px-2 pt-1 text-[11.5px] font-medium text-ink-3">{{ __('Team members who sign in') }}</p>@endif
                                         @foreach ($members as $m)
-                                            <label class="{{ $row }}"><input type="checkbox" name="{{ $key }}[users][]" value="{{ $m->id }}" data-name="{{ $m->name }}" class="{{ $chk }}" @checked(in_array($m->id, $pickedUsers, true))><span class="min-w-0 break-words">{{ $m->name }}<span class="block text-[12.5px] text-ink-3">Signs in as {{ $m->role }}</span></span></label>
+                                            <label class="{{ $row }}"><input type="checkbox" name="{{ $key }}[users][]" value="{{ $m->id }}" data-name="{{ $m->name }}" class="{{ $chk }}" @checked(in_array($m->id, $pickedUsers, true))><span class="min-w-0 break-words">{{ $m->name }}<span class="block text-[12.5px] text-ink-3">{{ __('Signs in as :role', ['role' => mb_strtolower(__(\App\Support\Roles::label($m->role)))]) }}</span></span></label>
                                         @endforeach
                                         @if ($handlers->isNotEmpty())<p class="px-2 pt-2 text-[11.5px] font-medium text-ink-3">{{ __('People who get leads (no sign-in)') }}</p>@endif
                                         @foreach ($handlers as $handler)
-                                            <label class="{{ $row }}"><input type="checkbox" name="{{ $key }}[owners][]" value="{{ $handler->id }}" data-name="{{ $handler->name }}" class="{{ $chk }}" @checked(in_array($handler->id, $pickedOwners, true))><span class="min-w-0 break-words">{{ $handler->name }}<span class="block break-all text-[12.5px] text-ink-3">Gets leads, no sign-in · {{ $handler->email }}</span></span></label>
+                                            <label class="{{ $row }}"><input type="checkbox" name="{{ $key }}[owners][]" value="{{ $handler->id }}" data-name="{{ $handler->name }}" class="{{ $chk }}" @checked(in_array($handler->id, $pickedOwners, true))><span class="min-w-0 break-words">{{ $handler->name }}<span class="block break-all text-[12.5px] text-ink-3">{{ __('Gets leads, no sign-in · :email', ['email' => $handler->email]) }}</span></span></label>
                                         @endforeach
                                     </div>
                                 </div>

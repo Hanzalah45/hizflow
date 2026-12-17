@@ -83,9 +83,9 @@
                     @if ($col['count'] > $col['shown'])
                         @php($next = min(\App\Queries\DealBoard::MAX, $col['limit'] + \App\Queries\DealBoard::PAGE))
                         <div class="px-1 pb-1 pt-2 text-center text-[12.5px] text-ink-3">
-                            <p>Showing {{ number_format($col['shown']) }} of {{ number_format($col['count']) }} deals</p>
+                            <p>{{ __('Showing :shown of :count deals', ['shown' => number_format($col['shown']), 'count' => number_format($col['count'])]) }}</p>
                             @if ($col['limit'] < \App\Queries\DealBoard::MAX)
-                                <a href="{{ request()->fullUrlWithQuery(['show' => $shown + [$col['stage']->id => $next]]) }}" class="mt-1.5 inline-flex h-8 items-center rounded-lg border border-line bg-surface px-3 font-medium text-ink-2 transition hover:bg-surface-3">Show {{ $next - $col['limit'] }} more</a>
+                                <a href="{{ request()->fullUrlWithQuery(['show' => $shown + [$col['stage']->id => $next]]) }}" class="mt-1.5 inline-flex h-8 items-center rounded-lg border border-line bg-surface px-3 font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Show :count more', ['count' => $next - $col['limit']]) }}</a>
                             @else
                                 <p class="mt-1">{{ __('That is the most one column shows. Use the owner filter to narrow it.') }}</p>
                             @endif

@@ -36,19 +36,19 @@ class AssignmentController extends Controller
             $regions = $o->regionList();
             $segments = $o->segmentList();
             [$state, $note] = match (true) {
-                $o->id === $chosenId => ['next', 'Gets the next lead'.(str_contains($choice['reason'], 'backup owner') ? ' (as the backup owner)' : '')],
-                ! $o->active => ['out', 'Paused: gets no new leads'],
-                $o->isAway() => ['out', 'Away until '.$time->show($o->away_until, 'j M, H:i')],
-                $today >= $o->capacity_per_day => ['out', "Full today ({$today} of {$o->capacity_per_day})"],
-                $country !== '' && $regions !== [] && ! in_array($country, $regions, true) => ['other', 'Does not cover '.($countries[$country] ?? $country)],
-                $tried && $segments !== [] && ! in_array($segment, $segments, true) => ['other', 'Handles '.implode(' and ', array_map(fn ($s) => $s === 'smb' ? 'small and mid-size' : 'large', $segments)).' customers only'],
-                default => ['ready', $tried ? 'Could take it, but someone else is ahead (fewer leads today, or added first)' : 'Available'],
+                $o->id === $chosenId => ['next', str_contains($choice['reason'], 'backup owner') ? __('Gets the next lead (as the backup owner)') : __('Gets the next lead')],
+                ! $o->active => ['out', __('Paused: gets no new leads')],
+                $o->isAway() => ['out', __('Away until :date', ['date' => $time->show($o->away_until, 'j M, H:i')])],
+                $today >= $o->capacity_per_day => ['out', __('Full today (:today of :cap)', ['today' => $today, 'cap' => $o->capacity_per_day])],
+                $country !== '' && $regions !== [] && ! in_array($country, $regions, true) => ['other', __('Does not cover :country', ['country' => $countries[$country] ?? $country])],
+                $tried && $segments !== [] && ! in_array($segment, $segments, true) => ['other', __('Handles :types customers only', ['types' => implode(' '.__('and').' ', array_map(fn ($s) => $s === 'smb' ? __('small and mid-size') : __('large'), $segments))])],
+                default => ['ready', $tried ? __('Could take it, but someone else is ahead (fewer leads today, or added first)') : __('Available')],
             };
 
             return [
                 'owner' => $o, 'state' => $state, 'note' => $note, 'today' => $today,
-                'covers' => $regions === [] ? 'Anywhere' : implode(', ', array_map(fn ($c) => $countries[$c] ?? $c, $regions)),
-                'handles' => $segments === [] ? 'Any customer' : implode(' and ', array_map(fn ($s) => $s === 'smb' ? 'small and mid-size' : 'large', $segments)),
+                'covers' => $regions === [] ? __('Anywhere') : implode(', ', array_map(fn ($c) => $countries[$c] ?? $c, $regions)),
+                'handles' => $segments === [] ? __('Any customer') : implode(' '.__('and').' ', array_map(fn ($s) => $s === 'smb' ? __('small and mid-size') : __('large'), $segments)),
             ];
         });
 

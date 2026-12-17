@@ -30,8 +30,8 @@
         <h2 class="text-[16px] font-semibold">{{ __('How do I get my leads in?') }}</h2>
         <p class="mt-1 max-w-2xl text-[13.5px] text-ink-2">{{ __('Pick what fits you. You can use more than one, and nothing here needs you to write code yourself.') }}</p>
         <ul class="mt-4 grid gap-4 md:grid-cols-2" role="list">
-            <li><p class="text-[14px] font-medium">{{ __('I want an enquiry form on my website') }}</p><p class="mt-0.5 text-[13px] text-ink-3">@if ($first)Open <a href="{{ route('sources.connect', $first) }}" class="font-medium text-accent underline">{{ __('Set up a website form') }}</a>, switch it on and copy the code. Paste it on your website, or send it to whoever looks after it. Every enquiry then lands here by itself.@else Create a source below first, then switch its website form on.@endif</p></li>
-            <li><p class="text-[14px] font-medium">{{ __('I run Google or Facebook and Instagram ads with a lead form') }}</p><p class="mt-0.5 text-[13px] text-ink-3">@if ($first)Open <a href="{{ route('sources.connect', $first) }}" class="font-medium text-accent underline">{{ __('Connect a source') }}</a> and follow the steps for Google Ads or Facebook. Each person who fills in your ad form arrives here within seconds.@else Create a source below first, then connect your ads to it.@endif</p></li>
+            <li><p class="text-[14px] font-medium">{{ __('I want an enquiry form on my website') }}</p><p class="mt-0.5 text-[13px] text-ink-3">@if ($first){!! __('Open :link, switch it on and copy the code. Paste it on your website, or send it to whoever looks after it. Every enquiry then lands here by itself.', ['link' => '<a href="'.e(route('sources.connect', $first)).'" class="font-medium text-accent underline">'.e(__('Set up a website form')).'</a>']) !!}@else {{ __('Create a source below first, then switch its website form on.') }}@endif</p></li>
+            <li><p class="text-[14px] font-medium">{{ __('I run Google or Facebook and Instagram ads with a lead form') }}</p><p class="mt-0.5 text-[13px] text-ink-3">@if ($first){!! __('Open :link and follow the steps for Google Ads or Facebook. Each person who fills in your ad form arrives here within seconds.', ['link' => '<a href="'.e(route('sources.connect', $first)).'" class="font-medium text-accent underline">'.e(__('Connect a source')).'</a>']) !!}@else {{ __('Create a source below first, then connect your ads to it.') }}@endif</p></li>
             <li><p class="text-[14px] font-medium">{{ __('My web developer already has a form') }}</p><p class="mt-0.5 text-[13px] text-ink-3">{{ __('Send the note below. They connect it once with a signed request.') }}</p></li>
             <li><p class="text-[14px] font-medium">{{ __('I use Zapier, Make or a similar tool') }}</p><p class="mt-0.5 text-[13px] text-ink-3">{{ __('Add a "Webhooks" step, paste the address and secret from the source below, and send the person\'s name, email or phone and message.') }}</p></li>
             <li><p class="text-[14px] font-medium">{{ __('I get enquiries one at a time') }}</p><p class="mt-0.5 text-[13px] text-ink-3"><a href="{{ route('leads.create') }}" class="font-medium text-accent underline">{{ __('Add a lead') }}</a>{{ __('. It is scored, given an owner and a reply deadline like any other.') }}</p></li>
@@ -59,13 +59,13 @@ Thank you.</pre>
 
     <div class="flex shrink-0 flex-col border-t border-line lg:flex-row">
         <div class="min-w-0 flex-1">
-            <h2 class="px-5 pt-5 pb-2 text-[13px] font-semibold text-ink md:px-8">Sources · {{ $sources->count() }}</h2>
+            <h2 class="px-5 pt-5 pb-2 text-[13px] font-semibold text-ink md:px-8">{{ __('Sources · :count', ['count' => $sources->count()]) }}</h2>
             @forelse ($sources as $s)
                 <section class="border-t border-line px-5 py-5 md:px-8" aria-label="{{ $s->name }}">
                     <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
                         <h3 class="text-[16px] font-semibold">{{ $s->name }}</h3>
                         @if ($s->active)<span class="rounded-full bg-ok-soft px-2.5 py-1 text-[12.5px] font-medium text-ok">{{ __('Accepting leads') }}</span>@else<span class="rounded-full bg-late-soft px-2.5 py-1 text-[12.5px] font-medium text-late">{{ __('Paused: refusing leads') }}</span>@endif
-                        <span class="text-[13px] text-ink-3">{{ number_format($s->leads_count) }} {{ $s->leads_count === 1 ? 'lead' : 'leads' }} · {{ $s->last_used_at ? 'last used '.$s->last_used_at->diffForHumans() : 'never used' }}</span>
+                        <span class="text-[13px] text-ink-3">{{ trans_choice(':count lead|:count leads', $s->leads_count, ['count' => number_format($s->leads_count)]) }} · {{ $s->last_used_at ? __('last used :ago', ['ago' => $s->last_used_at->diffForHumans()]) : __('never used') }}</span>
                     </div>
 
                     @php $hs = $health[$s->id] ?? null; @endphp
@@ -92,8 +92,8 @@ Thank you.</pre>
                     @if ($admin)
                         <div class="mt-4 flex flex-wrap items-start gap-2">
                             <form method="post" action="{{ route('sources.test', $s) }}" x-data="busyForm" @submit="start" data-busy="Sending…">@csrf<button type="submit" class="{{ $btn }}" @disabled(! $s->active) title="{{ $s->active ? __('Adds a real lead called Test Lead: it is scored, given an owner and its reply timer starts, like any lead') : __('Resume this source first') }}">{{ __('Send test lead') }}</button></form>
-                            @if ($s->active)<x-ui.confirm-delete :action="route('sources.toggle', $s)" method="POST" :message="'Pause '.$s->name.'? Leads sent to it are refused until you resume it.'" label="{{ __('Pause') }}" confirm="{{ __('Yes, pause it') }}"/>@else<form method="post" action="{{ route('sources.toggle', $s) }}">@csrf<button type="submit" class="{{ $btn }}">{{ __('Resume') }}</button></form>@endif
-                            @if (($s->leads_count ?? 1) === 0)<x-ui.confirm-delete :action="route('sources.destroy', $s)" :message="'Delete '.$s->name.'? It has no leads yet. This cannot be undone.'" label="{{ __('Delete') }}"/>@endif
+                            @if ($s->active)<x-ui.confirm-delete :action="route('sources.toggle', $s)" method="POST" :message="__('Pause :name? Leads sent to it are refused until you resume it.', ['name' => $s->name])" label="{{ __('Pause') }}" confirm="{{ __('Yes, pause it') }}"/>@else<form method="post" action="{{ route('sources.toggle', $s) }}">@csrf<button type="submit" class="{{ $btn }}">{{ __('Resume') }}</button></form>@endif
+                            @if (($s->leads_count ?? 1) === 0)<x-ui.confirm-delete :action="route('sources.destroy', $s)" :message="__('Delete :name? It has no leads yet. This cannot be undone.', ['name' => $s->name])" label="{{ __('Delete') }}"/>@endif
                             <x-ui.confirm-delete :action="route('sources.rotate', $s)" method="POST" message="{{ __('A new secret is made and the current one stops working immediately. Update the sender straight after.') }}" label="{{ __('Rotate secret') }}" confirm="{{ __('Yes, rotate secret') }}"/>
                         </div>
                     @endif
@@ -115,7 +115,7 @@ Thank you.</pre>
             <h2 class="{{ $admin ? 'mt-8 ' : '' }}text-[13px] font-semibold text-ink">{{ __('Answers you will get back') }}</h2>
             <dl class="mt-3 grid gap-2 text-[13px]">
                 @foreach ([['201', 'Accepted. A lead was created.'], ['200', 'Already known: same external id, nothing new created.'], ['401', 'Signature wrong or too old.'], ['403', 'The source is paused.'], ['404', 'No such source.'], ['413', 'Request too large.'], ['422', 'Invalid fields.'], ['429', 'Too many requests. Try again shortly.']] as [$code200, $what])
-                    <div class="flex gap-3"><dt class="clock w-9 shrink-0 font-semibold">{{ $code200 }}</dt><dd class="text-ink-2">{{ $what }}</dd></div>
+                    <div class="flex gap-3"><dt class="clock w-9 shrink-0 font-semibold">{{ $code200 }}</dt><dd class="text-ink-2">{{ __($what) }}</dd></div>
                 @endforeach
             </dl>
             <h2 class="mt-8 text-[13px] font-semibold text-ink">{{ __('Fields you can send') }}</h2>
@@ -127,7 +127,7 @@ Thank you.</pre>
 
     <section class="shrink-0 border-t border-line px-5 py-6 md:px-8" aria-label="{{ __('How to sign a request') }}">
         <h2 class="text-[13px] font-semibold text-ink">{{ __('How to sign a request') }}</h2>
-        <p class="mt-2 max-w-3xl text-[13.5px] text-ink-2">{{ __('Send the header') }} <span class="clock text-ink">X-HizFlow-Signature: t=&lt;unix seconds&gt;,v1=&lt;hex&gt;</span>. <span class="clock text-ink">v1</span> {{ __('is the HMAC-SHA256 of') }} <span class="clock text-ink">&quot;&lt;t&gt;.&lt;raw body&gt;&quot;</span> made with the source's secret. A request whose time is more than {{ number_format($tolerance) }} seconds away from the server's clock is refused.</p>
+        <p class="mt-2 max-w-3xl text-[13.5px] text-ink-2">{{ __('Send the header') }} <span class="clock text-ink">X-HizFlow-Signature: t=&lt;unix seconds&gt;,v1=&lt;hex&gt;</span>. <span class="clock text-ink">v1</span> {{ __('is the HMAC-SHA256 of') }} <span class="clock text-ink">&quot;&lt;t&gt;.&lt;raw body&gt;&quot;</span> {{ __('made with the source\'s secret. A request whose time is more than :seconds seconds away from the server\'s clock is refused.', ['seconds' => number_format($tolerance)]) }}</p>
 
         @if ($sources->count() > 1)
             <form method="get" action="{{ route('sources.index') }}" class="mt-3 flex flex-wrap items-center gap-2" x-data="autoSubmit">
@@ -141,7 +141,7 @@ Thank you.</pre>
                 <details class="min-w-0 rounded-2xl border border-line" @if ($i === 0) open @endif>
                     <summary class="flex h-10 cursor-pointer list-none items-center justify-between px-4 text-[14px] font-medium">{{ $title }}<span class="text-[12.5px] font-normal text-ink-3">{{ __('Open to copy') }}</span></summary>
                     <div class="border-t border-line p-3" x-data="copyBtn" data-target="c-{{ $id }}">
-                        <div class="mb-2 flex justify-end"><button type="button" class="{{ $copy }}" x-on:click="copy" aria-label="Copy the {{ $title }} example"><span x-text="label">{{ __('Copy') }}</span></button></div>
+                        <div class="mb-2 flex justify-end"><button type="button" class="{{ $copy }}" x-on:click="copy" aria-label="{{ __('Copy the :title example', ['title' => $title]) }}"><span x-text="label">{{ __('Copy') }}</span></button></div>
                         <pre id="c-{{ $id }}" class="{{ $code }}" tabindex="0">{{ $snippet }}</pre>
                     </div>
                 </details>

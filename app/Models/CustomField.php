@@ -34,7 +34,7 @@ class CustomField extends Model
         }
 
         return match ($this->kind) {
-            'yes_no' => $value === true || $value === 1 || $value === '1' ? 'Yes' : 'No',
+            'yes_no' => $value === true || $value === 1 || $value === '1' ? __('Yes') : 'No',
             'date' => (string) (Carbon::hasFormat((string) $value, 'Y-m-d') ? Carbon::createFromFormat('Y-m-d', (string) $value)->format('j M Y') : $value),
             default => (string) $value,
         };
