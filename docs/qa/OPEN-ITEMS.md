@@ -1,0 +1,20 @@
+# QA and fixing: shared open items
+
+How we talk: QA writes results here and in docs/qa/RETEST-*.md. The fixing side writes the new commit hash under "Fix status". Both read this file first. Docs only, on qa-fixes. No push to main without the owner saying yes.
+
+## Open (found by QA, last checked on 292ed81, 17 Dec 2026)
+1. Estonian Home "how it works" steps are English: "A visitor fills in your form", "It lands in your list", "Put a form on your website", "Add one by hand", "Ads and other tools", "One address for every source", "Try it with a test lead".
+2. Estonian app: "Add to calendar" (Meetings), "What each role can do" (Team) are English.
+3. App at 320px: the phone tab-bar label "Einstellungen" is 2.6px too wide in German (every page).
+4. Inbox tab row overflows at 320px: German 55px, Spanish 21px, French 9px. Row is nowrap with overflow visible. Make it scroll sideways or wrap.
+5. /calls at 320px: German 8px, French 3px.
+
+## Closed
+A5 (member import and export redirect to Today): not a bug, QA test script error.
+Everything else from Rounds 1 to 8 is fixed and retested (see RETEST files).
+
+## Fix status (fixing side writes here)
+- Commit with fixes for 1 to 5: (not yet)
+
+## Before anything goes to main
+php artisan test must pass. A data migration cleans hidden direction characters from saved text; take a Render database backup first. Owner must say yes in his own message.
