@@ -732,11 +732,12 @@ window.addEventListener('popstate', () => { if (document.getElementById('page-bo
  */
 document.addEventListener('submit', async (event) => {
     const form = event.target;
-    if (event.defaultPrevented || !form.closest('#main') || form.closest('[data-full]') || form.target || !document.getElementById('page-body')) return;
+    if (event.defaultPrevented || !form.closest('#main, [data-soft]') || form.closest('[data-full]') || form.target || !document.getElementById('page-body')) return;
     const method = (form.getAttribute('method') || 'get').toLowerCase();
     let action;
     try { action = new URL(form.action, location.href); } catch (e) { return; }
-    if (action.origin !== location.origin) return;
+    // Sign out and the language switch must reload the whole page (new session, new language and direction).
+    if (action.origin !== location.origin || /^\/(logout|login|locale)\b/.test(action.pathname)) return;
     event.preventDefault();
     const data = new FormData(form);
     if (event.submitter && event.submitter.name) data.append(event.submitter.name, event.submitter.value);
