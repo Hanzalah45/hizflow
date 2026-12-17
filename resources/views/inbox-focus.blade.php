@@ -17,7 +17,7 @@
     <section class="{{ $chosen && $tab !== 'unmatched' ? 'hidden xl:flex' : 'flex' }} min-h-0 w-full shrink-0 flex-col border-line xl:w-[360px] xl:border-e" aria-label="{{ __('Conversations') }}">
         <header class="px-5 pt-6 pb-3 md:px-6">
             <h1 class="text-[22px] font-semibold leading-[34px] tracking-[-0.015em]">{{ __('Inbox') }}</h1>
-            <nav class="mt-4 flex gap-1 text-[13px]" aria-label="{{ __('Filter') }}">
+            <nav class="mt-4 flex flex-wrap gap-1 text-[13px]" aria-label="{{ __('Filter') }}">
                 @foreach (['reply' => __('To reply'), 'all' => __('All'), 'unmatched' => __('Unmatched')] as $key => $label)
                     @continue($key === 'unmatched' && ! $review)
                     <a href="{{ route('inbox.focus', ['tab' => $key]) }}" @if($tab === $key) aria-current="page" @endif

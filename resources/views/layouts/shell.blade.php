@@ -198,13 +198,13 @@
         <nav class="sticky bottom-0 z-20 grid {{ [5 => 'grid-cols-5', 6 => 'grid-cols-6', 7 => 'grid-cols-7'][count($bar)] ?? 'grid-cols-5' }} border-t border-line bg-surface/95 backdrop-blur md:hidden pb-[env(safe-area-inset-bottom)]" aria-label="Main">
             @foreach ($bar as [$label, $href, $match, $icon])
                 @php($on = request()->routeIs($match) || request()->is($match))
-                <a href="{{ $href }}" class="flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium {{ $on ? 'text-accent' : 'text-ink-3' }}">
+                <a href="{{ $href }}" class="flex h-14 min-w-0 flex-col items-center justify-center gap-0.5 px-0.5 text-[11px] font-medium {{ $on ? 'text-accent' : 'text-ink-3' }}">
                     <span class="relative">
                         <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $icon }}"/></svg>
                         @if ($label === 'Today' && ($navOverdue ?? 0) > 0)<span data-nav-badge title="{{ __('Leads past their reply deadline') }}" class="absolute -end-2.5 -top-1.5 rounded-full bg-late px-1 text-[11px] font-semibold leading-4 text-late-ink">{{ $navOverdue }}</span>@endif
                         @if ($label === 'Mentions' && ($navMentions ?? 0) > 0)<span data-nav-badge title="{{ __('Teammates who asked you to look at a lead') }}" class="absolute -end-2.5 -top-1.5 rounded-full bg-accent px-1 text-[11px] font-semibold leading-4 text-accent-ink">{{ $navMentions }}</span>@endif
                     </span>
-                    {{ __($label) }}
+                    <span class="block max-w-full truncate">{{ __($label) }}</span>
                 </a>
             @endforeach
         </nav>
