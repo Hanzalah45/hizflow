@@ -20,3 +20,9 @@ Everything else from Rounds 1 to 8 is fixed and retested (see RETEST files).
 php artisan test must pass. A data migration cleans hidden direction characters from saved text; take a Render database backup first. Owner must say yes in his own message.
 
 - Website link gap: fff3a53 (qa-fixes). App menu has a "Website" item -> /?site=1 (site with "Open app" button). Website logo keeps signed-in people on the site. App logo stays -> /today (app home, like Pipedrive and Close). Typing / while signed in still opens the app. Tests 1600/1600.
+
+- No full reload on small actions: c3672b5 (qa-fixes). Tests 1600/1600, pint ok.
+  - Board: select or drag sends a background POST to deals.move. Card moves at once, column counts and totals come from the server, short message at the bottom. Cancelled won/lost confirm or a refused move leaves or puts the card back. No JS: normal form with a Move button.
+  - Same background save (forms marked data-quiet, only #page-body is swapped, scroll/open sections/focus kept) for: lead contacted, reopen, close, chase, handled, assign, temperature, property, rescore, note, tags add/remove, follow-up add/done/reschedule, task done (activities.toggle), inbox attach, meeting close, call outcome/review.
+  - Also: "Not saved." prefix on errors is now translated.
+  - Still a full page load (bigger, left for now): filters and search (GET, owner/pipeline pickers, list search), sending email/WhatsApp from a lead, AI draft, lead merge, file upload, imports, all settings forms, deletes that open another page.
