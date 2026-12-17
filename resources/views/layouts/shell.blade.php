@@ -58,7 +58,7 @@
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-[14px] focus:font-medium focus:text-ink focus:shadow-pop">{{ __('Skip to the main content') }}</a>
 <div class="flex min-h-dvh md:h-dvh md:overflow-hidden">
     {{-- Sidebar on the canvas colour (Close style); the working sheet is joined to it on the right. --}}
-    <aside class="nav-aside hidden md:flex w-[232px] min-h-0 shrink-0 flex-col overflow-y-auto px-3 pt-4 pb-3" aria-label="{{ __('Main') }}">
+    <aside data-soft="aside" class="nav-aside hidden md:flex w-[232px] min-h-0 shrink-0 flex-col overflow-y-auto px-3 pt-4 pb-3" aria-label="{{ __('Main') }}">
         <div class="flex shrink-0 items-center justify-between ps-2 pb-4">
             <a href="{{ route('today') }}" class="flex items-center" aria-label="{{ __('HizFlow home') }}">
                 <img src="{{ asset('brand/hizflow-logo-clear.svg') }}" alt="{{ __('HizFlow') }}" class="h-[22px] w-auto max-w-none shrink-0 dark:hidden"><img src="{{ asset('brand/hizflow-logo-clear-reversed.svg') }}" alt="" class="hidden h-[22px] w-auto max-w-none shrink-0 dark:block">
@@ -197,7 +197,7 @@
         </main>
         {{-- Phone: the working places as a bottom bar with big tap targets; records and reports are linked from Today and Settings. --}}
         @php($bar = $nav)
-        <nav class="sticky bottom-0 z-20 grid {{ [5 => 'grid-cols-5', 6 => 'grid-cols-6', 7 => 'grid-cols-7'][count($bar)] ?? 'grid-cols-5' }} border-t border-line bg-surface/95 backdrop-blur md:hidden pb-[env(safe-area-inset-bottom)]" aria-label="Main">
+        <nav data-soft="tabbar" class="sticky bottom-0 z-20 grid {{ [5 => 'grid-cols-5', 6 => 'grid-cols-6', 7 => 'grid-cols-7'][count($bar)] ?? 'grid-cols-5' }} border-t border-line bg-surface/95 backdrop-blur md:hidden pb-[env(safe-area-inset-bottom)]" aria-label="Main">
             @foreach ($bar as [$label, $href, $match, $icon])
                 @php($on = request()->routeIs($match) || request()->is($match))
                 <a href="{{ $href }}" class="flex h-14 min-w-0 flex-col items-center justify-center gap-0.5 px-0.5 text-[11px] font-medium {{ $on ? 'text-accent' : 'text-ink-3' }}">

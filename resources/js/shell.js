@@ -271,7 +271,7 @@ Alpine.data('pick', () => ({
         this.$refs.field.value = li.dataset.value;
         this.text = li.querySelector('span').textContent.trim();
         this.isOpen = false;
-        this.$refs.field.closest('form').submit();
+        this.$refs.field.closest('form').requestSubmit();
     },
     keys(event) {
         const items = [...this.$refs.list.querySelectorAll('[role=option]')].filter((li) => !li.hidden);
@@ -327,6 +327,7 @@ Alpine.data('busyForm', () => ({
         if (!btn) return;
         if (btn.dataset.sent) { event.preventDefault(); return; }
         btn.dataset.sent = '1';
+        btn.dataset.label = btn.textContent;
         btn.textContent = this.$el.dataset.busy || t('Working…');
         btn.classList.add('opacity-60', 'cursor-wait');
     },
@@ -537,14 +538,14 @@ Alpine.data('autoSubmit', () => ({
             }
         } catch (e) { /* storage may be off: the list still works, the cursor just is not restored */ }
     },
-    submit(event) { event.target.form.submit(); },
+    submit(event) { event.target.form.requestSubmit(); },
     // A search box applies itself a moment after the last key, and when it is emptied: nobody has to press Enter.
     type(event) {
         const el = event.target;
         clearTimeout(this.timer);
         this.timer = setTimeout(() => {
             try { sessionStorage.setItem('rw-refocus', el.name); } catch (e) { /* see init */ }
-            el.form.submit();
+            el.form.requestSubmit();
         }, 450);
     },
 }));
@@ -627,57 +628,174 @@ function keyOf(el) {
     return path.join('/');
 }
 
+/** Copy the page's own translated sentences for the browser (window.hzT) out of a page that was fetched in the background. */
+function takeStrings(doc) {
+    const js = [...doc.querySelectorAll('script')].map((x) => x.textContent).find((x) => x.includes('window.hzT ='));
+    if (!js) return;
+    try { window.hzT = JSON.parse(js.slice(js.indexOf('=') + 1).trim().replace(/;\s*$/, '')); } catch (e) { /* keep the old strings */ }
+}
+
+/** After a background swap: bring a refused field into view, as a full page load would. */
+function showBad() {
+    if (location.hash) return;
+    const bad = document.querySelector('#main [aria-invalid="true"], #main input.border-late, #main select.border-late, #main textarea.border-late');
+    if (!bad) return;
+    bad.scrollIntoView({ block: 'center' });
+    try { bad.focus({ preventScroll: true }); } catch (e) { /* in view is enough */ }
+}
+
+/** Put a fetched app page in place without a reload: the page itself, the menu (which item is current) and the title. */
+function render(doc, url, { push = true, keep = false } = {}) {
+    const main = document.getElementById('main');
+    const fresh = doc.getElementById('main');
+    if (!main || !fresh || !doc.getElementById('page-body')) return false;
+    const body = document.getElementById('page-body');
+    const scrolled = keep && body ? [document.scrollingElement, ...body.querySelectorAll('*')].filter((el) => el.scrollTop || el.scrollLeft).map((el) => [el === document.scrollingElement ? 'doc' : keyOf(el), el.scrollTop, el.scrollLeft]) : [];
+    const mainTop = main.scrollTop;
+    const open = keep && body ? [...body.querySelectorAll('details[open]')].map(keyOf) : [];
+    const focusId = keep && document.activeElement && document.activeElement.id;
+    takeStrings(doc);
+    document.title = doc.title;
+    document.querySelectorAll('[data-soft]').forEach((el) => {
+        const twin = doc.querySelector('[data-soft="' + el.dataset.soft + '"]');
+        if (twin) el.replaceChildren(...[...twin.childNodes].map((n) => document.importNode(n, true)));
+    });
+    main.replaceChildren(...[...fresh.childNodes].map((n) => document.importNode(n, true)));
+    const u = new URL(url, location.href);
+    if (push) history.pushState({ hz: 1 }, '', u.pathname + u.search + u.hash);
+    else if (u.href !== location.href) history.replaceState({ hz: 1 }, '', u.pathname + u.search + u.hash);
+    if (keep) {
+        const nb = document.getElementById('page-body');
+        open.forEach((k) => { const d = [...nb.querySelectorAll('details')].find((el) => keyOf(el) === k); if (d) d.open = true; });
+        const all = [...nb.querySelectorAll('*')];
+        scrolled.forEach(([k, top, left]) => { const el = k === 'doc' ? document.scrollingElement : all.find((n) => keyOf(n) === k); if (el) { el.scrollTop = top; el.scrollLeft = left; } });
+        main.scrollTop = mainTop;
+        if (focusId) { const f = document.getElementById(focusId); if (f) f.focus({ preventScroll: true }); }
+    } else {
+        main.scrollTop = 0;
+        window.scrollTo(0, 0);
+        if (u.hash) { const h = document.getElementById(decodeURIComponent(u.hash.slice(1))); if (h) h.scrollIntoView(); }
+    }
+    showBad();
+    return true;
+}
+
+/** A file the server sent back (an export): saved like a normal download, the page stays. */
+async function download(res) {
+    const name = (/filename\*?=(?:UTF-8'')?"?([^";]+)"?/i.exec(res.headers.get('content-disposition') || '') || [])[1] || 'download';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(await res.blob());
+    a.download = decodeURIComponent(name);
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+
+let visiting = 0;
+/** Open an app address without reloading the page. Anything that is not an app page (the website, a file, another site) opens normally. */
+async function visit(url, push = true) {
+    const n = ++visiting;
+    document.documentElement.classList.add('hz-loading');
+    try {
+        const res = await fetch(url, { credentials: 'same-origin', headers: { Accept: 'text/html' } });
+        if (n !== visiting) return;
+        const type = res.headers.get('content-type') || '';
+        if (/attachment/i.test(res.headers.get('content-disposition') || '')) { await download(res); return; }
+        if (!type.includes('text/html')) { location.assign(res.url); return; }
+        const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+        if (!render(doc, res.url, { push })) location.assign(res.url);
+    } catch (e) {
+        location.assign(url);
+    } finally {
+        if (n === visiting) document.documentElement.classList.remove('hz-loading');
+    }
+}
+
+// Links inside the app open in place. Ctrl/Cmd-click, new tabs, downloads, other sites and links marked data-full keep the browser's own behaviour.
+document.addEventListener('click', (event) => {
+    const a = event.target.closest && event.target.closest('a[href]');
+    if (!a || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!document.getElementById('page-body') || a.target || a.hasAttribute('download') || a.closest('[data-full]')) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || !/^https?:$/.test(u.protocol)) return;
+    if (u.pathname === location.pathname && u.search === location.search && u.hash) return;   // a jump inside this page
+    if (/^\/(logout|login|register|locale|sw\.js|build\/|docs|api\/)/.test(u.pathname) || u.searchParams.has('site') || u.pathname === '/') return;
+    event.preventDefault();
+    visit(u.href);
+});
+window.addEventListener('popstate', () => { if (document.getElementById('page-body')) visit(location.href, false); });
+
 /**
- * Forms marked data-quiet (small actions: mark contacted, follow-up done, move a deal) are sent in the background. The answer is the same page
- * the server would have shown; only #page-body is swapped, keeping scroll, open sections and the cursor. A redirect to another page still opens it.
- * Without JavaScript these are ordinary forms.
+ * Every form on an app page is sent in the background, so no step reloads the page. The answer is the page the server would have shown:
+ * on the same page, scroll, open sections and the cursor are kept; a redirect to another page opens that page in place; a file is downloaded.
+ * Small actions (forms marked data-quiet) only swap the page part and say what happened in a short message instead of the "Done" dialog.
+ * Without JavaScript all of these are ordinary forms. data-full opts a form out (language, sign-out, anything that must reload).
  */
 document.addEventListener('submit', async (event) => {
     const form = event.target;
-    if (event.defaultPrevented || !form.matches('form[data-quiet]') || (form.method || '').toLowerCase() !== 'post') return;
-    const body = document.getElementById('page-body');
-    if (!body) return;
+    if (event.defaultPrevented || !form.closest('#main') || form.closest('[data-full]') || form.target || !document.getElementById('page-body')) return;
+    const method = (form.getAttribute('method') || 'get').toLowerCase();
+    let action;
+    try { action = new URL(form.action, location.href); } catch (e) { return; }
+    if (action.origin !== location.origin) return;
     event.preventDefault();
-    if (form.dataset.busy) return;
-    form.dataset.busy = '1';
     const data = new FormData(form);
     if (event.submitter && event.submitter.name) data.append(event.submitter.name, event.submitter.value);
+    if (method === 'get') {
+        action.search = new URLSearchParams([...data].filter(([, v]) => typeof v === 'string')).toString();
+        visit(action.href);
+        return;
+    }
+    if (form.dataset.hzSending) return;
+    form.dataset.hzSending = '1';
+    document.documentElement.classList.add('hz-loading');
     let res;
     try {
-        res = await fetch(form.action, { method: 'POST', body: data, credentials: 'same-origin', headers: { Accept: 'text/html' } });
+        res = await fetch(action.href, { method: 'POST', body: data, credentials: 'same-origin', headers: { Accept: 'text/html' } });
     } catch (e) {
-        delete form.dataset.busy;
+        delete form.dataset.hzSending;
+        document.documentElement.classList.remove('hz-loading');
         if (form.hzUndo) form.hzUndo();
+        form.querySelectorAll('button[data-sent]').forEach((b) => { delete b.dataset.sent; if (b.dataset.label) b.textContent = b.dataset.label; b.classList.remove('opacity-60', 'cursor-wait'); });
         toast(t('Not saved. Check your connection and try again.'), true);
         return;
     }
+    document.documentElement.classList.remove('hz-loading');
+    delete form.dataset.hzSending;
+    if (/attachment/i.test(res.headers.get('content-disposition') || '')) { await download(res); return; }
     const type = res.headers.get('content-type') || '';
+    if (!type.includes('text/html')) { location.assign(res.url); return; }
     const to = new URL(res.url, location.href);
-    if (!type.includes('text/html') || to.pathname !== location.pathname) { location.assign(res.url); return; }
     const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
-    const fresh = doc.getElementById('page-body');
-    if (!fresh) { location.assign(res.url); return; }
-    // Remember where the person was: window and panel scroll, open <details>, the focused field.
-    const scrolled = [document.scrollingElement, ...body.querySelectorAll('*')].filter((el) => el.scrollTop || el.scrollLeft).map((el) => [el === document.scrollingElement ? 'doc' : keyOf(el), el.scrollTop, el.scrollLeft]);
-    const main = document.getElementById('main');
-    const mainTop = main ? main.scrollTop : 0;
-    const open = [...body.querySelectorAll('details[open]')].map(keyOf);
-    const focusId = document.activeElement && document.activeElement.id;
-    body.replaceChildren(...[...fresh.childNodes].map((n) => document.importNode(n, true)));
-    open.forEach((k) => { const d = [...body.querySelectorAll('details')].find((el) => keyOf(el) === k); if (d) d.open = true; });
-    const all = [...body.querySelectorAll('*')];
-    scrolled.forEach(([k, top, left]) => {
-        const el = k === 'doc' ? document.scrollingElement : all.find((n) => keyOf(n) === k);
-        if (el) { el.scrollTop = top; el.scrollLeft = left; }
-    });
-    if (main) main.scrollTop = mainTop;
-    if (focusId) { const f = document.getElementById(focusId); if (f) f.focus({ preventScroll: true }); }
-    if (to.search !== location.search) history.replaceState(null, '', to.pathname + to.search + to.hash);
-    const flash = doc.querySelector('#main [x-data="flash"]') ? [...doc.querySelectorAll('#main [x-data="flash"]')] : [];
-    const err = flash.map((f) => f.querySelector('[role=alert]')).find(Boolean);
-    const ok = flash.map((f) => f.querySelector('p[role=status]')).find(Boolean);
-    if (err) toast(err.textContent.trim().replace(/\s+/g, ' '), true);
-    else if (ok) toast(ok.textContent.trim().replace(/\s+/g, ' '), false);
+    const same = to.pathname === location.pathname;
+    if (!doc.getElementById('page-body')) { location.assign(res.url); return; }
+    if (same && form.matches('[data-quiet]')) {
+        // Only the page part: no "Done" dialog for a one-click action, a short message instead.
+        const body = document.getElementById('page-body');
+        const fresh = doc.getElementById('page-body');
+        const flash = [...doc.querySelectorAll('#main [x-data="flash"]')];
+        const err = flash.map((f) => f.querySelector('[role=alert]')).find(Boolean);
+        const ok = flash.map((f) => f.querySelector('p[role=status]')).find(Boolean);
+        const keepTitle = document.title;
+        // Swap only #page-body, keeping the rest of #main (any message already open) as it is.
+        const main = document.getElementById('main');
+        const scrollBack = [document.scrollingElement, ...body.querySelectorAll('*')].filter((el) => el.scrollTop || el.scrollLeft).map((el) => [el === document.scrollingElement ? 'doc' : keyOf(el), el.scrollTop, el.scrollLeft]);
+        const mainTop = main.scrollTop;
+        const open = [...body.querySelectorAll('details[open]')].map(keyOf);
+        const focusId = document.activeElement && document.activeElement.id;
+        body.replaceChildren(...[...fresh.childNodes].map((n) => document.importNode(n, true)));
+        open.forEach((k) => { const d = [...body.querySelectorAll('details')].find((el) => keyOf(el) === k); if (d) d.open = true; });
+        const all = [...body.querySelectorAll('*')];
+        scrollBack.forEach(([k, top, left]) => { const el = k === 'doc' ? document.scrollingElement : all.find((n) => keyOf(n) === k); if (el) { el.scrollTop = top; el.scrollLeft = left; } });
+        main.scrollTop = mainTop;
+        if (focusId) { const f = document.getElementById(focusId); if (f) f.focus({ preventScroll: true }); }
+        document.querySelectorAll('[data-soft]').forEach((el) => { const twin = doc.querySelector('[data-soft="' + el.dataset.soft + '"]'); if (twin) el.replaceChildren(...[...twin.childNodes].map((n) => document.importNode(n, true))); });
+        document.title = doc.title || keepTitle;
+        if (to.search !== location.search) history.replaceState({ hz: 1 }, '', to.pathname + to.search + to.hash);
+        if (err) toast(err.textContent.trim().replace(/\s+/g, ' '), true);
+        else if (ok) toast(ok.textContent.trim().replace(/\s+/g, ' '), false);
+        return;
+    }
+    render(doc, res.url, { push: !same, keep: same });
 });
 
 Alpine.start();
