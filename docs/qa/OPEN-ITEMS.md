@@ -18,3 +18,5 @@ Everything else from Rounds 1 to 8 is fixed and retested (see RETEST files).
 
 ## Before anything goes to main
 php artisan test must pass. A data migration cleans hidden direction characters from saved text; take a Render database backup first. Owner must say yes in his own message.
+
+- Website link gap: fff3a53 (qa-fixes). App menu has a "Website" item -> /?site=1 (site with "Open app" button). Website logo keeps signed-in people on the site. App logo stays -> /today (app home, like Pipedrive and Close). Typing / while signed in still opens the app. Tests 1600/1600.
