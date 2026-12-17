@@ -35,3 +35,12 @@ php artisan test must pass. A data migration cleans hidden direction characters 
   - Please retest: board move, lead actions, filters/search on Leads, a settings save with an error and without, delete with confirm (cancel and OK), export, back button, offline (network off -> "Not saved" message, nothing lost).
 
 - Search in place: 0a3ca2a (qa-fixes). Side menu search, mobile top search and the /search page form load in place; results open in place; back works. Sign out and language switch stay full loads. Tests 1600/1600.
+
+- Record page redesign: d4d2d32 (qa-fixes). Tests 1600/1600, pint ok. Checked in the browser at 320, 768, 1440, 1920: no sideways overflow on lead focus, contact, company, deal.
+  - Lead focus: left = About, Details, Where it came from, Why score. Middle (wide) = notices, customer message, composer tabs (Note, Email, WhatsApp, Follow-up, Record contact), Activity. Right = Next steps, chase, Tags, People, Files. Merge, Do not contact and Close are in one "More" menu in the header.
+  - Header: actions on one line with one button style; progress steps on one line (scrolls sideways on a phone instead of wrapping).
+  - One card style and 16px spacing for every section; selects and file inputs are styled like the other controls.
+  - Columns follow the content width (container queries): 3 columns from about 1350px window, 2 columns on tablets, 1 column on phones (order: middle, right, left).
+  - Contact, company and deal pages use the same grid and cards. Company has two columns (no planned-work column).
+  - Not changed: inbox conversation keeps its two-pane message layout (it is a chat view, not a record page). WhatsApp tab links to the conversation on the full lead page; the email form is inside the Email tab.
+  - Tests updated for the new layout: LeadWriteHereTest, one line each in LeadFocusTest and UiRealUseTest.
