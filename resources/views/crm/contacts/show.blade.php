@@ -7,7 +7,7 @@
 @endphp
 
 @section('content')
-<div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
+<div class="rec flex min-h-0 flex-1 flex-col overflow-y-auto">
     <div class="flex h-[52px] shrink-0 items-center gap-2 px-5 text-[13px] md:px-8">
         <a href="{{ route('contacts.index') }}" class="text-ink-3 transition hover:text-ink">{{ __('Contacts') }}</a>
         <span class="text-ink-3">/</span>
@@ -31,21 +31,12 @@
         @endif
     </header>
 
-    <div class="flex min-h-0 flex-1 flex-col border-t border-line lg:flex-row">
-        <div class="min-w-0 flex-1 px-5 py-6 md:px-8"><div class="max-w-2xl">@include('crm.partials.activities', ['subject' => $contact, 'action' => route('contacts.activities.store', $contact)])</div></div>
+    <div class="rec-wrap">
+    <div class="rec-grid">
+        <div class="rec-mid">@include('crm.partials.activities', ['subject' => $contact, 'action' => route('contacts.activities.store', $contact)])</div>
 
-        <aside class="w-full shrink-0 border-t border-line px-5 py-6 lg:w-[340px] lg:border-s lg:border-t-0 lg:px-6" aria-label="{{ __('About this contact') }}">
-            @include('crm.partials.tags', ['record' => $contact, 'routeBase' => 'contacts'])
-            @include('crm.partials.details', ['record' => $contact, 'routeBase' => 'contacts', 'action' => route('contacts.details', $contact)])
-            <h2 class="text-[13px] font-semibold text-ink">{{ __('About') }}</h2>
-            <dl class="mt-4 grid gap-4 text-[13.5px]">
-                @foreach ([['Email', $contact->email], ['Phone', $contact->phone], ['Country', $contact->country ? (\App\Support\Countries::all()[$contact->country] ?? $contact->country) : null], ['Owner', $contact->owner?->name], ['Source', $contact->source ?? 'manual']] as [$label, $value])
-                    <div><dt class="text-[12px] text-ink-3">{{ __($label) }}</dt><dd class="truncate {{ $value ? '' : 'text-ink-3' }}">{{ $value ?: __('Not on file') }}</dd></div>
-                @endforeach
-                <div><dt class="text-[12px] text-ink-3">{{ __('Company') }}</dt><dd>@if ($contact->company)<a href="{{ route('companies.show', $contact->company) }}" class="text-accent hover:underline">{{ $contact->company->name }}</a>@else<span class="text-ink-3">{{ __('Not on file') }}</span>@endif</dd></div>
-                @if (isset($contact->properties['lead_tier']))<div><dt class="text-[12px] text-ink-3">{{ __('Lead score') }}</dt><dd>{{ $contact->properties['lead_score'] ?? '' }} ({{ $contact->properties['lead_tier'] }})</dd></div>@endif
-            </dl>
-
+        <aside class="rec-col rec-right">
+            <section>
             <h2 class="mt-8 text-[13px] font-semibold text-ink">{{ __('Deals · :count', ['count' => $contact->deals->count()]) }}</h2>
             @forelse ($contact->deals as $d)
                 <a href="{{ route('deals.show', $d) }}" class="mt-3 flex items-center justify-between gap-3 rounded-xl border border-line px-3.5 py-3 transition hover:bg-surface-2">
@@ -55,7 +46,24 @@
             @empty
                 <p class="mt-3 text-[13.5px] text-ink-3">{{ __('No deals yet.') }}</p>
             @endforelse
+            </section>
         </aside>
+
+        <aside class="rec-col rec-left" aria-label="{{ __('About this contact') }}">
+            @include('crm.partials.tags', ['record' => $contact, 'routeBase' => 'contacts'])
+            @include('crm.partials.details', ['record' => $contact, 'routeBase' => 'contacts', 'action' => route('contacts.details', $contact)])
+            <section>
+            <h2 class="text-[13px] font-semibold text-ink">{{ __('About') }}</h2>
+            <dl class="mt-4 grid gap-4 text-[13.5px]">
+                @foreach ([['Email', $contact->email], ['Phone', $contact->phone], ['Country', $contact->country ? (\App\Support\Countries::all()[$contact->country] ?? $contact->country) : null], ['Owner', $contact->owner?->name], ['Source', $contact->source ?? 'manual']] as [$label, $value])
+                    <div><dt class="text-[12px] text-ink-3">{{ __($label) }}</dt><dd class="truncate {{ $value ? '' : 'text-ink-3' }}">{{ $value ?: __('Not on file') }}</dd></div>
+                @endforeach
+                <div><dt class="text-[12px] text-ink-3">{{ __('Company') }}</dt><dd>@if ($contact->company)<a href="{{ route('companies.show', $contact->company) }}" class="text-accent hover:underline">{{ $contact->company->name }}</a>@else<span class="text-ink-3">{{ __('Not on file') }}</span>@endif</dd></div>
+                @if (isset($contact->properties['lead_tier']))<div><dt class="text-[12px] text-ink-3">{{ __('Lead score') }}</dt><dd>{{ $contact->properties['lead_score'] ?? '' }} ({{ $contact->properties['lead_tier'] }})</dd></div>@endif
+            </dl>
+            </section>
+        </aside>
+    </div>
     </div>
 </div>
 @endsection

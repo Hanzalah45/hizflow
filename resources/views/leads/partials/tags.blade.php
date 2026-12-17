@@ -22,7 +22,7 @@
             <label for="tag-name" class="sr-only">{{ __('Add a tag (1 to 30 characters)') }}</label>
             <input id="tag-name" name="name" maxlength="30" required autocomplete="off" list="tag-options" placeholder="{{ __('Add a tag, e.g. VIP') }}" class="h-10 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3.5 text-[14px] outline-none placeholder:text-ink-3 focus:border-accent">
             <datalist id="tag-options">@foreach ($known as $k)<option value="{{ $k }}"></option>@endforeach</datalist>
-            <button type="submit" class="h-10 shrink-0 rounded-xl border border-line-strong px-3.5 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Add') }}</button>
+            <button type="submit" class="h-10 shrink-0 rounded-lg border border-line-strong px-3.5 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Add') }}</button>
         </form>
             @error('name')<p class="mt-1.5 text-[12.5px] text-err">{{ $message }}</p>@enderror
     @endif

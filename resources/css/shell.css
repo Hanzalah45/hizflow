@@ -213,3 +213,53 @@ input[type=search]:focus, form[role=search] input:focus { outline: 2px solid var
 html.hz-loading body::before { content: ''; position: fixed; inset-inline: 0; top: 0; z-index: 100; height: 2px; background: var(--accent); animation: hz-load 1s ease-in-out infinite; transform-origin: left; }
 @keyframes hz-load { 0% { transform: scaleX(0); } 60% { transform: scaleX(.7); } 100% { transform: scaleX(1); opacity: 0; } }
 html.hz-loading { cursor: progress; }
+
+/* ---- Record pages (lead, contact, company, deal): one layout, one card, one spacing scale. Unlayered, so it wins over utilities on the partials. ---- */
+.rec-wrap { container-type: inline-size; flex: 1; border-top: 1px solid var(--line); background: var(--surface-2); }
+.rec-grid { display: grid; gap: 16px; padding: 16px 20px 28px; align-items: start; grid-template-columns: minmax(0, 1fr); grid-template-areas: "mid" "right" "left"; }
+.rec-mid { grid-area: mid; } .rec-right { grid-area: right; } .rec-left { grid-area: left; }
+@container (min-width: 760px) { .rec-grid { padding: 20px 32px 32px; grid-template-columns: 280px minmax(0, 1fr); grid-template-areas: "left mid" "left right"; } }
+@container (min-width: 1120px) { .rec-grid { grid-template-columns: 280px minmax(0, 1fr) 320px; grid-template-areas: "left mid right"; } }
+@container (min-width: 1500px) { .rec-grid { grid-template-columns: 320px minmax(0, 1fr) 360px; gap: 20px; } }
+.rec-mid, .rec-col { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.rec-mid > *, .rec-col > * { margin: 0; min-width: 0; }
+.rec-card, .rec-col > section, .rec-col > form, .rec-mid > section { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 16px; }
+.rec-mid > section[role="status"], .rec-mid > p[role="status"] { border-color: transparent; }
+.rec-mid > section.bg-late-soft { background: var(--late-soft); } .rec-mid > section.bg-surface-2, .rec-mid > p.bg-surface-2 { background: var(--surface-3); }
+.rec-col h2, .rec-card h2 { margin-top: 0; font-size: 13px; font-weight: 600; color: var(--ink); }
+.rec .btn2 { display: inline-flex; height: 40px; flex: none; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); padding: 0 16px; font-size: 14px; font-weight: 500; color: var(--ink-2); white-space: nowrap; transition: background .15s; }
+.rec .btn2:hover { background: var(--surface-3); color: var(--ink); }
+.rec summary::-webkit-details-marker { display: none; }
+/* Progress steps: one line, scrolls sideways on a narrow screen instead of wrapping. */
+.rec-steps { display: flex; gap: 6px 20px; margin-top: 16px; overflow-x: auto; white-space: nowrap; font-size: 12.5px; scrollbar-width: none; }
+.rec-steps > li { flex: none; }
+/* Composer tabs: radio buttons, so they work without JavaScript. */
+.rec-tabs { padding: 0; overflow: hidden; }
+.rec-tablist { display: flex; gap: 2px; overflow-x: auto; border-bottom: 1px solid var(--line); padding: 0 8px; scrollbar-width: none; }
+.rec-tablist label { flex: none; margin-bottom: -1px; border-bottom: 2px solid transparent; padding: 13px 12px 11px; font-size: 13.5px; font-weight: 500; color: var(--ink-3); cursor: pointer; white-space: nowrap; }
+.rec-tablist label:hover { color: var(--ink); }
+.rec-tablist input:checked + label { border-bottom-color: var(--accent); color: var(--ink); }
+.rec-tablist input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 6px; }
+.rec-tabs [data-panel] { display: none; padding: 16px; }
+.rec-tabs:has(#tab-note:checked) [data-panel="note"], .rec-tabs:has(#tab-email:checked) [data-panel="email"], .rec-tabs:has(#tab-whatsapp:checked) [data-panel="whatsapp"],
+.rec-tabs:has(#tab-followup:checked) [data-panel="followup"], .rec-tabs:has(#tab-contact:checked) [data-panel="contact"], .rec-tabs:has(#tab-task:checked) [data-panel="task"] { display: block; }
+@supports not selector(:has(*)) { .rec-tabs [data-panel] { display: block; } }
+.rec-tabs [data-panel] > section { border: 0; padding: 0; }
+/* The "More" menu: rare and risky actions in one place. */
+.rec-more { position: relative; }
+.rec-pop { position: absolute; z-index: 30; top: calc(100% + 6px); inset-inline-end: 0; width: 340px; max-height: 70vh; overflow-y: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: 0 18px 44px -14px rgb(0 0 0 / .3); }
+@media (max-width: 1279px) { .rec-pop { position: fixed; inset-inline: 16px; top: auto; bottom: 76px; width: auto; max-height: 60vh; } }
+.rec-item + .rec-item { border-top: 1px solid var(--line); }
+.rec-item > summary { display: flex; min-height: 44px; align-items: center; padding: 0 16px; font-size: 14px; font-weight: 500; color: var(--ink); cursor: pointer; list-style: none; }
+.rec-item > summary:hover { background: var(--surface-2); }
+.rec-item > form { margin: 0; padding: 4px 16px 16px; }
+/* Native controls drawn like the rest. */
+.rec select { appearance: none; -webkit-appearance: none; min-width: 0; border-radius: 10px; padding-inline: 12px 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237f8f87' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-size: 16px; background-position: right 10px center; }
+[dir="rtl"] .rec select { background-position: left 10px center; }
+.rec input[type="file"] { width: 100%; min-width: 0; font-size: 13px; color: var(--ink-3); }
+.rec input[type="file"]::file-selector-button { height: 36px; margin-inline-end: 10px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); padding: 0 12px; font: inherit; font-weight: 500; color: var(--ink-2); cursor: pointer; }
+.rec input[type="file"]::file-selector-button:hover { background: var(--surface-3); }
+.rec-col dl { grid-template-columns: minmax(0, 1fr); } .rec-col dl > div { min-width: 0; }
+@container (min-width: 760px) { .rec-grid.two { grid-template-areas: "left mid"; } }
+@container (min-width: 1120px) { .rec-grid.two { grid-template-columns: 300px minmax(0, 1fr); grid-template-areas: "left mid"; } }
+.rec-mid > div { min-width: 0; }

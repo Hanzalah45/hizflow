@@ -9,7 +9,7 @@
 @endphp
 
 @section('content')
-<div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
+<div class="rec flex min-h-0 flex-1 flex-col overflow-y-auto">
     <div class="flex h-[52px] shrink-0 items-center gap-2 px-5 text-[13px] md:px-8">
         <a href="{{ route('deals.focus') }}" class="text-ink-3 transition hover:text-ink">{{ __('Pipeline') }}</a>
         <span class="text-ink-3">/</span>
@@ -34,14 +34,13 @@
         @endif
     </header>
 
-    <div class="flex min-h-0 flex-1 flex-col border-t border-line lg:flex-row">
-        <div class="min-w-0 flex-1 px-5 py-6 md:px-8"><div class="max-w-2xl">@include('crm.partials.activities', ['subject' => $deal, 'action' => route('deals.activities.store', $deal)])</div></div>
+    <div class="rec-wrap">
+    <div class="rec-grid">
+        <div class="rec-mid">@include('crm.partials.activities', ['subject' => $deal, 'action' => route('deals.activities.store', $deal)])</div>
 
-        <aside class="w-full shrink-0 border-t border-line px-5 py-6 lg:w-[340px] lg:border-s lg:border-t-0 lg:px-6" aria-label="{{ __('About this deal') }}">
-            @include('crm.partials.tags', ['record' => $deal, 'routeBase' => 'deals'])
-            @include('crm.partials.details', ['record' => $deal, 'routeBase' => 'deals', 'action' => route('deals.details', $deal)])
+        <aside class="rec-col rec-right">
             @if ($canAct)
-            <form data-quiet method="post" action="{{ route('deals.move', $deal) }}" novalidate class="mb-8 grid gap-2.5">
+            <form data-quiet method="post" action="{{ route('deals.move', $deal) }}" novalidate class="grid gap-2.5">
                 @csrf
                 <h2 class="text-[13px] font-semibold text-ink">{{ __('Move to stage') }}</h2>
                 <label for="stage_id" class="sr-only">{{ __('Stage') }}</label>
@@ -51,7 +50,22 @@
                 <button type="submit" class="h-10 rounded-lg border border-line-strong text-[14px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Move') }}</button>
             </form>
             @endif
+            @if ($changes->isNotEmpty())
+            <section>
+            <h2 class="mt-8 text-[13px] font-semibold text-ink">{{ __('Amount history') }}</h2>
+            <ul class="mt-3 grid gap-3 text-[13px] text-ink-2">
+                @foreach ($changes as $c)
+                    <li>{{ app(\App\Support\WorkspaceTime::class)->show($c->created_at, 'j M Y, H:i') }}: {!! __(':name changed the amount from :old to :new.', ['name' => e($c->user?->name ?? __('System')), 'old' => '<b class="font-medium text-ink">'.e(\App\Support\Money::format($c->old_amount_cents, $c->old_currency ?? $deal->currency)).($c->old_status ? ' ('.e(__($c->old_status)).')' : '').'</b>', 'new' => '<b class="font-medium text-ink">'.e(\App\Support\Money::format($c->new_amount_cents, $c->new_currency ?? $deal->currency)).($c->new_status ? ' ('.e(__($c->new_status)).')' : '').'</b>']) !!}</li>
+                @endforeach
+            </ul>
+            </section>
+            @endif
+        </aside>
 
+        <aside class="rec-col rec-left" aria-label="{{ __('About this deal') }}">
+            @include('crm.partials.tags', ['record' => $deal, 'routeBase' => 'deals'])
+            @include('crm.partials.details', ['record' => $deal, 'routeBase' => 'deals', 'action' => route('deals.details', $deal)])
+            <section>
             <h2 class="text-[13px] font-semibold text-ink">{{ __('About') }}</h2>
             <dl class="mt-4 grid gap-4 text-[13.5px]">
                 <div><dt class="text-[12px] text-ink-3">{{ __('Expected close') }}</dt><dd>{{ $deal->expected_close_on?->translatedFormat('j M Y') ?? __('Not set') }}</dd></div>
@@ -68,16 +82,9 @@
                 @if ($deal->closed_at)<div><dt class="text-[12px] text-ink-3">{{ __('Closed') }}</dt><dd>{{ app(\App\Support\WorkspaceTime::class)->show($deal->closed_at, 'j M Y, H:i') }}</dd></div>@endif
                 @if ($deal->lost_reason)<div><dt class="text-[12px] text-ink-3">{{ __('Lost because') }}</dt><dd>{{ $deal->lost_reason }}</dd></div>@endif
             </dl>
-
-            @if ($changes->isNotEmpty())
-            <h2 class="mt-8 text-[13px] font-semibold text-ink">{{ __('Amount history') }}</h2>
-            <ul class="mt-3 grid gap-3 text-[13px] text-ink-2">
-                @foreach ($changes as $c)
-                    <li>{{ app(\App\Support\WorkspaceTime::class)->show($c->created_at, 'j M Y, H:i') }}: {!! __(':name changed the amount from :old to :new.', ['name' => e($c->user?->name ?? __('System')), 'old' => '<b class="font-medium text-ink">'.e(\App\Support\Money::format($c->old_amount_cents, $c->old_currency ?? $deal->currency)).($c->old_status ? ' ('.e(__($c->old_status)).')' : '').'</b>', 'new' => '<b class="font-medium text-ink">'.e(\App\Support\Money::format($c->new_amount_cents, $c->new_currency ?? $deal->currency)).($c->new_status ? ' ('.e(__($c->new_status)).')' : '').'</b>']) !!}</li>
-                @endforeach
-            </ul>
-            @endif
+            </section>
         </aside>
+    </div>
     </div>
 </div>
 @endsection

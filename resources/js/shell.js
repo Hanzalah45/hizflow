@@ -783,7 +783,9 @@ document.addEventListener('submit', async (event) => {
         const mainTop = main.scrollTop;
         const open = [...body.querySelectorAll('details[open]')].map(keyOf);
         const focusId = document.activeElement && document.activeElement.id;
+        const tabs = [...body.querySelectorAll('input[type=radio][name=rec-tab]:checked')].map((r) => r.id);
         body.replaceChildren(...[...fresh.childNodes].map((n) => document.importNode(n, true)));
+        tabs.forEach((id) => { const r = document.getElementById(id); if (r) r.checked = true; });
         open.forEach((k) => { const d = [...body.querySelectorAll('details')].find((el) => keyOf(el) === k); if (d) d.open = true; });
         const all = [...body.querySelectorAll('*')];
         scrollBack.forEach(([k, top, left]) => { const el = k === 'doc' ? document.scrollingElement : all.find((n) => keyOf(n) === k); if (el) { el.scrollTop = top; el.scrollLeft = left; } });
@@ -797,6 +799,14 @@ document.addEventListener('submit', async (event) => {
         return;
     }
     render(doc, res.url, { push: !same, keep: same });
+});
+
+// A menu (<details data-menu>) closes when the person clicks anywhere else or presses Escape.
+document.addEventListener('click', (event) => {
+    document.querySelectorAll('details[data-menu][open]').forEach((d) => { if (!d.contains(event.target)) d.removeAttribute('open'); });
+});
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') document.querySelectorAll('details[data-menu][open]').forEach((d) => d.removeAttribute('open'));
 });
 
 Alpine.start();

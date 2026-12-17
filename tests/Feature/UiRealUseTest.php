@@ -156,7 +156,7 @@ class UiRealUseTest extends TestCase
         $lead = $this->aLead();
         $html = $this->actingAs($this->admin)->get("/leads/{$lead->uuid}/focus")->assertOk()->getContent();
 
-        $this->assertStringContainsString('Already contacted? Record it', $html);
+        $this->assertStringContainsString('for="tab-contact"', $html);
         $this->assertStringContainsString('id="record-contact"', $html);
         $this->assertStringContainsString('xl:flex-row', $html, 'the header stacks below the wide layout, so the name is not squeezed beside the clock');
     }

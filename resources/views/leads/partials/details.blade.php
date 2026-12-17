@@ -38,7 +38,7 @@
                     @if ($err)<p class="mt-1 text-[12.5px] text-late">{{ $err }}</p>@endif
                 </div>
             @endforeach
-            <div><button type="submit" class="h-10 rounded-xl border border-line-strong px-4 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Save details') }}</button></div>
+            <div><button type="submit" class="h-10 rounded-lg border border-line-strong px-4 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Save details') }}</button></div>
         </form>
     @else
         <dl class="mt-2 grid gap-2">

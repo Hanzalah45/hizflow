@@ -141,6 +141,6 @@ class LeadFocusTest extends TestCase
         $lead = $this->lead();
         $lead->update(['first_response_due_at' => now()->subMinutes(10)]);
 
-        $this->actingAs($this->member($this->workspace))->get("/leads/{$lead->uuid}/focus")->assertOk()->assertSee('I already contacted them');
+        $this->actingAs($this->member($this->workspace))->get("/leads/{$lead->uuid}/focus")->assertOk()->assertSee('Record contact');
     }
 }

@@ -67,7 +67,7 @@
                         <input id="pt-note" name="note" maxlength="200" value="{{ $pe->any() ? old('note') : '' }}" placeholder="{{ __('For example: approves jobs over £200') }}" class="{{ $in }} {{ $bc($pe, 'note') }}" @if ($pe->has('note')) aria-invalid="true" aria-describedby="pt-note-e" @endif>
                         @if ($pe->has('note'))<p id="pt-note-e" class="{{ $err }}">{{ $pe->first('note') }}</p>@endif</div>
                     <p class="text-[12px] text-ink-3">{{ __('Give a phone number, an email address, or both.') }}</p>
-                    <div><button type="submit" class="h-10 rounded-xl border border-line-strong px-3.5 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Add person') }}</button></div>
+                    <div><button type="submit" class="h-10 rounded-lg border border-line-strong px-3.5 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Add person') }}</button></div>
                 </form>
             </details>
 
@@ -83,7 +83,7 @@
                             @foreach ($roles as $k => $label)<option value="{{ $k }}" @selected(($pr->any() ? old('enquirer_role') : $lead->enquirer_role) === $k)>{{ __($label) }}</option>@endforeach
                         </select>
                         @if ($pr->has('enquirer_role'))<p id="pt-erole-e" class="{{ $err }}">{{ $pr->first('enquirer_role') }}</p>@endif</div>
-                    <div><button type="submit" class="h-10 rounded-xl border border-line-strong px-3.5 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Save') }}</button></div>
+                    <div><button type="submit" class="h-10 rounded-lg border border-line-strong px-3.5 text-[13.5px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('Save') }}</button></div>
                 </form>
             </details>
         @endif

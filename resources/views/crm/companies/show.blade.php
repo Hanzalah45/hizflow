@@ -7,7 +7,7 @@
 @endphp
 
 @section('content')
-<div class="flex min-h-0 flex-1 flex-col overflow-y-auto">
+<div class="rec flex min-h-0 flex-1 flex-col overflow-y-auto">
     <div class="flex h-[52px] shrink-0 items-center gap-2 px-5 text-[13px] md:px-8">
         <a href="{{ route('companies.index') }}" class="text-ink-3 transition hover:text-ink">{{ __('Companies') }}</a>
         <span class="text-ink-3">/</span>
@@ -30,8 +30,9 @@
         @endif
     </header>
 
-    <div class="flex min-h-0 flex-1 flex-col border-t border-line lg:flex-row">
-        <div class="min-w-0 flex-1 px-5 py-6 md:px-8"><div class="max-w-2xl">
+    <div class="rec-wrap">
+    <div class="rec-grid two">
+        <div class="rec-mid">
             <h2 class="text-[13px] font-semibold text-ink">{{ __('Contacts · :count', ['count' => $company->contacts->count()]) }}</h2>
             @forelse ($company->contacts as $c)
                 <a href="{{ route('contacts.show', $c) }}" class="mt-3 flex items-center gap-3.5 rounded-xl border border-line px-3.5 py-3 transition hover:bg-surface-2">
@@ -51,10 +52,11 @@
             @empty
                 <p class="mt-3 text-[13.5px] text-ink-3">{{ __('No deals yet.') }}</p>
             @endforelse
-        </div></div>
+        </div>
 
-        <aside class="w-full shrink-0 border-t border-line px-5 py-6 lg:w-[340px] lg:border-s lg:border-t-0 lg:px-6" aria-label="{{ __('About this company') }}">
+        <aside class="rec-col rec-left" aria-label="{{ __('About this company') }}">
             @include('crm.partials.tags', ['record' => $company, 'routeBase' => 'companies'])
+            <section>
             <h2 class="text-[13px] font-semibold text-ink">{{ __('About') }}</h2>
             <dl class="mt-4 grid gap-4 text-[13.5px]">
                 @foreach ([['Domain', $company->domain], ['Industry', $company->industry], ['Country', $company->country], ['Owner', $company->owner?->name]] as [$label, $value])
@@ -62,7 +64,9 @@
                 @endforeach
                 @if ($company->notes)<div><dt class="text-[12px] text-ink-3">{{ __('Notes') }}</dt><dd class="whitespace-pre-line">{{ $company->notes }}</dd></div>@endif
             </dl>
+            </section>
         </aside>
+    </div>
     </div>
 </div>
 @endsection
