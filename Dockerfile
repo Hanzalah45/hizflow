@@ -1,5 +1,5 @@
 # Public demo image: SQLite, bundled Mock CRM, no external services. See docs/DEPLOY_DEMO.md.
-FROM node:22-alpine AS assets
+FROM node:26-alpine AS assets
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
