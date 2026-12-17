@@ -26,3 +26,10 @@ php artisan test must pass. A data migration cleans hidden direction characters 
   - Same background save (forms marked data-quiet, only #page-body is swapped, scroll/open sections/focus kept) for: lead contacted, reopen, close, chase, handled, assign, temperature, property, rescore, note, tags add/remove, follow-up add/done/reschedule, task done (activities.toggle), inbox attach, meeting close, call outcome/review.
   - Also: "Not saved." prefix on errors is now translated.
   - Still a full page load (bigger, left for now): filters and search (GET, owner/pipeline pickers, list search), sending email/WhatsApp from a lead, AI draft, lead merge, file upload, imports, all settings forms, deletes that open another page.
+
+- No reload anywhere in the app: 87d6b23 (qa-fixes). Tests 1600/1600, pint ok.
+  - Every link inside the app, every GET form (filters, pickers, list search) and every POST form in the page loads in place (#main swapped, menu current item and title updated, back/forward work, thin loading bar at top).
+  - Same page after saving: scroll, open sections and cursor kept; validation errors show under fields. Redirect to another page: that page opens in place with the usual "Done" dialog. Exports download without leaving the page.
+  - data-quiet small actions (from c3672b5) keep the short bottom message instead of the dialog.
+  - Still a real page load on purpose: language switch and sign out (language changes the whole page direction and strings), links to the website, and pages outside the app (login, docs).
+  - Please retest: board move, lead actions, filters/search on Leads, a settings save with an error and without, delete with confirm (cancel and OK), export, back button, offline (network off -> "Not saved" message, nothing lost).
