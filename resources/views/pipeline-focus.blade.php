@@ -67,12 +67,12 @@
                                     <span class="text-[12.5px] text-late">{{ __('Unassigned') }}</span>
                                 @endif
                                 @if ($canAct)
-                                    <form method="post" action="{{ route('deals.move', $deal) }}" x-data="stageMove" class="shrink-0">
+                                    <form data-quiet method="post" action="{{ route('deals.move', $deal) }}" x-data="stageMove" class="shrink-0">
                                         @csrf
                                         <label class="sr-only" for="mv-{{ $deal->id }}">{{ __('Move :name to', ['name' => $deal->name]) }}</label>
                                         <select id="mv-{{ $deal->id }}" name="stage_id" title="{{ __('Move this deal to another stage') }}" @change="move" data-current="{{ $deal->stage_id }}" class="h-9 max-w-[112px] rounded-lg border border-transparent md:h-7 bg-transparent px-1.5 text-[12px] text-ink-3 outline-none transition hover:border-line hover:text-ink focus:border-accent">
                                             @foreach ($pipeline->stages as $s)<option value="{{ $s->id }}" data-kind="{{ $s->kind }}" data-name="{{ $s->name }}" @selected($s->id === $deal->stage_id)>{{ $s->id === $deal->stage_id ? $s->name : __('Move to :stage', ['stage' => $s->name]) }}</option>@endforeach
-                                        </select>
+                                        </select><noscript><button type="submit" class="ms-1 text-[12px] font-medium text-accent">{{ __('Move') }}</button></noscript>
                                     </form>
                                 @endif
                             </div>

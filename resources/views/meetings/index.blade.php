@@ -30,7 +30,7 @@
                     @can('act')
                         @if ($m->isOpen())
                             @if ($m->starts_at->isPast())
-                                <form method="post" action="{{ route('meetings.close', $m) }}" class="flex w-full flex-wrap items-center gap-2 md:w-auto" x-data="busyForm" @submit="start" data-busy="Saving…">@csrf
+                                <form data-quiet method="post" action="{{ route('meetings.close', $m) }}" class="flex w-full flex-wrap items-center gap-2 md:w-auto" x-data="busyForm" @submit="start" data-busy="Saving…">@csrf
                                     <label class="sr-only" for="mo-{{ $m->id }}">{{ __('What happened (optional)') }}</label>
                                     <input id="mo-{{ $m->id }}" name="outcome" maxlength="300" placeholder="{{ __('What happened (optional)') }}" class="h-9 w-44 rounded-lg border border-line bg-surface-2 px-3 text-[13px] outline-none focus:border-accent">
                                     <button type="submit" name="result" value="held" class="h-9 rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3">{{ __('It was held') }}</button>

@@ -1736,6 +1736,8 @@
  "Not restricted": "Piiramata",
  "Not reviewed": "Üle vaatamata",
  "Not saved": "Salvestamata",
+ "Not saved.": "Ei salvestatud.",
+ "Not saved. Check your connection and try again.": "Ei salvestatud. Kontrollige ühendust ja proovige uuesti.",
  "Not sending yet. Your choices are saved, but:": "Veel ei saada. Teie valikud on salvestatud, kuid:",
  "Not sent yet": "Veel saatmata",
  "Not set": "Määramata",

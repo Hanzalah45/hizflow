@@ -92,7 +92,7 @@
                             <p class="mt-1 whitespace-pre-wrap text-[14px] text-ink-2">{{ \Illuminate\Support\Str::limit($u->body, 400) }}</p>
                             <p class="mt-2 text-[12.5px] text-ink-3">{{ $u->match_state === 'ambiguous' ? __('More than one lead has this address.') : __('No lead has this address.') }}</p>
                             <div class="mt-3 flex flex-wrap items-center gap-2">
-                                <form method="post" action="{{ route('inbox.attach', $u) }}" class="flex gap-2">@csrf
+                                <form data-quiet method="post" action="{{ route('inbox.attach', $u) }}" class="flex gap-2">@csrf
                                     <x-ui.lookup name="lead" :uid="'lead-'.$u->id" label="{{ __('Which lead is this message from?') }}" kind="leads" compact placeholder="{{ __('Search the lead') }}"/>
                                     <button class="h-9 rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3" aria-label="{{ __('Attach this message to the chosen lead') }}">{{ __('Attach') }}</button>
                                 </form>

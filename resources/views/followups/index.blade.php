@@ -47,11 +47,11 @@
                         @can('act')
                             @php($what = __(\App\Models\FollowUp::KINDS[$f->kind] ?? ucfirst(str_replace('_', ' ', (string) $f->kind))))
                             <div class="flex shrink-0 flex-wrap items-center gap-2 px-5 pb-3 sm:pb-0 md:pe-8">
-                                <form method="post" action="{{ route('followups.complete', $f) }}" x-data="busyForm" @submit="start" data-busy="{{ __('Saving…') }}">@csrf
+                                <form data-quiet method="post" action="{{ route('followups.complete', $f) }}" x-data="busyForm" @submit="start" data-busy="{{ __('Saving…') }}">@csrf
                                     <button type="submit" class="h-10 rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3" aria-label="{{ __('Mark done: :what for :name', ['what' => $what, 'name' => $f->lead->fullName()]) }}">{{ __('Done') }}</button>
                                 </form>
                                 <details class="relative" x-data="closer" @keydown.escape="close"><summary class="inline-flex h-10 cursor-pointer list-none items-center rounded-lg border border-line-strong px-3 text-[13px] font-medium text-ink-2 transition hover:bg-surface-3" aria-label="{{ __('Move :what for :name', ['what' => $what, 'name' => $f->lead->fullName()]) }}">{{ __('Move') }}</summary>
-                                    <form method="post" action="{{ route('followups.reschedule', $f) }}" class="absolute end-0 z-20 mt-2 grid w-64 gap-2 rounded-popover border border-line bg-surface p-3 shadow-pop">@csrf
+                                    <form data-quiet method="post" action="{{ route('followups.reschedule', $f) }}" class="absolute end-0 z-20 mt-2 grid w-64 gap-2 rounded-popover border border-line bg-surface p-3 shadow-pop">@csrf
                                         <label class="text-[12.5px] font-medium text-ink-2" for="lm-{{ $f->id }}">{{ __('New time') }}</label><input id="lm-{{ $f->id }}" class="h-10 rounded-lg border border-line bg-surface px-3 text-[13.5px] outline-none focus:border-accent" type="datetime-local" name="due_at" value="{{ $time->input($f->due_at->isPast() ? now()->addDay() : $f->due_at) }}" required>
                                         <label class="text-[12.5px] font-medium text-ink-2" for="lr-{{ $f->id }}">{{ __('Reason (optional)') }}</label><input id="lr-{{ $f->id }}" class="h-10 rounded-lg border border-line bg-surface px-3 text-[13.5px] outline-none focus:border-accent" name="reason" maxlength="300">
                                         <button type="submit" class="h-10 rounded-lg bg-accent text-[13px] font-medium text-accent-ink">{{ __('Move it') }}</button>

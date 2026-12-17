@@ -20,7 +20,7 @@
                     <a class="{{ $btn }}" href="{{ route('meetings.ics', $m) }}">{{ __('Download .ics') }}</a>
                     @if ($canAct && $m->isOpen())
                         @if ($m->starts_at->isPast())
-                            <form method="post" action="{{ route('meetings.close', $m) }}" class="flex flex-wrap gap-2">@csrf<label class="sr-only" for="mo-{{ $m->id }}">{{ __('What happened') }}</label><input id="mo-{{ $m->id }}" class="{{ $in }} w-44" name="outcome" maxlength="300" placeholder="{{ __('What happened') }}">
+                            <form data-quiet method="post" action="{{ route('meetings.close', $m) }}" class="flex flex-wrap gap-2">@csrf<label class="sr-only" for="mo-{{ $m->id }}">{{ __('What happened') }}</label><input id="mo-{{ $m->id }}" class="{{ $in }} w-44" name="outcome" maxlength="300" placeholder="{{ __('What happened') }}">
                                 <button class="{{ $btn }}" name="result" value="held" type="submit">{{ __('It was held') }}</button><button class="{{ $btn }}" name="result" value="no_show" type="submit">{{ __('No-show') }}</button></form>
                         @endif
                         <details class="relative"><summary class="{{ $btn }} cursor-pointer list-none">{{ __('Move') }}</summary>

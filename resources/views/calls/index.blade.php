@@ -57,7 +57,7 @@
                     @if ($c->review_status === 'reviewed')
                         <span class="rounded-full bg-ok-soft px-2 py-0.5 text-[12px] font-medium text-ok">{{ __('Reviewed') }}</span><span class="mt-1 block text-[12px] text-ink-3">{{ $c->reviewer?->name }}@if ($c->review_note): {{ $c->review_note }}@endif</span>
                     @elseif ($review && $c->lead_id && $c->isFinal())
-                        <form method="post" action="{{ route('calls.review', $c) }}" class="flex items-center gap-2">@csrf<input type="hidden" name="_call" value="{{ $c->id }}">
+                        <form data-quiet method="post" action="{{ route('calls.review', $c) }}" class="flex items-center gap-2">@csrf<input type="hidden" name="_call" value="{{ $c->id }}">
                             <label class="sr-only" for="note-{{ $c->id }}">{{ __('Review note (optional)') }}</label>
                             <input id="note-{{ $c->id }}" name="note" maxlength="500" placeholder="{{ __('Note (optional)') }}" class="h-8 min-w-0 flex-1 rounded-lg border border-line bg-surface px-2.5 text-[12.5px] outline-none focus:border-accent">
                             <button type="submit" class="{{ $btn }}">{{ __('Mark reviewed') }}</button>

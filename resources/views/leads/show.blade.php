@@ -36,7 +36,7 @@
             <a href="{{ route('leads.focus', $lead->uuid) }}" class="inline-flex h-10 items-center rounded-xl bg-accent px-4 text-[13.5px] font-medium text-accent-ink transition hover:bg-accent-hover">{{ __('Reply to this lead') }}</a>
             @if ($canRetry)<form method="post" action="{{ route('leads.retry', $lead) }}" x-data="busyForm" x-on:submit="start" data-busy="Retrying…">@csrf<button type="submit" class="{{ $btn }} h-10">{{ __('Retry CRM sync') }}</button></form>@endif
             @can('act')
-            <form method="post" action="{{ route('leads.rescore', $lead) }}">@csrf<button type="submit" class="{{ $btn }} h-10" title="{{ __('Scores this lead again with today\'s rules') }}">{{ __('Re-score') }}</button></form>
+            <form data-quiet method="post" action="{{ route('leads.rescore', $lead) }}">@csrf<button type="submit" class="{{ $btn }} h-10" title="{{ __('Scores this lead again with today\'s rules') }}">{{ __('Re-score') }}</button></form>
             @unless ($lead->status === 'spam')<x-ui.confirm-delete :action="route('leads.spam', $lead)" method="POST" message="{{ __('This lead will be marked as spam and removed from the retry queue. It stays in the CRM if it was already saved there.') }}" label="{{ __('Mark as spam') }}" confirm="{{ __('Yes, mark as spam') }}"/>@endunless
             @endcan
         </div>
@@ -47,7 +47,7 @@
         @if ($lead->handover_at)
             <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-warn-soft px-4 py-3 text-[13.5px] text-warn" role="alert">
                 <p class="min-w-0 flex-1"><b>{{ __('Needs a person.') }}</b> {{ __(':handover_reason. Flagged :ago. HizFlow does not reply to this on its own.', ['handover_reason' => $lead->handover_reason, 'ago' => $lead->handover_at->diffForHumans()]) }}</p>
-                @if ($canAct)<form method="post" action="{{ route('leads.handled', $lead) }}">@csrf<button type="submit" class="{{ $btn }} bg-surface">{{ __('Mark as handled') }}</button></form>@endif
+                @if ($canAct)<form data-quiet method="post" action="{{ route('leads.handled', $lead) }}">@csrf<button type="submit" class="{{ $btn }} bg-surface">{{ __('Mark as handled') }}</button></form>@endif
             </div>
         @endif
         @if ($lead->status === 'dead')
@@ -110,7 +110,7 @@
                 <div class="mt-3 flex flex-wrap items-center gap-2 text-[13.5px]"><span class="text-ink-3">{{ __('Calculated') }}</span><x-ui.tier :tier="$lead->tier"/><span class="ms-2 text-ink-3">{{ __('Set by hand') }}</span>@if ($lead->temperature)<x-ui.tier :tier="$lead->temperature"/>@else<span>{{ __('Not set') }}</span>@endif</div>
                 @if ($lead->temperature)<p class="mt-2 text-[13px] text-ink-3">{{ __('Set by :name on :date.', ['name' => $temperatureSetBy ?? __('a former team member'), 'date' => app(\App\Support\WorkspaceTime::class)->show($lead->temperature_set_at, 'j M Y, H:i')]) }}@if ($lead->temperature_reason) {{ __('Reason: :reason', ['reason' => $lead->temperature_reason]) }}@endif</p>@endif
                 @can('act')
-                    <form method="post" action="{{ route('leads.temperature', $lead) }}" class="mt-3 grid max-w-md gap-2">
+                    <form data-quiet method="post" action="{{ route('leads.temperature', $lead) }}" class="mt-3 grid max-w-md gap-2">
                         @csrf
                         <label class="sr-only" for="lt-temp">{{ __('Temperature') }}</label>
                         <select id="lt-temp" name="temperature" class="{{ $in }}"><option value="">{{ __('Not set: show the calculated tier') }}</option>@foreach (['hot', 'warm', 'cold'] as $t)<option value="{{ $t }}" @selected($lead->temperature === $t)>{{ ucfirst($t) }}</option>@endforeach</select>
@@ -163,7 +163,7 @@
                     @if ($lead->escalation_level >= 1)<p class="mt-2 text-[12.5px] text-ink-3">{{ __('Escalated :ago (level :escalation_level).', ['ago' => $lead->escalated_at?->diffForHumans(), 'escalation_level' => $lead->escalation_level]) }}</p>@endif
                     @if ($nextStep)<p class="mt-2 rounded-lg bg-surface-3 px-3 py-2 text-[12.5px] text-ink-2"><b class="font-medium text-ink">{{ __('What happens next.') }}</b> {{ $nextStep }} <a href="{{ route('alerts.edit') }}" class="underline">{{ __('Change this') }}</a></p>@endif
                     @unless ($lead->first_response_at)
-                        <form method="post" action="{{ route('leads.contacted', $lead) }}" class="mt-3 grid gap-2 sm:grid-cols-[110px_1fr]">@csrf
+                        <form data-quiet method="post" action="{{ route('leads.contacted', $lead) }}" class="mt-3 grid gap-2 sm:grid-cols-[110px_1fr]">@csrf
                             <label class="sr-only" for="ct-channel">{{ __('How you made contact') }}</label>
                             <select id="ct-channel" name="channel" required class="{{ $in }}"><option value="" selected disabled>{{ __('How did you make contact? *') }}</option><option value="call">{{ __('Call') }}</option><option value="whatsapp">{{ __('WhatsApp') }}</option><option value="email">{{ __('Email') }}</option><option value="meeting">{{ __('Meeting') }}</option></select>
                             <label class="sr-only" for="ct-note">{{ __('Note (optional)') }}</label>
@@ -178,7 +178,7 @@
                 <section class="px-5 py-6 lg:px-6" aria-label="{{ __('Contacted') }}">
                     <h2 class="{{ $h }}">{{ __('First contact') }}</h2>
                     <p class="mt-1 text-[13px] text-ink-2">{{ __(':first_name has not been contacted yet. If you already did, record it here.', ['first_name' => $lead->first_name ?: __('This lead')]) }}</p>
-                    <form method="post" action="{{ route('leads.contacted', $lead) }}" class="mt-3 grid gap-2 sm:grid-cols-[170px_1fr]">@csrf
+                    <form data-quiet method="post" action="{{ route('leads.contacted', $lead) }}" class="mt-3 grid gap-2 sm:grid-cols-[170px_1fr]">@csrf
                         <label class="sr-only" for="ct2-channel">{{ __('How you made contact (required)') }}</label>
                         <select id="ct2-channel" name="channel" required class="{{ $in }}"><option value="" selected disabled>{{ __('How? *') }}</option><option value="call">{{ __('Call') }}</option><option value="whatsapp">{{ __('WhatsApp') }}</option><option value="email">{{ __('Email') }}</option><option value="meeting">{{ __('Meeting') }}</option></select>
                         <label class="sr-only" for="ct2-note">{{ __('Note (optional)') }}</label>
@@ -190,7 +190,7 @@
             <section class="{{ $lead->sla_status !== 'none' ? 'border-t border-line ' : '' }}px-5 py-6 lg:px-6" aria-label="{{ __('Owner and CRM') }}">
                 <h2 class="{{ $h }}">{{ __('Owner and CRM') }}</h2>
                 @if ($canAct && app(\App\Support\RecordVisibility::class)->canReassign())
-                    <form method="post" action="{{ route('leads.assign', $lead) }}" class="mt-3 flex gap-2">
+                    <form data-quiet method="post" action="{{ route('leads.assign', $lead) }}" class="mt-3 flex gap-2">
                         @csrf
                         <label class="sr-only" for="as-owner">{{ __('Owner') }}</label>
                         <select id="as-owner" name="owner_id" class="{{ $in }}"><option value="">{{ __('Unassigned') }}</option>@foreach ($owners as $o)<option value="{{ $o->id }}" @selected($lead->owner_id === $o->id)>{{ $o->name }}@if ($o->regions) ({{ $o->regions }})@endif</option>@endforeach</select>
@@ -255,7 +255,7 @@
             @can('act')
             <section class="border-t border-line px-5 py-6 lg:px-6" aria-label="{{ __('Write a note') }}">
                 <h2 class="{{ $h }}">{{ __('Write a note') }}</h2>
-                <form method="post" action="{{ route('leads.note', $lead->uuid) }}" class="mt-3 rounded-2xl border border-line bg-surface p-3 focus-within:border-accent">
+                <form data-quiet method="post" action="{{ route('leads.note', $lead->uuid) }}" class="mt-3 rounded-2xl border border-line bg-surface p-3 focus-within:border-accent">
                     @csrf
                     <label for="show-note" class="sr-only">{{ __('Note about this lead (required)') }}</label>
                     <textarea id="show-note" name="body" rows="2" maxlength="1000" required placeholder="{{ __('Write a note about this lead…') }}" class="w-full resize-none bg-transparent px-1 py-1 text-[14px] outline-none placeholder:text-ink-3"></textarea>

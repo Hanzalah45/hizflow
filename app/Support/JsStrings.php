@@ -39,6 +39,8 @@ class JsStrings
         'Goes to the :segment segment. :reason',
         'Choose people',
         'Are you sure?',
+        'Not saved.',
+        'Not saved. Check your connection and try again.',
         'Move this deal to ":name"? This closes the deal.',
         'overdue',
         'left, due soon',

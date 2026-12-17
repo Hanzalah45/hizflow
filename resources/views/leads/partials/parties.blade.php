@@ -73,7 +73,7 @@
 
             <details class="mt-2" @if ($pr->any()) open @endif>
                 <summary class="cursor-pointer text-[13px] font-medium text-ink-2 underline">{{ __('Property details') }}</summary>
-                <form method="post" action="{{ route('leads.property', $lead->uuid) }}" class="mt-2 grid gap-2.5" novalidate x-data="busyForm" @submit="start" data-busy="{{ __('Saving…') }}">@csrf
+                <form data-quiet method="post" action="{{ route('leads.property', $lead->uuid) }}" class="mt-2 grid gap-2.5" novalidate x-data="busyForm" @submit="start" data-busy="{{ __('Saving…') }}">@csrf
                     <div><label class="{{ $lbl }}" for="pt-addr">{{ __('Property address') }}</label>
                         <input id="pt-addr" name="property_address" maxlength="200" autocomplete="off" value="{{ $pr->any() ? old('property_address') : $lead->property_address }}" class="{{ $in }} {{ $bc($pr, 'property_address') }}" @if ($pr->has('property_address')) aria-invalid="true" aria-describedby="pt-addr-e" @endif>
                         @if ($pr->has('property_address'))<p id="pt-addr-e" class="{{ $err }}">{{ $pr->first('property_address') }}</p>@endif</div>

@@ -41,7 +41,7 @@
             @include('crm.partials.tags', ['record' => $deal, 'routeBase' => 'deals'])
             @include('crm.partials.details', ['record' => $deal, 'routeBase' => 'deals', 'action' => route('deals.details', $deal)])
             @if ($canAct)
-            <form method="post" action="{{ route('deals.move', $deal) }}" novalidate class="mb-8 grid gap-2.5">
+            <form data-quiet method="post" action="{{ route('deals.move', $deal) }}" novalidate class="mb-8 grid gap-2.5">
                 @csrf
                 <h2 class="text-[13px] font-semibold text-ink">{{ __('Move to stage') }}</h2>
                 <label for="stage_id" class="sr-only">{{ __('Stage') }}</label>

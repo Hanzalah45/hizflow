@@ -36,7 +36,7 @@
                         <p class="mt-0.5 text-[12.5px] text-ink-3">{{ $a->user?->name ?? __('System') }} · {{ $a->created_at->diffForHumans() }}@if ($a->isTask() && $a->due_at) · {{ __('due :date', ['date' => app(\App\Support\WorkspaceTime::class)->show($a->due_at, 'j M, H:i')]) }}@if ($a->isOverdue()) <span class="font-medium text-late">{{ __('overdue') }}</span>@endif @endif</p>
                     </div>
                     @if ($a->isTask() && $canAct)
-                        <form method="post" action="{{ route('activities.toggle', $a) }}">@csrf<button type="submit" class="h-8 rounded-lg border border-line px-3 text-[12.5px] font-medium text-ink-2 transition hover:bg-surface-2">{{ $a->completed_at ? __('Reopen') : __('Done') }}</button></form>
+                        <form data-quiet method="post" action="{{ route('activities.toggle', $a) }}">@csrf<button type="submit" class="h-8 rounded-lg border border-line px-3 text-[12.5px] font-medium text-ink-2 transition hover:bg-surface-2">{{ $a->completed_at ? __('Reopen') : __('Done') }}</button></form>
                     @endif
                 </li>
             @endforeach

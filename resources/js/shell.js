@@ -231,7 +231,7 @@ Alpine.data('flash', () => ({
         // "Not saved. Email is required." is dropped when the form already says the same under its own field: one message, in one place.
         // A page whose fields are not marked invalid (older forms) still prints the same sentence under the field: that counts too.
         const saidBelow = (el) => {
-            const text = el.textContent.trim().replace(/^Not saved\.\s*/, '').replace(/\s+/g, ' ');
+            const text = el.textContent.trim().replace(new RegExp('^' + t('Not saved.').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*'), '').replace(/\s+/g, ' ');
             return [...document.querySelectorAll('main p, main span, main div')].some((n) => !this.$el.contains(n) && n.children.length === 0 && n.textContent.trim().replace(/\s+/g, ' ') === text);
         };
         const marked = document.querySelector('[aria-invalid="true"]');
@@ -454,7 +454,15 @@ Alpine.data('stageMove', () => ({
         }
         if (this.$el.dataset.sent) return;
         this.$el.dataset.sent = '1';
-        select.form.submit();
+        // Show the card in its new column straight away; the page part is refreshed from the server after saving, and a refused move puts it back.
+        const card = select.closest('[data-deal]');
+        const column = document.querySelector('[data-stage="' + select.value + '"]');
+        if (card && column && card.parentElement !== column) {
+            const from = card.parentElement, next = card.nextSibling;
+            column.prepend(card);
+            select.form.hzUndo = () => { from.insertBefore(card, next); select.value = select.dataset.current; delete this.$el.dataset.sent; };
+        }
+        select.form.requestSubmit();
     },
 }));
 
@@ -592,6 +600,86 @@ Alpine.data('leadRow', () => ({
 }));
 
 window.Alpine = Alpine;
+/** A short message at the bottom of the screen for an action that did not reload the page. Errors stay a little longer. */
+function toast(text, isError) {
+    if (!text) return;
+    let box = document.getElementById('hz-toast');
+    if (!box) {
+        box = document.createElement('div');
+        box.id = 'hz-toast';
+        box.className = 'pointer-events-none fixed inset-x-0 bottom-20 z-50 grid justify-items-center px-4 md:bottom-6';
+        document.body.appendChild(box);
+    }
+    const item = document.createElement('div');
+    item.setAttribute('role', isError ? 'alert' : 'status');
+    item.className = 'pointer-events-auto max-w-sm rounded-xl px-4 py-2.5 text-[13.5px] font-medium shadow-lg ' + (isError ? 'bg-late-soft text-late' : 'bg-ok-soft text-ok');
+    item.textContent = text;
+    box.replaceChildren(item);
+    setTimeout(() => { if (item.isConnected) item.remove(); }, isError ? 7000 : 3000);
+}
+
+/** A stable name for an element, so its scroll position or open state can be found again after the page part is replaced. */
+function keyOf(el) {
+    if (el.id) return '#' + el.id;
+    if (el.dataset.stage) return 's' + el.dataset.stage;
+    const path = [];
+    for (let n = el; n && n.id !== 'page-body' && n.parentElement; n = n.parentElement) path.unshift(n.tagName + ':' + [...n.parentElement.children].indexOf(n));
+    return path.join('/');
+}
+
+/**
+ * Forms marked data-quiet (small actions: mark contacted, follow-up done, move a deal) are sent in the background. The answer is the same page
+ * the server would have shown; only #page-body is swapped, keeping scroll, open sections and the cursor. A redirect to another page still opens it.
+ * Without JavaScript these are ordinary forms.
+ */
+document.addEventListener('submit', async (event) => {
+    const form = event.target;
+    if (event.defaultPrevented || !form.matches('form[data-quiet]') || (form.method || '').toLowerCase() !== 'post') return;
+    const body = document.getElementById('page-body');
+    if (!body) return;
+    event.preventDefault();
+    if (form.dataset.busy) return;
+    form.dataset.busy = '1';
+    const data = new FormData(form);
+    if (event.submitter && event.submitter.name) data.append(event.submitter.name, event.submitter.value);
+    let res;
+    try {
+        res = await fetch(form.action, { method: 'POST', body: data, credentials: 'same-origin', headers: { Accept: 'text/html' } });
+    } catch (e) {
+        delete form.dataset.busy;
+        if (form.hzUndo) form.hzUndo();
+        toast(t('Not saved. Check your connection and try again.'), true);
+        return;
+    }
+    const type = res.headers.get('content-type') || '';
+    const to = new URL(res.url, location.href);
+    if (!type.includes('text/html') || to.pathname !== location.pathname) { location.assign(res.url); return; }
+    const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+    const fresh = doc.getElementById('page-body');
+    if (!fresh) { location.assign(res.url); return; }
+    // Remember where the person was: window and panel scroll, open <details>, the focused field.
+    const scrolled = [document.scrollingElement, ...body.querySelectorAll('*')].filter((el) => el.scrollTop || el.scrollLeft).map((el) => [el === document.scrollingElement ? 'doc' : keyOf(el), el.scrollTop, el.scrollLeft]);
+    const main = document.getElementById('main');
+    const mainTop = main ? main.scrollTop : 0;
+    const open = [...body.querySelectorAll('details[open]')].map(keyOf);
+    const focusId = document.activeElement && document.activeElement.id;
+    body.replaceChildren(...[...fresh.childNodes].map((n) => document.importNode(n, true)));
+    open.forEach((k) => { const d = [...body.querySelectorAll('details')].find((el) => keyOf(el) === k); if (d) d.open = true; });
+    const all = [...body.querySelectorAll('*')];
+    scrolled.forEach(([k, top, left]) => {
+        const el = k === 'doc' ? document.scrollingElement : all.find((n) => keyOf(n) === k);
+        if (el) { el.scrollTop = top; el.scrollLeft = left; }
+    });
+    if (main) main.scrollTop = mainTop;
+    if (focusId) { const f = document.getElementById(focusId); if (f) f.focus({ preventScroll: true }); }
+    if (to.search !== location.search) history.replaceState(null, '', to.pathname + to.search + to.hash);
+    const flash = doc.querySelector('#main [x-data="flash"]') ? [...doc.querySelectorAll('#main [x-data="flash"]')] : [];
+    const err = flash.map((f) => f.querySelector('[role=alert]')).find(Boolean);
+    const ok = flash.map((f) => f.querySelector('p[role=status]')).find(Boolean);
+    if (err) toast(err.textContent.trim().replace(/\s+/g, ' '), true);
+    else if (ok) toast(ok.textContent.trim().replace(/\s+/g, ' '), false);
+});
+
 Alpine.start();
 
 // A form that was refused reloads the page from the top. When the form is far down (a follow-up under a long lead page), the person would
